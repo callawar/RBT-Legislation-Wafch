@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison} from '../assets/impact.js';
+import {pensionTypes} from '../assets/pension-types.js';
 const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
 const mk=()=>({innerHTML:"",textContent:"",disabled:true,value:"",events:{},attributes:{},dataset:{},addEventListener(action,fn){this.events[action]=fn},setAttribute(k,v){this.attributes[k]=v},click(){this.events.click?.()}});
@@ -145,12 +146,34 @@ for(const country of countries){
   assert.match(html,/assessment.html\?retiree=/);
   assert.ok(foreignPensionComparison(country).cbtRisk.length>30);
 }
-assert.match(foreignPensionComparison("Australia").local[1],/tax-free/);
+assert.match(foreignPensionComparison("Australia","occupational").local.note,/tax-free/);
 assert.match(foreignPensionComparison("United Arab Emirates").cbtRisk,/U.S. tax alone/);
 assert.match(foreignPensionComparison("United Kingdom").cbtRisk,/foreign tax credits/);
-assert.match(foreignPensionComparison("Albania").cbtRisk,/unverified/);
-assert.ok(matchRetireeJurisdictions({local:"review"}).length>=30);
-assert.equal(matchRetireeJurisdictions({local:"review"}).length+matchRetireeJurisdictions({local:"unknown"}).length,countries.length);
+assert.match(foreignPensionComparison("Albania","private").cbtRisk,/unverified/);
+assert.equal(Object.keys(pensionTypes).length,countries.length);
+let comparisons=0, unresolved=0;
+for(const country of countries){
+  for(const type of ["private","government","occupational"]){
+    const c=foreignPensionComparison(country,type);
+    assert.ok(c.local.note.length>25);
+    assert.ok(["taxable","relief","mixed","exempt","unknown"].includes(c.local.status));
+    assert.ok(c.sources.length>0);
+    assert.ok(c.sources.every(([label,url])=>label && url.startsWith("https://")));
+    assert.match(c.rbt,/valid election/);
+    assert.match(c.residual,/Trustor\/beneficiary/);
+    if(c.local.status==="unknown")unresolved++;
+    comparisons++;
+    const html=renderJurisdictionRows([getRetireeJurisdiction(country)],"pension",type);
+    assert.equal((html.match(/<tr /g)||[]).length,1);
+    assert.match(html,new RegExp("pensionType="+type));
+  }
+}
+assert.equal(comparisons,381);
+assert.equal(matchRetireeJurisdictions({query:"Albania",local:"unknown",type:"private"}).length,1);
+assert.equal(matchRetireeJurisdictions({query:"Albania",local:"unknown",type:"government"}).length,0);
+assert.equal((renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension").match(/<tr /g)||[]).length,3);
+assert.equal(assessment({...profiles.retiree,pensionType:"government"})["foreign-pension"].title,"Government / public foreign pension — double taxation");
+console.log("PASS: "+comparisons+" pension-type comparisons; "+unresolved+" unresolved local payout tax rules");
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/HASiL/);
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Albania")],"pension"),/Local rule not verified/);
 for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){

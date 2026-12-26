@@ -82,3 +82,12 @@
 .pension-source{color:var(--green);font-size:11px;font-weight:650}
 .pension-view th small .jurisdiction-status{font-size:10px}
 @media(max-width:580px){.pension-view{min-width:0}.pension-view tbody tr{grid-template-columns:1fr 1fr}.pension-view td:nth-child(2){grid-column:1/-1}.pension-view td:last-child{grid-column:1/-1}.retiree-filter-group label{grid-column:1/-1}}
+
+.pension-kind{display:block;font-weight:720;color:var(--green-dark);margin-top:10px;font-size:12px;line-height:1.4}
+.pension-source-list{font-size:11px;color:var(--green-dark);margin-top:7px}
+.pension-source-list summary{cursor:pointer;font-weight:700}
+.pension-source-list ul{padding-left:14px;margin:6px 0 0;line-height:1.45}
+.pension-source-list li{margin:4px 0}
+.pension-group-start:not(:first-child)>*{border-top:2px solid #b5c8b6}
+.pension-group-cont th{background:#fafbf9}
+@media(max-width:580px){.pension-group-start:not(:first-child){border-top:3px solid #b5c8b6}.pension-group-start:not(:first-child)>*{border-top:none}.pension-kind{margin-top:4px}.pension-group-cont th{background:transparent}}

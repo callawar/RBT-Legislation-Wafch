@@ -8,7 +8,7 @@ This repository contains a static, responsive website and a version-controlled r
 
 - [Website entry point](index.html)
 - [Legislation](legislation.html), [personal assessment](assessment.html), [retirees](retirees.html), [issues](issues.html), [monitor](monitor.html), and [sources](sources.html)
-- [Local pension reference notes](assets/pension-rules.js) — dated primary-source examples; unreviewed local rules are labeled explicitly.
+- [Pension type reference](assets/pension-types.js) — 127 jurisdictions, 381 comparisons of government/public, private/personal and occupational pension payouts; dated country-specific sources and explicitly unresolved rules.
 - [Research records and source register](data/research.json)
 - [Editorial and source-verification policy](docs/editorial-policy.md)
 - [Publishing and maintenance](docs/publishing.md)
