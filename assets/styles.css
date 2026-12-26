@@ -321,3 +321,83 @@ footer{border-top:2px solid var(--civic-navy);background:#f6f7fa}
   .home-tile{min-height:0;padding:17px 18px}
 }
 @media(prefers-reduced-motion:reduce){.home-tile{transition:none}}
+
+/* Shared page rhythm and subject explanations. Keep the compact home introduction
+   distinct from the uniform title banners on destination pages. */
+:root{--page-gap:22px;--panel-padding:22px;--panel-radius:9px}
+.page-banner>.wrap{min-height:132px;padding-block:24px;gap:16px}
+.page-index .page-banner>.wrap{min-height:0;padding-block:22px}
+.page-banner p{line-height:1.55}
+.page-content{display:flex;flex-direction:column;gap:var(--page-gap);padding-top:24px;min-height:60vh}
+.page-content>*{min-width:0;margin-block:0}
+.page-content>.stats,.page-content>.impact-section,.page-content>.watch,.page-content>.page-toolbar,.page-content>.retiree-directory,.page-content>.method{margin:0}
+.page-content>.home-feature{margin:0}
+.page-content .section-title{margin:0 0 14px;align-items:flex-start}
+.page-content .section-title h2,.home-intro h2{font:normal clamp(25px,2.6vw,32px)/1.2 var(--serif);letter-spacing:-.45px;color:var(--civic-navy);margin:0}
+.page-content .section-title p,.home-intro p{color:#4e5e70;line-height:1.58;font-size:14px;margin:5px 0 0;max-width:1000px}
+.page-content .panel{padding:var(--panel-padding);border-radius:var(--panel-radius);min-width:0}
+.page-content .panel h3{color:var(--civic-navy)}
+.page-content .panel p{color:#44556a;line-height:1.6}
+.page-content .panel a:not(.action-link){color:var(--civic-link);text-underline-offset:3px}
+.page-content .panel a:not(.action-link):hover{color:var(--civic-red)}
+.brief{margin:0}
+.brief a{color:var(--civic-link);font-weight:700;text-underline-offset:2px}
+.home-directory .home-intro{margin:0 0 14px}
+.home-tile{display:flex;flex-direction:column;height:100%;min-height:164px}
+.home-tile p{line-height:1.55}
+.notice-stack{display:grid;gap:10px}
+.notice-stack .home-notice{margin:0}
+.page-content .home-notice{line-height:1.6}
+.page-content .home-notice a{color:#35547a;text-underline-offset:2px}
+.leg-subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.leg-subject{
+  display:flex;flex-direction:column;min-width:0;
+  border:1px solid #d8e0e9;border-top:3px solid #325b85;
+  border-radius:var(--panel-radius);background:#fff;padding:18px 20px
+}
+.leg-subject:nth-child(3n+2){border-top-color:#a12b3d}
+.leg-subject:nth-child(3n+3){border-top-color:#977135}
+.leg-subject h3{font:normal 22px/1.25 var(--serif);color:var(--civic-navy);margin:0 0 7px}
+.leg-subject p{font-size:13px;color:#405267;line-height:1.6;margin:0 0 12px}
+.leg-subject .subject-cite{font-size:11px;font-weight:750;color:#596a7d;line-height:1.45;margin-bottom:9px}
+.leg-subject .subject-link{display:block;margin-top:auto;padding-top:9px;border-top:1px solid #e0e5eb;color:var(--civic-link);font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.leg-subject .subject-link:hover{color:var(--civic-red)}
+.text-review>p{font-size:14px;margin:0}
+.text-review-details{margin-top:14px;padding:12px 14px;border-radius:7px;border:1px solid #d9e1ec;background:#f5f7fa}
+.text-review-details summary,.official-history summary{cursor:pointer;color:var(--civic-link);font-size:14px;font-weight:750}
+.text-review-details li{font-size:13px;line-height:1.6;color:#405267;margin:5px 0}
+.text-review-details ul{padding-left:20px;margin:10px 0}
+.text-review-details p{margin:8px 0 0;font-size:13px}
+.legislative-pathway .section-title{margin-bottom:14px}
+.legislative-pathway .page-actions{margin:0}
+.page-actions{gap:10px}
+.page-actions .action-link:first-child,.page-toolbar a:first-child{background:#244f7e;border-color:#244f7e}
+.legislative-pathway .action-link:nth-child(2){background:#8e2436;border-color:#8e2436}
+.legislative-pathway .action-link:nth-child(3){background:#3e665d;border-color:#3e665d}
+.monitor-layout{display:flex;flex-direction:column;gap:var(--page-gap)}
+.monitor-layout>.reviewed-developments,.monitor-layout>.monitor-grid,.monitor-layout>.panel-note{margin:0}
+.monitor-layout .reviewed-developments article>h3{font-size:22px;margin-bottom:8px}
+.monitor-layout .reviewed-developments article p{font-size:14px}
+.monitor-layout .reviewed-developments article li{font-size:14px}
+.monitor-layout .monitor-grid{gap:var(--page-gap)}
+.monitor-grid>.panel>h3{font:normal 22px/1.25 var(--serif);margin:0 0 7px}
+.monitor-grid>.panel>.panel-note{border:0;margin:0 0 12px;padding:0}
+.official-history #legislativeEvents{margin-top:14px}
+.official-history>p{margin-top:9px}
+.page-sources .section-title.scope-coverage{margin-top:28px}
+.page-sources .overview-grid{margin:0;gap:var(--page-gap)}
+.page-sources .watch-topic-panel h3{color:var(--civic-navy)}
+.page-sources .watch-impact-list{gap:var(--page-gap)}
+.page-retirees .directory-toolbar{margin:0}
+.page-retirees .retiree-directory .section-title{margin-bottom:12px}
+@media(max-width:990px){.leg-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){
+  :root{--page-gap:18px;--panel-padding:17px}
+  .page-content{padding-top:18px}
+  .page-banner>.wrap{min-height:124px;padding-block:20px}
+  .page-index .page-banner>.wrap{min-height:0;padding-block:18px}
+  .leg-subject{padding:16px}
+  .home-tile{min-height:0}
+  .monitor-layout .monitor-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){.leg-subject-grid{grid-template-columns:1fr}.page-content .section-title h2{font-size:26px}}

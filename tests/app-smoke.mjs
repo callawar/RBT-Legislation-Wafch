@@ -202,6 +202,18 @@ for(const file of ["index","legislation","assessment","retirees","issues","monit
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
 }
 console.log("PASS: separate navigation pages, foreign pension comparisons and source-status filters");
+const homePage = fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const legislationPage = fs.readFileSync(new URL("../legislation.html",import.meta.url),"utf8");
+const monitorPage = fs.readFileSync(new URL("../monitor.html",import.meta.url),"utf8");
+assert.match(homePage,/id="featured-legislation"/);
+assert.match(homePage,/id="senateStatus"/);
+assert.equal((homePage.match(/class="home-tile"/g)||[]).length,6);
+assert.doesNotMatch(legislationPage,/id="(?:bill-id|senateStatus|candidateStatus|featured-legislation|legislativeEvents)"/);
+assert.equal((legislationPage.match(/class="leg-subject"/g)||[]).length,6);
+assert.match(legislationPage,/House–Senate sponsor-copy comparison/);
+assert.match(monitorPage,/id="legislativeEvents"/);
+console.log("PASS: homepage bill summary is unique, legislation subject explanations and text comparison, and reviewed actions on the monitor");
+
 
 // Guided assessment steps, exact country picker, preserved selections and organized results.
 const assessmentPage=fs.readFileSync(new URL("../assessment.html",import.meta.url),"utf8");
