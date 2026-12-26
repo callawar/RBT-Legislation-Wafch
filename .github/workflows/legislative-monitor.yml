@@ -1,0 +1,103 @@
+name: Legislative monitoring and Pages
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      collect:
+        description: "Collect Congress.gov/GovInfo updates before deployment"
+        required: true
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'data/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/legislative-monitor.yml'
+
+concurrency:
+  group: rbt-legislative-watch-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collect))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.save.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Collect and validate primary-source records
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: |
+          python3 scripts/monitor.py
+          python3 scripts/validate.py
+          python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Save generated source data only
+        id: save
+        run: |
+          git add -- data/monitor.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update verified primary-source monitoring snapshot"
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: [monitor]
+    if: always() && github.ref == 'refs/heads/main' && (needs.monitor.result == 'success' || needs.monitor.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.monitor.outputs.commit || github.sha }}
+          persist-credentials: false
+      - name: Validate website and source data
+        run: |
+          python3 scripts/validate.py
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          node tests/app-smoke.mjs
+      - uses: actions/configure-pages@v5
+      - name: Stage only public static site files
+        run: |
+          mkdir -p _site/data
+          cp index.html .nojekyll _site/
+          cp -r assets _site/
+          cp data/research.json data/monitor.json _site/data/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish updated website
+        id: deployment
+        uses: actions/deploy-pages@v4

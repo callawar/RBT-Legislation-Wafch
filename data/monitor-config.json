@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "initialLookbackDays": 7,
+  "maximumWindowHours": 24,
+  "overlapHours": 2,
+  "requestBudget": 3800,
+  "candidate": {
+    "id": "bill/119/hr/11496",
+    "expectedTitle": "Residence-Based Taxation for Americans Abroad Act"
+  },
+  "knownPriorBill": {
+    "id": "bill/118/hr/10468",
+    "expectedTitle": "Residence-Based Taxation for Americans Abroad Act"
+  }
+}

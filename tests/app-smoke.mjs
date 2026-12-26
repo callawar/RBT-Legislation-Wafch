@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
 const mk=()=>({innerHTML:"",textContent:"",disabled:true,value:"",events:{},attributes:{},dataset:{},addEventListener(action,fn){this.events[action]=fn},setAttribute(k,v){this.attributes[k]=v},click(){this.events.click?.()}});
 const nodes=new Map();
 const filters=['All','Banking','Retirement','Transition','Compliance','Investment income'].map(filter=>({...mk(),dataset:{filter}}));
 let download;
 globalThis.document={querySelector(sel){if(!nodes.has(sel))nodes.set(sel,mk());return nodes.get(sel)},querySelectorAll(sel){return filters},createElement(){return {...mk(),click(){download=this.download}}}};
-globalThis.fetch=async()=>({ok:true,json:async()=>data});
+globalThis.fetch=async(url)=>({ok:true,json:async()=>String(url).endsWith("monitor.json")?monitor:data});
 await import(new URL('../assets/app.js',import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
 const $=selector=>document.querySelector(selector);
@@ -30,3 +31,6 @@ assert.equal(download,"rbt-watch-research.json");
 if (!data.legislativeEvents.length) assert.match($("#legislativeEvents").innerHTML,/No verified congressional actions/);
 assert.equal(($("#researchActivity").innerHTML.match(/<article /g)||[]).length,data.researchActivity.length);
 console.log('PASS: data load, counts, category filters, search, empty state, export and timeline rendering in mocked DOM');
+
+assert.match($("#monitorState").innerHTML,monitor.coverage?/Source check completed|Source snapshot is stale|Initial coverage catching up/:/Awaiting first successful API check/);
+console.log("PASS: monitoring panel loads separately");

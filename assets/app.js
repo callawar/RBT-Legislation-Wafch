@@ -56,3 +56,40 @@ boot().catch(error=>{
   $("#issuesList").innerHTML='<div class="empty">Try reloading the page, or <a class="snapshot-link" href="data/research.json">open the research dataset directly</a>.</div>';
   $("#legislativeEvents").textContent="Research data unavailable.";
 });
+const allowedHosts = new Set(["www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"]);
+function sourceLink(raw,label="Official source ↗") {
+  try {
+    const u=new URL(raw);
+    if(u.protocol==="https:"&&allowedHosts.has(u.hostname)&&!u.username&&!u.password) return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+  } catch {}
+  return "";
+}
+const friendlyTime=s=>s?new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(new Date(s))+" UTC":"Not yet";
+function loadMonitor(){
+  return fetch(new URL("../data/monitor.json",import.meta.url),{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("Unavailable");return r.json()}).then(m=>{
+    if(m.schemaVersion!==1||!m.records||!Array.isArray(m.events))throw new Error("Invalid monitor format");
+    const coverage=m.coverage,stats=coverage?.statistics;
+    const stale=m.lastSuccessfulCheck && Date.now()-Date.parse(m.lastSuccessfulCheck)>24*60*60*1000;
+    $("#monitorState").innerHTML=coverage?`<div class="monitor-state ${coverage.catchingUp||stale?"pending":""}"><strong>${stale?"Source snapshot is stale":coverage.catchingUp?"Initial coverage catching up":"Source check completed"}</strong><p>Last successful check: ${esc(friendlyTime(m.lastSuccessfulCheck))}</p><p>Incremental window: ${esc(friendlyTime(coverage.from))} – ${esc(friendlyTime(coverage.through))}</p><p>${esc(stats.billRecordsScreened)} bill records and ${esc(stats.amendmentRecordsScreened)} amendment records screened · ${esc(stats.textVersionsScreened)} text versions checked · ${esc(stats.recordsWithUnavailableText)} records had unavailable text.</p></div>`:
+    '<div class="monitor-state pending"><strong>Awaiting first successful API check</strong><p>The website is live. No automated source observations have been verified yet.</p></div>';
+    const candidate=m.candidate;
+    const candidateLabels={"title-confirmed":"Official candidate title matches the expected draft title; compare versions before equating the texts.","title-mismatch":"Candidate identifier resolved to another title. Draft bill number remains unverified.","official-record-not-found":"Candidate bill record was not found. Draft bill number remains unverified.","awaiting-api-check":"Draft bill identifier awaits API verification."};
+    $("#candidateStatus").innerHTML=`<strong>Featured draft verification:</strong> ${esc(candidateLabels[candidate?.status]||"Unverified")} ${candidate?.officialTitle?esc(candidate.officialTitle):""} ${sourceLink(candidate?.sourceUrl)}`;
+    const items=Object.values(m.records).sort((a,b)=>(b.latestAction?.date||b.introducedDate||"").localeCompare(a.latestAction?.date||a.introducedDate||""));
+    const events=m.events.slice(0,20);
+    $("#monitorEvents").innerHTML=events.length?events.map(e=>`<article class="monitor-event"><time>Observed ${esc(friendlyTime(e.observedAt))} ${e.sourceDate?" · source date "+esc(e.sourceDate):""}</time><h4>${esc(e.title)}</h4><p>${esc(e.kind==="first-observed"?"First observation":e.kind==="official-action"?"Official action":"Text version")} · ${esc(e.description)}</p>${e.previous?.text?`<p>Previous recorded action: ${esc(e.previous.text)}</p>`:""}${sourceLink(e.sourceUrl)}</article>`).join(""):'<p>No source observations available yet.</p>';
+    let shown=15;
+    const renderMonitorRecords=()=>{
+      const term=$("#monitorSearch").value.trim().toLowerCase();
+      const found=items.filter(r=>JSON.stringify(r).toLowerCase().includes(term));
+      $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
+      $("#monitorRecords").innerHTML=found.slice(0,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Keyword matches flag review; they do not establish application of a provision.</p></details>`).join("")||'<p>No matching records.</p>';
+      $("#monitorMore").hidden=shown>=found.length;
+    };
+    $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});
+    $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords()});
+    renderMonitorRecords();
+  }).catch(()=>{$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently."});
+}
+
+loadMonitor();

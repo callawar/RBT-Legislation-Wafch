@@ -2,7 +2,7 @@
 
 Independent legislative research on U.S. citizenship-based taxation, residence-based taxation, FATCA, retirement taxation, and related tax proposals affecting Americans abroad.
 
-This repository contains a static, responsive website and a version-controlled research dataset. It is a research edition, not an official congressional tracker or a continuously running monitoring service.
+This repository contains a static, responsive website and a version-controlled research dataset. It is a research edition, not an official congressional publication. Automated primary-source observations are separate from reviewed legal analysis.
 
 ## Start here
 
@@ -10,6 +10,7 @@ This repository contains a static, responsive website and a version-controlled r
 - [Research records and source register](data/research.json)
 - [Editorial and source-verification policy](docs/editorial-policy.md)
 - [Publishing and maintenance](docs/publishing.md)
+- [Automated monitoring setup and coverage](docs/automation.md)
 
 ## Local preview
 
@@ -31,6 +32,6 @@ Each research item has a stable ID and identifies a proposed provision, possible
 
 ## Status
 
-GitHub Pages is configured to deploy from the `main` branch and repository root. Check the [Pages deployment settings](https://github.com/callawar/RBT-Legislation-Wafch/settings/pages) for the published HTTPS URL and build status. This starter contains no API credentials, scheduled monitoring jobs, or live congressional feed. See the publishing guide for maintenance and monitoring setup.
+The public website is published on [GitHub Pages](https://callawar.github.io/RBT-Legislation-Wafch/). The automation workflow collects official records, archives deduplicated source changes, and deploys updated static files. Set the repository secret and select GitHub Actions as the Pages publishing source before running the live monitor; see the [automation guide](docs/automation.md).
 
 Research content is informational; it is not individualized legal or tax advice.

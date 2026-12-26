@@ -1,0 +1,89 @@
+from datetime import datetime,timezone,timedelta
+from pathlib import Path
+import copy
+import importlib.util
+import json
+import unittest
+spec=importlib.util.spec_from_file_location("monitor",Path(__file__).resolve().parents[1]/"scripts/monitor.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+CONFIG=json.loads((m.ROOT/"data/monitor-config.json").read_text())
+EMPTY={"schemaVersion":1,"lastSuccessfulCheck":None,"coverage":None,"candidate":{"status":"awaiting-api-check"},"records":{},"events":[]}
+NOW=datetime(2026,12,26,5,0,0,tzinfo=timezone.utc)
+BILL={"congress":119,"type":"HR","number":88,"title":"General appropriations bill","introducedDate":"2026-12-19","latestAction":{"actionDate":"2026-12-20","text":"Referred to committee."}}
+CANDIDATE={"congress":119,"type":"HR","number":11496,"title":"Residence-Based Taxation for Americans Abroad Act","introducedDate":"2026-12-19","latestAction":{"actionDate":"2026-12-19","text":"Introduced in House."}}
+AMEND={"congress":119,"type":"SAMDT","number":21,"description":"Amendment to a general bill","submittedDate":"2026-12-20","amendedBill":{"congress":119,"type":"HR","number":88},"latestAction":{"actionDate":"2026-12-20","text":"Submitted in Senate."}}
+class Fake:
+    requests=0
+    def __init__(self):
+        self.bill=copy.deepcopy(BILL);self.candidate=copy.deepcopy(CANDIDATE);self.amend=copy.deepcopy(AMEND);self.change=False;self.fail=False;self.no_text=False;self.candidate_missing=False
+    def list(self,path,field,params=None,allow_missing=False):
+        self.requests+=1
+        if self.fail:raise m.MonitorError("Mock failure")
+        if path=="bill/119":return [self.bill]
+        if path=="amendment/119":return [self.amend]
+        if path in ("bill/118","amendment/118"):return []
+        key=path.rsplit("/",1)[0]
+        if field=="textVersions":
+            if self.no_text:return []
+            slug=key.replace("/","-")
+            return [{"date":"2026-12-19T04:00:00Z","type":"Introduced","formats":[{"type":"Formatted XML","url":f"https://www.congress.gov/test/{slug}.xml"}]}]
+        if field=="actions":
+            record=self.bill if key=="bill/119/hr/88" else self.candidate if key=="bill/119/hr/11496" else self.amend
+            return [record["latestAction"]]
+        raise AssertionError(path)
+    def gov_packages(self,start,end):
+        return [{"packageId":"BILLS-119hr88ih"}]
+    def json(self,path,params=None,gov=False,allow_missing=False):
+        self.requests+=1
+        if path=="bill/119/hr/11496":
+            if self.candidate_missing:raise m.Missing("record unavailable")
+            return {"bill":self.candidate}
+        if path=="bill/119/hr/88":return {"bill":self.bill}
+        if path=="amendment/119/samdt/21":return {"amendment":self.amend}
+        if path=="bill/118/hr/10468":raise m.Missing("record unavailable")
+        raise AssertionError(path)
+    def read(self,url,params=None,api=False,allow_missing=False):
+        self.requests+=1
+        return (b"<bill><text>Amend section 1411 and net investment income. Social Security benefits.</text></bill>" if not self.change else b"<bill><text>Amend section 1411 and raise net investment income tax. Social Security benefits.</text></bill>")
+
+class Tests(unittest.TestCase):
+    def test_rollover(self):
+        self.assertEqual(m.current_congress(NOW),119)
+        self.assertEqual(m.current_congress(datetime(2027,1,2,tzinfo=timezone.utc)),119)
+        self.assertEqual(m.current_congress(datetime(2027,1,3,tzinfo=timezone.utc)),120)
+    def test_text_link_security(self):
+        with self.assertRaises(m.MonitorError):m.safeurl("https://bogus.invalid/test",m.SOURCE_HOSTS)
+        self.assertEqual(m.safeurl("https://www.congress.gov/test?api_key=secret",m.SOURCE_HOSTS),"https://www.congress.gov/test")
+        self.assertIn("NIIT / investment income",{x["topic"] for x in m.matches("Subtitle C. Amend section 1411.")})
+    def test_unrelated_title_full_text_and_candidate(self):
+        client=Fake()
+        out=m.run(client,EMPTY,CONFIG,NOW)
+        self.assertEqual(out["candidate"]["status"],"title-confirmed")
+        self.assertIn("NIIT / investment income",out["records"]["bill/119/hr/88"]["topics"])
+        self.assertIn("amendment/119/samdt/21",out["records"])
+        self.assertEqual(out["coverage"]["statistics"]["govInfoPackages"],1)
+        self.assertEqual(len(out["events"]),3);self.assertTrue(out["coverage"]["catchingUp"])
+        self.assertTrue(all(e["kind"]=="first-observed" for e in out["events"]))
+        self.assertEqual(EMPTY["records"],{})
+    def test_duplicates_text_and_action_change(self):
+        client=Fake();first=m.run(client,EMPTY,CONFIG,NOW)
+        second=m.run(client,first,CONFIG,NOW+timedelta(hours=6))
+        self.assertEqual(len(second["events"]),len(first["events"]))
+        client.change=True;client.bill["latestAction"]={"actionDate":"2026-12-26","text":"Passed House."}
+        third=m.run(client,second,CONFIG,NOW+timedelta(hours=12))
+        self.assertTrue(any(e["kind"]=="official-action" and e["description"]=="Passed House." for e in third["events"]))
+        self.assertTrue(any(e["kind"]=="text-version" for e in third["events"]))
+        self.assertEqual(len({e["id"] for e in third["events"]}),len(third["events"]))
+    def test_mismatch_missing_and_failure(self):
+        client=Fake();client.candidate["title"]="An unrelated bill"
+        out=m.run(client,EMPTY,CONFIG,NOW)
+        self.assertEqual(out["candidate"]["status"],"title-mismatch")
+        client.candidate_missing=True
+        out=m.run(client,EMPTY,CONFIG,NOW)
+        self.assertEqual(out["candidate"]["status"],"official-record-not-found")
+        client.fail=True;baseline=copy.deepcopy(out)
+        with self.assertRaises(m.MonitorError):m.run(client,out,CONFIG,NOW)
+        self.assertEqual(out,baseline)
+    def test_missing_key(self):
+        with self.assertRaisesRegex(m.MonitorError,"CONGRESS_API_KEY"):m.Client("",100)
+if __name__=="__main__":unittest.main()

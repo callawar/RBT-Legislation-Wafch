@@ -32,3 +32,24 @@ for item in data["legislativeEvents"]:
     url = urlsplit(item["sourceUrl"])
     assert url.scheme == "https" and url.netloc, "Official events require an HTTPS source"
 print(f"Validated {len(ids)} issues, {len(data['topics'])} monitoring areas, and {len(data['legislativeEvents'])} verified event records.")
+monitor=json.loads((root/"data/monitor.json").read_text(encoding="utf-8"))
+assert monitor["schemaVersion"]==1
+assert isinstance(monitor["records"],dict) and isinstance(monitor["events"],list)
+eventids=set()
+from datetime import datetime
+if monitor["coverage"]:
+    assert monitor["lastSuccessfulCheck"]
+    datetime.fromisoformat(monitor["lastSuccessfulCheck"].replace("Z","+00:00"))
+    assert monitor["coverage"]["from"]<=monitor["coverage"]["through"]
+for key,record in monitor["records"].items():
+    assert key==record["id"] and record["title"] and record["sourceUrl"].startswith("https://www.congress.gov/")
+    assert all(isinstance(record[field],list) for field in ("actions","textVersions","unavailableText","topics"))
+    for version in record["textVersions"]:
+        assert len(version["sha256"])==64 and urlsplit(version["url"]).hostname in {"www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"}
+for item in monitor["events"]:
+    assert item["id"] not in eventids and item["recordId"] in monitor["records"]
+    assert item["kind"] in {"first-observed","official-action","text-version"}
+    assert urlsplit(item["sourceUrl"]).hostname in {"www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"}
+    datetime.fromisoformat(item["observedAt"].replace("Z","+00:00"))
+    eventids.add(item["id"])
+print(f"Validated monitoring snapshot: {len(monitor['records'])} official records, {len(eventids)} unique source observations.")
