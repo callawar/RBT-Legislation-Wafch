@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison, groupComparisonTopics, mountImpact, mountRetireeDirectory} from '../assets/impact.js';
+import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison, groupComparisonTopics, summarizeProfile, renderOverview, renderDoubleTax, mountImpact, mountRetireeDirectory} from '../assets/impact.js';
 import {pensionTypes} from '../assets/pension-types.js';
 const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
@@ -103,7 +103,7 @@ assert.ok(assessment(profiles.investor).marketable);
 assert.ok(!assessment(profiles.retiree).marketable);
 console.log("PASS: paired CBT/RBT columns, tailored Social Security, transition, banking and hypothetical blocked scenarios");
 
-// Retirement directory is independently filterable and opens a fresh scenario.
+// Retirement directory is independently filterable; legacy bookmarks remain compatible.
 assert.ok(countries.length>=120);
 assert.equal(new Set(countries).size,countries.length);
 assert.equal(matchRetireeJurisdictions({query:"Ecuador"})[0].treaty,"none");
@@ -126,7 +126,8 @@ assert.equal(matchRetireeJurisdictions({query:"Nonexistent country"}).length,0);
 const jurisdictionHTML=renderJurisdictionRows(matchRetireeJurisdictions({query:"Japan"}));
 assert.match(jurisdictionHTML,/Income-based tax/);
 assert.match(jurisdictionHTML,/0% if eligible/);
-assert.match(jurisdictionHTML,/assessment.html\?retiree=Japan&amp;focus=social/);
+assert.doesNotMatch(jurisdictionHTML,/assessment.html\?retiree=|>Assess /);
+assert.equal((jurisdictionHTML.match(/<td /g)||[]).length,5);
 const scenario=retireeScenario("Ecuador");
 assert.equal(scenario.country,"Ecuador");
 assert.equal(scenario.employment,"none");
@@ -143,7 +144,8 @@ console.log("PASS: 127-jurisdiction retirement directory, distinct CBT/RBT treat
 for(const country of countries){
   const html=renderJurisdictionRows([getRetireeJurisdiction(country)],"pension");
   assert.match(html,/Remain on CBT/);assert.match(html,/Elect RBT \(proposed\)/);assert.match(html,/Double taxation:/);assert.match(html,/Residual exposure:/);
-  assert.match(html,/assessment.html\?retiree=/);
+  assert.doesNotMatch(html,/assessment.html\?retiree=|>Assess /);
+  assert.equal((html.match(/<td /g)||[]).length,9);
   assert.ok(foreignPensionComparison(country).cbtRisk.length>30);
 }
 assert.match(foreignPensionComparison("Australia","occupational").local.note,/tax-free/);
@@ -165,7 +167,8 @@ for(const country of countries){
     comparisons++;
     const html=renderJurisdictionRows([getRetireeJurisdiction(country)],"pension",type);
     assert.equal((html.match(/<tr /g)||[]).length,1);
-    assert.match(html,new RegExp("pensionType="+type));
+    assert.doesNotMatch(html,/pensionType=|>Assess /);
+    assert.match(html,/class="pension-kind"/);
   }
 }
 assert.equal(comparisons,381);
@@ -189,6 +192,8 @@ const retireePage=fs.readFileSync(new URL("../retirees.html",import.meta.url),"u
 assert.doesNotMatch(assessmentPage,/Try an example:|data-impact-profile=/);
 assert.equal((assessmentPage.match(/data-assessment-panel="/g)||[]).length,4);
 assert.match(retireePage,/<select id="jurisdictionCountry">/);
+assert.doesNotMatch(retireePage,/Open assessment|<strong>Assess<\/strong>/);
+for (const anchor of ["overview","double-tax","details"]) {assert.match(assessmentPage,new RegExp('href="#compare-'+anchor+'"'));assert.match(assessmentPage,new RegExp('id="compare-'+anchor+'"'));}
 assert.deepEqual(matchRetireeJurisdictions({country:"Malaysia"}).map(j=>j.country),["Malaysia"]);
 assert.equal(matchRetireeJurisdictions({country:"Mal"}).length,0);
 for(const profile of Object.values(profiles)){
@@ -213,8 +218,10 @@ assert.equal(form.elements.pensionType.value,"occupational");
 assert.ok(incomeBoxes.find(x=>x.value==="foreign-pension").checked);
 assert.deepEqual(panels.map(p=>p.hidden),[false,true,true,true]);
 assert.equal(steps[0].attributes["aria-current"],"step");
+assert.match(ap("#impactStepStatus").textContent,/Step 1 of 4/);
 ap("#impactNext").click();
 assert.deepEqual(panels.map(p=>p.hidden),[true,false,true,true]);
+assert.match(ap("#impactStepStatus").textContent,/Step 2 of 4/);
 assert.equal(ap("#impactPensionDetails").hidden,false);
 form.elements.pensionType.value="government";
 ap("#impactNext").click();
@@ -227,9 +234,15 @@ assert.equal(ap("#impactQuestionnaire").hidden,true);
 assert.equal(ap("#impactComparison").hidden,false);
 assert.match(ap("#impactResults").innerHTML,/Government \/ public foreign pension/);
 assert.match(ap("#impactResults").innerHTML,/Overseas main home/);
-assert.match(ap("#impactTopicLinks").innerHTML,/Transition and filing/);
+assert.match(ap("#impactResults").innerHTML,/<details class="impact-result-group"[^>]*><summary>/);
+assert.match(ap("#impactResults").innerHTML,/Transition and filing/);
+assert.match(ap("#impactOverview").innerHTML,/Advantages/);
+assert.match(ap("#impactOverview").innerHTML,/Disadvantages/);
+assert.match(ap("#impactOverview").innerHTML,/Risks to verify/);
+assert.match(ap("#impactDoubleTax").innerHTML,/Government \/ public foreign pension/);
+assert.doesNotMatch(ap("#impactDoubleTax").innerHTML,/Occupational \/ employer foreign pension/);
 assert.match(ap("#impactSelectionSummary").innerHTML,/Malaysia/);
-ap("#impactEdit").click();
+ap("#impactEditBottom").click();
 assert.equal(ap("#impactQuestionnaire").hidden,false);
 assert.equal(ap("#impactComparison").hidden,true);
 assert.equal(form.elements.pensionType.value,"government");
@@ -250,9 +263,41 @@ assert.match(dir.querySelector("#jurisdictionCount").textContent,/Malaysia/);
 assert.equal((dir.querySelector("#jurisdictionRows").innerHTML.match(/<tr /g)||[]).length,3);
 const pensionType=dir.querySelector("#jurisdictionPensionType");pensionType.value="government";pensionType.events.change();
 assert.equal((dir.querySelector("#jurisdictionRows").innerHTML.match(/<tr /g)||[]).length,1);
-assert.match(dir.querySelector("#jurisdictionRows").innerHTML,/pensionType=government/);
+assert.match(dir.querySelector("#jurisdictionRows").innerHTML,/Government \/ public/);
+assert.doesNotMatch(dir.querySelector("#jurisdictionRows").innerHTML,/>Assess /);
 dirButtons[1].click();
 assert.match(dir.querySelector("#jurisdictionRows").innerHTML,/25.5% ordinary rate/);
 dir.querySelector("#jurisdictionReset").click();
 assert.equal(picker.value,"all");
-console.log("PASS: four-step assessment, separate grouped comparison, edit/reset, retirement handoff and 127-country picker");
+console.log("PASS: four-step assessment, summary, double-taxation section, expandable comparison, edit/reset, legacy bookmarks and 127-country picker");
+
+// Summary must respond to selected circumstances without assuming relief or a tax calculation.
+const malaysiaDigest=summarizeProfile({...profiles.retiree,pensionType:"occupational"});
+assert.match(renderOverview(malaysiaDigest),/25.5% of total benefits/);
+assert.match(renderOverview(malaysiaDigest),/no taxable benefits under CBT/);
+assert.match(renderDoubleTax(malaysiaDigest),/Occupational \/ employer foreign pension/);
+assert.match(renderDoubleTax(malaysiaDigest),/HAS|Malaysia/);
+assert.doesNotMatch(renderDoubleTax(malaysiaDigest),/Private \/ personal foreign pension/);
+const canadaDigest=summarizeProfile({...profiles.retiree,country:"Canada"});
+assert.match(renderDoubleTax(canadaDigest),/Treaty exemption may apply/);
+assert.doesNotMatch(renderOverview(canadaDigest),/could introduce U.S. Social Security tax/);
+const worker=summarizeProfile(profiles.employee);
+assert.match(renderOverview(worker),/saving-clause waiver/);
+assert.match(renderDoubleTax(worker),/Salary or business earnings abroad/);
+assert.doesNotMatch(renderDoubleTax(worker),/U.S. Social Security</);
+const investment=summarizeProfile(profiles.investor);
+assert.match(renderOverview(investment),/NIIT can remain/);
+assert.match(renderDoubleTax(investment),/foreign tax credits generally cannot offset/);
+assert.match(renderOverview(investment),/possible transitional relief/);
+assert.match(renderDoubleTax(summarizeProfile(profiles.contractor)),/Social insurance/);
+const blank=summarizeProfile({});
+assert.match(renderDoubleTax(blank),/Income not selected/);
+assert.match(renderOverview(blank),/Complete or verify/);
+assert.match(renderOverview(blank),/none selected/);
+const blockedProfile={...profiles.retiree,residence:"no"};
+const blockedResult=evaluateProfile(blockedProfile);
+assert.ok(blockedResult.blocked);
+assert.match(summarizeProfile(blockedProfile,blockedResult).note,/hypothetical/);
+assert.match(renderOverview(summarizeProfile(blockedProfile,blockedResult),true),/Hypothetical/);
+assert.match(renderDoubleTax(summarizeProfile(blockedProfile,blockedResult),true),/Hypothetical/);
+console.log("PASS: conditional advantages, disadvantages, double-taxation risks, pension types, NIIT, Social Security and incomplete or blocked assessments");

@@ -3,17 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your situation | RBT Legislation Watch</title>
 <meta name="description" content="Independent legislative research for Americans abroad: citizenship-based taxation and proposed residence-based taxation.">
-<link rel="stylesheet" href="assets/styles.css?v=pages-20261226f">
-<link rel="stylesheet" href="assets/impact.css?v=pages-20261226f">
+<link rel="stylesheet" href="assets/styles.css?v=pages-20261226g">
+<link rel="stylesheet" href="assets/impact.css?v=pages-20261226g">
 </head><body id="top" class="page-assessment">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">R</span><span><strong>RBT Legislation Watch</strong><small>Americans abroad</small></span></a><nav aria-label="Main navigation"><a href="legislation.html">Legislation</a><a href="assessment.html" aria-current="page">Your situation</a><a href="retirees.html">Retirees</a><a href="issues.html">Issue tracker</a><a href="monitor.html">Live monitor</a><a href="sources.html">Sources & scope</a></nav></div></header>
 
 <main id="main-content"><div class="wrap page-content"><section id="impact" class="impact-section" aria-labelledby="impact-title">
-<div class="assessment-heading"><div><h1 id="impact-title">Your situation</h1><p>Compare staying on citizenship-based taxation (CBT) with electing proposed residence-based taxation (RBT).</p></div><a class="retiree-jump" href="retirees.html">Retirement by jurisdiction →</a></div>
+<div class="assessment-heading"><div><h1 id="impact-title">Your situation</h1><p>Compare staying on citizenship-based taxation (CBT) with electing proposed residence-based taxation (RBT).</p></div></div>
 <div class="impact-disclaimer"><strong>Proposed legislation, not current law.</strong> All RBT outcomes assume enactment and a valid election. <details class="assessment-scope"><summary>Scope of the assessment</summary><p>The CBT column reflects current law and relevant non-election provisions of the December 15, 2026 working draft. The official bill’s textual equivalence to that draft remains unverified. Neither column provides a tax calculation or eligibility determination.</p></details></div>
 <div id="impactQuestionnaire" class="assessment-questionnaire">
-  <div class="assessment-intro"><h2>Tell us about your circumstances</h2><p>Select the answers that apply to you. Leave uncertain answers as “Unsure.”</p></div>
+  <div class="assessment-intro"><h2>Tell us about your circumstances</h2><p>Choose your circumstances, then review the summary and detailed comparison. Leave uncertain answers as “Unsure.”</p></div>
+  <p id="impactStepStatus" class="assessment-step-status" aria-live="polite">Step 1 of 4 · Residence</p>
   <ol class="assessment-steps" aria-label="Assessment steps">
     <li><button type="button" data-assessment-step="0" aria-current="step"><span class="step-number">1</span><span>Residence<small>Country &amp; travel</small></span></button></li>
     <li><button type="button" data-assessment-step="1"><span class="step-number">2</span><span>Income<small>Earnings &amp; pensions</small></span></button></li>
@@ -74,7 +75,7 @@
     <div id="impactPensionDetails" class="assessment-followup assessment-pension-followup" hidden><label for="impactPensionType">Type of foreign pension or retirement plan</label><select name="pensionType" id="impactPensionType"><option value="all">Unsure / compare all three</option><option value="private">Private / personal pension or annuity</option><option value="government">Government / public pension</option><option value="occupational">Occupational / employer pension</option></select><p class="impact-help">Local notes assume a pension earned and paid in your residence jurisdiction; pensions sourced elsewhere require separate analysis.</p></div>
     <div class="assessment-form-actions">
       <div class="assessment-left-actions"><button type="button" id="impactBack" class="assessment-button secondary" hidden>← Back</button><button type="button" id="impactReset" class="assessment-reset">Clear selections</button></div>
-      <div class="assessment-right-actions"><button type="submit" id="impactCompareNow" class="assessment-button secondary">View comparison now</button><button type="button" id="impactNext" class="assessment-button primary">Continue to income →</button><button type="submit" id="impactCompareFinal" class="assessment-button primary" hidden>View my comparison →</button></div>
+      <div class="assessment-right-actions"><button type="submit" id="impactCompareNow" class="assessment-button secondary">Review partial answers</button><button type="button" id="impactNext" class="assessment-button primary">Continue to income →</button><button type="submit" id="impactCompareFinal" class="assessment-button primary" hidden>See my results →</button></div>
     </div>
   </form>
   <p class="assessment-privacy">Selections stay on this page. No personal details are collected or sent.</p>
@@ -83,12 +84,33 @@
   <div class="impact-output-header"><div><h2 id="impactResultsTitle" tabindex="-1">Your CBT vs. RBT comparison</h2><p id="impactSummary" role="status"></p></div><button class="assessment-button secondary" type="button" id="impactEdit">← Edit circumstances</button></div>
   <div class="impact-condition" id="impactRbtCondition" role="status"></div>
   <details class="assessment-selection-summary"><summary>Your selected circumstances</summary><dl id="impactSelectionSummary"></dl></details>
-  <div class="assessment-results-nav"><p id="impactCount"></p><div id="impactTopicLinks" aria-label="Comparison topics"></div></div>
-  <div id="impactResults" class="impact-results"></div>
+  <nav class="assessment-results-nav" aria-label="Results navigation">
+    <a class="assessment-topic-link" href="#compare-overview">Summary</a>
+    <a class="assessment-topic-link" href="#compare-double-tax">Double taxation</a>
+    <a class="assessment-topic-link" href="#compare-details">Detailed comparison</a>
+  </nav>
+  <section class="assessment-result-section" id="compare-overview" aria-labelledby="overview-title">
+    <h3 id="overview-title">Advantages, disadvantages and risks</h3>
+    <p class="assessment-result-intro">Key trade-offs for the circumstances you selected. Neither option guarantees lower overall tax.</p>
+    <div id="impactOverview"></div>
+  </section>
+  <section class="assessment-result-section" id="compare-double-tax" aria-labelledby="double-tax-title">
+    <h3 id="double-tax-title">Potential for double taxation</h3>
+    <p class="assessment-result-intro">Double taxation means that two jurisdictions tax the same income or gain. Liability in both countries does not necessarily mean paying tax twice after eligible credits or exemptions. Local tax rules remain in force under either option.</p>
+    <div id="impactDoubleTax"></div>
+    <p class="assessment-source-note">Basis: <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit">IRS foreign tax credit rules</a>; I.R.C. §§ 86, 871–872, 901, 904, 911, 1411; draft § 2(a), proposed I.R.C. §§ 900–900A. Open the corresponding detailed topic for legal citations and jurisdiction-specific sources.</p>
+    <a class="assessment-return" href="#compare-overview">↑ Back to summary</a>
+  </section>
+  <section class="assessment-result-section" id="compare-details" aria-labelledby="details-title">
+    <h3 id="details-title">Detailed comparison</h3>
+    <p class="assessment-result-intro" id="impactCount"></p>
+    <div id="impactResults" class="impact-results"></div>
+    <div class="assessment-end-actions"><a class="assessment-return" href="#compare-overview">↑ Back to summary</a><button class="assessment-button secondary" type="button" id="impactEditBottom">← Edit circumstances</button></div>
+  </section>
   <p class="impact-end">Assessments concern U.S. federal income taxation and the cited proposal. Foreign and state laws, estate and gift tax, payroll taxes, treaty protocols, and individual circumstances require separate review. Consult a qualified cross-border tax professional before making decisions.</p>
 </section>
 <noscript><p>JavaScript is required for the interactive assessment. Read the <a href="issues.html">issue tracker</a> and official treaty sources for further information.</p></noscript>
 </section></div></main>
 <footer><div class="wrap foot"><div><strong>RBT Legislation Watch</strong><br>Independent legislative research · Not legal or tax advice</div><div>Source: legislative draft dated Dec. 15, 2026 (119th Cong., 2d Sess.).<br>See the <a href="monitor.html">congressional monitor</a> for source verification.</div><a href="#top">Back to top ↑</a></div></footer>
-<script type="module" src="assets/impact.js?v=pages-20261226f"></script>
+<script type="module" src="assets/impact.js?v=pages-20261226g"></script>
 </body></html>

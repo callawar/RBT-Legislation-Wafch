@@ -104,7 +104,6 @@ export function retireeScenario(country){
 }
 export function renderJurisdictionRows(rows,view="social",type="all",localFilter="all"){
   const status=(a)=>'<span class="jurisdiction-status '+esc(a[2]||a[1])+'">'+esc(a[0])+'</span>'+(a.length===3?'<small>'+esc(a[1])+'</small>':'');
-  const assess=(j,mode,kind)=>'<a href="assessment.html?retiree='+encodeURIComponent(j.country)+'&amp;focus='+mode+(kind?'&amp;pensionType='+encodeURIComponent(kind):'')+'#impact" class="jurisdiction-assess" aria-label="Start retiree assessment for '+esc(j.country+(kind?" — "+pensionKinds[kind]:""))+'">Assess <span aria-hidden="true">→</span></a>';
   const categories={taxable:["Generally taxable","neutral"],mixed:["Plan / exemption dependent","review"],relief:["Qualifying exemption","good"],exempt:["No general local PIT","good"],unknown:["Local rule not verified","review"]};
   if(view==="pension")return rows.map(j=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[j.country]?.[k]?.status||"unknown")===localFilter).map((k,i)=>{
     const p=foreignPensionComparison(j.country,k), local=p.local;
@@ -112,16 +111,14 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
     return '<tr class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th scope="row">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small><span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
       '<td data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
       '<td data-label="Remain on CBT"><strong>U.S. worldwide tax</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
-      '<td data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk)+'</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver to the specified extent.</p>':'')+'<p><b>Residual exposure:</b> '+esc(p.residual)+'</p></td>'+
-      '<td>'+assess(j,"pension",k)+'</td></tr>';
+      '<td data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk)+'</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver to the specified extent.</p>':'')+'<p><b>Residual exposure:</b> '+esc(p.residual)+'</p></td></tr>';
   }).join("")).join("");
   return rows.map(j=>'<tr><th scope="row">'+esc(j.country)+'</th>'+
     '<td data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
     '<td data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
     '<td data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
     '<td data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
-    '<td data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td>'+
-    '<td>'+assess(j,"social")+'</td></tr>').join("");
+    '<td data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>').join("");
 }
 export function mountRetireeDirectory(doc){
   const dir=doc.querySelector("#retirees");
@@ -143,7 +140,7 @@ export function mountRetireeDirectory(doc){
     dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.retirementView===view)));
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     page=Math.min(page,last);
-    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view,type.value,isPension?local.value:"all"):'<tr><td colspan="'+(isPension?5:7)+'" class="jurisdiction-empty">No jurisdictions match. Change the country or clear the filters.</td></tr>';
+    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view,type.value,isPension?local.value:"all"):'<tr><td colspan="'+(isPension?4:6)+'" class="jurisdiction-empty">No jurisdictions match. Change the country or clear the filters.</td></tr>';
     count.textContent=rows.length?(rows.length===1?"Showing "+rows[0].country:showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
     prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
     dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions · "+Object.keys(pensionTypes).length*3+" pension-type comparisons";
@@ -318,6 +315,118 @@ export function groupComparisonTopics(result){
   if(other.length)groups.push({id:"other",title:"Other considerations",cards:other});
   return groups;
 }
+// The overview describes trade-offs, not a recommendation or a tax calculation.
+// Its conditions mirror the detailed cards and the selected answers.
+export function summarizeProfile(p={}, result=evaluateProfile(p)){
+  const ids=new Set(result.cards.map(c=>c.id)), income=new Set(p.income||[]), assets=new Set(p.assets||[]);
+  const has=id=>ids.has(id), pension=has("foreign-pension"), treaty=treatyStatus(p.country);
+  const transition=p.history==="three"||p.history==="long", country=p.country;
+  const knownCountry=countries.includes(country);
+  const jurisdiction=knownCountry?country:"your residence country";
+  const personal=has("foreign-work")||pension||has("investment")||has("foreign-rental");
+  const ss=has("social-security"), us=has("us-income")||has("us-pension");
+  const ssRule=getRetireeJurisdiction(country).rbt;
+  const ssRisk=ssRule==="exempt"?"Treaty exemption may apply; confirm eligibility and any local tax.":ssRule==="reduced"?"A 15% nonresident treaty rate may apply to total benefits; compare actual CBT tax.":ssRule==="conditional"?"Treaty exemption is limited to qualifying nationality/service cases; otherwise the ordinary nonresident rate can apply.":"Ordinary nonresident U.S. tax is 25.5% of total benefits absent qualifying treaty relief.";
+  const ssLoss=ss&&p.ssTax==="none"&&ssRule!=="exempt";
+  const note=result.blocked?"RBT is hypothetical for your selections; a residence, travel or employment barrier prevents relying on the proposed benefits.":result.unresolved?"Residence or employment answers are incomplete. The proposed benefits assume you resolve these conditions.":"The basic residence conditions appear consistent with an election; eligibility still requires verification.";
+  const missing=[];
+  if(!country||country==="unknown")missing.push("country of tax residence");
+  if(!income.size)missing.push("income sources (none selected)");
+  if(!assets.size)missing.push("assets (none selected)");
+  if(!p.history||p.history==="unknown")missing.push("transitional-relief status");
+  if(has("investment")&&(!p.niit||p.niit==="unknown"))missing.push("NIIT threshold");
+  if(ss&&(!p.ssTax||p.ssTax==="unknown"))missing.push("current Social Security tax");
+  if(pension&&(!p.pensionType||p.pensionType==="all"))missing.push("foreign pension type");
+  const cbtAdvantages=[
+    "No election-specific deemed sale, certification fee or recapture solely from remaining on CBT.",
+    "Existing individual deductions, treaty exceptions and eligible foreign tax credits remain available.",
+    ...(has("foreign-work")?["Eligible foreign earnings may already receive earned-income and housing relief."]:[]),
+    ...(ss?(p.ssTax==="none"?["You reported no taxable U.S. Social Security benefits under CBT."]:["Income-based taxation of Social Security can be more favorable than nonresident withholding."]):[])
+  ];
+  const rbtAdvantages=[
+    personal?"Ordinary U.S. income tax on qualifying foreign-source earnings, pensions or investments generally falls away after an effective election.":"Ordinary qualifying foreign-source income generally falls outside U.S. income tax; select your income sources to assess the relevance.",
+    treaty==="treaty"?"The proposed saving-clause waiver can unlock treaty relief against double taxation.":treaty==="none"?"Foreign-source relief does not require a tax treaty.":"Applicable treaty relief may improve; treaty status and eligibility need confirmation.",
+    "Specified foreign-asset reporting relief; certificate-based FATCA relief where requirements are met.",
+    ...(has("investment")&&p.niit!=="below"?["Potential relief from the 3.8% NIIT under nonresident rules, subject to exceptions."]:[])
+  ];
+  const cbtDisadvantages=[
+    "Worldwide income remains within the U.S. tax system, even when you live permanently abroad.",
+    "U.S. returns and applicable foreign-account, asset and trust reporting continue, even if income tax is zero.",
+    ...(pension?["Locally exempt foreign pensions can still attract U.S. tax."]:[]),
+    ...(has("investment")&&p.niit!=="below"?["NIIT can remain even when eligible credits eliminate regular U.S. income tax."]:[])
+  ];
+  const rbtDisadvantages=[
+    "Election, certificate fee and financial-institution notification requirements; ordinary five-year compliance certification unless transitional relief applies.",
+    "Local taxes continue. U.S.-source or effectively connected income can still be taxable, with different withholding and deductions.",
+    ...(has("social-insurance")?["Payroll and self-employment taxes are not automatically removed."]:[]),
+    ...(ss?["U.S. Social Security enters a different nonresident tax framework."]:[])
+  ];
+  const cbtRisks=[
+    treaty==="none"?"No comprehensive treaty listed: statutory relief remains possible, but treaty reductions are unavailable absent a specific applicable provision.":treaty==="treaty"?"Treaty saving clauses can limit relief; credits depend on the tax, source, income category and timing.":"Verify the treaty status. Foreign tax credits have eligibility requirements and limits.",
+    ...(has("investment")&&p.niit!=="below"?["IRS generally denies ordinary foreign tax credits against NIIT; treaty-specific claims require separate analysis."]:[]),
+    ...(has("banking")?["FATCA reporting and related account-access difficulties can persist."]:[])
+  ];
+  const rbtRisks=[
+    transition?"Your history suggests possible transitional relief from the deemed-sale tax and ordinary five-year certification; verify every statutory condition.":"A deemed sale may tax accrued gains before an actual sale if transitional relief or an asset exception does not apply. The $1 million gain exclusion is not an asset-value threshold.",
+    ...(ss?[ssLoss?"You reported no taxable benefits under CBT. RBT could introduce U.S. Social Security tax. "+ssRisk:ssRisk]:[]),
+    ...(has("illiquid")||has("foreign-rental")||has("trust")||pension?["Trusts, nonmarketable assets and nonqualified pensions can retain U.S. tax or reporting exposure; pension qualification is not automatic."]:[]),
+    "Loss of qualifying residence or early termination can change tax status or trigger recapture; rules and implementing guidance are not final."
+  ];
+  if(us)rbtRisks.splice(rbtRisks.length-1,0,"U.S. pension, income or property may still face U.S. tax alongside foreign residence-country tax.");
+  const doubleTax=[];
+  const add=(title,cbt,rbt)=>doubleTax.push({title,cbt,rbt});
+  const credit="Eligible foreign tax credits can reduce or eliminate overlap, subject to limits.";
+  if(has("foreign-work"))add("Salary or business earnings abroad",
+    "Both countries can tax foreign earnings. Eligible exclusions and credits can already remove some or all U.S. income tax.",
+    "Ordinary U.S. income tax generally falls away on wholly foreign-source, non-effectively connected earnings. Source and local tax still matter.");
+  if(pension)for(const kind of selectedKinds(p.pensionType)){
+    const c=foreignPensionComparison(country,kind);
+    add(pensionKinds[kind]+" foreign pension",
+      (knownCountry?"If earned and paid in "+jurisdiction+": "+c.local.note+" ":"")+c.cbtRisk,
+      "For wholly foreign-source, non-effectively connected payouts, ordinary U.S. income tax generally falls away. "+(c.local.status==="unknown"?"Local tax remains unresolved.":"Local treatment stays the same.")+" Nonqualified plans and trusts can retain special U.S. exposure.");
+  }
+  if(has("investment"))add("Investment income and gains (including NIIT)",
+    "Regular U.S. tax and local tax can overlap. "+credit+" "+(p.niit==="below"?"You selected income at or below the NIIT threshold; ordinarily no individual NIIT at that level.":"If NIIT applies, ordinary foreign tax credits generally cannot offset the additional 3.8% tax."),
+    "Ordinary foreign-source investment income generally leaves the U.S. tax base; ordinary nonresidents are excluded from NIIT. U.S.-source income, retained U.S.-person treatment and transition gains need separate review.");
+  if(has("foreign-rental"))add("Overseas rental property",
+    "U.S. and local taxes on rent or gains can overlap. "+credit,
+    "Foreign-source income may escape ordinary U.S. tax, but retained nonmarketable-property treatment can preserve exposure. Compare asset classification and local tax.");
+  if(ss)add("U.S. Social Security",
+    (p.ssTax==="none"?"You reported no taxable benefits under CBT. ":p.ssTax==="some"?"You reported some taxable benefits under CBT. ":"CBT uses income-based benefit taxation and existing treaty exemptions. ")+"Whether "+jurisdiction+" also taxes benefits requires a local-law check.",
+    ssRisk+" "+(ssLoss?"Compared with your reported zero taxable benefits under CBT, new U.S. tax is possible. ":"")+"If local tax also applies, examine treaty and local credit relief; double taxation can remain.");
+  if(has("us-pension"))add("U.S. pensions, IRAs and 401(k)s",
+    "Traditional distributions can be taxable in the United States and in the residence country. Roth, basis and treaty exceptions require review.",
+    "U.S.-source distributions can remain taxable or subject to withholding; local tax can overlap. Confirm treaty allocation and credit relief.");
+  if(has("us-income"))add("U.S.-source income and property",
+    "U.S. tax and residence-country tax can overlap; treaty and credit rules determine the residual tax.",
+    "Nonresident tax or withholding can still apply. Residence-country taxation and available credits determine whether amounts are taxed twice.");
+  if(has("trust"))add("Trust-held assets and pensions",
+    "Trust income, distributions or contributions can be taxed at different times in the two countries.",
+    "Retained U.S.-person treatment for certain trustors or beneficiaries can preserve overlap despite election. Verify the trust exceptions.");
+  if(!transition||has("marketable")||has("illiquid")||has("home")||has("foreign-rental")||pension) add("Election-time gains and pension obligations",
+    "No tax on a deemed sale simply from remaining on CBT; regular tax can still arise on a later disposition.",
+    (transition?"If your transitional exemption qualifies, the § 900A deemed-sale regime would not apply. Otherwise, ":"")+"U.S. tax can arise before a country recognizes a sale or pension payout, creating timing mismatches and credit limitations. Verify exceptions, basis and local recognition.");
+  if(has("social-insurance"))add("Social insurance (separate from income tax)",
+    "Two social insurance systems can impose contributions; a qualifying totalization agreement can coordinate coverage.",
+    "Income-tax election alone does not remove overlapping payroll or self-employment contributions. Check the applicable agreement and coverage rules.");
+  return {note,missing,rows:[
+    {title:"Advantages",cbt:cbtAdvantages,rbt:rbtAdvantages},
+    {title:"Disadvantages",cbt:cbtDisadvantages,rbt:rbtDisadvantages},
+    {title:"Risks to verify",cbt:cbtRisks,rbt:rbtRisks}
+  ],doubleTax,hasIncome:income.size>0};
+}
+export function renderOverview(summary,blocked=false){
+  const list=items=>'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+  return '<div class="assessment-summary-grid"><div class="assessment-summary-head"><span>Remain on CBT <small>Current law</small></span><span>Elect RBT <small>'+(blocked?"Hypothetical":"Proposed law")+'</small></span></div>'+
+    summary.rows.map(r=>'<section class="assessment-summary-row"><h4>'+esc(r.title)+'</h4><div class="assessment-summary-pair"><div class="assessment-summary-cell cbt"><span class="mobile-regime">Remain on CBT</span>'+list(r.cbt)+'</div><div class="assessment-summary-cell rbt"><span class="mobile-regime">Elect RBT ('+(blocked?"hypothetical":"proposed")+')</span>'+list(r.rbt)+'</div></div></section>').join("")+'</div>'+
+    (summary.missing.length?'<p class="assessment-incomplete"><strong>Complete or verify:</strong> '+esc(summary.missing.join("; ")) +'. Unselected answers are not treated as an assurance that tax or risk is absent.</p>':"");
+}
+export function renderDoubleTax(summary,blocked=false){
+  return (!summary.hasIncome?'<p class="assessment-incomplete"><strong>Income not selected.</strong> Add your income sources for a more complete double-taxation comparison. Relevant asset and transition risks appear below.</p>':"")+
+    '<div class="assessment-double-grid"><div class="assessment-summary-head"><span>Remain on CBT <small>Current law</small></span><span>Elect RBT <small>'+(blocked?"Hypothetical":"Proposed law")+'</small></span></div>'+
+    (summary.doubleTax.length?summary.doubleTax.map(r=>'<section class="assessment-summary-row"><h4>'+esc(r.title)+'</h4><div class="assessment-summary-pair"><div class="assessment-summary-cell cbt"><span class="mobile-regime">Remain on CBT</span><p>'+esc(r.cbt)+'</p></div><div class="assessment-summary-cell rbt"><span class="mobile-regime">Elect RBT ('+(blocked?"hypothetical":"proposed")+')</span><p>'+esc(r.rbt)+'</p></div></div></section>').join(""):'<p class="assessment-incomplete">No relevant income or assets selected. A double-taxation risk cannot be assessed from these answers alone.</p>')+'</div>';
+}
+
 export function mountImpact(doc=document){
   const form=doc.querySelector("#impactForm");
   if(!form)return;
@@ -328,7 +437,7 @@ export function mountImpact(doc=document){
   const output=doc.querySelector("#impactResults"), heading=doc.querySelector("#impactSummary");
   const panels=[...form.querySelectorAll("[data-assessment-panel]")], steps=[...doc.querySelectorAll("[data-assessment-step]")];
   const next=doc.querySelector("#impactNext"), back=doc.querySelector("#impactBack"), quick=doc.querySelector("#impactCompareNow"), final=doc.querySelector("#impactCompareFinal");
-  const nextLabels=["Continue to income →","Continue to assets →","Continue to filing history →"];
+  const nextLabels=["Continue to income →","Continue to assets →","Continue to filing history →"], stepLabels=["Residence","Income","Assets","Filing history"];
   let activeStep=0;
   const checked=n=>[...form.querySelectorAll('[name="'+n+'"]:checked')];
   const get=()=>({country:country.value,residence:form.elements.residence.value,days:form.elements.days.value,employment:form.elements.employment.value,history:form.elements.history.value,niit:form.elements.niit.value,ssTax:form.elements.ssTax.value,pensionType:form.elements.pensionType.value,income:checked("income").map(x=>x.value),assets:checked("assets").map(x=>x.value)});
@@ -339,6 +448,7 @@ export function mountImpact(doc=document){
   };
   const showStep=(index,focus=false)=>{
     activeStep=Math.max(0,Math.min(index,panels.length-1));
+    doc.querySelector("#impactStepStatus").textContent="Step "+(activeStep+1)+" of "+panels.length+" · "+stepLabels[activeStep];
     panels.forEach((panel,i)=>panel.hidden=i!==activeStep);
     steps.forEach((step,i)=>{if(i===activeStep)step.setAttribute("aria-current","step");else step.removeAttribute("aria-current")});
     back.hidden=activeStep===0;
@@ -358,13 +468,14 @@ export function mountImpact(doc=document){
     return items.map(([label,text])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(text)+'</dd></div>').join("");
   };
   const render=()=>{
-    const result=evaluateProfile(get());
+    const p=get(), result=evaluateProfile(p), overview=summarizeProfile(p,result);
     heading.textContent=result.blocked?"RBT barrier identified — proposed outcomes are hypothetical.":result.unresolved?"Residence or employment details need confirmation.":"Basic residence conditions appear consistent — verify all election requirements.";
-    doc.querySelector("#impactRbtCondition").textContent=result.blocked?"Your selections identify a barrier to an effective election. The RBT column illustrates hypothetical treatment only; do not rely on it as available relief.":result.unresolved?"Your residence or employment facts remain incomplete; RBT outcomes assume a valid election and nonresident status.":"RBT outcomes assume enactment, a valid election and continued nonresident status.";
+    doc.querySelector("#impactRbtCondition").textContent=overview.note+" RBT assumes enactment, an effective election and continued nonresident status.";
+    doc.querySelector("#impactOverview").innerHTML=renderOverview(overview,result.blocked);
+    doc.querySelector("#impactDoubleTax").innerHTML=renderDoubleTax(overview,result.blocked);
     const groups=groupComparisonTopics(result);
-    output.innerHTML=groups.map(g=>'<section class="impact-result-group" id="compare-'+g.id+'"><h3>'+esc(g.title)+'</h3><div class="impact-group-cards">'+renderComparison({...result,cards:g.cards})+'</div></section>').join("");
-    doc.querySelector("#impactTopicLinks").innerHTML=groups.map(g=>'<a class="assessment-topic-link" href="#compare-'+g.id+'">'+esc(g.title)+'</a>').join("");
-    doc.querySelector("#impactCount").textContent=result.cards.length+" relevant topics";
+    output.innerHTML=groups.map(g=>'<details class="impact-result-group" id="compare-'+g.id+'"><summary><span>'+esc(g.title)+'</span><small>'+g.cards.length+' topic'+(g.cards.length===1?"":"s")+'</small></summary><div class="impact-group-cards">'+renderComparison({...result,cards:g.cards})+'</div></details>').join("");
+    doc.querySelector("#impactCount").textContent="Expand any topic group for side-by-side treatment, verification questions and primary sources ("+result.cards.length+" topics).";
     doc.querySelector("#impactSelectionSummary").innerHTML=summary();
   };
   const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});conditionals();};
@@ -376,6 +487,7 @@ export function mountImpact(doc=document){
   next.addEventListener("click",()=>showStep(activeStep+1,true));
   back.addEventListener("click",()=>showStep(activeStep-1,true));
   doc.querySelector("#impactEdit").addEventListener("click",edit);
+  doc.querySelector("#impactEditBottom").addEventListener("click",edit);
   doc.querySelector("#impactReset").addEventListener("click",()=>{form.reset();showStep(0,true);});
   const params=new URLSearchParams(doc.defaultView?.location.search||"");
   const preset=retireeScenario(params.get("retiree"));

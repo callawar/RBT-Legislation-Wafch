@@ -7,7 +7,7 @@ This repository contains a static, responsive website and a version-controlled r
 ## Start here
 
 - [Website entry point](index.html)
-- [Legislation](legislation.html), [guided personal assessment](assessment.html), [retirees with country picker](retirees.html), [issues](issues.html), [monitor](monitor.html), and [sources](sources.html)
+- [Legislation](legislation.html), [guided personal assessment with a tailored overview, double-taxation comparisons and expandable legal detail](assessment.html), [retirees with country picker](retirees.html), [issues](issues.html), [monitor](monitor.html), and [sources](sources.html)
 - [Pension type reference](assets/pension-types.js) — 127 jurisdictions, 381 comparisons of government/public, private/personal and occupational pension payouts; dated country-specific sources and explicitly unresolved rules.
 - [Research records and source register](data/research.json)
 - [Editorial and source-verification policy](docs/editorial-policy.md)

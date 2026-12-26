@@ -53,8 +53,6 @@
 .jurisdiction-status.review{background:var(--amber-light);color:#7b4b16}
 .jurisdiction-status.exposure{background:var(--red-light);color:#963429}
 .jurisdiction-status.neutral{background:#eef0ed;color:#455659}
-.jurisdiction-assess{white-space:nowrap;color:var(--green);font-weight:750;text-decoration:none;font-size:12px}
-.jurisdiction-assess:hover{text-decoration:underline}
 .jurisdiction-empty{text-align:center!important;padding:26px!important;color:var(--muted)}
 .jurisdiction-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:white}
 .jurisdiction-footer p{font-size:12px;color:var(--muted);margin:0;font-weight:650}
@@ -66,22 +64,22 @@
 .retiree-jump{font-size:12px;text-align:right;white-space:nowrap}
 @media(max-width:1160px){.mast nav{gap:14px}.mast .prototype{display:none}}
 @media(max-width:850px){.jurisdiction-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.jurisdiction-table-wrap:focus-visible{outline:2px solid var(--green);outline-offset:-2px}.retiree-directory{scroll-margin-top:130px}}
-@media(max-width:580px){.retiree-directory{margin-bottom:30px}.retiree-directory .section-title,.impact-section .section-title{flex-wrap:wrap}.jurisdiction-total{font-size:12px}.jurisdiction-filters{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.jurisdiction-filters label:first-child{grid-column:1/-1}.jurisdiction-filters label:last-child{grid-column:1/-1}.jurisdiction-table{min-width:0}.jurisdiction-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.jurisdiction-table,.jurisdiction-table tbody,.jurisdiction-table tr{display:block;width:100%}.jurisdiction-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px;gap:5px}.jurisdiction-table tbody th:first-child{grid-column:1/-1;padding:5px;font-size:17px;width:auto}.jurisdiction-table td,.jurisdiction-table th{border:0;width:auto!important;padding:8px 6px}.jurisdiction-table td[data-label]::before{display:block;content:attr(data-label);font-weight:750;font-size:11px;color:var(--muted);margin-bottom:5px;line-height:1.35}.jurisdiction-table td:nth-child(4){border-radius:5px}.jurisdiction-table td:last-child{align-self:end;text-align:right}.jurisdiction-table td[colspan]{grid-column:1/-1}.jurisdiction-footer{align-items:start;flex-wrap:wrap}.jurisdiction-prologue,.jurisdiction-notes{padding:12px}.retiree-jump{text-align:left}}
+@media(max-width:580px){.retiree-directory{margin-bottom:30px}.retiree-directory .section-title,.impact-section .section-title{flex-wrap:wrap}.jurisdiction-total{font-size:12px}.jurisdiction-filters{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.jurisdiction-filters label:first-child{grid-column:1/-1}.jurisdiction-filters label:last-child{grid-column:1/-1}.jurisdiction-table{min-width:0}.jurisdiction-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.jurisdiction-table,.jurisdiction-table tbody,.jurisdiction-table tr{display:block;width:100%}.jurisdiction-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px;gap:5px}.jurisdiction-table tbody th:first-child{grid-column:1/-1;padding:5px;font-size:17px;width:auto}.jurisdiction-table td,.jurisdiction-table th{border:0;width:auto!important;padding:8px 6px}.jurisdiction-table td[data-label]::before{display:block;content:attr(data-label);font-weight:750;font-size:11px;color:var(--muted);margin-bottom:5px;line-height:1.35}.jurisdiction-table td:nth-child(4){border-radius:5px}.jurisdiction-table td[colspan]{grid-column:1/-1}.jurisdiction-footer{align-items:start;flex-wrap:wrap}.jurisdiction-prologue,.jurisdiction-notes{padding:12px}.retiree-jump{text-align:left}}
 
 .retiree-view{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
 .retiree-view button{font-size:13px;padding:10px 14px}
 .retiree-filter-group{display:contents}
 .pension-view{min-width:960px}
-.pension-view th:first-child{width:13%;min-width:116px}
+.pension-view th:first-child{width:15%;min-width:116px}
 .pension-view td:nth-child(2){width:25%}
-.pension-view td:nth-child(3),.pension-view td:nth-child(4){width:28%}
-.pension-view td:last-child{width:6%;white-space:nowrap}
+.pension-view td:nth-child(3){width:30%}
+.pension-view td:nth-child(4){width:30%}
 .pension-view td p{margin:5px 0 7px;font-size:12px;line-height:1.47}
 .pension-view td strong{font-size:12px;color:var(--ink)}
 .pension-view td b{font-size:11px;color:var(--green-dark)}
 .pension-source{color:var(--green);font-size:11px;font-weight:650}
 .pension-view th small .jurisdiction-status{font-size:10px}
-@media(max-width:580px){.pension-view{min-width:0}.pension-view tbody tr{grid-template-columns:1fr 1fr}.pension-view td:nth-child(2){grid-column:1/-1}.pension-view td:last-child{grid-column:1/-1}.retiree-filter-group label{grid-column:1/-1}}
+@media(max-width:580px){.pension-view{min-width:0}.pension-view tbody tr{grid-template-columns:1fr 1fr}.pension-view td:nth-child(2){grid-column:1/-1}.retiree-filter-group label{grid-column:1/-1}}
 
 .pension-kind{display:block;font-weight:720;color:var(--green-dark);margin-top:10px;font-size:12px;line-height:1.4}
 .pension-source-list{font-size:11px;color:var(--green-dark);margin-top:7px}
@@ -165,15 +163,21 @@
 .assessment-selection-summary dl>div {min-width:0}
 .assessment-selection-summary dt {font-weight:750;font-size:12px;color:var(--ink)}
 .assessment-selection-summary dd {font-size:13px;color:#516364;margin:3px 0 0;overflow-wrap:anywhere}
-.assessment-results-nav {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.assessment-results-nav {display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 26px;padding:2px 0 6px}
 .assessment-results-nav p {margin:0;font-size:13px;color:var(--muted);font-weight:750}
-#impactTopicLinks {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
 .assessment-topic-link {padding:7px 10px;background:#fff;border:1px solid #d6e3d9;border-radius:5px;color:var(--green);font-size:12px;font-weight:700;text-decoration:none}
 .assessment-topic-link:hover {background:var(--green-light);border-color:#b8cfc0}
-.assessment-output .impact-results {gap:26px}
+.assessment-output .impact-results {gap:10px}
 .impact-result-group {scroll-margin-top:105px}
-.impact-result-group h3 {margin:0 0 11px;font:normal 25px/1.15 var(--serif);color:var(--ink);padding-bottom:9px;border-bottom:1px solid #ceded1}
-.impact-group-cards {display:grid;gap:12px}
+.impact-result-group>summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750;font-size:16px;padding:16px 18px;color:var(--green-dark)}
+.impact-result-group>summary::before {content:"+";font-size:20px;line-height:1;flex:none;color:var(--green)}
+.impact-result-group[open]>summary::before {content:"−"}
+.impact-result-group>summary>span {flex:1}
+.impact-result-group>summary>small {color:var(--muted);font-size:12px;font-weight:600}
+.impact-result-group {border:1px solid var(--line);border-radius:8px;background:#fff}
+.impact-result-group[open]>summary {border-bottom:1px solid var(--line)}
+.impact-group-cards {display:grid;gap:12px;padding:12px;background:#f7f9f5}
 .assessment-output .impact-row-heading {padding:15px 19px}
 .assessment-output .impact-row-heading h4 {font-size:18px}
 .assessment-output .impact-column {padding:17px 20px}
@@ -193,7 +197,7 @@
   .assessment-questionnaire,.assessment-output,.impact-result-group {scroll-margin-top:145px}
   .assessment-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
   .assessment-form-actions {align-items:flex-start}
-  .assessment-results-nav {flex-direction:column;align-items:start}
+  .assessment-results-nav {align-items:start}
 }
 @media(max-width:580px){
   .page-assessment .impact-disclaimer {margin-bottom:18px}
@@ -218,4 +222,43 @@
   .impact-references {padding:10px 13px}
   .impact-reference-grid {grid-template-columns:1fr;gap:4px}
   .impact-result-group h3 {font-size:23px}
+}
+
+/* Results digest: paired categories and same-income comparisons. */
+.assessment-step-status{color:var(--green-dark);font-size:12px;font-weight:750;margin:0 0 9px}
+.assessment-result-section{margin:0 0 34px;scroll-margin-top:105px}
+.assessment-result-section>h3{font:normal clamp(25px,3vw,31px)/1.15 var(--serif);margin:0 0 7px;color:var(--ink)}
+.assessment-result-intro{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 15px;max-width:950px}
+.assessment-summary-grid,.assessment-double-grid{border:1px solid #d4e2d6;border-radius:9px;overflow:hidden;background:white}
+.assessment-summary-head,.assessment-summary-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.assessment-summary-head>span{display:block;padding:13px 20px;background:#334a4b;color:white;font-size:15px;font-weight:750}
+.assessment-summary-head>span+span{background:var(--green-dark)}
+.assessment-summary-head small{display:block;font-size:11px;color:#e4eee9;font-weight:500;margin-top:3px}
+.assessment-summary-row{border-top:1px solid #dbe5db}
+.assessment-summary-row h4{background:#f0f4ef;color:var(--ink);font-size:14px;margin:0;padding:9px 20px;border-bottom:1px solid #e0e8df;font-weight:750}
+.assessment-summary-cell{min-width:0;padding:15px 20px;color:#344b4b;font-size:14px;line-height:1.55}
+.assessment-summary-cell.rbt{background:#f5f9f5;border-left:1px solid #e0e9df}
+.assessment-summary-cell ul{padding-left:18px;margin:0}
+.assessment-summary-cell li+li{margin-top:8px}
+.assessment-summary-cell p{margin:0}
+.mobile-regime{display:none}
+.assessment-incomplete{margin:12px 0 0;padding:12px 14px;border:1px solid #e6d7bb;border-radius:6px;background:#faf5e9;color:#664c29;font-size:13px;line-height:1.6}
+.assessment-double-grid>.assessment-incomplete{margin:12px}
+.assessment-source-note{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0}
+.assessment-source-note a,.assessment-return{color:var(--green);font-weight:700;text-underline-offset:2px}
+.assessment-return{font-size:13px}
+.assessment-end-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.assessment-topic-link{font-size:13px;padding:10px 14px}
+.assessment-results-nav a:focus-visible,.impact-result-group summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:780px){.assessment-result-section{scroll-margin-top:145px}.assessment-summary-cell{padding:13px 14px}}
+@media(max-width:580px){
+  .assessment-summary-head{display:none}
+  .assessment-summary-pair{grid-template-columns:1fr}
+  .assessment-summary-row:first-of-type{border-top:none}
+  .assessment-summary-row h4{padding:10px 14px}
+  .assessment-summary-cell.rbt{border-left:none;border-top:1px solid #e0e9df}
+  .mobile-regime{display:block;font-weight:800;color:var(--green-dark);font-size:12px;margin-bottom:6px}
+  .assessment-end-actions{flex-wrap:wrap}
+  .impact-result-group>summary{padding:14px 12px;font-size:14px}
+  .impact-group-cards{padding:8px}
 }
