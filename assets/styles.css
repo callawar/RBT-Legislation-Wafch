@@ -66,3 +66,83 @@ main{padding-top:0}
 .topic-links a{color:var(--green);font-weight:700;font-size:12px;text-underline-offset:3px}
 @media(max-width:780px){.page-banner>.wrap{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-height:140px;padding-top:23px;padding-bottom:23px}.page-banner .jurisdiction-total{text-align:left;max-width:none}.banner-actions{justify-content:flex-start;flex:none}.page-banner p{font-size:14px}.page-content{padding-top:22px}}
 .tracked-records{scroll-margin-top:105px}.topic{display:flex;flex-direction:column}.topic .topic-links{margin-top:auto;padding-top:12px}
+
+/* The same banner markup and geometry on every destination. All actions live in
+   the content area, and the featured bill is a card rather than a second banner. */
+.page-banner>.wrap{display:flex;justify-content:flex-start;align-items:center;min-height:156px;padding-top:29px;padding-bottom:29px}
+.page-banner .banner-copy{width:100%;min-width:0}
+.page-banner h1{font:normal clamp(30px,3.4vw,44px)/1.13 var(--serif);max-width:none;margin:0 0 7px}
+.page-banner p{font-size:15px;max-width:1050px}
+.page-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin:0 0 17px}
+.page-toolbar a,.page-actions .action-link,.proposal-card .focus>a{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;font-weight:750;font-size:13px;line-height:1.35;text-decoration:none;background:#236b61;color:white;border:1px solid #236b61}
+.page-toolbar a:first-child,.page-actions .action-link:first-child{background:#365c83;border-color:#365c83;color:white}
+.page-toolbar a[download]{background:#f3e6ce;border-color:#cbb58d;color:#684719}
+.page-toolbar a:hover,.page-actions .action-link:hover,.proposal-card .focus>a:hover{filter:brightness(.94);text-decoration:none}
+.directory-toolbar{justify-content:flex-start}
+.directory-toolbar .jurisdiction-total{color:#526963;font-size:13px;margin:0;white-space:normal}
+.proposal-card{color:var(--ink);background:#fff;border:1px solid #d4e2d9;border-radius:10px;margin-bottom:18px}
+.proposal-card .focus{padding:24px 27px;background:none;border:0;backdrop-filter:none}
+.proposal-card .focus .label{color:#276357;letter-spacing:.07em}
+.proposal-card .focus h2{color:var(--ink);font:normal clamp(23px,2.4vw,31px)/1.2 var(--serif);margin:8px 0 10px}
+.proposal-card .focus p{color:#526366;font-size:14px}
+.proposal-card .focus-meta{color:#526366}
+.proposal-card .focus hr{border-color:var(--line)}
+.proposal-card .focus>a{margin-top:14px}
+.proposal-card .candidate-panel{border-top:1px solid var(--line);padding-top:13px;margin:16px 0 0}
+.proposal-card .candidate-panel a{display:inline;color:#365c83;margin:0;background:none;border:0;padding:0;text-decoration:underline}
+.home-feature .focus{padding:21px 24px}
+.home-feature .focus h2{font-size:25px}
+@media(max-width:780px){.page-banner>.wrap{display:flex;align-items:center;justify-content:center;min-height:150px;padding-top:24px;padding-bottom:24px}.page-banner p{font-size:14px}.proposal-card .focus{padding:18px 20px}.page-toolbar{justify-content:flex-start}}
+/* Accessible, calm action colors; color distinguishes primary and secondary actions,
+   while labels and pressed states remain the primary navigation cues. */
+.filter{background:#f7f8fa;border-color:#d3dde4;color:#38536c}
+.filter[aria-pressed=true]{background:#365c83;border-color:#365c83;color:white}
+.filter:hover{border-color:#365c83}
+.filter[data-filter="Banking & reporting"][aria-pressed=true]{background:#236b61;border-color:#236b61}
+.method button{background:#365c83;color:white;border-color:#365c83}
+.method button:hover:not(:disabled){background:#2b4a6c}
+#jurisdictionReset{background:#faeee9;color:#8a4638;border-color:#e2c7be}
+#jurisdictionShowAll{background:#e7eef5;color:#315679;border-color:#ccdce9}
+#jurisdictionShowAll[aria-pressed=true]{background:#365c83;color:#fff}
+.retiree-view [data-retirement-view="pension"][aria-pressed=true]{background:#236b61;border-color:#236b61}
+.retiree-view [data-retirement-view="social"][aria-pressed=true]{background:#5b5484;border-color:#5b5484}
+/* Practical legislative watchlist before the source directory. */
+.scope-alert{background:#faf1df;border:1px solid #e8d8b8;border-left:4px solid #a77936;color:#614b2e;padding:13px 16px;border-radius:7px;font-size:13px;margin-bottom:17px}
+.watch-impact-list{display:grid;gap:16px}
+.watch-impact{background:#fff;border:1px solid #dbe4de;border-radius:10px;overflow:hidden;scroll-margin-top:100px}
+.watch-impact-top{padding:18px 21px 12px}
+.watch-priority{display:inline-block;background:#e7eef5;color:#315679;border-radius:5px;padding:4px 8px;font-size:11px;font-weight:750}
+.watch-impact:nth-child(3n+2) .watch-priority{background:#faeacb;color:#684719}
+.watch-impact:nth-child(3n+3) .watch-priority{background:#e7e2f2;color:#52496f}
+.watch-impact h3{font:normal clamp(20px,2.2vw,27px)/1.22 var(--serif);margin:7px 0}
+.watch-impact p{font-size:13px;line-height:1.58;color:#485b5c;margin:0}
+.watch-impact-body{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.watch-impact-body>div{padding:14px 21px}
+.watch-impact-body>div+div{border-left:1px solid var(--line);background:#f4f7f4}
+.watch-impact-body h4{font-size:14px;margin:0 0 6px;color:#294f46}
+.watch-provision{padding:11px 21px;border-top:1px solid var(--line);font-size:12px;color:#506268}
+.watch-provision summary{cursor:pointer;color:#315679;font-weight:750}
+.watch-provision p{padding-top:8px}
+.watch-impact-links{display:flex;flex-wrap:wrap;gap:9px 14px;align-items:center;padding:0 21px 15px}
+.watch-impact-links a{font-size:12px;font-weight:750;color:#315679;text-underline-offset:3px}
+.watch-impact-links .watch-records{border-radius:6px;padding:8px 12px;background:#236b61;color:#fff;text-decoration:none}
+.watch-impact-links .watch-issue{border-radius:6px;padding:8px 12px;background:#e9eff6;color:#315679;text-decoration:none}
+.scope-coverage{margin-top:40px}
+@media(max-width:650px){.watch-impact-body{grid-template-columns:1fr}.watch-impact-body>div+div{border-left:0;border-top:1px solid var(--line)}.watch-impact-top,.watch-impact-body>div{padding-left:16px;padding-right:16px}}
+/* Navigation tiles use understated tones to distinguish destinations. */
+.home-tile[href="retirees.html"]{background:#f0f4fb;border-color:#d3dfef;border-top:4px solid #365c83}
+.home-tile[href="assessment.html"]{background:#eff7f2;border-color:#d3e5da;border-top:4px solid #236b61}
+.home-tile[href="legislation.html"]{background:#f9f5ed;border-color:#e7dcc9;border-top:4px solid #a77936}
+.home-tile[href="issues.html"]{background:#f4f1f9;border-color:#dfd8ee;border-top:4px solid #5b5484}
+.home-tile[href="monitor.html"]{background:#ecf5f6;border-color:#cfe3e5;border-top:4px solid #347783}
+.home-tile[href="sources.html"]{background:#f8f0ee;border-color:#e8d9d4;border-top:4px solid #9b5c51}
+.home-tile:hover{border-color:#819b95;box-shadow:0 4px 15px #173b251a}
+.filter[data-filter="Banking"][aria-pressed=true]{background:#236b61;border-color:#236b61}
+.filter[data-filter="Retirement"][aria-pressed=true]{background:#5b5484;border-color:#5b5484}
+.filter[data-filter="Transition"][aria-pressed=true]{background:#895f27;border-color:#895f27}
+.filter[data-filter="Compliance"][aria-pressed=true]{background:#86524b;border-color:#86524b}
+.filter[data-filter="Investment income"][aria-pressed=true]{background:#347783;border-color:#347783}
+.scope-issue-links{padding-left:19px;margin:8px 0 1px;color:#315679}
+.scope-issue-links li+li{margin-top:4px}
+.page-content>.page-toolbar+.watch{margin-top:0}
+.page-sources #sources{scroll-margin-top:100px}

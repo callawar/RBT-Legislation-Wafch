@@ -310,3 +310,42 @@
 .estimate-total{font-weight:750;background:#f2f7f3}
 .estimate-break-even{padding:12px 0}
 @media(max-width:580px){.decision-head{padding:16px}.decision-factors,.estimate-grid{grid-template-columns:1fr}.decision-factors>div{padding:15px}.decision-factors>div+div{border-left:none;border-top:1px solid var(--line)}.decision-detail,.decision-footer,.decision-estimate{padding:12px 15px}.estimate-body{padding:14px}.estimate-table th,.estimate-table td{padding:7px 5px;font-size:12px}}
+
+/* Distinct button functions — teal for continuing, blue for reviewing, plum for results. */
+.assessment-button.primary{background:#236b61;border-color:#236b61;color:#fff}
+.assessment-button.primary:hover{background:#17594f}
+.assessment-button.secondary{background:#e9eff6;border-color:#cbd9e7;color:#315679}
+.assessment-button.secondary:hover{background:#dce7f3;border-color:#365c83}
+#impactCompareFinal,#estimateCalculate{background:#5b5484;border-color:#5b5484;color:#fff}
+#impactCompareFinal:hover,#estimateCalculate:hover{background:#49426f}
+#impactReset,#estimateClear{background:#faeee9;border:1px solid #e2c7be;color:#8a4638;border-radius:6px;text-decoration:none;padding:9px 12px}
+#impactReset:hover,#estimateClear:hover{background:#f5ded6}
+.country-preview{background:#eaf3ef;border:1px solid #d8e6dc;border-radius:7px;padding:10px 12px;margin-top:9px;color:#284e42;font-size:12px;line-height:1.5}
+.country-preview:empty{display:none}
+.country-preview strong{display:block;font-size:13px;margin-bottom:2px}
+#impactPensionOrigin{margin-top:4px}
+#impactPensionDetails label[for="impactPensionOrigin"]{display:block;margin-top:15px}
+.jurisdiction-summary{background:#fff;border:1px solid #d7e2da;border-radius:10px;overflow:hidden}
+.jurisdiction-summary .country-head{display:flex;gap:8px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#f3f7f4;padding:16px 19px;border-bottom:1px solid #dbe6de}
+.country-head h4{font:normal 24px/1.2 var(--serif);margin:0}
+.country-head .treaty-chip{background:#e4eee8;color:#265447;font-size:12px;font-weight:750;padding:6px 9px;border-radius:5px}
+.country-head .treaty-chip.none{background:#faeacb;color:#684719}
+.country-head .treaty-chip.review{background:#faeee9;color:#8a4638}
+.country-brief{margin:0;padding:14px 19px;font-size:13px;color:#506268}
+.country-pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.country-pair>div{padding:15px 19px}
+.country-pair>div+div{background:#f2f7f3;border-left:1px solid var(--line)}
+.country-pair h5,.country-pension h5,.country-financial h5{margin:0 0 6px;font-size:14px;color:#274e47}
+.country-pair p,.country-pension p,.country-financial p{margin:5px 0;font-size:13px;line-height:1.55}
+.country-pension,.country-financial,.country-source-list{border-top:1px solid var(--line);padding:15px 19px}
+.country-pension .pension-row{border-top:1px solid #e2e9e4;padding:12px 0 5px}
+.country-pension .pension-row:first-of-type{border-top:0}
+.country-pension .pension-row h6{font-size:14px;margin:0 0 5px;color:#293f47}
+.country-financial{background:#fbf7f1}
+.country-financial ul{padding-left:18px;margin:8px 0 0;font-size:13px;line-height:1.55}
+.country-financial li+li{margin-top:7px}
+.country-source-list{background:#fbfcfa;font-size:12px;color:#506268}
+.country-source-list summary{cursor:pointer;font-weight:750;color:#315679}
+.country-source-list ul{margin:7px 0 0;padding-left:19px}
+.country-source-list a{color:#315679;text-underline-offset:3px}
+@media(max-width:650px){.country-pair{grid-template-columns:1fr}.country-pair>div+div{border-left:0;border-top:1px solid var(--line)}}

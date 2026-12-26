@@ -262,5 +262,127 @@
       "kind": "Research milestone"
     }
   ],
-  "legislativeEvents": []
+  "legislativeEvents": [],
+  "impactWatch": [
+    {
+      "title": "Who can elect — and keep RBT",
+      "priority": "Eligibility",
+      "category": "RBT / CBT",
+      "affected": "Every American abroad; frequent U.S. visitors, dual residents, federal employees and families.",
+      "current": "Draft § 2(a), proposed § 900(a)(2)–(4), (b), (c)(4), (d); foreign tax residence, the 120-counted-day U.S. presence rule, termination events and exceptions.",
+      "watch": "Changes to residence tests, counted days, emergency/family exceptions, dependent children, revocation, re-election, termination and recapture.",
+      "consequence": "A long U.S. stay, change of tax residence or other termination event can restore worldwide taxation and create unexpected filing or tax obligations. Verify the effective dates and any transition periods.",
+      "issueIds": [
+        "RBT-007",
+        "RBT-008"
+      ]
+    },
+    {
+      "title": "Departure tax, grandfathering and personal assets",
+      "priority": "One-time tax",
+      "category": "RBT / CBT",
+      "affected": "Homeowners, investors, business owners, pension holders and people who moved abroad before introduction.",
+      "current": "Proposed §§ 900(e), 900A(a)–(f): deemed sale, $1 million net-gain exclusion, principal-home exceptions, nonmarketable-property rules and two transitional routes. The three-of-five route includes an $80,000 average net income-tax threshold; not an income or wealth threshold.",
+      "watch": "Changes to valuation dates, exclusions, residence-history cutoff, compliance certification, gain thresholds, trust/deferred compensation rules, asset lists and cross-reference corrections.",
+      "consequence": "Tax on unrealized gains or accelerated compensation can require cash before a sale. Foreign basis and credit timing can differ. Grandfathering can produce materially different costs for otherwise similar residents.",
+      "issueIds": [
+        "RBT-004",
+        "RBT-005",
+        "RBT-006",
+        "RBT-010",
+        "RBT-011",
+        "RBT-012"
+      ]
+    },
+    {
+      "title": "Retiree income and non-treaty countries",
+      "priority": "Retirement income",
+      "category": "Foreign tax / pensions",
+      "affected": "Retirees receiving U.S. Social Security, private/occupational pensions or government pensions, especially in non-treaty jurisdictions.",
+      "current": "Proposed § 900(a)(1), (6) changes income-tax status and waives saving clauses within its stated scope. The draft supplies no express universal Social Security exemption. I.R.C. §§ 86, 871(a)(3).",
+      "watch": "Explicit Social Security and foreign/U.S. pension protections; withholding, treaty exceptions, tax-free payments, local credits and rules for residents of countries without a comprehensive treaty.",
+      "consequence": "An untaxed Social Security recipient under CBT can face ordinary nonresident federal tax of 25.5% of gross benefits absent treaty relief. Local tax can remain; departure or trust rules can affect pension wealth. Compare each jurisdiction and plan type.",
+      "issueIds": [
+        "RBT-003"
+      ]
+    },
+    {
+      "title": "Foreign pension plans, trusts and lump sums",
+      "priority": "Transition risk",
+      "category": "Foreign tax / pensions",
+      "affected": "Workers and retirees with private, public-service, employer-sponsored or trust-based foreign plans.",
+      "current": "Proposed §§ 900(a)(7)–(8), 900A(d)(1)(A), (d)(2), (e), 900C: qualified-plan tests, trust status, accelerated deferred compensation and regulatory authority.",
+      "watch": "Definition of qualified foreign plan; treatment of government pensions, voluntary contributions, foreign trusts, lump sums, tax basis and the deferred-compensation cross-reference.",
+      "consequence": "A deemed-sale exception does not necessarily end retained U.S.-person status. Timing mismatches can create a tax bill before receipt and duplicate tax when a pension pays out locally.",
+      "issueIds": [
+        "RBT-003",
+        "RBT-011"
+      ]
+    },
+    {
+      "title": "NIIT and changes to investment-income taxes",
+      "priority": "Recurring tax",
+      "category": "NIIT / investment income",
+      "affected": "Investors, landlords and households whose modified AGI and investment income trigger I.R.C. § 1411.",
+      "current": "I.R.C. § 1411 imposes 3.8% on the smaller of net investment income and excess MAGI; ordinary nonresident aliens are excluded. Current IRS rules generally do not allow ordinary foreign tax credits against NIIT. Draft § 900(a) changes elector status but does not expressly correct the CBT credit problem.",
+      "watch": "Rate/base increases, threshold changes, new surtaxes, express foreign-tax-credit amendments, treaty-credit litigation and treatment of grandfathered or retained U.S.-person assets. Screen revenue provisions inside broader Social Security and budget legislation.",
+      "consequence": "Residual tax can remain even after regular U.S. tax is offset. An election can provide NIIT relief on qualifying income, but transition or retained-status rules can preserve exposure; unequal relief can compound over time.",
+      "issueIds": [
+        "RBT-013"
+      ]
+    },
+    {
+      "title": "Social Security and payroll taxes",
+      "priority": "Separate taxes",
+      "category": "Social Security / payroll",
+      "affected": "Self-employed Americans, overseas employees and recipients of U.S. retirement benefits.",
+      "current": "I.R.C. §§ 86, 1401–1402, 1411; Social Security Act § 233. The RBT draft focuses on income-tax status and does not expressly eliminate self-employment or payroll-tax obligations.",
+      "watch": "Taxable wage-base expansions, new payroll or self-employment levies, revisions to benefit taxation and investment-income funding proposals; totalization agreement amendments.",
+      "consequence": "RBT income-tax relief does not automatically eliminate contributions to two systems or new retirement-income taxes. Verify coverage under a separate Social Security agreement and any new legislation.",
+      "issueIds": []
+    },
+    {
+      "title": "Bank access, FATCA, FBAR and certificate privacy",
+      "priority": "Banking access",
+      "category": "FATCA / FBAR",
+      "affected": "Americans with local accounts, including those who remain on CBT or cannot qualify for RBT.",
+      "current": "Draft §§ 2, 4–5; proposed §§ 900(a)(5), 900B, 1471(b)(1)(G), 1474(f); specified certificate-based reporting changes and nondiscrimination provisions.",
+      "watch": "Whether amendments extend relief to all residents regardless of election, prohibit unequal bank treatment, simplify account classification, limit certificate database exposure or change account reporting and penalties.",
+      "consequence": "Certification-conditioned relief can leave two U.S. citizens at the same bank with different compliance treatment; bank access is not guaranteed. Privacy, reporting and penalty exposure need separate review.",
+      "issueIds": [
+        "RBT-001",
+        "RBT-002",
+        "RBT-009"
+      ]
+    },
+    {
+      "title": "Election costs, deadlines and administrative penalties",
+      "priority": "Compliance costs",
+      "category": "RBT / CBT",
+      "affected": "All prospective electors; people with limited cash, overdue records or complex holdings.",
+      "current": "Proposed §§ 900(c), (e), 900B(d), 6678: $250 certificate issuance tax (specified children excepted; indexed after 2027), notification, election and inventory requirements; specified failures carry a $1,000 initial penalty and up to another $1,000 for continued failure, subject to reasonable cause.",
+      "watch": "Five-year certification and transitional exceptions; implementation and processing deadlines; fee increases, renewals, penalty amounts, cure/appeal and taxpayer assistance rules.",
+      "consequence": "Professional fees, disclosure, valuation and penalties can exceed recurring income-tax savings. Delayed or failed payments can terminate an election. Compare first-year and long-term costs.",
+      "issueIds": [
+        "RBT-002",
+        "RBT-005",
+        "RBT-006",
+        "RBT-007",
+        "RBT-012"
+      ]
+    },
+    {
+      "title": "Treaty changes and double-tax relief",
+      "priority": "Cross-border tax",
+      "category": "Foreign tax / pensions",
+      "affected": "Residents in treaty, partially suspended, terminated and non-treaty jurisdictions alike.",
+      "current": "Proposed § 900(a)(6); I.R.C. §§ 901, 904, 894. The waiver is limited to provisions preventing electors from benefiting from treaty relief against double taxation.",
+      "watch": "Treaty protocols, suspensions, saving-clause exceptions, source and residence definitions, NIIT credits, pension and capital gain treatment, and credit timing/basis coordination.",
+      "consequence": "A treaty can allocate tax differently by income type; an election cannot create treaty rights for non-treaty residents or restore suspended provisions. Existing credits can make CBT cheaper, while source-country withholding can erode RBT savings.",
+      "issueIds": [
+        "RBT-003",
+        "RBT-013"
+      ]
+    }
+  ]
 }

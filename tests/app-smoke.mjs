@@ -221,7 +221,7 @@ for(const profile of Object.values(profiles)){
 assert.match(renderComparison(evaluateProfile(profiles.retiree)),/Legal references and sources/);
 const el=(value="")=>({value,hidden:false,innerHTML:"",textContent:"",options:[],events:{},attributes:{},dataset:{},append(o){this.options.push(o)},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]},focus(){},scrollIntoView(){},querySelector(){return this},click(){this.events.click?.()},get selectedOptions(){return [{textContent:this.value}]},classList:{toggle(){}}});
 const form=el(), apNodes=new Map(), panels=[0,1,2,3].map(()=>el()), steps=panels.map((_,i)=>({...el(),dataset:{assessmentStep:String(i)}}));
-const selectNames=["country","residence","days","employment","history","niit","ssTax","pensionType","foreignTax","niitPaid","transitionTax"];
+const selectNames=["country","residence","days","employment","history","niit","ssTax","pensionType","pensionOrigin","foreignTax","niitPaid","transitionTax"];
 form.elements=Object.fromEntries(selectNames.map(n=>[n,el(n==="pensionType"?"all":"unknown")]));
 const incomeBoxes=["foreign-work","foreign-pension","social-security","us-pension","investment","foreign-rent","us-income"].map(value=>({...el(value),checked:false,closest(){return {textContent:value}}}));
 const assetBoxes=["bank","marketable","home","foreign-rental","foreign-pension","us-pension","illiquid","trust","us-property"].map(value=>({...el(value),checked:false,closest(){return {textContent:value}}}));
@@ -369,3 +369,41 @@ assert.doesNotMatch(ap("#impactDecision").innerHTML,/\$5,000.00/);
 ap("#estimateClear").click();
 assert.equal(ap("#estimateOnce").value,"");
 console.log("PASS: preference outcomes, conditional Social Security and NIIT, transition risk, cost model, break-even and invalidation");
+
+// Jurisdiction-specific country evidence, treaty rates, local pension distinctions
+// and monitored material consequences. Every listed jurisdiction renders safely.
+const {jurisdictionContext,renderJurisdictionContext}=await import('../assets/impact.js');
+const {treatyDetail}=await import('../assets/jurisdiction-treaties.js');
+const statusCounts=Object.fromEntries(['treaty','none','partial','unknown'].map(k=>[k,countries.filter(c=>treatyStatus(c)===k).length]));
+assert.deepEqual(statusCounts,{treaty:64,none:59,partial:2,unknown:2});
+for(const country of countries){
+ const ctx=jurisdictionContext({country,income:['foreign-pension','us-pension','social-security','investment'],pensionOrigin:'local'});
+ assert.equal(ctx.localRows.length,3);
+ assert.ok(ctx.sources.length>=3);
+ assert.match(renderJurisdictionContext({country,income:['foreign-pension'],pensionOrigin:'local'}),/Financial risks to compare/);
+ const d=treatyDetail(country,treatyStatus(country));
+ if(treatyStatus(country)==='treaty')assert.notEqual(d.pensionRate,null);
+}
+const ctxGB=renderJurisdictionContext({country:'United Kingdom',income:['us-pension','foreign-pension'],pensionOrigin:'local',pensionType:'occupational'});
+assert.match(ctxGB,/17\(1\)/);assert.match(ctxGB,/lump sums/);assert.match(ctxGB,/Occupational \/ employer/);
+const ctxMY=renderJurisdictionContext({country:'Malaysia',income:['us-pension','social-security','foreign-pension'],pensionOrigin:'local',pensionType:'government'});
+assert.match(ctxMY,/No comprehensive individual income-tax treaty listed/);
+assert.match(ctxMY,/\$255 per \$1,000/);assert.match(ctxMY,/\$300 per \$1,000/);assert.match(ctxMY,/Government \/ public/);assert.match(ctxMY,/HASiL/);
+const ctxBR=renderJurisdictionContext({country:'Brazil',income:['foreign-pension'],pensionOrigin:'third'});
+assert.match(ctxBR,/Carnê-leão/);assert.match(ctxBR,/not a determination of your pension tax/);
+assert.equal(treatyDetail('Chile','treaty').pensionRate,15);
+assert.match(treatyDetail('Chile','treaty').note,/18\(3\)/);
+assert.equal(treatyDetail('Russia','partial').pensionRate,null);
+assert.match(treatyDetail('Hungary','none').note,/January 1, 2024/);
+assert.equal(data.impactWatch.length,9);
+assert.match($('#impactWatch').innerHTML,/What to look for in new text/);
+assert.match($('#impactWatch').innerHTML,/NIIT and changes to investment-income taxes/);
+assert.match($('#impactWatch').innerHTML,/25.5%/);
+assert.match(assessmentPage,/id="compare-jurisdiction"/);
+assert.match(assessmentPage,/id="impactPensionOrigin"/);
+for(const file of ['index','legislation','assessment','retirees','issues','monitor','sources']){
+ const html=fs.readFileSync(new URL('../'+file+'.html',import.meta.url),'utf8');
+ assert.match(html,/<div class="page-banner"><div class="wrap"><div class="banner-copy">/);
+ assert.doesNotMatch(html,/class="leg-feature/);
+}
+console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and nine material legislative monitoring priorities");

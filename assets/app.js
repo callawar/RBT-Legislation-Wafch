@@ -47,6 +47,7 @@ async function boot() {
   if($("#legislativeEvents")) $("#legislativeEvents").innerHTML = data.legislativeEvents.length
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
+  if($("#impactWatch")) $("#impactWatch").innerHTML=(data.impactWatch||[]).map((w,i)=>`<article class="watch-impact" id="watch-impact-${i+1}"><div class="watch-impact-top"><span class="watch-priority">${esc(w.priority)}</span><h3>${esc(w.title)}</h3><p><strong>Who is affected:</strong> ${esc(w.affected)}</p></div><div class="watch-impact-body"><div><h4>What to look for in new text</h4><p>${esc(w.watch)}</p></div><div><h4>Why it matters financially</h4><p>${esc(w.consequence)}</p></div></div><details class="watch-provision"><summary>Current draft and statutory references</summary><p>${esc(w.current)}</p>${w.issueIds.length?`<ul class="scope-issue-links">${w.issueIds.map(id=>`<li><a href="issues.html#${esc(id)}">${esc(data.issues.find(x=>x.id===id)?.title||id)}</a></li>`).join("")}</ul>`:""}</details><div class="watch-impact-links"><a class="watch-records" href="${esc(monitorTopicUrl(w.category))}">View legislative records →</a>${w.issueIds.length?`<a class="watch-issue" href="issues.html#${esc(w.issueIds[0])}">See related issue analysis →</a>`:""}${w.category==="Foreign tax / pensions"?'<a href="retirees.html">Compare jurisdictions →</a>':""}</div></article>`).join("");
   if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="topic-links">${renderTopicLinks(t)}</div></article>`).join("");
   document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;
@@ -60,13 +61,14 @@ async function boot() {
     const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
     a.href=blobUrl;a.download="rbt-watch-research.json";a.click();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
   });
-  if($("#issuesList")) render();
+  if($("#issuesList")) {render();const id=globalThis.location?.hash?.slice(1);if(id&&/^RBT-\d+$/.test(id)){const item=document.getElementById?.(id);if(item){item.open=true;item.scrollIntoView?.({block:"start"});}}}
 }
 boot().catch(error=>{
   console.error(error);
   if($("#dataStatus")) $("#dataStatus").textContent="Research data could not load.";
   if($("#issuesList")) $("#issuesList").innerHTML='<div class="empty">Try reloading the page, or <a class="snapshot-link" href="data/research.json">open the research dataset directly</a>.</div>';
   if($("#legislativeEvents")) $("#legislativeEvents").textContent="Research data unavailable.";
+  if($("#impactWatch")) $("#impactWatch").innerHTML='<p class="empty">Legislative watch priorities could not load. <a href="data/research.json">Open the research dataset directly.</a></p>';
 });
 const allowedHosts = new Set(["www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"]);
 function sourceLink(raw,label="Official source ↗") {
