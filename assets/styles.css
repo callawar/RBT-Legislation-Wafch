@@ -228,3 +228,96 @@ main{padding-top:0}
 .reviewed-developments li{margin:0 0 6px}
 .monitor-search input[type="checkbox"]{width:auto;display:inline-block;margin:0 6px 0 0;vertical-align:middle;accent-color:var(--green)}
 #monitorAll{min-width:15px;min-height:15px}
+
+/* American civic identity: shared masthead, page banners, and readable proposal cards. */
+:root{
+  --civic-navy:#132a47;
+  --civic-navy-deep:#0d2039;
+  --civic-red:#a12b3d;
+  --civic-link:#174d88;
+  --civic-ivory:#faf8f4;
+  --ink:#1b2b40;
+  --paper:var(--civic-ivory);
+  --line:#dce1e7;
+}
+header{border-top:3px solid var(--civic-red);border-bottom:1px solid #d8e0e9}
+.brand{color:var(--civic-navy);gap:14px}
+.brandmark{
+  position:relative;background:var(--civic-navy);border:1px solid #fff;
+  box-shadow:0 0 0 2px var(--civic-red);letter-spacing:0;padding-right:0
+}
+.brandmark::after{
+  content:"★";position:absolute;right:-4px;bottom:-4px;
+  width:17px;height:17px;border-radius:50%;border:2px solid #fff;
+  display:grid;place-items:center;background:var(--civic-red);color:#fff;
+  font:11px/1 var(--sans)
+}
+.brand small{color:#54647a;letter-spacing:.12em;font-weight:650}
+.mast nav a{color:#334963}
+.mast nav a:hover,.mast nav a[aria-current=page]{color:#8e2436;border-bottom-color:var(--civic-red)}
+.mast nav a[aria-current=page]{font-weight:800}
+.page-banner{
+  background:linear-gradient(105deg,var(--civic-navy-deep) 0%,var(--civic-navy) 65%,#203d61 100%);
+  border-bottom:3px solid var(--civic-red)
+}
+.page-banner h1{color:#fff}
+.page-banner p{color:#e4ebf5}
+.page-banner .jurisdiction-total{color:#e4ebf5}
+.page-content{padding-top:24px}
+.proposal-card{
+  background:#fff;border:1px solid #d8e0e9;border-left:5px solid var(--civic-red);
+  border-radius:9px;box-shadow:0 2px 10px #172d4910
+}
+.proposal-card .focus{padding:20px 24px}
+.proposal-card .focus .label{color:#8e2436;font-size:11px;letter-spacing:.09em;font-weight:800}
+.proposal-card .focus h2{color:var(--civic-navy);margin:7px 0 9px}
+.proposal-card .focus-meta{color:#344963;gap:8px}
+.proposal-card .focus p{color:#34445a;font-size:14px;line-height:1.6;margin:8px 0 0}
+.proposal-card .focus p a,.proposal-card .focus li a,.proposal-card .candidate-panel a{
+  display:inline;margin:0;padding:0;border:0;background:transparent;
+  color:var(--civic-link);font:inherit;font-weight:700;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px
+}
+.proposal-card .focus p a:visited,.proposal-card .focus li a:visited,.proposal-card .candidate-panel a:visited{color:#513a79}
+.proposal-card .focus p a:hover,.proposal-card .focus li a:hover,.proposal-card .candidate-panel a:hover{
+  color:#8e2436;text-decoration-thickness:2px
+}
+.proposal-card .focus p a:focus-visible,.proposal-card .focus li a:focus-visible,.proposal-card .candidate-panel a:focus-visible{
+  outline:2px solid #174d88;outline-offset:3px;border-radius:2px
+}
+.proposal-card #senateStatus{margin:12px 0 0;padding:9px 0 0;border-top:1px solid #e0e5eb}
+.proposal-card #senateStatus p{margin:0}
+.proposal-card #senateStatus p+p{margin-top:5px}
+.proposal-card .candidate-panel{margin-top:12px;padding-top:10px}
+.proposal-card .candidate-panel summary{color:var(--civic-link);cursor:pointer}
+.home-feature{margin-bottom:22px}
+.home-feature .focus{padding:19px 24px}
+.home-feature .focus h2{font-size:clamp(23px,2.4vw,29px)}
+.home-intro h2{color:var(--civic-navy)}
+.home-intro p{margin-bottom:13px}
+.home-tile{
+  --tile-accent:#2c547f;
+  padding:19px 21px;min-height:147px;border-radius:8px;
+  transition:border-color .15s,box-shadow .15s
+}
+.home-tile[href="retirees.html"]{--tile-accent:#305d91;background:#f0f4fa;border-color:#d6e2ef;border-top:4px solid var(--tile-accent)}
+.home-tile[href="assessment.html"]{--tile-accent:#8e2436;background:#fbf0f1;border-color:#ead5da;border-top:4px solid var(--tile-accent)}
+.home-tile[href="legislation.html"]{--tile-accent:#8b642a;background:#fbf6eb;border-color:#ebdfc9;border-top:4px solid var(--tile-accent)}
+.home-tile[href="issues.html"]{--tile-accent:#59447d;background:#f4f1f8;border-color:#e0d9ec;border-top:4px solid var(--tile-accent)}
+.home-tile[href="monitor.html"]{--tile-accent:#246578;background:#edf5f7;border-color:#d0e5e9;border-top:4px solid var(--tile-accent)}
+.home-tile[href="sources.html"]{--tile-accent:#495570;background:#f0f2f6;border-color:#dbe1eb;border-top:4px solid var(--tile-accent)}
+.home-tile-top{color:var(--tile-accent)}
+.home-tile h3{margin:9px 0 5px;color:var(--civic-navy)}
+.home-tile p{color:#4e5e70}
+.home-tile:hover{border-color:var(--tile-accent);box-shadow:0 4px 16px #132a471a}
+.home-tile:focus-visible,.mast a:focus-visible{outline:3px solid var(--civic-red);outline-offset:3px}
+footer{border-top:2px solid var(--civic-navy);background:#f6f7fa}
+.foot{color:#4f6074}
+.foot strong{color:var(--civic-navy)}
+.foot a{color:var(--civic-link);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:780px){
+  .page-content{padding-top:20px}
+  .proposal-card .focus,.home-feature .focus{padding:17px 18px}
+  .home-tile{min-height:0;padding:17px 18px}
+}
+@media(prefers-reduced-motion:reduce){.home-tile{transition:none}}
