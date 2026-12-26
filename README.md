@@ -31,6 +31,6 @@ Each research item has a stable ID and identifies a proposed provision, possible
 
 ## Status
 
-The website can be hosted from the repository root using GitHub Pages. Repository initialization alone does not enable or verify a public Pages deployment. This starter contains no API credentials, scheduled monitoring jobs, or live congressional feed. See the publishing guide for the remaining setup.
+GitHub Pages is configured to deploy from the `main` branch and repository root. Check the [Pages deployment settings](https://github.com/callawar/RBT-Legislation-Wafch/settings/pages) for the published HTTPS URL and build status. This starter contains no API credentials, scheduled monitoring jobs, or live congressional feed. See the publishing guide for maintenance and monitoring setup.
 
 Research content is informational; it is not individualized legal or tax advice.
