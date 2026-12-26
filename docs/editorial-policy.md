@@ -22,4 +22,4 @@ Monitor CBT, RBT, FATCA, FBAR, tax treaties, foreign pensions, Social Security r
 Suppress duplicate alerts and purely repetitive political statements. Do not edit history silently: record substantive corrections in the commit history. When verification fails, label the relevant record unverified and identify the source that could not be reached.
 
 ## Starting source
-Residence-Based Taxation for Americans Abroad Act, 119th Cong., 2d Sess., draft (Dec. 15, 2026), 39 pages. The draft cover does not assign a bill number; the research data preserves the prior prototype's candidate identifier without representing it as official. The draft is used for issue citations and has not been uploaded to the public repository.
+H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026). https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html. The operative text matches the supplied research copy after normalization. Cite proposed Code sections and the official introduced bill; distinguish Senate filed text and later versions.

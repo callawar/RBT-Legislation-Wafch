@@ -29,7 +29,7 @@ Before committing, run `python3 scripts/validate.py`.
 
 ## Initial research scope
 
-The initial dataset is based on the prior RBT Watch research prototype and the 39-page legislative draft dated December 15, 2026 (119th Congress, 2d Session). The draft is unnumbered on its face. H.R. 11496 is a candidate identifier carried forward from the prototype; the official record, introduction date, actions, and current bill version remain unverified. The candidate link is deliberately labeled accordingly. The source PDF itself is not included.
+The research baseline is H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026), official GPO text: https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html. Normalized statutory text (letters and digits, sections 1–5) matches the supplied December 15 research copy. S. 5999 is independently pinned for API verification; the sponsor-hosted unnumbered text is not a substitute for the filed Senate version. The 119th Congress ends January 3, 2027; pending proposals require reintroduction if not enacted in this Congress.
 
 Each research item has a stable ID and identifies a proposed provision, possible consequence, and recommended revision. Research milestones are separate from official legislative actions. No current-law claims are inferred merely from a draft provision.
 

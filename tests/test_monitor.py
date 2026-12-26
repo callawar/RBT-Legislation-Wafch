@@ -42,7 +42,7 @@ class Fake:
             return {"bill":self.candidate}
         if path=="bill/119/hr/88":return {"bill":self.bill}
         if path=="amendment/119/samdt/21":return {"amendment":self.amend}
-        if path=="bill/118/hr/10468":raise m.Missing("record unavailable")
+        if path in ("bill/118/hr/10468","bill/119/s/5999"):raise m.Missing("record unavailable")
         raise AssertionError(path)
     def read(self,url,params=None,api=False,allow_missing=False):
         self.requests+=1

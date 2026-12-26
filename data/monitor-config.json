@@ -11,5 +11,9 @@
   "knownPriorBill": {
     "id": "bill/118/hr/10468",
     "expectedTitle": "Residence-Based Taxation for Americans Abroad Act"
+  },
+  "senateCompanion": {
+    "id": "bill/119/s/5999",
+    "expectedTitle": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes."
   }
 }

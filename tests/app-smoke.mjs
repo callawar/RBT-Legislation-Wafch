@@ -85,7 +85,7 @@ assert.equal(evaluateProfile({...profiles.employee,employment:"federal"}).blocke
 assert.equal(evaluateProfile({}).unresolved,true);
 assert.equal(evaluateProfile(profiles.employee).blocked,false);
 assert.match(assessment(profiles.contractor)["social-insurance"].cbt,/Brazil has a Social Security totalization agreement/);
-assert.match(assessment(profiles.investor).transition.rbt,/no express net-worth ceiling/);
+assert.match(assessment(profiles.investor).transition.rbt,/no express net-income-tax or net-worth ceiling/);
 assert.match(assessment({...profiles.investor,history:"neither"}).transition.rbt,/gain exclusion/);
 assert.match(assessment(profiles.investor).investment.cbt,/does not expressly fix NIIT/);
 assert.ok(!assessment(profiles.employee)["social-security"]);

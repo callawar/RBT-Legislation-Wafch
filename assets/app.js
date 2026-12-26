@@ -150,9 +150,12 @@ function loadMonitor(){
     const attempt=m.lastAttempt;
     if($("#monitorState")) $("#monitorState").innerHTML=attempt?.status==="incomplete"?`<div class="monitor-state pending"><strong>Latest source check incomplete</strong><p>Attempted: ${esc(friendlyTime(attempt.checkedAt))} · ${esc(attempt.errorCount)} source checks failed. Independently verified observations are shown below; complete coverage has not been established.</p><p>Last complete check: ${esc(friendlyTime(m.lastSuccessfulCheck))}. Coverage cursor unchanged.</p><details><summary>Source coverage limitations</summary><ul>${(attempt.errors||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></details></div>`:coverage?`<div class="monitor-state ${coverage.catchingUp||stale?"pending":""}"><strong>${stale?"Source snapshot is stale":coverage.catchingUp?"Initial coverage catching up":"Source check completed"}</strong><p>Last successful check: ${esc(friendlyTime(m.lastSuccessfulCheck))}</p><p>Incremental window: ${esc(friendlyTime(coverage.from))} – ${esc(friendlyTime(coverage.through))}</p><p>${esc(stats.billRecordsScreened)} bill records and ${esc(stats.amendmentRecordsScreened)} amendment records screened · ${esc(stats.textVersionsScreened)} text versions checked · ${esc(stats.recordsWithUnavailableText)} records had unavailable text.</p></div>`:
     '<div class="monitor-state pending"><strong>Awaiting first successful API check</strong><p>The website is live. No automated source observations have been verified yet.</p></div>';
-    const candidate=m.candidate;
-    const candidateLabels={"title-confirmed":"Official candidate title matches the expected draft title; compare versions before equating the texts.","title-mismatch":"Candidate identifier resolved to another title. Draft bill number remains unverified.","official-record-not-found":"Candidate bill record was not found. Draft bill number remains unverified.","awaiting-api-check":"Draft bill identifier awaits API verification."};
-    $("#candidateStatus").innerHTML=`<strong>Featured draft verification:</strong> ${esc(candidateLabels[candidate?.status]||"Unverified")} ${candidate?.officialTitle?esc(candidate.officialTitle):""} ${sourceLink(candidate?.sourceUrl)}`;
+    const house=m.records["bill/119/hr/11496"], senate=m.records["bill/119/s/5999"];
+    const officialStatus=r=>r?'<strong>'+esc(r.identifier)+'</strong> · '+esc(r.latestAction?.date||"Date unavailable")+' · '+esc(r.latestAction?.text||"Action unavailable")+' · '+sourceLink(r.sourceUrl,"Congress.gov record ↗")+' · '+r.textVersions.length+' official text version(s) screened.':"";
+    const senateMatch=senate?.textVersions?.some(v=>v.matchesReviewedHouseBody===true);
+    const senateComparison=senateMatch?"An official Senate text version matches the reviewed House statutory body after normalizing case, typography and spacing; review version dates before relying on it.":"Text screening does not establish statutory equivalence to the House bill.";
+    if($("#candidateStatus")) $("#candidateStatus").innerHTML=(house?'<p>'+officialStatus(house)+'</p>':'<p>H.R. 11496 introduced text independently verified via GPO; monitor record unavailable.</p>')+(senate?'<p>'+officialStatus(senate)+'</p><p>'+esc(senateComparison)+'</p>':'<p>S. 5999 is pinned for a separate official record and text check; Senate filed text remains unverified.</p>');
+    if($("#senateStatus")&&senate) $("#senateStatus").innerHTML='<p>'+officialStatus(senate)+'</p><p>'+esc(senateComparison)+'</p>';
     if(!$("#monitorRecords"))return;
     const items=Object.values(m.records).sort((a,b)=>(b.latestAction?.date||b.introducedDate||"").localeCompare(a.latestAction?.date||a.introducedDate||""));
     const events=m.events.slice(0,20);
@@ -171,7 +174,7 @@ function loadMonitor(){
     $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});
     $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords()});
     renderMonitorRecords();
-  }).catch(()=>{if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Official candidate verification unavailable.";});
+  }).catch(()=>{if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Automated record unavailable. The independently verified GPO House text remains available above.";});
 }
 
-if($("#monitorState")||$("#candidateStatus")) loadMonitor();
+if($("#monitorState")||$("#candidateStatus")||$("#senateStatus")) loadMonitor();

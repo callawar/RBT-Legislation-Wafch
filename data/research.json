@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "snapshot": "2026-12-26",
-  "bill": "H.R. 11496 (working identifier; unverified)",
+  "bill": "H.R. 11496 (119th Congress); S. 5999 (reported Senate companion)",
   "billTitle": "Residence-Based Taxation for Americans Abroad Act",
   "congress": 119,
-  "legislativeStatus": "Draft reviewed; official bill record unverified",
-  "source": "Residence-Based Taxation for Americans Abroad Act, legislative draft dated Dec. 15, 2026 (39 pages), 119th Cong., 2d Sess. (unnumbered on face of draft).",
+  "legislativeStatus": "House introduced Dec. 16, 2026; referred to Ways and Means. Senate sponsor announced introduction Dec. 16; official Senate identifier/action and filed text await independent verification. Not enacted.",
+  "source": "H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026). Official GPO House text compared with the supplied December 15 research copy: normalized statutory text identical.",
   "sources": [
     {
-      "id": "draft-2026-12-15",
-      "title": "Residence-Based Taxation for Americans Abroad Act — supplied legislative draft",
-      "date": "2026-12-15",
-      "status": "Source text reviewed; bill number and introduction status not verified",
-      "citation": "Residence-Based Taxation for Americans Abroad Act, 119th Cong., 2d Sess., draft (Dec. 15, 2026).",
-      "url": null
+      "id": "hr11496-ih",
+      "title": "Residence-Based Taxation for Americans Abroad Act — official introduced House text",
+      "date": "2026-12-16",
+      "status": "Official GPO text; operative text matches the December 15 research copy after normalization",
+      "citation": "H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026).",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
     },
     {
-      "id": "candidate-congress",
-      "title": "Candidate official bill record",
+      "id": "house-record",
+      "title": "Official House bill record",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/11496",
-      "status": "Unverified candidate identifier"
+      "status": "Introduced December 16; referred to Ways and Means"
     },
     {
       "id": "congress",
@@ -50,6 +50,31 @@
       "id": "congress-api",
       "title": "Congress.gov API",
       "url": "https://api.congress.gov/"
+    },
+    {
+      "id": "senate-record",
+      "title": "S. 5999 — reported Senate companion; Congress.gov link",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5999",
+      "status": "Official API record and filed text pending independent verification"
+    },
+    {
+      "id": "senate-sponsor",
+      "title": "Senator Young — introduction announcement",
+      "date": "2026-12-16",
+      "url": "https://www.young.senate.gov/newsroom/press-releases/young-lahood-introduce-bill-to-modernize-tax-system-for-americans-living-overseas/",
+      "status": "Primary sponsor announcement"
+    },
+    {
+      "id": "senate-sponsor-text",
+      "title": "Senator Young — sponsor-hosted text",
+      "url": "https://www.young.senate.gov/wp-content/uploads/Tax-bill.pdf",
+      "status": "Unnumbered sponsor copy; not the official filed Senate text"
+    },
+    {
+      "id": "congress-end",
+      "title": "House precedents, ch. 1, § 8",
+      "url": "https://www.govinfo.gov/content/pkg/GPO-HPREC-PRECEDENTS-V1/html/GPO-HPREC-PRECEDENTS-V1.htm",
+      "status": "Pending business does not carry forward to the next Congress"
     }
   ],
   "issues": [
@@ -58,156 +83,156 @@
       "priority": "high",
       "title": "Equal access to foreign bank accounts",
       "summary": "Certification creates a potential timing gap for existing account holders.",
-      "section": "Proposed §§ 900B(a), 1474(f)(1)(B) (draft pp. 29, 37); review item 11",
+      "section": "Proposed §§ 900B(a), 1474(f)(1)(B); review item 11",
       "impact": "An existing-account verification date can precede the issuance of a certificate for an election taking effect the following year.",
       "recommendation": "Permit first-year verification after issuance and recognize the certificate from the appropriate election date.",
       "id": "RBT-001",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Banking",
       "priority": "review",
       "title": "Identity verification and privacy",
       "summary": "The certificate database needs a secure matching procedure.",
-      "section": "Proposed §§ 900B(c), 1474(f)(1) (draft pp. 29–30, 37); review item 10",
+      "section": "Proposed §§ 900B(c), 1474(f)(1); review item 10",
       "impact": "The working text raises questions about linking a bank customer to a certificate without exposing personal information.",
       "recommendation": "Establish secure identity verification with privacy protections and clear Treasury procedures.",
       "id": "RBT-002",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Retirement",
       "priority": "high",
       "title": "Foreign pensions held in trust",
       "summary": "An exemption from the deemed sale does not necessarily settle subsequent trust taxation.",
-      "section": "Proposed §§ 900(a)(7), 900A(d)(1)(A), (d)(2) (draft pp. 4, 18–22); review item 18",
-      "impact": "The draft excludes qualified foreign retirement plans from the deemed sale but separately preserves U.S.-person status for trustors and beneficiaries, with a narrower express exception. Subsequent tax and reporting consequences require separate analysis.",
+      "section": "Proposed §§ 900(a)(7), 900A(d)(1)(A), (d)(2); review item 18",
+      "impact": "The introduced bill excludes qualified foreign retirement plans from the deemed sale but separately preserves U.S.-person status for trustors and beneficiaries, with a narrower express exception. Subsequent tax and reporting consequences require separate analysis.",
       "recommendation": "Expressly address qualified foreign retirement plans in the trust exception and clarify reporting duties.",
       "id": "RBT-003",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Transition",
       "priority": "high",
       "title": "Transitional relief and illiquid assets",
       "summary": "The interaction between transitional relief and asset exclusions remains unclear.",
-      "section": "Proposed §§ 900(e), 900A(d)(5), (f)(1) (draft pp. 14–16, 24, 27–29); review item 16",
+      "section": "Proposed §§ 900(e), 900A(d)(5), (f)(1); review item 16",
       "impact": "Longtime overseas residents face uncertainty about which asset definitions, elections, and reporting duties survive transitional relief.",
       "recommendation": "Specify surviving definitions and elections, and address inventory, annual reporting, and eventual gains separately.",
       "id": "RBT-004",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Transition",
       "priority": "high",
       "title": "Retroactive asset valuation",
       "summary": "A valuation date can reach back to a year for which a return has already been filed.",
-      "section": "Proposed §§ 900(c)(1), 900A(a), (c) (draft pp. 7, 16–18); review item 12",
+      "section": "Proposed §§ 900(c)(1), 900A(a), (c); review item 12",
       "impact": "The working example anticipates a deemed-sale valuation date before the year of election, potentially creating amended-return burdens.",
       "recommendation": "Align the valuation date with the period immediately before the election becomes effective.",
       "id": "RBT-005",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Compliance",
       "priority": "review",
       "title": "Personal property inventories",
       "summary": "The residual asset category may encompass ordinary household property.",
-      "section": "Proposed §§ 900(e), 900A(d)(1)(G), 6678 (draft pp. 14–16, 19, 34–35); review item 17",
+      "section": "Proposed §§ 900(e), 900A(d)(1)(G), 6678; review item 17",
       "impact": "Without clear value thresholds, taxpayers could face reporting duties involving vehicles, furniture, and other personal property.",
       "recommendation": "Exclude ordinary personal-use items and establish de minimis values and practical valuation rules.",
       "id": "RBT-006",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Compliance",
       "priority": "high",
       "title": "Loss of elective status",
       "summary": "Late payment of tax attributable to § 900A triggers termination under the draft.",
-      "section": "Proposed § 900(c)(4)(A)(i)(II) (draft p. 10); review item 13",
+      "section": "Proposed § 900(c)(4)(A)(i)(II); review item 13",
       "impact": "The text triggers termination upon failure to pay tax attributable to § 900A when due. It does not expressly supply a general cure period for that payment failure.",
       "recommendation": "Require notice, a meaningful opportunity to cure, reasonable-cause protection, and reinstatement procedures.",
       "id": "RBT-007",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Retirement",
       "priority": "review",
       "title": "Emergency stays in the United States",
       "summary": "Extended medical treatment can conflict with residence-related day limits.",
-      "section": "Proposed § 900(a)(2), (c)(4)(A)(i)(I), (d)(3) (draft pp. 3, 10, 13–14); review item 14",
-      "impact": "The 120-day test can terminate status. The draft recognizes severe medical issues as reasonable cause for the short-term-nonresidence tax recapture exception, but does not expressly exclude medical-treatment days from the residence test.",
+      "section": "Proposed § 900(a)(2), (c)(4)(A)(i)(I), (d)(3); review item 14",
+      "impact": "The 120-day test can terminate status. The introduced bill recognizes severe medical issues as reasonable cause for the short-term-nonresidence tax recapture exception, but does not expressly exclude medical-treatment days from the residence test.",
       "recommendation": "Exclude qualifying emergency-treatment days from the applicable count.",
       "id": "RBT-008",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Banking",
       "priority": "high",
       "title": "Unequal FATCA treatment after election",
       "summary": "The nondiscrimination requirement and certificate-based reporting relief operate under different conditions.",
-      "section": "Bill §§ 4–5; proposed §§ 1474(f)(1), 1471(b)(1)(G) (draft pp. 37–39)",
+      "section": "Bill §§ 4–5; proposed §§ 1474(f)(1), 1471(b)(1)(G)",
       "impact": "Two U.S. citizens residing and banking in the same foreign country can face different U.S. reporting classifications if only one has an effective certificate. Section 5 separately prohibits specified discriminatory policies and practices at participating institutions.",
       "recommendation": "Evaluate residence-based reporting relief independent of the tax election and align implementation of the nondiscrimination rule.",
       "id": "RBT-009",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Compliance",
       "priority": "high",
       "title": "Illiquid-asset election cross-reference",
       "summary": "Proposed § 900(e)(4) points to a subsection that contains no paragraph (5).",
-      "section": "Proposed §§ 900(e)(4), 900A(d)(5), (f) (draft pp. 16, 24, 27–29)",
+      "section": "Proposed §§ 900(e)(4), 900A(d)(5), (f)",
       "impact": "The cross-reference directs readers to § 900A(f)(5), which does not appear in the supplied draft. The item-by-item illiquid-asset election appears at § 900A(d)(5).",
       "recommendation": "Replace “900A(f)(5)” with “900A(d)(5)” subject to legislative counsel confirmation.",
       "id": "RBT-010",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Retirement",
       "priority": "review",
       "title": "Deferred-compensation cross-reference",
       "summary": "The definition points to the transitional rule rather than an apparent deferred-compensation exclusion.",
-      "section": "Proposed § 900A(e)(4)(B)(ii), (f)(1) (draft pp. 26–28)",
+      "section": "Proposed § 900A(e)(4)(B)(ii), (f)(1)",
       "impact": "The phrase referring to deferred compensation not described in subsection (f)(1) points to a transitional rule for specified foreign residents. The intended category of excluded compensation is unclear.",
       "recommendation": "Have legislative counsel identify the intended compensation provision and replace the reference explicitly; do not assume the intended destination.",
       "id": "RBT-011",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Transition",
       "priority": "high",
       "title": "Grandfathered transition relief",
-      "summary": "The draft contains two alternative eligibility routes for relief from § 900A.",
-      "section": "Proposed § 900A(f)(1)–(4) (draft pp. 27–29)",
+      "summary": "The introduced bill contains two alternative eligibility routes for relief from § 900A.",
+      "section": "Proposed § 900A(f)(1)–(4)",
       "impact": "The longstanding-nonresidence alternative contains no express net-worth cap. The distinct routes can produce different transition outcomes for individuals with comparable present-day assets.",
       "recommendation": "Review the distributional consequences, treatment of ordinary retirement assets, and appropriate safeguards for high-wealth electors.",
       "id": "RBT-012",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     },
     {
       "category": "Investment income",
       "priority": "high",
       "title": "Net investment income tax and foreign tax credits",
-      "summary": "The draft does not expressly amend I.R.C. § 1411.",
-      "section": "Draft §§ 1–5 (Dec. 15, 2026); I.R.C. § 1411",
-      "impact": "The tax consequences for electors depend on the proposed residence classification and applicable law; the draft contains no express general NIIT foreign-tax-credit remedy for citizens who remain subject to citizenship-based taxation.",
+      "summary": "The introduced bill does not expressly amend I.R.C. § 1411.",
+      "section": "H.R. 11496, §§ 1–5; I.R.C. § 1411",
+      "impact": "The tax consequences for electors depend on the proposed residence classification and applicable law; the introduced bill contains no express general NIIT foreign-tax-credit remedy for citizens who remain subject to citizenship-based taxation.",
       "recommendation": "Evaluate the NIIT interaction independently, including relief from double taxation and equitable treatment of high-wealth taxpayers.",
       "id": "RBT-013",
       "status": "Open analytical question",
-      "sourceId": "draft-2026-12-15"
+      "sourceId": "hr11496-ih"
     }
   ],
   "topics": [
@@ -260,9 +285,23 @@
       "title": "Repository initialization",
       "description": "Reviewed draft pinpoints, added priority questions, and separated the underlying research data.",
       "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Introduced House text verified",
+      "description": "Compared the full statutory text (sections 1–5) of the December 15 research copy against GPO H.R. 11496 (introduced December 16). All normalized letters and digits match; citations and statutory screening now use the official introduced House bill. Senate filed text remains separately subject to verification.",
+      "kind": "Research milestone"
     }
   ],
-  "legislativeEvents": [],
+  "legislativeEvents": [
+    {
+      "date": "2026-12-16",
+      "title": "H.R. 11496 introduced and referred",
+      "description": "Rep. Darin LaHood introduced the Residence-Based Taxation for Americans Abroad Act; referred to the Committee on Ways and Means.",
+      "status": "Introduced; proposal, not enacted",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+    }
+  ],
   "impactWatch": [
     {
       "id": "retirement-income",
@@ -270,9 +309,9 @@
       "priority": "Retirement income",
       "category": "Foreign tax / pensions",
       "affected": "Americans abroad receiving U.S. Social Security, IRAs, 401(k)s, private or occupational pensions, or government pensions.",
-      "current": "Residence-Based Taxation for Americans Abroad Act, 119th Cong., 2d Sess., draft § 2(a), proposed I.R.C. §§ 900(a)(1), (6), 900C(1), at 2–4, 31 (Dec. 15, 2026); I.R.C. §§ 86, 871(a)(3), 1441.",
+      "current": "H.R. 11496, 119th Cong., § 2(a), proposed I.R.C. §§ 900(a)(1), (6), 900C(1); I.R.C. §§ 86, 871(a)(3), 1441.",
       "problem": [
-        "For a citizen under CBT, the ordinary graduated-rate system and Social Security income thresholds can leave all or part of benefits untaxed. By treating an elector as a nonresident for federal income-tax purposes, the draft can bring U.S.-source Social Security into the nonresident rules: 30% tax on 85% of benefits, or 25.5% of gross benefits, unless an applicable treaty reduces or removes it. The draft contains no general protection preserving the citizen treatment of these benefits.",
+        "For a citizen under CBT, the ordinary graduated-rate system and Social Security income thresholds can leave all or part of benefits untaxed. By treating an elector as a nonresident for federal income-tax purposes, the introduced bill can bring U.S.-source Social Security into the nonresident rules: 30% tax on 85% of benefits, or 25.5% of gross benefits, unless an applicable treaty reduces or removes it. The introduced bill contains no general protection preserving the citizen treatment of these benefits.",
         "A U.S. pension, IRA or 401(k) can also become subject to nonresident withholding on its taxable U.S.-source portion, generally 30% absent an exemption, treaty reduction or other applicable rule. Government-service pensions have separate treaty provisions; Roth or other tax-free distributions need distinct analysis. Proposed § 900C(1) directs guidance concerning distributions already tax-free for U.S. persons; it does not create blanket tax-free treatment.",
         "Residents of countries without a comprehensive income-tax treaty cannot obtain pension or Social Security treaty relief simply by electing RBT. Residence-country tax can still apply. The pension may qualify for a local tax exemption, credit or other relief, but that depends on local law and the character of the payment."
       ],
@@ -303,7 +342,7 @@
       "amendments": [
         {
           "title": "Preserve Social Security tax treatment for all overseas retirees",
-          "citation": "Draft § 2(a), proposed § 900(a)(1); I.R.C. §§ 86, 871(a)(3), 1441(a).",
+          "citation": "H.R. 11496 § 2(a), proposed § 900(a)(1); I.R.C. §§ 86, 871(a)(3), 1441(a).",
           "change": "Insert a special rule in § 900(a): for U.S. Social Security benefits defined in § 86(d), determine the elector’s attributable U.S. tax under § 86 and ordinary citizen rates, limited to the tax that would otherwise apply after treaty relief. Amend § 871(a)(3) and § 1441 to exclude those protected benefits from mandatory nonresident withholding; authorize a simplified calculation and refund.",
           "adverse": "Apply the ordinary nonresident rule to citizen electors, or limit the protection to residents of treaty countries.",
           "harm": "On $20,000 in benefits that attracted no U.S. tax under CBT, the 25.5% ordinary nonresident rate would impose $5,100 a year absent other relief. Non-treaty retirees bear the full exposure.",
@@ -333,13 +372,13 @@
       "priority": "Eligibility",
       "category": "RBT / CBT",
       "affected": "All prospective electors, especially frequent U.S. visitors, older adults with family in the United States, dual residents, federal employees and children.",
-      "current": "Draft § 2(a), proposed §§ 900(a)(2)–(4), (b), (c)(1), (4), (d), 900A(f)(4), at 3, 5–14, 29.",
+      "current": "H.R. 11496 § 2(a), proposed §§ 900(a)(2)–(4), (b), (c)(1), (4), (d), 900A(f)(4).",
       "problem": [
-        "The draft requires foreign tax residence and substitutes a 120-counted-day U.S. presence rule for ordinary substantial presence. Immigration permission or long residence abroad alone does not prove foreign tax residence. Federal employment, loss of foreign tax residence, a qualifying U.S. stay or a missed § 900A tax payment can terminate the election as of the preceding tax year’s end.",
+        "The introduced bill requires foreign tax residence and substitutes a 120-counted-day U.S. presence rule for ordinary substantial presence. Immigration permission or long residence abroad alone does not prove foreign tax residence. Federal employment, loss of foreign tax residence, a qualifying U.S. stay or a missed § 900A tax payment can terminate the election as of the preceding tax year’s end.",
         "If an election ends before the fourth applicable tax year begins, § 900(d) generally recovers prior chapter 1 tax reductions. The reasonable-cause exception specifically recognizes serious medical or other involuntary circumstances, but it excuses recapture to the extent Treasury determines; it does not itself preserve the election. Individuals qualifying under either transitional route in § 900A(f)(1) are excepted from this recapture.",
         "Electors can voluntarily terminate under future Treasury procedures. Re-election invokes § 900A separately, and transitional relief is available only once. A child whose automatic election ends may have to elect independently."
       ],
-      "example": "A non-grandfathered elector saves $3,000 of chapter 1 tax in each of two years. A lengthy unplanned stay with an ill family member ends the election before year four. Without an applicable reasonable-cause determination, the draft adds $6,000 to the first non-election year’s chapter 1 tax, on top of the return to CBT.",
+      "example": "A non-grandfathered elector saves $3,000 of chapter 1 tax in each of two years. A lengthy unplanned stay with an ill family member ends the election before year four. Without an applicable reasonable-cause determination, the introduced bill adds $6,000 to the first non-election year’s chapter 1 tax, on top of the return to CBT.",
       "watch": [
         "Ensure emergency stays do not themselves end RBT; define permitted days and objective medical, caregiving and evacuation exceptions.",
         "Clarify recapture, automatic termination dates, repayment, revocation, and the right to re-elect without losing prior transitional protection.",
@@ -384,13 +423,13 @@
       "priority": "One-time tax",
       "category": "RBT / CBT",
       "affected": "Homeowners, investors, small-business owners, people with valuable but illiquid assets and residents who moved abroad at different times.",
-      "current": "Draft § 2(a), proposed §§ 900(e), 900A(a)–(d), (f), at 14–19, 24, 27–29.",
+      "current": "H.R. 11496 § 2(a), proposed §§ 900(e), 900A(a)–(d), (f).",
       "problem": [
-        "For electors outside the two transitional routes, the draft generally treats property as sold at fair market value on the last day of the prior taxable year and excludes up to $1 million of gain under its formula. The gain exclusion is not a net-worth ceiling. Separate exceptions cover qualifying retirement plans, U.S. real estate, certain foreign principal homes owned and used for at least three of five years, and certain property not readily traded on an established securities market. Electors retaining that last exception keep U.S.-person status for those assets and must list and report them.",
+        "For electors outside the two transitional routes, the introduced bill generally treats property as sold at fair market value on the last day of the prior taxable year and excludes up to $1 million of gain under its formula. The gain exclusion is not a net-worth ceiling. Separate exceptions cover qualifying retirement plans, U.S. real estate, certain foreign principal homes owned and used for at least three of five years, and certain property not readily traded on an established securities market. Electors retaining that last exception keep U.S.-person status for those assets and must list and report them.",
         "The first transitional route combines three-of-five years of non-U.S. residence, average annual net income tax no greater than $80,000 over the specified three years, and three-year compliance. The second requires non-U.S. residence from the later of age 18 or March 18, 2010 through election, without a past-compliance condition. Both require qualifying foreign residence at bill introduction. Neither caps net worth. Thus a qualifying wealthy longtime resident can escape the departure-tax section while a less wealthy recent migrant must evaluate it.",
         "The election valuation date can precede the decision by months. The foreign country need not recognize a U.S. deemed sale or increase foreign tax basis. § 900(e)(4) also points to apparent nonexistent § 900A(f)(5) rather than the illiquid-asset election in § 900A(d)(5)."
       ],
-      "example": "Assume $1.2 million in otherwise included unrealized securities gains with no offsets or other exceptions. The $1 million exclusion leaves $200,000 of gain included under the draft for a non-grandfathered elector, even without an actual sale. A person qualifying under either grandfathering route is exempt from § 900A for that first election. The actual tax depends on the gain character and applicable rates.",
+      "example": "Assume $1.2 million in otherwise included unrealized securities gains with no offsets or other exceptions. The $1 million exclusion leaves $200,000 of gain included under the introduced bill for a non-grandfathered elector, even without an actual sale. A person qualifying under either grandfathering route is exempt from § 900A for that first election. The actual tax depends on the gain character and applicable rates.",
       "watch": [
         "Review the introduction-date cutoff, no net-worth cap, $80,000 net-tax threshold and whether transition relief treats similarly situated residents equitably.",
         "Allow workable valuation rules, foreign-currency basis records, deferred payment and protection when the local country taxes a later actual sale.",
@@ -444,13 +483,13 @@
       "priority": "Transition risk",
       "category": "Foreign tax / pensions",
       "affected": "Members of government/public-service, private personal, occupational and trust-based retirement arrangements; workers with deferred pay.",
-      "current": "Draft § 2(a), proposed §§ 900(a)(7)–(8), 900A(d)(1)(A), (d)(2), (e)(4)–(5), 900C(1), (5), at 4–5, 18–23, 26–27, 31–32.",
+      "current": "H.R. 11496 § 2(a), proposed §§ 900(a)(7)–(8), 900A(d)(1)(A), (d)(2), (e)(4)–(5), 900C(1), (5).",
       "problem": [
         "A pension exempt in the country where it was earned is not automatically exempt from U.S. tax under CBT. Treaty relief varies with residence, plan classification, saving-clause exceptions, distributions and basis. RBT can remove ordinary U.S. tax on eligible foreign-source benefits, but entry and retained-status rules must be examined first.",
         "The qualified foreign retirement-plan definition includes government employee plans, employer plans and substantially IRA-like personal plans. It also requires detailed plan conditions: regulation, local tax preferences, contribution restrictions and, generally for employer or government plans, a participant concentration limit. Statutory social-insurance schemes and arrangements outside these criteria need separate analysis. No treaty is required for qualification. Nonqualified deferred compensation subject to § 900A(a) is treated as distributed at valuation, even if the worker cannot withdraw it; grandfathering and other exceptions can change that result.",
         "A foreign pension can qualify for the departure-tax exception yet still be held through a trust. Proposed § 900(a)(7) retains U.S.-person status for trustors and beneficiaries, except for the specified plan types; it does not expressly except every qualified foreign retirement plan. § 900A(e)(4)(B)(ii) also refers to § 900A(f)(1), a transitional rule rather than a deferred-pay exception. These mismatches leave actual tax/reporting consequences uncertain."
       ],
-      "example": "A non-grandfathered worker has a $200,000 nonqualified foreign deferred-compensation interest that is subject to § 900A(a). The draft treats the interest as distributed at valuation despite no payment. The amount actually included depends on basis, the gain exclusion and other rules; the local country might tax an actual payout years later.",
+      "example": "A non-grandfathered worker has a $200,000 nonqualified foreign deferred-compensation interest that is subject to § 900A(a). The introduced bill treats the interest as distributed at valuation despite no payment. The amount actually included depends on basis, the gain exclusion and other rules; the local country might tax an actual payout years later.",
       "watch": [
         "Align the trust exception with qualified foreign plans and explicitly address statutory social benefits, private arrangements and small employer schemes.",
         "Protect accrued benefits, previously taxed contributions and lump sums; distinguish inaccessible benefits from investment assets.",
@@ -500,10 +539,10 @@
       "priority": "Recurring tax",
       "category": "NIIT / investment income",
       "affected": "Americans abroad with investment gains, rents, dividends or interest and modified adjusted gross income above the applicable threshold.",
-      "current": "I.R.C. §§ 27, 901, 1411(a)–(b), (e); Draft § 2(a), proposed §§ 900(a)(1), (7), (e), 900A(f), at 2–5, 14–16, 27–29. Estate of Bruyea v. United States, No. 25-1563, slip op. at 20 (Fed. Cir. Aug. 31, 2026); Christensen v. United States, No. 24-1284, slip op. at 2 (Fed. Cir. Aug. 31, 2026).",
+      "current": "I.R.C. §§ 27, 901, 1411(a)–(b), (e); H.R. 11496 § 2(a), proposed §§ 900(a)(1), (7), (e), 900A(f). Estate of Bruyea v. United States, No. 25-1563, slip op. at 20 (Fed. Cir. Aug. 31, 2026); Christensen v. United States, No. 24-1284, slip op. at 2 (Fed. Cir. Aug. 31, 2026).",
       "problem": [
         "NIIT generally adds 3.8% to the smaller of net investment income or modified AGI above $200,000 (single/head of household), $250,000 (joint) or $125,000 (married filing separately). The foreign earned income exclusion generally increases NIIT MAGI back by the excluded amount, subject to related adjustments. Regular foreign tax credits ordinarily cannot offset NIIT. The cited Federal Circuit opinions rejected the claims for NIIT credits under the Canada and France treaties at issue; monitor subsequent proceedings and treaty-specific developments.",
-        "The draft makes qualifying electors nonresident for purposes of subtitle A, which includes NIIT; ordinary nonresident aliens are excluded under § 1411(e). The draft does not directly repair NIIT for citizens who remain on CBT. Trust or illiquid-asset retained-status rules need separate analysis, and pre-election gains can remain within the U.S. tax system.",
+        "The introduced bill makes qualifying electors nonresident for purposes of subtitle A, which includes NIIT; ordinary nonresident aliens are excluded under § 1411(e). The introduced bill does not directly repair NIIT for citizens who remain on CBT. Trust or illiquid-asset retained-status rules need separate analysis, and pre-election gains can remain within the U.S. tax system.",
         "A later bill that increases the rate, broadens its base or adds a new investment surtax can increase the disparity and the long-run cost of retaining assets under CBT. A wealthy elector who qualifies for grandfathering can avoid the one-time § 900A charge and benefit from nonresident treatment, while a citizen who cannot or does not elect receives no comparable statutory NIIT fix."
       ],
       "example": "Assume a $100,000 net taxable investment gain and MAGI sufficiently above the applicable threshold that the entire gain enters the NIIT base. Even if local tax credits eliminate regular U.S. income tax, current NIIT can add $3,800. Every hypothetical one-percentage-point rate increase adds another $1,000 on the same base. No increase is assumed enacted.",
@@ -575,10 +614,10 @@
       "priority": "Cross-border tax",
       "category": "Foreign tax / pensions",
       "affected": "Residents of all jurisdictions, particularly countries without comprehensive U.S. tax treaties or with suspended treaty provisions.",
-      "current": "Draft § 2(a), proposed § 900(a)(6), at 4; I.R.C. §§ 894, 901, 904, 911.",
+      "current": "H.R. 11496 § 2(a), proposed § 900(a)(6); I.R.C. §§ 894, 901, 904, 911.",
       "problem": [
         "Under CBT a treaty saving clause ordinarily preserves U.S. taxation of citizens except for specified exceptions. Statutory foreign tax credits or the foreign earned income exclusion can still reduce tax even without a treaty. Foreign-tax-credit limits, income categories, source rules and tax-year timing can leave a residual U.S. bill.",
-        "The draft waives saving clauses within its defined double-taxation scope, which can help eligible treaty residents. The waiver cannot create a treaty with a non-treaty country, supply an exemption that the existing treaty does not contain, dictate local tax law, or restore suspended provisions. A pension or U.S. rental stream may still be taxed in both countries if credit or treaty relief is limited.",
+        "The introduced bill waives saving clauses within its defined double-taxation scope, which can help eligible treaty residents. The waiver cannot create a treaty with a non-treaty country, supply an exemption that the existing treaty does not contain, dictate local tax law, or restore suspended provisions. A pension or U.S. rental stream may still be taxed in both countries if credit or treaty relief is limited.",
         "Countries that exempt qualifying foreign income only if it is taxed abroad, or apply remittance or pension-specific rules, may reach a different local tax outcome after a U.S. election. The absence of U.S. ordinary tax is not itself a combined-tax calculation."
       ],
       "example": "An employee abroad pays $15,000 in creditable local income tax and would otherwise owe $12,000 regular U.S. tax on the same foreign-source salary. If the full applicable credit offsets that U.S. tax under CBT, RBT saves no regular U.S. income tax on that salary. Other income, fees and any new withholding still determine the net result.",
@@ -639,11 +678,11 @@
       "priority": "Banking access",
       "category": "FATCA / FBAR",
       "affected": "U.S. citizens banking in their country of residence, including people unable or unwilling to elect RBT.",
-      "current": "Draft §§ 2(a), 4–5, proposed §§ 900(a)(5), 900B(c), 1474(f), 1471(b)(1)(G), at 3–4, 29–30, 37–39; 31 U.S.C. § 5314.",
+      "current": "H.R. 11496 §§ 2(a), 4–5, proposed §§ 900(a)(5), 900B(c), 1474(f), 1471(b)(1)(G); 31 U.S.C. § 5314.",
       "problem": [
-        "The draft exempts electors from specified foreign-account and asset reports (including FBAR and Form 8938 obligations within the listed provisions). Section 4 separately changes FATCA account classification based on a valid certificate in a searchable database and specified account-opening or year-end reference dates. Knowledge that a certificate has ended can override that classification.",
+        "The introduced bill exempts electors from specified foreign-account and asset reports (including FBAR and Form 8938 obligations within the listed provisions). Section 4 separately changes FATCA account classification based on a valid certificate in a searchable database and specified account-opening or year-end reference dates. Knowledge that a certificate has ended can override that classification.",
         "Section 5 requires participating foreign financial institutions to avoid discriminatory account-opening or maintenance policies for U.S. citizens resident in the account country. Yet Section 4 retains different FATCA obligations for certified electors and citizens remaining on CBT. That difference creates an ongoing compliance incentive to treat the two groups differently, notwithstanding the nondiscrimination requirement. It is a structural risk, not a finding that every bank will discriminate.",
-        "The public database records certificate number and issuance/termination dates, not an express public name/SSN list. Banks nevertheless need a verification process. The draft does not specify a new individual damages remedy or an express complaint and appeal system for denied services; local implementation and intergovernmental agreements also need coordination."
+        "The public database records certificate number and issuance/termination dates, not an express public name/SSN list. Banks nevertheless need a verification process. The introduced bill does not specify a new individual damages remedy or an express complaint and appeal system for denied services; local implementation and intergovernmental agreements also need coordination."
       ],
       "example": "Two U.S. citizens living in the same country open identical local savings accounts at the same bank. A valid certificate can change FATCA classification for one. The other remains within existing reporting treatment. Both fall within the proposed nondiscrimination standard when its conditions apply, but bank compliance costs can differ.",
       "watch": [
@@ -670,7 +709,7 @@
       "amendments": [
         {
           "title": "Separate local-account reporting relief from RBT election",
-          "citation": "Draft §§ 2(a), 4; proposed §§ 900(a)(5), 1474(f); I.R.C. §§ 1471–1472, 6038D; 31 U.S.C. § 5314.",
+          "citation": "H.R. 11496 §§ 2(a), 4; proposed §§ 900(a)(5), 1474(f); I.R.C. §§ 1471–1472, 6038D; 31 U.S.C. § 5314.",
           "change": "Replace the certificate-dependent exclusion in proposed § 1474(f)(1) for ordinary accounts held at regulated financial institutions in the citizen’s bona fide residence country with a same-country account exemption available to CBT and RBT residents alike. Amend § 6038D and 31 U.S.C. § 5314 to provide corresponding targeted reporting relief for those accounts, with ordinary reporting preserved for other accounts and material anti-abuse cases.",
           "adverse": "Retain certificate-based exemptions only, or require electors to report the same local account under multiple systems.",
           "harm": "Two U.S. citizens living in the same place and banking at the same institution face unequal compliance treatment. A bank retains an incentive to refuse or restrict service to the non-elector.",
@@ -678,7 +717,7 @@
         },
         {
           "title": "Give nondiscrimination duties enforceable consequences",
-          "citation": "Draft § 5(a)–(b), proposed § 1471(b)(1)(G); Draft § 4; I.R.C. § 1471(b).",
+          "citation": "H.R. 11496 § 5(a)–(b), proposed § 1471(b)(1)(G); H.R. 11496 § 4; I.R.C. § 1471(b).",
           "change": "Expand § 1471(b)(1)(G) to prohibit account opening, maintenance, closure, pricing and service restrictions based solely on U.S. citizenship or lawful tax-election status for otherwise eligible local residents. Direct Treasury to incorporate equivalent clauses in implementation agreements, provide a complaint channel, investigate and require corrective action or proportionate agreement sanctions with review rights.",
           "adverse": "Retain a broad nominal nondiscrimination clause without enforcement, or exempt institutions operating under different implementing agreements.",
           "harm": "Citizens can lose access to ordinary deposit or payment services even though the legislation purports to protect them. A bank may avoid the higher-cost category of customer.",
@@ -700,10 +739,10 @@
       "priority": "Separate taxes",
       "category": "Social Security / payroll",
       "affected": "Self-employed citizens abroad, overseas employees with U.S. payroll coverage and future Social Security beneficiaries.",
-      "current": "I.R.C. §§ 1401–1402, 3101, 3111, 911, 1411; Social Security Act § 233, 42 U.S.C. § 433; Draft § 2(a), proposed § 900(a), at 2–5 (subtitle A).",
+      "current": "I.R.C. §§ 1401–1402, 3101, 3111, 911, 1411; Social Security Act § 233, 42 U.S.C. § 433; H.R. 11496 § 2(a), proposed § 900(a), at 2–5 (subtitle A).",
       "problem": [
         "The foreign earned income exclusion does not eliminate the self-employment tax base. Workers can owe U.S. Social Security and Medicare contributions despite little regular U.S. income tax. Totalization agreements generally assign covered work to one system; an income-tax treaty and a Social Security agreement are separate instruments.",
-        "Draft § 900(a) applies to subtitle A, which includes self-employment tax in chapter 2. Section 1402(b) excludes nonresident aliens from the self-employment income definition, subject to totalization agreements. The proposed nonresident treatment therefore provides a basis for self-employment tax relief, but the draft does not expressly amend § 1402 or explain its application to electing citizens and ongoing coverage. It does not generally reclassify citizens for subtitle C employment taxes. Confirm the enacted text and implementation rather than assuming either tax ends.",
+        "H.R. 11496 § 900(a) applies to subtitle A, which includes self-employment tax in chapter 2. Section 1402(b) excludes nonresident aliens from the self-employment income definition, subject to totalization agreements. The proposed nonresident treatment therefore provides a basis for self-employment tax relief, but the introduced bill does not expressly amend § 1402 or explain its application to electing citizens and ongoing coverage. It does not generally reclassify citizens for subtitle C employment taxes. Confirm the enacted text and implementation rather than assuming either tax ends.",
         "Broader Social Security financing legislation can raise taxable earnings, tax rates or investment-related levies. Any new provision must be assessed for citizenship, residence, existing benefit eligibility and agreement coverage."
       ],
       "example": "A consultant in a country without a totalization agreement whose income tax is entirely offset under CBT can still owe U.S. self-employment tax and local social contributions if both systems cover the work. Even if RBT eliminates the remaining ordinary U.S. tax, a contribution liability that remains produces no additional savings.",
@@ -761,7 +800,7 @@
       "priority": "Compliance costs",
       "category": "RBT / CBT",
       "affected": "Prospective electors, people with limited cash or missing records, complex holdings, and families.",
-      "current": "Draft §§ 2–3, proposed §§ 900(c), (e), 900B(d), 6678, at 7–12, 14–16, 29–30, 33–36.",
+      "current": "H.R. 11496 §§ 2–3, proposed §§ 900(c), (e), 900B(d), 6678.",
       "problem": [
         "The ordinary election requires five preceding years of Title 26 compliance certification and evidence under penalty of perjury. Qualifying transitional electors follow different tests; the voluntary compliance program in § 3 is permissive, with eligibility conditions, not guaranteed amnesty. There is also a certification concerning financial institutions reasonably expected to make payments subject to withholding after election. Inadvertent missing notification has a specified 30-day cure.",
         "The statute directs issuance of forms within 180 days of enactment, availability of elections within 270 days and action on completed elections within 60 days; the election normally starts with the first tax year beginning at least two calendar months after it is made. Each certificate issuance carries a $250 tax (specified children excepted; indexed after 2027). Termination notices, asset lists and annual retained-asset reports are separate duties.",
@@ -785,8 +824,8 @@
       "amendments": [
         {
           "title": "Replace duplicative certification and make compliance remediation available",
-          "citation": "Draft § 3; proposed §§ 900(c)(2)–(3), 900A(f)(1), 900(e)(2).",
-          "change": "Amend § 900(c)(2)(A)(i) to accept prior filed returns and IRS-held information without resubmission unless a material discrepancy is identified; provide simplified self-certification and correction for nonwillful omissions. Replace discretionary “may” in draft § 3(a) with a duty to establish a streamlined program for qualifying nonresident citizens, with published eligibility, reasonable-cause penalty relief, and appeal.",
+          "citation": "H.R. 11496 § 3; proposed §§ 900(c)(2)–(3), 900A(f)(1), 900(e)(2).",
+          "change": "Amend § 900(c)(2)(A)(i) to accept prior filed returns and IRS-held information without resubmission unless a material discrepancy is identified; provide simplified self-certification and correction for nonwillful omissions. Replace discretionary “may” in H.R. 11496 § 3(a) with a duty to establish a streamlined program for qualifying nonresident citizens, with published eligibility, reasonable-cause penalty relief, and appeal.",
           "adverse": "Require certified copies of every prior return, expand the lookback, or make discretionary compliance relief unavailable to ordinary late filers.",
           "harm": "Citizens who have complex histories, limited resources or records held abroad can face substantial professional fees and delayed eligibility even when no tax was owed.",
           "safeguard": "Relaxed proof could facilitate intentional noncompliance. Retain fraud enforcement, targeted examination and the requirement to pay properly assessed tax; do not promise blanket forgiveness."
@@ -815,7 +854,7 @@
       "priority": "Earned income",
       "category": "RBT / CBT",
       "affected": "Employees, remote workers, consultants, entrepreneurs and people who split work between countries.",
-      "current": "Draft § 2(a), proposed §§ 900(a)(1)–(4), (c)(4)(A)(i)(III), at 2–3, 10; I.R.C. §§ 861–864, 871, 901, 911.",
+      "current": "H.R. 11496 § 2(a), proposed §§ 900(a)(1)–(4), (c)(4)(A)(i)(III); I.R.C. §§ 861–864, 871, 901, 911.",
       "problem": [
         "CBT taxes worldwide income but existing exclusions and credits can reduce regular U.S. liability to zero for qualifying workers. The foreign earned income exclusion applies to qualifying earned income, not pensions or investment gains. RBT generally removes ordinary U.S. tax on eligible foreign-source income that is not effectively connected to a U.S. trade or business; local tax remains.",
         "Income source matters: work performed in the United States can generate U.S.-source compensation even if the employer and bank account are overseas. Conversely, a U.S. employer paying for services performed abroad does not alone make those wages U.S.-source. Business income, stock options, deferred bonuses and mixed-location services can require allocation and separate analysis. Federal employment is an explicit termination event.",
@@ -868,7 +907,7 @@
       "priority": "U.S. income",
       "category": "RBT / CBT",
       "affected": "Overseas Americans with U.S. stocks, brokerage accounts, rental properties, royalties, business income or taxable U.S. retirement payments.",
-      "current": "Draft § 2(a), proposed §§ 900(a)(1), (6), 900A(d)(1)(E), 900C(1)–(2), at 2–4, 19, 31; I.R.C. §§ 871, 897, 1441, 1445 (as applicable).",
+      "current": "H.R. 11496 § 2(a), proposed §§ 900(a)(1), (6), 900A(d)(1)(E), 900C(1)–(2); I.R.C. §§ 871, 897, 1441, 1445 (as applicable).",
       "problem": [
         "Under CBT, ordinary citizen tax rates, deductions and qualifying preferential rates can apply. Under nonresident treatment, taxable U.S.-source fixed or periodic income such as dividends and certain rents ordinarily faces 30% gross-basis tax absent an exception or treaty reduction. Effectively connected income is generally taxed on a net basis; tax-exempt portfolio interest, certain capital gains and real estate have distinct rules.",
         "A taxpayer in a non-treaty country can lose favorable citizen-rate treatment on U.S.-source income; a treaty country may have lower withholding if eligibility and documentation requirements are met. U.S. real estate is excluded from the deemed sale but generally remains subject to U.S. tax on income and disposition. Foreign taxes may or may not be creditable locally.",
@@ -925,13 +964,13 @@
       "priority": "Re-entry risk",
       "category": "RBT / CBT",
       "affected": "Owners of foreign corporations, local investment funds, closely held companies, employee equity and foreign trusts.",
-      "current": "Draft § 2(a), proposed §§ 900(a)(4), (7)–(9), (e), 900A(e)(2)–(5), 900C(5)–(7), at 3–5, 14–16, 25–27, 31–33; I.R.C. §§ 951, 951A, 956, 1291–1298.",
+      "current": "H.R. 11496 § 2(a), proposed §§ 900(a)(4), (7)–(9), (e), 900A(e)(2)–(5), 900C(5)–(7); I.R.C. §§ 951, 951A, 956, 1291–1298.",
       "problem": [
-        "Under CBT, investments and companies can trigger controlled foreign corporation (CFC) or passive foreign investment company (PFIC) taxation and complex information returns. RBT may change those outcomes when U.S.-person status ends, but the draft retains U.S.-person status for certain trusts and illiquid property, and not every reporting rule is expressly removed.",
-        "If the election ends, U.S. taxation can resume on local business interests and local mutual funds acquired or held while abroad. Proposed § 900C(6) directs Treasury to coordinate CFC status, accumulated profits, attribution, PFIC holding periods, basis and duplicate reporting; the precise rules are not in the draft itself. The statutory basis rule on termination covers property treated as sold under § 900A(a), subject to an irrevocable election out, rather than all foreign assets.",
+        "Under CBT, investments and companies can trigger controlled foreign corporation (CFC) or passive foreign investment company (PFIC) taxation and complex information returns. RBT may change those outcomes when U.S.-person status ends, but the introduced bill retains U.S.-person status for certain trusts and illiquid property, and not every reporting rule is expressly removed.",
+        "If the election ends, U.S. taxation can resume on local business interests and local mutual funds acquired or held while abroad. Proposed § 900C(6) directs Treasury to coordinate CFC status, accumulated profits, attribution, PFIC holding periods, basis and duplicate reporting; the precise rules are not in the introduced bill itself. The statutory basis rule on termination covers property treated as sold under § 900A(a), subject to an irrevocable election out, rather than all foreign assets.",
         "A local business or investment vehicle can trigger complicated taxes and records at either boundary. Previously taxed profit, local tax basis, exchange rates and deferred compensation all require coordination."
       ],
-      "example": "An elector buys shares in a local investment fund during RBT and returns to CBT several years later. The draft directs Treasury to address PFIC holding periods and basis on reentry, but does not itself supply a universal reset for that fund. The owner cannot safely assume the entire RBT-period gain will be ignored after returning.",
+      "example": "An elector buys shares in a local investment fund during RBT and returns to CBT several years later. The introduced bill directs Treasury to address PFIC holding periods and basis on reentry, but does not itself supply a universal reset for that fund. The owner cannot safely assume the entire RBT-period gain will be ignored after returning.",
       "watch": [
         "Require clear opening and closing basis rules, treatment of earnings accumulated during RBT, and protection against duplicate income inclusions.",
         "Specify which CFC/PFIC, trust and other foreign-entity reporting requirements end or resume, including grandfathered assets.",
@@ -986,9 +1025,9 @@
       "priority": "Transfer taxes",
       "category": "RBT / CBT",
       "affected": "Families with foreign homes, inheritances or substantial assets, mixed-citizenship spouses, and people maintaining ties to a U.S. state.",
-      "current": "Draft §§ 1–5, especially proposed § 900(a), at 2–5 (income-tax scope); I.R.C. subtit. B, chs. 11–13; separate state and foreign law.",
+      "current": "H.R. 11496 §§ 1–5, especially proposed § 900(a), at 2–5 (income-tax scope); I.R.C. subtit. B, chs. 11–13; separate state and foreign law.",
       "problem": [
-        "The draft changes federal income-tax treatment and specified reporting obligations; it does not generally amend federal estate, gift and generation-skipping-transfer taxes in subtitle B or remove U.S. citizenship. A U.S. citizen abroad remains subject to the applicable U.S. transfer-tax framework. Foreign inheritance, gift and estate taxes and any separate transfer-tax treaty must be examined independently.",
+        "The introduced bill changes federal income-tax treatment and specified reporting obligations; it does not generally amend federal estate, gift and generation-skipping-transfer taxes in subtitle B or remove U.S. citizenship. A U.S. citizen abroad remains subject to the applicable U.S. transfer-tax framework. Foreign inheritance, gift and estate taxes and any separate transfer-tax treaty must be examined independently.",
         "An income-tax treaty covering pensions or salary is not necessarily an estate or gift tax treaty. Credits, deductions, exemptions, spousal rules and asset valuations may differ. No federal income-tax election automatically ends a U.S. state tax residence or domicile; state law governs those questions.",
         "Changes to federal transfer-tax exemptions, foreign-transfer reporting, domicile rules or state conformity can affect a family even if RBT materially reduces ordinary U.S. income tax."
       ],
@@ -1013,7 +1052,7 @@
       "amendments": [
         {
           "title": "Expressly coordinate estate taxation and foreign death-tax credits",
-          "citation": "Draft § 2(a), proposed § 900(a) (subtitle A); I.R.C. §§ 2001, 2010, 2014, 2031–2046.",
+          "citation": "H.R. 11496 § 2(a), proposed § 900(a) (subtitle A); I.R.C. §§ 2001, 2010, 2014, 2031–2046.",
           "change": "Add a separate subtitle B amendment to § 2014 allowing limited credit for qualifying final residence-country death or inheritance taxes attributable to the same estate property where existing situs restrictions prevent credit; cap it at attributable U.S. estate tax and net foreign tax after treaty relief. Retain existing U.S. estate inclusion and applicable exclusions unless Congress expressly changes them.",
           "adverse": "Narrow estate-tax credits or exemptions for citizens abroad, or imply that RBT income-tax status automatically removes a citizen’s estate from subtitle B.",
           "harm": "Families may pay overlapping death taxes on the same foreign property or make plans based on a false assumption that RBT removes worldwide transfer-tax exposure.",

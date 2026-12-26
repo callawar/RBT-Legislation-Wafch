@@ -143,6 +143,14 @@ def parse_document(payload):
     if "<" in text[:2000]:
         p=TextParser();p.feed(text);text=" ".join(p.parts)
     return norm(html.unescape(text))
+# Exact normalized statutory comparison from the short-title clause through document end.
+# Verified against the official GPO introduced House text, Dec. 16, 2026.
+HOUSE_BODY_SHA256="a3aaf0efb856969d9120e6b051a78c9cad87fe0ee0d8f461794cd197282e8d49"
+def house_body_match(content):
+    normalized=re.sub(r"[^a-z0-9]","",content.lower())
+    start=normalized.find("thisactmaybecitedas")
+    return start>=0 and hashlib.sha256(normalized[start:].encode()).hexdigest()==HOUSE_BODY_SHA256
+
 def matches(text):
     result=[]
     for category,rx in RX.items():
@@ -190,7 +198,7 @@ def scan_text(client,key,gpackages):
             try: content=parse_document(client.read(url,allow_missing=True))
             except (Missing,SourceUnavailable): continue
             if not content: continue
-            versions.append({"type":label,"date":d,"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),"matches":matches(content),"packageId":v.get("packageId")})
+            versions.append({"type":label,"date":d,"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),"matches":matches(content),"packageId":v.get("packageId"),**({"matchesReviewedHouseBody":house_body_match(content)} if key in {"bill/119/hr/11496","bill/119/s/5999"} else {})})
             found=True;break
         if not found: unavailable.append({"type":label,"date":d,"sourceUrl":options[0][1] if options else record_url(key)})
     if not raw: unavailable.append({"type":"Official text has not been supplied","date":None,"sourceUrl":record_url(key)})
@@ -242,15 +250,16 @@ def run(client,old,config,now,*,allow_partial=False):
     # Poll already-followed records even if absent from a changed-record list.
     for key in records:
         if int(key.split("/")[1]) in {cc,cc-1}:rows.setdefault(key,{})
-    for pin in (config["candidate"],config["knownPriorBill"]): rows.setdefault(pin["id"],{})
+    for pin in (config["candidate"],config["knownPriorBill"],config.get("senateCompanion")):
+        if pin: rows.setdefault(pin["id"],{})
     stats={"billRecordsScreened":0,"amendmentRecordsScreened":0,"textVersionsScreened":0,"recordsWithUnavailableText":0,"recordsMatched":0,"govInfoPackages":sum(map(len,packages.values()))}
     print(f"Discovery complete: {len(rows)} candidate records, {sum(map(len,packages.values()))} GovInfo packages.",flush=True)
-    pins={config["candidate"]["id"],config["knownPriorBill"]["id"]}
+    pins={p["id"] for p in (config["candidate"],config["knownPriorBill"],config.get("senateCompanion")) if p}
     for key,row in sorted(rows.items(),key=lambda item:(item[0] not in pins,item[0])):
         client.stage=f"retrieving official detail for {key}"
         kind=key.split("/")[0]; is_candidate=key==config["candidate"]["id"]; is_prior=key==config["knownPriorBill"]["id"]
         try:
-            detail=client.json(key,{"format":"json"},allow_missing=is_candidate or is_prior or bool(packages.get(key))).get(kind)
+            detail=client.json(key,{"format":"json"},allow_missing=key in pins or bool(packages.get(key))).get(kind)
             if not isinstance(detail,dict):raise MonitorError("Official detail record missing.")
             if rid(kind,detail)!=key: raise MonitorError("Official identifier mismatch.")
             title=row_title(kind,detail)
@@ -263,7 +272,7 @@ def run(client,old,config,now,*,allow_partial=False):
             failed(exc)
             continue
         metadata_match=matches(norm(" ".join(str(detail.get(k) or "") for k in ("title","description","purpose"))))
-        expected=(config["candidate"] if is_candidate else config["knownPriorBill"] if is_prior else {}).get("expectedTitle")
+        expected=(config["candidate"] if is_candidate else config["knownPriorBill"] if is_prior else config.get("senateCompanion",{}) if key==config.get("senateCompanion",{}).get("id") else {}).get("expectedTitle")
         named_match=bool(expected and title_key(title).removesuffix(" of 2026").removesuffix(" of 2024")==title_key(expected))
         if is_candidate:state["candidate"]={"status":"title-confirmed" if named_match else "title-mismatch","identifier":key,"officialTitle":title,"sourceUrl":record_url(key)}
         previous=records.get(key)

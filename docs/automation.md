@@ -21,7 +21,7 @@ Congress.gov's bill update timestamps distinguish metadata updates from text upd
 
 ## Verification and records
 
-- The 119th-Congress H.R. 11496 reference is an unverified candidate, not assumed to be the intended RBT proposal. Compare its official title with the expected title; distinguish a match from equality to the supplied draft. Independently check the historical 118th-Congress H.R. 10468 candidate.
+- H.R. 11496 is the independently verified GPO introduced-text baseline. Pin the reported Senate companion S. 5999 separately and keep the historical H.R. 10468 record. A commit message containing `[scan]` requests collection before deployment. A title or keyword match does not prove text equivalence.
 - The data file stores dated official action descriptions, bill/amendment identifiers, official links, available text version metadata and SHA-256 document fingerprints.
 - Keyword matches are review signals. Keep automated observations distinct from editorial/legal analysis; assess affected taxpayers, precise legal effect, foreign tax consequences, effective dates and remaining steps before promoting an item to the manually reviewed research data.
 - Repeated observations of identical action and text fingerprints are suppressed. New observations identify the time detected, and where available the date of the underlying official record. The first observation of an older measure is not a new congressional event.
