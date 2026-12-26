@@ -1,8 +1,4062 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": null,
-  "coverage": null,
-  "candidate": {"status": "awaiting-api-check", "identifier": "119/hr/11496"},
-  "records": {},
-  "events": []
+  "lastSuccessfulCheck": "2026-12-26T06:09:01Z",
+  "coverage": {
+    "from": "2026-12-19T06:09:01Z",
+    "through": "2026-12-20T06:09:01Z",
+    "congresses": [
+      118,
+      119
+    ],
+    "statistics": {
+      "billRecordsScreened": 240,
+      "amendmentRecordsScreened": 9,
+      "textVersionsScreened": 725,
+      "recordsWithUnavailableText": 23,
+      "recordsMatched": 24,
+      "govInfoPackages": 113
+    },
+    "requestCount": 1263,
+    "initialLookbackDays": 7,
+    "catchingUp": true
+  },
+  "candidate": {
+    "status": "title-confirmed",
+    "identifier": "bill/119/hr/11496",
+    "officialTitle": "Residence-Based Taxation for Americans Abroad Act",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11496"
+  },
+  "records": {
+    "bill/118/hr/10468": {
+      "id": "bill/118/hr/10468",
+      "identifier": "H.R. 10468 (118th Congress)",
+      "kind": "bill",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/10468",
+      "introducedDate": "2024-12-18",
+      "latestAction": {
+        "date": "2024-12-18",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "FATCA / FBAR",
+        "Foreign tax / pensions",
+        "RBT / CBT"
+      ],
+      "metadataMatches": [
+        {
+          "topic": "RBT / CBT",
+          "phrase": "Residence-Based Tax",
+          "context": "Residence-Based Taxation for Americans Abroad Act"
+        }
+      ],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2024-12-18",
+          "url": "https://www.congress.gov/118/bills/hr10468/BILLS-118hr10468ih.xml",
+          "sha256": "92e420ebff2fca074bcfaa5719b1498655f6046db4e52440eea6c831e224e252",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "Residence-Based Tax",
+              "context": "118 HR 10468 IH: Residence-Based Taxation for Americans Abroad Act U.S. House of Representatives 2024-12-18 text/xml EN Pursua"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": "ll be applied without regard to the phrase a citizen or . (5) Coordination with FATCA withholding For purposes of section 1472, an electing individual with a certificate of no"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "income tax treaty",
+              "context": "United States waives the application of each saving clause in any United States income tax treaty with respect to electing individuals. For purposes of the preceding sentence, the term sa"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2024-12-18",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2024-12-18",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2024-12-18",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hr/11496": {
+      "id": "bill/119/hr/11496",
+      "identifier": "H.R. 11496 (119th Congress)",
+      "kind": "bill",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11496",
+      "introducedDate": "2026-12-16",
+      "latestAction": {
+        "date": "2026-12-16",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "FATCA / FBAR",
+        "Foreign tax / pensions",
+        "RBT / CBT"
+      ],
+      "metadataMatches": [
+        {
+          "topic": "RBT / CBT",
+          "phrase": "Residence-Based Tax",
+          "context": "Residence-Based Taxation for Americans Abroad Act"
+        }
+      ],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-16",
+          "url": "https://www.congress.gov/119/bills/hr11496/BILLS-119hr11496ih.xml",
+          "sha256": "26374b75d77e1f3016c059df7a22afe67351d7066cc9031ec15259a47583271c",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "Residence-Based Tax",
+              "context": "119 HR 11496 IH: Residence-Based Taxation for Americans Abroad Act U.S. House of Representatives 2026-12-16 text/xml EN Pursua"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": "plied without regard to any election under this section. (10) Coordination with FATCA withholding For rules preventing electing individuals from being treated as specified Uni"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "income tax treaty",
+              "context": "United States waives the application of each saving clause in any United States income tax treaty with respect to electing individuals. For purposes of the preceding sentence, the term sa"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null
+    },
+    "amendment/119/samdt/7143": {
+      "id": "amendment/119/samdt/7143",
+      "identifier": "S.Amdt. 7143 (119th Congress)",
+      "kind": "amendment",
+      "title": "In the nature of a substitute.",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7143",
+      "introducedDate": "2026-12-18",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Amendment SA 7143 agreed to in Senate by Unanimous Consent."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Submitted",
+          "date": "2026-12-18",
+          "url": "https://www.congress.gov/119/crec/2026/12/18/172/194/modified/CREC-2026-12-18-pt1-PgS6755-3.htm",
+          "sha256": "bac340095d152a944617e3c341720b5e07828505dfd45b0aad88320a6d052802",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act)''; and (iii) in each of subparagraphs (B) and (C), by striking ``individual'' and insert"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Amendment SA 7143 agreed to in Senate by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Amendment SA 7143 proposed by Senator Hoeven for Senator Reed. In the nature of a substitute.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment agreed to: Amendment SA 7143 agreed to in Senate by Unanimous Consent.",
+          "code": "94000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment proposed (on the floor): Amendment SA 7143 proposed by Senator Hoeven for Senator Reed.",
+          "code": "93000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment submitted",
+          "code": "91000"
+        }
+      ],
+      "parentBill": "bill/119/s/4110"
+    },
+    "bill/119/hr/11270": {
+      "id": "bill/119/hr/11270",
+      "identifier": "H.R. 11270 (119th Congress)",
+      "kind": "bill",
+      "title": "Farm, Food, and National Security Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+      "introducedDate": "2026-12-09",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "FATCA / FBAR",
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270enr.xml",
+          "sha256": "ab5f1a61304383ad3076d1f0dc459dc84655ae333612ddba19a975c601037a80",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 1473",
+              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "GovInfo package BILLS-119hr11270enr",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+          "sha256": "c38ca1817c13767026c4e7a1cc426c4e3baf17ee54223d1da5c217eb9a4d9ab7",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 1473",
+              "context": "er this subtitle; and ``(2) the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.''. (c) Study on Development of Aquaculture "
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "ASSURANCE. Section 202 of the Food for Peace Act (7 U.S.C. 1722), as amended by section 3101, is further amended-- (1) in subsection (b)-- (A) in paragraph (1), by inserting ``assist"
+            }
+          ],
+          "packageId": "BILLS-119hr11270enr"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-09",
+          "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270ih.xml",
+          "sha256": "33e859f49c65d86d479aedadb1daf101658d70388b607ebe041afc3cb99ee893",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 1473",
+              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-12-11",
+          "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270eh.xml",
+          "sha256": "33066b452acdd9bb99b94dd1b4f98f02cb124e4bea2275fc3d66d84b1fb8f727",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 1473",
+              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Received in Senate",
+          "date": "2026-12-11",
+          "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270rds.xml",
+          "sha256": "505608b6a1309ed18f6c01cd9bb9f83ab731ac74fea430bbc6d2ef8c9dd30fbe",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 1473",
+              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-09",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-09",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Agriculture.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:33:41",
+          "type": "Floor",
+          "text": "Rules Committee Resolution H. Res. 1693 Reported to House. Rule provides for consideration of H.R. 11270 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments.",
+          "code": "H1L210"
+        },
+        {
+          "date": "2026-12-10",
+          "time": "15:55:25",
+          "type": "Floor",
+          "text": "Rule H. Res. 1693 passed House.",
+          "code": "H1L220"
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture motion on the motion to proceed to the measure presented in Senate. (CR S6394)",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of measure made in Senate. (CR S6394)",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate, read twice, under the order of 12/11/26.",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": "09:18:21",
+          "type": "Floor",
+          "text": "Considered under the provisions of rule H. Res. 1693. (consideration: CR H6875-7021)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "09:18:26",
+          "type": "Floor",
+          "text": "Rule provides for consideration of H.R. 11270 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "09:18:47",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with one hour of debate on H.R. 11270.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "09:51:08",
+          "type": "Floor",
+          "text": "DEBATE - The House resumed debate on H.R. 11270.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "10:27:51",
+          "type": "Floor",
+          "text": "The previous question was ordered pursuant to the rule.",
+          "code": "H35000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "10:54:22",
+          "type": "Floor",
+          "text": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355). (text: CR H6875-7012)",
+          "code": "H37100"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "10:54:22",
+          "type": "Floor",
+          "text": "Passed House: On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355). (text: CR H6875-7012)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": "10:54:28",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-12-14",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 83 - 6. Record Vote Number: 307. (CR S6490-6491)",
+          "code": null
+        },
+        {
+          "date": "2026-12-14",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to measure considered in Senate. (CR S6491)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture motion on the measure presented in Senate. (CR S6539)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by motion. (consideration: CR S6538-6539)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to commit to Senate Committee on Agriculture, Nutrition, and Forestry with instructions to report back forthwith with the following amendment (SA 7097) made in Senate. (text: CR S6539)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of measure agreed to in Senate by Voice Vote.",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to measure considered in Senate. (CR S6538)",
+          "code": null
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture invoked in Senate by Yea-Nay Vote. 92 - 7. Record Vote Number: 315. (CR S6641)",
+          "code": null
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S6637)",
+          "code": null
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to commit to Senate Committee on Agriculture, Nutrition, and Forestry with instructions to report back forthwith with the following amendment (SA 7097) fell when cloture was invoked on the measure in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate: Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hr/11360": {
+      "id": "bill/119/hr/11360",
+      "identifier": "H.R. 11360 (119th Congress)",
+      "kind": "bill",
+      "title": "HELP Separated Children Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11360",
+      "introducedDate": "2026-12-10",
+      "latestAction": {
+        "date": "2026-12-10",
+        "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Homeland Security, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119hr11360ih",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11360ih/html/BILLS-119hr11360ih.htm",
+          "sha256": "10e806a1ec1f3a0c9e9790270b849c981caf8a365a847dba8a7c7497c19db81a",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "sponsible for child welfare services under subtitles B and E of title IV of the Social Security Act (42 U.S.C. 601 et seq.). (4) Cooperating entity.--The term ``cooperating entity'' means a"
+            }
+          ],
+          "packageId": "BILLS-119hr11360ih"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-10",
+          "url": "https://www.congress.gov/119/bills/hr11360/BILLS-119hr11360ih.xml",
+          "sha256": "eda5f22b1bc92207331a91e896f9e07cc49091da080ff91177d10199aa7baef8",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "sponsible for child welfare services under subtitles B and E of title IV of the Social Security Act ( 42 U.S.C. 601 et seq. ). (4) Cooperating entity The term cooperating entity means a Fed"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Homeland Security, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hr/11361": {
+      "id": "bill/119/hr/11361",
+      "identifier": "H.R. 11361 (119th Congress)",
+      "kind": "bill",
+      "title": "Protecting Foster Youth Resources Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11361",
+      "introducedDate": "2026-12-10",
+      "latestAction": {
+        "date": "2026-12-10",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119hr11361ih",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11361ih/html/BILLS-119hr11361ih.htm",
+          "sha256": "3ecc694c6cf2980ce2ee9a5f3922f94e43c1c21473d824be01290329a3e0c634",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security benefits",
+              "context": "ESS 2d Session H. R. 11361 To ensure that foster children are able to use their Social Security benefits, Supplemental Security Income benefits, and other assets and benefits to address their ne"
+            }
+          ],
+          "packageId": "BILLS-119hr11361ih"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-10",
+          "url": "https://www.congress.gov/119/bills/hr11361/BILLS-119hr11361ih.xml",
+          "sha256": "d52c7a7b6b9598623babb38b4fd1beaf42295d21f98e34e5b6e347703aa6be07",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security benefits",
+              "context": "e on Ways and Means A BILL To ensure that foster children are able to use their Social Security benefits, Supplemental Security Income benefits, and other assets and benefits to address their ne"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hr/11373": {
+      "id": "bill/119/hr/11373",
+      "identifier": "H.R. 11373 (119th Congress)",
+      "kind": "bill",
+      "title": "To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11373",
+      "introducedDate": "2026-12-11",
+      "latestAction": {
+        "date": "2026-12-22",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "FATCA / FBAR",
+        "Foreign tax / pensions",
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr11373/BILLS-119hr11373enr.xml",
+          "sha256": "be57c60cdc3098668b9edbf086472ad6313c213b45b80900b9e1cbaa2aeeb650",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 6038D",
+              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and </text></subparagraph> <su"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "double taxation",
+              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause> <clause commented=\"no\" display-inline=\"no-display-inline\" id=\""
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "GovInfo package BILLS-119hr11373rds",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373rds/html/BILLS-119hr11373rds.htm",
+          "sha256": "f91f7ae304f87a0b5327623726bd7650482040c998e489fc0894b5c50a21ae3e",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 6038D",
+              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and (B) such other returns as "
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "double taxation",
+              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income; (ii) the filing (including through electronic means) of Federal tax returns an"
+            }
+          ],
+          "packageId": "BILLS-119hr11373rds"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-11",
+          "url": "https://www.congress.gov/119/bills/hr11373/BILLS-119hr11373ih.xml",
+          "sha256": "8a23369e3aa51ec729888d48bdc339b9be0d6552528b5fdfc79074c18e3bb467",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-12-14",
+          "url": "https://www.congress.gov/119/bills/hr11373/BILLS-119hr11373eh.xml",
+          "sha256": "b68ebc039f799160c1f0df5a986d018503170806a0cb856816792803554c5700",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 6038D",
+              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and </text></subparagraph> <su"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "double taxation",
+              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause> <clause commented=\"no\" display-inline=\"no-display-inline\" id=\""
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Received in Senate",
+          "date": "2026-12-15",
+          "url": "https://www.congress.gov/119/bills/hr11373/BILLS-119hr11373rds.xml",
+          "sha256": "c7408093a21ead3f514046d6b82bc24e6865e8bfae388d9de756c48b75ed0790",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "section 6038D",
+              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3101",
+              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and </text></subparagraph><sub"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "double taxation",
+              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause><clause commented=\"no\" display-inline=\"no-display-inline\" id=\"H"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "17:26:08",
+          "type": "Floor",
+          "text": "Mr. Smith (MO) moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "17:26:23",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H7123-7146)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "17:26:24",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 11373.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "17:39:41",
+          "type": "Floor",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+          "code": "H37220"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "19:00:48",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H7146-7147)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "19:08:13",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357). (text: CR H7123-7144)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "19:08:13",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357). (text: CR H7123-7144)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "19:08:14",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate, read twice.",
+          "code": null
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6604-6605)",
+          "code": null
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate without amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-22",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-22",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hr/6644": {
+      "id": "bill/119/hr/6644",
+      "identifier": "H.R. 6644 (119th Congress)",
+      "kind": "bill",
+      "title": "21st Century ROAD to Housing Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+      "introducedDate": "2025-12-11",
+      "latestAction": {
+        "date": "2026-07-11",
+        "text": "Became Public Law No: 119-101."
+      },
+      "topics": [
+        "Foreign tax / pensions",
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644enr.xml",
+          "sha256": "3b53f03a5b718f6da77a236848c83fc9b118aef9e6fb75aea86bdcb97c107a78",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph> <subparagraph id=\"H9AC32E88F8EE4ED"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-11",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644ih.xml",
+          "sha256": "959b2f382d87d0e33fa4aa3a73deb4f62bc2565437f20f28b4a7e00849fdadf3",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "t>The term <quote>Department property</quote> has the meaning given the term in section 901 of title 38, United States Code.</text></paragraph></subsection></section><section id=\"HD"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-01-15",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644rh.xml",
+          "sha256": "ddf729aa674a51dab92665d5c7cdb24b2d33f50912458f5f263c9c0fe0f0f220",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></paragraph><paragraph id=\"H0453C0191D6E495E93E141"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-02-09",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eh.xml",
+          "sha256": "1150f38dc5ebe0904919cd20360d4f9a24568bcacc6b17f28632cf22085dd97f",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "on, the term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subsection></section> <section id=\"H0DF5BA2E52E1"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Placed on Calendar Senate",
+          "date": "2026-02-24",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644pcs.xml",
+          "sha256": "6ab970a416f0788a2cd97a90133e403e4ca652505a935186aafe6776b6af61b9",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "on, the term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subsection></section><section id=\"H0DF5BA2E52E14"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment Senate",
+          "date": "2026-03-12",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eas.xml",
+          "sha256": "34109a45336c234ce906f3c9e2fc009b7665f8bcad2c770850365943703ecf6c",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph></paragraph></subsection></section>"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment House",
+          "date": "2026-05-20",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eah.xml",
+          "sha256": "4855b801e2b2c022421a8638ef25c028a902bd5b31f6d6c9add7686dd5ef1528",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph></paragraph></subsection></section>"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment Senate",
+          "date": "2026-06-22",
+          "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eas2.xml",
+          "sha256": "a7da124c9793add0b01cf8021fdad81ecefeec3e6e1734f3ea3cadb8953bb719",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph><subparagraph id=\"H708E5EA2EC90488A"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Public Law",
+          "date": "2026-07-12",
+          "url": "https://www.congress.gov/119/plaws/publ101/PLAW-119publ101.htm",
+          "sha256": "032c04d06612308ca76d456654af35e8d6ec501fb4814ce241ac79041f4aa94f",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "y of the following: (A) The Medicaid program established under title XIX of the Social Security Act (42 U.S.C. 1396 et seq.). (B) The State Children's Health Insurance Program established u"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "section 901",
+              "context": "t property.--The term ``Department property'' has the meaning given the term in section 901 of title 38, United States Code. (B) Secretary.--The term ``Secretary'' means the Secreta"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the Committee on Financial Services, and in addition to the Committee on Veterans' Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+          "code": "H11100"
+        },
+        {
+          "date": "2025-12-16",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2025-12-17",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2025-12-17",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 50 - 1.",
+          "code": "H19000"
+        },
+        {
+          "date": "2026-01-15",
+          "time": null,
+          "type": "Discharge",
+          "text": "Committee on Veterans' Affairs discharged.",
+          "code": "H12300"
+        },
+        {
+          "date": "2026-01-15",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Veterans' Affairs discharged.",
+          "code": "5500"
+        },
+        {
+          "date": "2026-01-15",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 392.",
+          "code": "H12410"
+        },
+        {
+          "date": "2026-01-15",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Financial Services. H. Rept. 119-457, Part I.",
+          "code": "H12200"
+        },
+        {
+          "date": "2026-01-15",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Financial Services. H. Rept. 119-457, Part I.",
+          "code": "5000"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "15:31:37",
+          "type": "Floor",
+          "text": "Mr. Hill (AR) moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "15:31:50",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H2050-2074)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "15:31:52",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 6644.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "16:09:58",
+          "type": "Floor",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+          "code": "H37220"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "18:31:25",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H2082)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "19:00:33",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 390 - 9 (Roll no. 57). (text: CR H2050-2070)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "19:00:33",
+          "type": "Floor",
+          "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 390 - 9 (Roll no. 57). (text: CR H2050-2070)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "19:00:36",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-02-09",
+          "time": "19:00:37",
+          "type": "Floor",
+          "text": "The title of the measure was amended. Agreed to without objection.",
+          "code": "H38800"
+        },
+        {
+          "date": "2026-02-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-02-23",
+          "time": null,
+          "type": "Calendars",
+          "text": "Read the first time. Placed on Senate Legislative Calendar under Read the First Time.",
+          "code": null
+        },
+        {
+          "date": "2026-02-24",
+          "time": null,
+          "type": "Calendars",
+          "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 343.",
+          "code": null
+        },
+        {
+          "date": "2026-02-26",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture motion on the motion to proceed to the measure presented in Senate. (CR S692)",
+          "code": null
+        },
+        {
+          "date": "2026-02-26",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of measure made in Senate. (CR S692)",
+          "code": null
+        },
+        {
+          "date": "2026-03-02",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 84 - 6. Record Vote Number: 44. (CR S728)",
+          "code": null
+        },
+        {
+          "date": "2026-03-02",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to measure considered in Senate. (CR S719)",
+          "code": null
+        },
+        {
+          "date": "2026-03-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to measure considered in Senate. (CR S741)",
+          "code": null
+        },
+        {
+          "date": "2026-03-04",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by motion. (consideration: CR S773-777)",
+          "code": null
+        },
+        {
+          "date": "2026-03-04",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to commit to Senate Committee on Banking, Housing, and Urban Affairs with instructions to report back forthwith with the following amendment (SA 4313) made in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-03-04",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of measure agreed to in Senate by Yea-Nay Vote. 90 - 8. Record Vote Number: 45. (CR S773)",
+          "code": null
+        },
+        {
+          "date": "2026-03-04",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to measure considered in Senate. (CR S769)",
+          "code": null
+        },
+        {
+          "date": "2026-03-05",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture motion on the measure presented in Senate. (CR S877)",
+          "code": null
+        },
+        {
+          "date": "2026-03-05",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S855-856)",
+          "code": null
+        },
+        {
+          "date": "2026-03-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S943)",
+          "code": null
+        },
+        {
+          "date": "2026-03-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to commit to Senate Committee on Banking, Housing, and Urban Affairs with instructions to report back forthwith with the following amendment (SA 4313) fell when cloture was invoked on amendment SA 4308 in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-03-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture invoked in Senate by Yea-Nay Vote. 82 - 11. Record Vote Number: 52. (CR S1005)",
+          "code": null
+        },
+        {
+          "date": "2026-03-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S969, S1004-1005)",
+          "code": null
+        },
+        {
+          "date": "2026-03-12",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S1017, S1021-1024)",
+          "code": null
+        },
+        {
+          "date": "2026-03-12",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Yea-Nay Vote. 89 - 10. Record Vote Number: 53.",
+          "code": null
+        },
+        {
+          "date": "2026-03-12",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Yea-Nay Vote. 89 - 10. Record Vote Number: 53.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-03-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-05-20",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- House actions: House agreed to Senate amendment with amendment pursuant to H. Res. 1299",
+          "code": "19500"
+        },
+        {
+          "date": "2026-05-20",
+          "time": "13:05:43",
+          "type": "Floor",
+          "text": "House agreed to Senate amendment with amendment pursuant to H. Res. 1299 (consideration: CR H3643-3644)",
+          "code": "H1B000"
+        },
+        {
+          "date": "2026-06-02",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on House action received in Senate and at desk: House amendment to Senate amendment.",
+          "code": null
+        },
+        {
+          "date": "2026-06-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture motion on the motion to concur in the House amendment to the Senate amendment to H.R. 6644 with an amendment (SA 5823) presented in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-06-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by motion. (consideration: CR S2813-2316)",
+          "code": null
+        },
+        {
+          "date": "2026-06-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to concur in the House amendment to the Senate amendment to H.R. 6644 with an amendment (SA 5823) made in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-06-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to refer to Senate Committee on Banking, Housing, and Urban Affairs the House message to accompany H.R. 6644 with instructions to report back forthwith with the following amendment (SA5825) made in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-06-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of the House message to accompany H.R. 6644 agreed to in Senate by Yea-Nay Vote. 87 - 8. Record Vote Number: 175.",
+          "code": null
+        },
+        {
+          "date": "2026-06-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture on the motion to concur in the House amendment to the Senate amendment to H.R. 6644 with an amendment (SA 5823) invoked in Senate by Yea-Nay Vote. 84 - 8. Record Vote Number: 180.",
+          "code": null
+        },
+        {
+          "date": "2026-06-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate (Message from the House considered). (consideration: CR S2913-2917)",
+          "code": null
+        },
+        {
+          "date": "2026-06-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion by Senator Thune to refer to Senate Committee on Banking, Housing, and Urban Affairs the House message to accompany H.R. 6644 with instructions to report back forthwith with the following amendment (SA 5825) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 6644 in Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-06-22",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate (Message from the House considered). (consideration: CR S2977, S2982-2984)",
+          "code": null
+        },
+        {
+          "date": "2026-06-22",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- Senate actions: Senate concurred in the House amendment to the Senate amendment with an amendment (SA 5823) by Yea-Nay Vote. 85 - 5. Record Vote Number: 182.",
+          "code": "20500"
+        },
+        {
+          "date": "2026-06-22",
+          "time": null,
+          "type": "ResolvingDifferences",
+          "text": "Senate concurred in the House amendment to the Senate amendment with an amendment (SA 5823) by Yea-Nay Vote. 85 - 5. Record Vote Number: 182.",
+          "code": null
+        },
+        {
+          "date": "2026-06-23",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-06-23",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- House actions: On motion that the House suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 358 - 32 (Roll no. 224). (text: CR H4151-4187)",
+          "code": "19500"
+        },
+        {
+          "date": "2026-06-23",
+          "time": "17:18:40",
+          "type": "ResolvingDifferences",
+          "text": "Mr. Hill (AR) moved that the House suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment. (consideration: CR H4151-4193)",
+          "code": "H40140"
+        },
+        {
+          "date": "2026-06-23",
+          "time": "17:18:50",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on the motion to suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-06-23",
+          "time": "18:08:45",
+          "type": "ResolvingDifferences",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+          "code": "H40142"
+        },
+        {
+          "date": "2026-06-23",
+          "time": "19:26:36",
+          "type": "ResolvingDifferences",
+          "text": "On motion that the House suspend the rules and agree to the Senate amendment to the House amendment to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 358 - 32 (Roll no. 224). (text: CR H4151-4187)",
+          "code": "H41610"
+        },
+        {
+          "date": "2026-06-23",
+          "time": "19:26:38",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-06-29",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-06-29",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        },
+        {
+          "date": "2026-07-11",
+          "time": null,
+          "type": "President",
+          "text": "Became Public Law No: 119-101.",
+          "code": "E40000"
+        },
+        {
+          "date": "2026-07-11",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Became Public Law No: 119-101.",
+          "code": "36000"
+        },
+        {
+          "date": "2026-07-11",
+          "time": null,
+          "type": "President",
+          "text": "Sent to Archivist of the United States unsigned.",
+          "code": "E30000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hr/8463": {
+      "id": "bill/119/hr/8463",
+      "identifier": "H.R. 8463 (119th Congress)",
+      "kind": "bill",
+      "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8463",
+      "introducedDate": "2026-04-23",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463enr.xml",
+          "sha256": "b8dbc4df3613edfda7fad1eee4f451fa4009723d856cd365a5bb354909b7fd87",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ited States Code, is amended, by striking Initiative and inserting system . (2) Social Security Act Section 205(r)(11) of the Social Security Act ( 42 U.S.C. 405(r)(11) ) is amended by stri"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-04-23",
+          "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463ih.xml",
+          "sha256": "620908cd2327101534248398d0b384b6fa7a171a2f4eeda723774bbf07b47063",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ng any other provision of law, including the Internal Revenue Code of 1986, the Social Security Act, and the Personal Responsibility and Work Opportunity Reconciliation Act, the Secretary s"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-06-08",
+          "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463eh.xml",
+          "sha256": "935f10740ce2e631e1323a68279373db0bac71c86bec88473e88e2f5014c53b9",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-06-08",
+          "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463rh.xml",
+          "sha256": "1f806bf4732bcc92d062ac2d324a6ebfd7814480671b8089a9527d9ec26730c2",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": " Treasury by the Commissioner of Social Security pursuant to section 235 of the Social Security Act. ; and (C) by adding at the end the following: (3) Publication of data assets; additional"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Received in Senate",
+          "date": "2026-06-09",
+          "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463rds.xml",
+          "sha256": "f7f9188b403b886e7f5e5cb539e51249743b5549883378af15d22d0942157dea",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment Senate",
+          "date": "2026-12-03",
+          "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463eas.xml",
+          "sha256": "4c5b72d6ab6c19ba41f8838713239d0e2a4f04892d19cfa1f11f39bbcbd8f601",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ited States Code, is amended, by striking Initiative and inserting system . (2) Social Security Act Section 205(r)(11) of the Social Security Act ( 42 U.S.C. 405(r)(11) ) is amended by stri"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-04-23",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-04-23",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-04-23",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-04-29",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2026-04-29",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 35 - 1.",
+          "code": "H19000"
+        },
+        {
+          "date": "2026-06-08",
+          "time": null,
+          "type": "Discharge",
+          "text": "Committee on Ways and Means discharged.",
+          "code": "H12300"
+        },
+        {
+          "date": "2026-06-08",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Ways and Means discharged.",
+          "code": "5500"
+        },
+        {
+          "date": "2026-06-08",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 600.",
+          "code": "H12410"
+        },
+        {
+          "date": "2026-06-08",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Oversight and Government Reform. H. Rept. 119-688, Part I.",
+          "code": "H12200"
+        },
+        {
+          "date": "2026-06-08",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Oversight and Government Reform. H. Rept. 119-688, Part I.",
+          "code": "5000"
+        },
+        {
+          "date": "2026-06-08",
+          "time": "14:33:09",
+          "type": "Floor",
+          "text": "Mr. Gill (TX) moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-06-08",
+          "time": "14:33:11",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H3919-3923)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-06-08",
+          "time": "14:33:12",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 8463.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-06-08",
+          "time": "14:39:08",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3919-3922)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-06-08",
+          "time": "14:39:08",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3919-3922)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-06-08",
+          "time": "14:39:13",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-06-09",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate, read twice.",
+          "code": null
+        },
+        {
+          "date": "2026-12-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by unanimous consent. (consideration: CR S6003)",
+          "code": null
+        },
+        {
+          "date": "2026-12-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-12-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-09",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- House actions: On motion that the House suspend the rules and agree to the Senate amendment Agreed to by voice vote. (text: CR H6646-6649)",
+          "code": "19500"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "13:47:34",
+          "type": "ResolvingDifferences",
+          "text": "Mrs. Luna moved that the House suspend the rules and agree to the Senate amendment. (consideration: CR H6646-6650)",
+          "code": "H40140"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "13:47:55",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with 40 minutes of debate on the motion to suspend the rules and agree to the Senate amendment to H.R. 8463.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "13:55:57",
+          "type": "ResolvingDifferences",
+          "text": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by voice vote. (text: CR H6646-6649)",
+          "code": "H41610"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "13:55:58",
+          "type": "ResolvingDifferences",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H41931"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/162": {
+      "id": "bill/119/s/162",
+      "identifier": "S. 162 (119th Congress)",
+      "kind": "bill",
+      "title": "Recruiting Families Using Data Act of 2025",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/162",
+      "introducedDate": "2025-01-21",
+      "latestAction": {
+        "date": "2026-12-02",
+        "text": "Motion to reconsider laid on the table Agreed to without objection."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162enr.xml",
+          "sha256": "84411480654b5b21b789c4f80beb845190bba6ead8a8d5a6b92803ffab0f073a",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "HE SENATE OF THE UNITED STATES AN ACT To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. "
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2025-01-21",
+          "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162is.xml",
+          "sha256": "4e9a5c924155c152f7455fdefece94fcf92622108e353ff40204b1abf7a93e5d",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ed to the Committee on Finance A BILL To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. "
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in Senate",
+          "date": "2026-06-11",
+          "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162es.xml",
+          "sha256": "909181701f25d5342fb1f100052cbe3e1c0300617a35623969b887121b4cb9a6",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "HE SENATE OF THE UNITED STATES AN ACT To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. "
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-01-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2025-01-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        },
+        {
+          "date": "2026-06-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by unanimous consent. (consideration: CR S2770-2771)",
+          "code": null
+        },
+        {
+          "date": "2026-06-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Unanimous Consent. (text: CR S2770-2771)",
+          "code": null
+        },
+        {
+          "date": "2026-06-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent. (text: CR S2770-2771)",
+          "code": "17000"
+        },
+        {
+          "date": "2026-06-11",
+          "time": null,
+          "type": "Discharge",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-06-11",
+          "time": null,
+          "type": "Committee",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": "14500"
+        },
+        {
+          "date": "2026-06-12",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-06-15",
+          "time": "10:32:44",
+          "type": "Floor",
+          "text": "Received in the House.",
+          "code": "H14000"
+        },
+        {
+          "date": "2026-06-15",
+          "time": "10:48:50",
+          "type": "Floor",
+          "text": "Held at the desk.",
+          "code": "H15000"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "12:39:00",
+          "type": "Floor",
+          "text": "Mr. Smith (MO) moved to suspend the rules and pass the bill.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "12:39:04",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H6493-6495)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "12:39:06",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on S. 162.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "12:54:46",
+          "type": "Floor",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+          "code": "H37220"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "13:48:35",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H6504-6505)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "14:45:13",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334). (text: CR H6493)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "14:45:13",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334). (text: CR H6493)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "14:45:14",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/3442": {
+      "id": "bill/119/s/3442",
+      "identifier": "S. 3442 (119th Congress)",
+      "kind": "bill",
+      "title": "Metastatic Breast Cancer Access to Care Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3442",
+      "introducedDate": "2025-12-11",
+      "latestAction": {
+        "date": "2025-12-11",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2025-12-11",
+          "url": "https://www.congress.gov/119/bills/s3442/BILLS-119s3442is.xml",
+          "sha256": "c702e038d8dca12cb2b500ca1d88a917e950e88cbf17410c6c4c8fecf143c760",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": " twice and referred to the Committee on Finance A BILL To amend title II of the Social Security Act to eliminate the waiting periods for disability insurance benefits and Medicare coverage "
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2025-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/380": {
+      "id": "bill/119/s/380",
+      "identifier": "S. 380 (119th Congress)",
+      "kind": "bill",
+      "title": "Rural Obstetrics Readiness Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/380",
+      "introducedDate": "2025-02-04",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/s380/BILLS-119s380enr.xml",
+          "sha256": "8c0b2498ea1b98e425b61c3202b9c746dbe25cb737891c0cbaca556fdc436534",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2025-02-04",
+          "url": "https://www.congress.gov/119/bills/s380/BILLS-119s380is.xml",
+          "sha256": "9203da38d703ad7a7bb75d4219d53d1a165c80d3bd25f1fa3b2e59b5222e9b1e",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "spital, critical access hospital (as determined under section 1820(c)(2) of the Social Security Act), or a rural emergency hospital (as defined in section 1861(kkk)(2) of the Social Securit"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported to Senate",
+          "date": "2026-07-28",
+          "url": "https://www.congress.gov/119/bills/s380/BILLS-119s380rs.xml",
+          "sha256": "32b70ae942bc1d185e71778819379a1dbcc9da6bd251e0a06b3f473fb76cbc52",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "spital, critical access hospital (as determined under section 1820(c)(2) of the Social Security Act), or a rural emergency hospital (as defined in section 1861(kkk)(2) of the Social Securit"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in Senate",
+          "date": "2026-12-10",
+          "url": "https://www.congress.gov/119/bills/s380/BILLS-119s380es.xml",
+          "sha256": "8f1e74b0403e79e6491d86415a9ed5e3bbe2ff0c4ec6f59b756e703a5cc75249",
+          "matches": [],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-02-04",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2025-02-04",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
+          "code": null
+        },
+        {
+          "date": "2026-03-19",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Hearings held.",
+          "code": null
+        },
+        {
+          "date": "2026-07-22",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably.",
+          "code": null
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": null
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": "14000"
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 525.",
+          "code": null
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Unanimous Consent. (consideration: CR S6124-6125; text of amendment in the nature of a substitute: CR S6125)",
+          "code": null
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-10",
+          "time": "16:07:16",
+          "type": "Floor",
+          "text": "Received in the House.",
+          "code": "H14000"
+        },
+        {
+          "date": "2026-12-10",
+          "time": "16:15:57",
+          "type": "Floor",
+          "text": "Held at the desk.",
+          "code": "H15000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:36:01",
+          "type": "Floor",
+          "text": "Mr. Guthrie moved to suspend the rules and pass the bill.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:36:34",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H7114-7116)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:36:35",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on S. 380.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:48:55",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H7114)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:48:55",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H7114)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:48:57",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/4110": {
+      "id": "bill/119/s/4110",
+      "identifier": "S. 4110 (119th Congress)",
+      "kind": "bill",
+      "title": "EMPOWER for Health Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4110",
+      "introducedDate": "2026-03-17",
+      "latestAction": {
+        "date": "2026-12-21",
+        "text": "Held at the desk."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119s4110es",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4110es/html/BILLS-119s4110es.htm",
+          "sha256": "bf01acdf895b8ab058a00adc24e46067bb10635be7f5ce260d8608f17d3ca1ac",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act)''; and (iii) in each of subparagraphs (B) and (C), by striking ``individual'' and insert"
+            }
+          ],
+          "packageId": "BILLS-119s4110es"
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-03-17",
+          "url": "https://www.congress.gov/119/bills/s4110/BILLS-119s4110is.xml",
+          "sha256": "bc82474973150f366063b55fb12799ee58138cf8f4d3ef514c3569f8b1889197",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act) ; and (iii) in each of subparagraphs (B) and (C), by striking individual and inserting q"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported to Senate",
+          "date": "2026-07-28",
+          "url": "https://www.congress.gov/119/bills/s4110/BILLS-119s4110rs.xml",
+          "sha256": "e01db85955c732bb1d1c1cfe678a98e533b6be978435bfeca06c9b4ba34315d5",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act) ; and (iii) in each of subparagraphs (B) and (C), by striking individual and inserting q"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in Senate",
+          "date": "2026-12-18",
+          "url": "https://www.congress.gov/119/bills/s4110/BILLS-119s4110es.xml",
+          "sha256": "ad5945e915092f3055f0c0bbdc646f1b77cc380f19e95409aec267db158170be",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act) ; and (iii) in each of subparagraphs (B) and (C), by striking individual and inserting q"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-03-17",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-03-17",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions. (Sponsor introductory remarks on measure: CR S1093)",
+          "code": null
+        },
+        {
+          "date": "2026-07-22",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably.",
+          "code": null
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": null
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": "14000"
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 529.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by unanimous consent.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate: Passed Senate with an amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "The committee substitute withdrawn by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-21",
+          "time": "10:00:27",
+          "type": "Floor",
+          "text": "Received in the House.",
+          "code": "H14000"
+        },
+        {
+          "date": "2026-12-21",
+          "time": "10:12:15",
+          "type": "Floor",
+          "text": "Held at the desk.",
+          "code": "H15000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/4189": {
+      "id": "bill/119/s/4189",
+      "identifier": "S. 4189 (119th Congress)",
+      "kind": "bill",
+      "title": "INSULIN Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4189",
+      "introducedDate": "2026-03-25",
+      "latestAction": {
+        "date": "2026-08-07",
+        "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 552."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-03-25",
+          "url": "https://www.congress.gov/119/bills/s4189/BILLS-119s4189is.xml",
+          "sha256": "da1636e45ed8030c09fe6276276bc6f3f81f796ee4b1d2e948f4dc0aa8c3156c",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "alth center</term> has the meaning given such term in section 1905(l)(2) of the Social Security Act.</text></paragraph><paragraph commented=\"no\" display-inline=\"no-display-inline\" id=\"idced"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported to Senate",
+          "date": "2026-08-07",
+          "url": "https://www.congress.gov/119/bills/s4189/BILLS-119s4189rs.xml",
+          "sha256": "dd449eab59d13af242937543d5ef7499d2af446891a143a52a64db27aa1ba678",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "alth center</term> has the meaning given such term in section 1905(l)(2) of the Social Security Act.</text></paragraph><paragraph commented=\"no\" display-inline=\"no-display-inline\" id=\"idced"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
+          "code": null
+        },
+        {
+          "date": "2026-07-22",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably.",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": "14000"
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 552.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/4394": {
+      "id": "bill/119/s/4394",
+      "identifier": "S. 4394 (119th Congress)",
+      "kind": "bill",
+      "title": "Promoting Police Leadership Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4394",
+      "introducedDate": "2026-04-27",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "Foreign tax / pensions"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394enr.xml",
+          "sha256": "8e8174ba81a0ba64ecdd3ed69dba39c87adb8bcb37b78b3c32b160a8ceaca4bf",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "Section 901",
+              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-04-27",
+          "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394is.xml",
+          "sha256": "1aac70f783116d4b9865d85e8fb033f18a51ebb47886fbc7e62e78dc48bc2979",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "Section 901",
+              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported to Senate",
+          "date": "2026-05-19",
+          "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394rs.xml",
+          "sha256": "be12e938a02b39792f117904fa0c8fd1a617ad8cb641bad768762e67dc03df38",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "Section 901",
+              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in Senate",
+          "date": "2026-06-10",
+          "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394es.xml",
+          "sha256": "adcda5a484256a1e550fd3c1b710f05e1b153b5e0a82681b4904752f36e5a024",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "Section 901",
+              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-04-27",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on the Judiciary.",
+          "code": null
+        },
+        {
+          "date": "2026-05-14",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on the Judiciary. Ordered to be reported with an amendment in the nature of a substitute favorably.",
+          "code": null
+        },
+        {
+          "date": "2026-05-19",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on the Judiciary. Reported by Senator Grassley with an amendment in the nature of a substitute. Without written report.",
+          "code": null
+        },
+        {
+          "date": "2026-05-19",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on the Judiciary. Reported by Senator Grassley with an amendment in the nature of a substitute. Without written report.",
+          "code": "14000"
+        },
+        {
+          "date": "2026-05-19",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 414.",
+          "code": null
+        },
+        {
+          "date": "2026-06-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Voice Vote. (consideration: CR S2724, S2727; text of amendment in the nature of a substitute: CR S2724)",
+          "code": null
+        },
+        {
+          "date": "2026-06-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Voice Vote.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-06-12",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-06-15",
+          "time": "10:32:53",
+          "type": "Floor",
+          "text": "Received in the House.",
+          "code": "H14000"
+        },
+        {
+          "date": "2026-06-15",
+          "time": "10:50:05",
+          "type": "Floor",
+          "text": "Held at the desk.",
+          "code": "H15000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "16:43:02",
+          "type": "Floor",
+          "text": "Mr. Fry moved to suspend the rules and pass the bill. (consideration: CR H6359-6361)",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "16:43:10",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules.",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "16:43:11",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on S. 4394.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "16:50:17",
+          "type": "Floor",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+          "code": "H37220"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "18:33:04",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H6364-6365)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "19:02:05",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 352 - 44 (Roll no. 328). (text: CR H6359-6360)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "19:02:05",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 352 - 44 (Roll no. 328). (text: CR H6359-6360)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "19:02:07",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5037": {
+      "id": "bill/119/s/5037",
+      "identifier": "S. 5037 (119th Congress)",
+      "kind": "bill",
+      "title": "MediKids Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5037",
+      "introducedDate": "2026-07-21",
+      "latestAction": {
+        "date": "2026-07-21",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-07-21",
+          "url": "https://www.congress.gov/119/bills/s5037/BILLS-119s5037is.xml",
+          "sha256": "54d33e8423d23316e76102f236cc749a39d420f9cc94c051d2560e13e839fdc2",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "twice and referred to the Committee on Finance A BILL To amend title XIX of the Social Security Act to make all children eligible for Medicaid from birth until age 26, to require States to "
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-07-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-07-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5194": {
+      "id": "bill/119/s/5194",
+      "identifier": "S. 5194 (119th Congress)",
+      "kind": "bill",
+      "title": "Judicial Space and Facilities Management Effectiveness Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5194",
+      "introducedDate": "2026-07-30",
+      "latestAction": {
+        "date": "2026-07-30",
+        "text": "Read twice and referred to the Committee on Environment and Public Works."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-07-30",
+          "url": "https://www.congress.gov/119/bills/s5194/BILLS-119s5194is.xml",
+          "sha256": "01ff6a143ef097fcbfade061b2b60468e081464a5d44296ec8f5799297a69fd3",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Section 3101",
+              "context": " security. 6504. Allocation of space. . 4. Conforming amendments (a) In general Section 3101 of title 40, United States Code, is amended by striking All public buildings and insertin"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-07-30",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-07-30",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Environment and Public Works.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5848": {
+      "id": "bill/119/s/5848",
+      "identifier": "S. 5848 (119th Congress)",
+      "kind": "bill",
+      "title": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
+      "introducedDate": "2026-12-03",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/s5848/BILLS-119s5848enr.xml",
+          "sha256": "2591d830e8c13761f6ca602d5e006520f94cf8763b1641b9bdf712ff9adfae89",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Section 1401",
+              "context": "y inserting the before certifying . (d) Definition of covered project or action Section 1401(a)(1) of the Bipartisan American Affordability and Jobs Act of 2026 is amended by inserti"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Considered and Passed Senate",
+          "date": "2026-12-03",
+          "url": "https://www.congress.gov/119/bills/s5848/BILLS-119s5848cps.xml",
+          "sha256": "66aca3b409cd692487df0ec6e27a90a49588c516cd56a8bea75d2c0b898d43a4",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Section 1401",
+              "context": "y inserting the before certifying . (d) Definition of covered project or action Section 1401(a)(1) of the Bipartisan American Affordability and Jobs Act of 2026 is amended by inserti"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in Senate",
+          "date": "2026-12-03",
+          "url": "https://www.congress.gov/119/bills/s5848/BILLS-119s5848es.xml",
+          "sha256": "bd4a43a2ee16f02bd9db92c7ba59ed83ef96493376114c406c8030de0f2bcc76",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Section 1401",
+              "context": "y inserting the before certifying . (d) Definition of covered project or action Section 1401(a)(1) of the Bipartisan American Affordability and Jobs Act of 2026 is amended by inserti"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-03",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent. (consideration: CR S5932-5934; text: CR S5933-5934)",
+          "code": null
+        },
+        {
+          "date": "2026-12-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-08",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:06:46",
+          "type": "Floor",
+          "text": "Received in the House.",
+          "code": "H14000"
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:18:49",
+          "type": "Floor",
+          "text": "Held at the desk.",
+          "code": "H15000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:26:01",
+          "type": "Floor",
+          "text": "Mr. Bilirakis moved to suspend the rules and pass the bill.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:26:15",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H6688-6691)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:26:16",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on S. 5848.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:39:18",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6688-6689)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:39:18",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6688-6689)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "18:39:21",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5922": {
+      "id": "bill/119/s/5922",
+      "identifier": "S. 5922 (119th Congress)",
+      "kind": "bill",
+      "title": "Social Security SECURED and IMPROVED Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5922",
+      "introducedDate": "2026-12-10",
+      "latestAction": {
+        "date": "2026-12-10",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "NIIT / investment income",
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119s5922is",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5922is/html/BILLS-119s5922is.htm",
+          "sha256": "3db8dc020c8d59d4b433da04563821eff8c886874d205576db756bf47b82263d",
+          "matches": [
+            {
+              "topic": "NIIT / investment income",
+              "phrase": "Section 1411",
+              "context": " December 31, 2026. SEC. 5. TAX ON UNEARNED INCOME. (a) Increased Rate of Tax.--Section 1411(a) of the Internal Revenue Code of 1986 is amended-- (1) by striking ``3.8 percent'' each"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Contribution and Benefit Base",
+              "context": "ABLE WAGES AND SELF-EMPLOYMENT INCOME. (a) Determination of Taxable Wages Above Contribution and Benefit Base After 2026.-- (1) In general.--Section 3121 of the Internal Revenue Code of 1986 is amend"
+            }
+          ],
+          "packageId": "BILLS-119s5922is"
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-10",
+          "url": "https://www.congress.gov/119/bills/s5922/BILLS-119s5922is.xml",
+          "sha256": "558e5580e67be46894e4c03107fb7e90b2d813e0f7bc11d37cd274e615754169",
+          "matches": [
+            {
+              "topic": "NIIT / investment income",
+              "phrase": "Section 1411",
+              "context": "ng after December 31, 2026. 5. Tax on unearned income (a) Increased rate of tax Section 1411(a) of the Internal Revenue Code of 1986 is amended— (1) by striking 3.8 percent each plac"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "contribution and benefit base",
+              "context": "xable wages and self-employment income (a) Determination of taxable wages above contribution and benefit base after 2026 (1) In general Section 3121 of the Internal Revenue Code of 1986 is amended— ("
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5923": {
+      "id": "bill/119/s/5923",
+      "identifier": "S. 5923 (119th Congress)",
+      "kind": "bill",
+      "title": "Equitable Payments for Nursing Facilities Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5923",
+      "introducedDate": "2026-12-10",
+      "latestAction": {
+        "date": "2026-12-10",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119s5923is",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5923is/html/BILLS-119s5923is.htm",
+          "sha256": "2da882225376ae8a25ecc59360a5367398e01d557978e9c3164b8d7bbd79600a",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "enate (IS)] <DOC> 119th CONGRESS 2d Session S. 5923 To amend title XVIII of the Social Security Act to authorize the Secretary of Health and Human Services to make adjustments to payment ra"
+            }
+          ],
+          "packageId": "BILLS-119s5923is"
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-10",
+          "url": "https://www.congress.gov/119/bills/s5923/BILLS-119s5923is.xml",
+          "sha256": "67905f2cda045ca62c4ec47865e1aa18653782302b2aae273f6deacec1219562",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ice and referred to the Committee on Finance A BILL To amend title XVIII of the Social Security Act to authorize the Secretary of Health and Human Services to make adjustments to payment ra"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5930": {
+      "id": "bill/119/s/5930",
+      "identifier": "S. 5930 (119th Congress)",
+      "kind": "bill",
+      "title": "Wildland Firefighter Insurance Modernization Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5930",
+      "introducedDate": "2026-12-11",
+      "latestAction": {
+        "date": "2026-12-11",
+        "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119s5930is",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5930is/html/BILLS-119s5930is.htm",
+          "sha256": "07d9ff64b973f061dd805b6e803c224ba63569c3d983479c9bcba89a8f5d354f",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ties of daily living' has the meaning that term under section 1915(k)(6) of the Social Security Act (42 U.S.C. 1396n(k)(6)). ``(2) Covered employee.--The term `covered employee' has the mea"
+            }
+          ],
+          "packageId": "BILLS-119s5930is"
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-11",
+          "url": "https://www.congress.gov/119/bills/s5930/BILLS-119s5930is.xml",
+          "sha256": "aaf06508c1ccf2b431d6ebdf0af8199328f4df7e8fa57918edc8cad1891e8d93",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ities of daily living has the meaning that term under section 1915(k)(6) of the Social Security Act ( 42 U.S.C. 1396n(k)(6) ). (2) Covered employee The term covered employee has the meaning"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/5966": {
+      "id": "bill/119/s/5966",
+      "identifier": "S. 5966 (119th Congress)",
+      "kind": "bill",
+      "title": "Medicare Advantage Cost Transparency Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5966",
+      "introducedDate": "2026-12-15",
+      "latestAction": {
+        "date": "2026-12-15",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119s5966is",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5966is/html/BILLS-119s5966is.htm",
+          "sha256": "f383568b3708fa4a6967e48a5818ff206dbd3ad890cc059367bbd3ace5d1fdfb",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "enate (IS)] <DOC> 119th CONGRESS 2d Session S. 5966 To amend title XVIII of the Social Security Act to require the inclusion of certain information in encounter data submitted by Medicare A"
+            }
+          ],
+          "packageId": "BILLS-119s5966is"
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-15",
+          "url": "https://www.congress.gov/119/bills/s5966/BILLS-119s5966is.xml",
+          "sha256": "286d4009c6eb4678132771552064af9d94221bac875dc84584ce728f0a11d00a",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "ice and referred to the Committee on Finance A BILL To amend title XVIII of the Social Security Act to require the inclusion of certain information in encounter data submitted by Medicare A"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/921": {
+      "id": "bill/119/s/921",
+      "identifier": "S. 921 (119th Congress)",
+      "kind": "bill",
+      "title": "Tyler’s Law",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/921",
+      "introducedDate": "2025-03-10",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921enr.xml",
+          "sha256": "618cd10d4009143e7a8d1aebc08ed247ee4911cfc94b2daec2ec6387f36ab1df",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2025-03-10",
+          "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921is.xml",
+          "sha256": "53ca0a47e53f2f8a3637b1a297afe069228cd3a7a956004823484c0c47cae96b",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": " a hospital emergency department as such term is used in section 1867(a) of the Social Security Act ( 42 U.S.C. 1395dd(a) )."
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported to Senate",
+          "date": "2026-01-28",
+          "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921rs.xml",
+          "sha256": "5755b57262c4236197b3f343037fd664b3238af3b934a91cfbd9fa1f178a2f41",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": " a hospital emergency department as such term is used in section 1867(a) of the Social Security Act ( 42 U.S.C. 1395dd(a) ). 1. Short title This Act may be cited as Tyler’s Law . 2. Testing"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in Senate",
+          "date": "2026-03-23",
+          "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921es.xml",
+          "sha256": "2e1e900c4b8588b55f864f25a6b6a19589f39dba0467b88ed6b0f527ffbef223",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment House",
+          "date": "2026-11-30",
+          "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921eah.xml",
+          "sha256": "b06788d8196e89faf1cb6beed3176bec474a8858da116984b91c755d53cad399",
+          "matches": [],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-03-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2025-03-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
+          "code": null
+        },
+        {
+          "date": "2026-01-15",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably.",
+          "code": null
+        },
+        {
+          "date": "2026-01-28",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": null
+        },
+        {
+          "date": "2026-01-28",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report.",
+          "code": "14000"
+        },
+        {
+          "date": "2026-01-28",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 307.",
+          "code": null
+        },
+        {
+          "date": "2026-03-23",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Unanimous Consent. (consideration: CR S1559-1560; text: CR S1559-1560)",
+          "code": null
+        },
+        {
+          "date": "2026-03-23",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-03-24",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-03-24",
+          "time": "14:02:32",
+          "type": "Floor",
+          "text": "Received in the House.",
+          "code": "H14000"
+        },
+        {
+          "date": "2026-03-24",
+          "time": "14:11:36",
+          "type": "Floor",
+          "text": "Held at the desk.",
+          "code": "H15000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "15:06:29",
+          "type": "Floor",
+          "text": "Mr. Griffith moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "15:06:51",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H6343-6345)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "15:06:54",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on S. 921.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "15:17:20",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H6343)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "15:17:20",
+          "type": "Floor",
+          "text": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H6343)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "15:17:25",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on House action received in Senate and at desk: House amendment to Senate bill.",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- Senate actions: Senate agreed to the House amendment to S. 921 by Unanimous Consent.",
+          "code": "20500"
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "ResolvingDifferences",
+          "text": "Senate agreed to the House amendment to S. 921 by Unanimous Consent. (consideration: CR S6402)",
+          "code": null
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/s/925": {
+      "id": "bill/119/s/925",
+      "identifier": "S. 925 (119th Congress)",
+      "kind": "bill",
+      "title": "Credit for Caring Act of 2025",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/925",
+      "introducedDate": "2025-03-11",
+      "latestAction": {
+        "date": "2025-03-11",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "RBT / CBT",
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2025-03-11",
+          "url": "https://www.congress.gov/119/bills/s925/BILLS-119s925is.xml",
+          "sha256": "ad3ac60f68af3dc0cd20f24bb77b800d624dfe4d1ebc4d589421575507b28ff5",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "section 911",
+              "context": " adjusted gross income increased by any amount excluded from gross income under section 911, 931, or 933. (3) Threshold amount The term threshold amount means— (A) $150,000 in the c"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security Act",
+              "context": "rumental activities of daily living (as defined in section 1915(k)(6)(F) of the Social Security Act ( 42 U.S.C. 1396n(k)(6)(F) )), and (B) are provided solely for use by such qualified care"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-03-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2025-03-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    }
+  },
+  "events": [
+    {
+      "id": "f4f8beb5dab9080b3efaba5d06ecb245f87a7aac85f4939c02795ac1bc42f7e1",
+      "recordId": "bill/119/s/4394",
+      "kind": "first-observed",
+      "sourceDate": "2026-04-27",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Promoting Police Leadership Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4394",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/4394"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "f310f938aaec75d7149310f4f13d39cba012c47b3c027c3ea2e2ebe72af442ea",
+      "recordId": "bill/119/hr/8463",
+      "kind": "first-observed",
+      "sourceDate": "2026-04-23",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8463",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/8463"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "d5417bd18afd6a20cb4ab691f1df6b070cf4e0f79245e8632d0ee0764bda420a",
+      "recordId": "bill/119/s/162",
+      "kind": "first-observed",
+      "sourceDate": "2025-01-21",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Recruiting Families Using Data Act of 2025",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/162",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/162"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "d45f4d2659a3395d2a89f72bfcb9a235a5ee6f18150801b0d136f3bd79ef1044",
+      "recordId": "bill/119/s/5194",
+      "kind": "first-observed",
+      "sourceDate": "2026-07-30",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Judicial Space and Facilities Management Effectiveness Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5194",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5194"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "d1df5b6c2a1286548da7271d09b2f9482d3fe7021e3ecaf3434c24859c42096c",
+      "recordId": "bill/119/s/5037",
+      "kind": "first-observed",
+      "sourceDate": "2026-07-21",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "MediKids Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5037",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5037"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "d1dc8f2215d5e29e9088af83e95326eb046440e3feeddc3df73cd71469a6cdfc",
+      "recordId": "bill/119/s/380",
+      "kind": "first-observed",
+      "sourceDate": "2025-02-04",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Rural Obstetrics Readiness Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/380",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/380"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "d04659aab1ad80c0fc856c8093be645a1de6ad8fd7bcc9d2d72eeb2ef26b0fb6",
+      "recordId": "bill/119/s/5922",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-10",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Social Security SECURED and IMPROVED Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5922",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5922"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "c82bc29ac7de1d2952aca90eb7dd34c793a452a0b06d3efb3ff4b1d6e68a6fe7",
+      "recordId": "bill/119/hr/11360",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-10",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "HELP Separated Children Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11360",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11360"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "b82c6a97f3fc6a4afa3669f49d95078207102ee8d9259e60fa41aaf3e2a1f76d",
+      "recordId": "bill/119/s/5966",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-15",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Medicare Advantage Cost Transparency Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5966",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5966"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "a1bec8eeaa654ad3a9b73bb8fc05f0332601d16ce634a5e1f1f68d37cb744525",
+      "recordId": "bill/118/hr/10468",
+      "kind": "first-observed",
+      "sourceDate": "2024-12-18",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/10468",
+      "previous": null,
+      "current": {
+        "id": "bill/118/hr/10468"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "a0d47da5d9b1f61b653802d5ce6dd37092627d7b64618cc06c778eff35bc82e5",
+      "recordId": "bill/119/s/5930",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-11",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Wildland Firefighter Insurance Modernization Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5930",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5930"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "8c68d9ad176809460f84db0c74f485146c2a760b5afcdcc24ca03632fc8a879f",
+      "recordId": "bill/119/s/3442",
+      "kind": "first-observed",
+      "sourceDate": "2025-12-11",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Metastatic Breast Cancer Access to Care Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3442",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/3442"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "895883af9b5ac74110a85ccdf7ad938167b6c4e0b0351647e8eac6415c979d5d",
+      "recordId": "bill/119/hr/11373",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-11",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11373",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11373"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "6f9bc1c4c87a531f37bbeff911d0521d522c305a9dc1bba70a7e0a14dcabe339",
+      "recordId": "bill/119/s/921",
+      "kind": "first-observed",
+      "sourceDate": "2025-03-10",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Tyler’s Law",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/921",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/921"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "65fb3608816799f35bb2abdd080221e1c687d67cef1b8d7225d210ee68572172",
+      "recordId": "bill/119/hr/11361",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-10",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Protecting Foster Youth Resources Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11361",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11361"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "576b77b6c3d182b7093253045b45f49307d855f5a2546643398111fba839be38",
+      "recordId": "bill/119/s/5923",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-10",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Equitable Payments for Nursing Facilities Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5923",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5923"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "56bd7aea2538160a041dd23900560b7ae9969d9384cf416c415716aa3c6eb1dd",
+      "recordId": "amendment/119/samdt/7143",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-18",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "In the nature of a substitute.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7143",
+      "previous": null,
+      "current": {
+        "id": "amendment/119/samdt/7143"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "52219e9656e2aed23b6aaa50d3c2b855f1db63e4b68263a81534912b0dcc39ea",
+      "recordId": "bill/119/hr/6644",
+      "kind": "first-observed",
+      "sourceDate": "2025-12-11",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "21st Century ROAD to Housing Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/6644"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "4c258cb5b2c1dc8808af5f23260ee2463e1b1e091851305825ebe73003fea927",
+      "recordId": "bill/119/hr/11496",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-16",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11496",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11496"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "34888ad56ed696068e790c54c2fcf738313e23231d6f9f553d9dbefe88294d32",
+      "recordId": "bill/119/hr/11270",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-09",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Farm, Food, and National Security Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11270"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "29b1ae8131b470b32b06f8c643ac3163a96c301d273659e67b972e849be06b41",
+      "recordId": "bill/119/s/5848",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-03",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5848"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "2341e324041782d00d1cccfd65a5bc4b8dd08c8449fd01b8d0d480fe697457f4",
+      "recordId": "bill/119/s/4189",
+      "kind": "first-observed",
+      "sourceDate": "2026-03-25",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "INSULIN Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4189",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/4189"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "1049d844fe6afef4798cad0760b439fdc39cf0249c50fff424fa854251398186",
+      "recordId": "bill/119/s/4110",
+      "kind": "first-observed",
+      "sourceDate": "2026-03-17",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "EMPOWER for Health Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4110",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/4110"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "0d921206289008e579616b76c8d93835f37f42a1633f081587d317bca3e0b82e",
+      "recordId": "bill/119/s/925",
+      "kind": "first-observed",
+      "sourceDate": "2025-03-11",
+      "observedAt": "2026-12-26T06:09:01Z",
+      "title": "Credit for Caring Act of 2025",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/925",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/925"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    }
+  ],
+  "lastAttempt": {
+    "checkedAt": "2026-12-26T06:09:01Z",
+    "status": "complete",
+    "errorCount": 0,
+    "errors": [],
+    "attemptedWindow": {
+      "from": "2026-12-19T06:09:01Z",
+      "through": "2026-12-20T06:09:01Z",
+      "congresses": [
+        118,
+        119
+      ],
+      "statistics": {
+        "billRecordsScreened": 240,
+        "amendmentRecordsScreened": 9,
+        "textVersionsScreened": 725,
+        "recordsWithUnavailableText": 23,
+        "recordsMatched": 24,
+        "govInfoPackages": 113
+      },
+      "requestCount": 1263,
+      "initialLookbackDays": 7,
+      "catchingUp": true
+    }
+  }
 }
