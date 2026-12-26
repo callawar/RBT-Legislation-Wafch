@@ -22,6 +22,18 @@ function officialEvent(item) {
   if (url.protocol !== "https:") throw new Error("Invalid source protocol");
   return `<article class="event"><time datetime="${esc(item.date)}">${esc(fmtDate(item.date))}</time><h4>${esc(item.title)}</h4><p>${esc(item.description)}</p><p><strong>Legal status:</strong> ${esc(item.status)}</p><p><a class="snapshot-link" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">Official source ↗</a></p></article>`;
 }
+// The linked areas map to actual monitor screening labels, or to separate official sources.
+const monitorCategories=["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"];
+const monitorTopicUrl=topic=>"monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records";
+const topicLinks={
+  "Citizenship-based taxation":[["View CBT/RBT records",monitorTopicUrl("RBT / CBT")],["Bill analysis","legislation.html"]],
+  "Foreign financial accounts":[["View FATCA/FBAR records",monitorTopicUrl("FATCA / FBAR")],["IRS FATCA guidance","https://www.irs.gov/businesses/corporations/foreign-account-tax-compliance-act-fatca"]],
+  "Investment income":[["View NIIT records",monitorTopicUrl("NIIT / investment income")],["Social Security and payroll records",monitorTopicUrl("Social Security / payroll")],["IRS NIIT guidance","https://www.irs.gov/taxtopics/tc559"]],
+  "Retirement and pensions":[["View foreign-tax/pension records",monitorTopicUrl("Foreign tax / pensions")],["Retirees by jurisdiction","retirees.html"]],
+  "International agreements":[["View foreign-tax/treaty records",monitorTopicUrl("Foreign tax / pensions")],["IRS treaty texts","https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z"],["SSA agreements","https://secure.ssa.gov/poms.NSF/lnx/0201701005"]],
+  "Judicial and policy developments":[["View legislative records","monitor.html#tracked-records"],["U.S. Tax Court opinions","https://ustaxcourt.gov/find-an-opinion/"],["Federal Register","https://www.federalregister.gov/"]]
+};
+const renderTopicLinks=t=>(topicLinks[t.title]||[["View monitoring records","monitor.html#tracked-records"]]).map(([label,url])=>'<a href="'+esc(url)+'"'+(url.startsWith("https:")?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+' →</a>').join("");
 async function boot() {
   const response = await fetch(new URL("../data/research.json", import.meta.url), {cache:"no-cache"});
   if (!response.ok) throw new Error("Research file unavailable");
@@ -35,7 +47,7 @@ async function boot() {
   if($("#legislativeEvents")) $("#legislativeEvents").innerHTML = data.legislativeEvents.length
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
-  if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></article>`).join("");
+  if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="topic-links">${renderTopicLinks(t)}</div></article>`).join("");
   document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;
     document.querySelectorAll("#issues [data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
@@ -81,11 +93,14 @@ function loadMonitor(){
     const events=m.events.slice(0,20);
     $("#monitorEvents").innerHTML=events.length?events.map(e=>`<article class="monitor-event"><time>Observed ${esc(friendlyTime(e.observedAt))} ${e.sourceDate?" · source date "+esc(e.sourceDate):""}</time><h4>${esc(e.title)}</h4><p>${esc(e.kind==="first-observed"?"First observation":e.kind==="official-action"?"Official action":"Text version")} · ${esc(e.description)}</p>${e.previous?.text?`<p>Previous recorded action: ${esc(e.previous.text)}</p>`:""}${sourceLink(e.sourceUrl)}</article>`).join(""):'<p>No source observations available yet.</p>';
     let shown=15;
+    const initialTopic=new URLSearchParams(globalThis.location?.search||"").get("topic");
+    if(monitorCategories.includes(initialTopic))$("#monitorSearch").value=initialTopic;
     const renderMonitorRecords=()=>{
       const term=$("#monitorSearch").value.trim().toLowerCase();
-      const found=items.filter(r=>JSON.stringify(r).toLowerCase().includes(term));
+      const category=monitorCategories.find(t=>t.toLowerCase()===term);
+      const found=items.filter(r=>category?r.topics.includes(category):JSON.stringify(r).toLowerCase().includes(term));
       $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
-      $("#monitorRecords").innerHTML=found.slice(0,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Keyword matches flag review; they do not establish application of a provision.</p></details>`).join("")||'<p>No matching records.</p>';
+      $("#monitorRecords").innerHTML=found.slice(0,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Keyword matches flag review; they do not establish application of a provision.</p></details>`).join("")||'<p>No matching records in the available snapshot. Review source coverage before inferring that no legislation exists.</p>';
       $("#monitorMore").hidden=shown>=found.length;
     };
     $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});

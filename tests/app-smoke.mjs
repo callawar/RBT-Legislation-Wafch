@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison, groupComparisonTopics, summarizeProfile, renderOverview, renderDoubleTax, mountImpact, mountRetireeDirectory} from '../assets/impact.js';
+import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison, groupComparisonTopics, summarizeProfile, renderOverview, renderDoubleTax, assessAdvantage, compareEstimatedCosts, renderCostEstimate, renderDecision, mountImpact, mountRetireeDirectory} from '../assets/impact.js';
 import {pensionTypes} from '../assets/pension-types.js';
 const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
@@ -18,6 +18,9 @@ const $=selector=>document.querySelector(selector);
 assert.equal($("#issueCount").textContent,data.issues.length);
 assert.equal($("#highCount").textContent,data.issues.filter(i=>i.priority==="high").length);
 assert.equal($("#topicCount").textContent,data.topics.length);
+assert.equal(($("#topics").innerHTML.match(/class="topic-links"/g)||[]).length,data.topics.length);
+for(const topic of ["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"])assert.ok($("#topics").innerHTML.includes("monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records"));
+assert.match($("#topics").innerHTML,/ustaxcourt.gov\/find-an-opinion/);
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
 assert.doesNotMatch($("#issuesList").innerHTML,/<dt>Revision<\/dt>/);
 impactPreset.click();
@@ -52,6 +55,18 @@ assert.match($("#monitorState").innerHTML,/Latest source check incomplete/);
 assert.match($("#monitorState").innerHTML,/Coverage cursor unchanged/);
 assert.match($("#monitorState").innerHTML,/&lt;unsafe&gt;/);
 console.log("PASS: incomplete coverage and escaped diagnostic shown separately");
+globalThis.location={search:"?topic="+encodeURIComponent("NIIT / investment income")};
+monitor.records.fixture={identifier:"H.R. fixture",title:"NIIT fixture",topics:["NIIT / investment income"],latestAction:{date:"2026-12-26",text:"Fixture"},textVersions:[],unavailableText:[],sourceUrl:"https://www.congress.gov/"};
+monitor.records.fixture2={identifier:"H.R. fixture2",title:"Unrelated fixture",topics:["RBT / CBT"],latestAction:{date:"2026-12-26",text:"Fixture"},textVersions:[],unavailableText:[],sourceUrl:"https://www.congress.gov/"};
+await import(new URL("../assets/app.js?topic-test",import.meta.url).href);
+await new Promise(resolve=>setTimeout(resolve,50));
+assert.equal($("#monitorSearch").value,"NIIT / investment income");
+assert.match($("#monitorRecords").innerHTML,/NIIT fixture/);
+assert.doesNotMatch($("#monitorRecords").innerHTML,/Unrelated fixture/);
+$("#monitorSearch").value="";$("#monitorSearch").events.input();
+assert.match($("#monitorRecords").innerHTML,/Unrelated fixture/);
+delete globalThis.location;
+console.log("PASS: scope links preselect actual monitor category, clear filter restores all records");
 
 const assessment=(p)=>Object.fromEntries(evaluateProfile(p).cards.map(c=>[c.id,c]));
 const malaysia=assessment(profiles.retiree);
@@ -182,7 +197,9 @@ assert.match(renderJurisdictionRows([getRetireeJurisdiction("Ecuador")],"pension
 for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){
   const html=fs.readFileSync(new URL("../"+file+".html",import.meta.url),"utf8");
   for(const dest of ["legislation","assessment","retirees","issues","monitor","sources"])assert.match(html,new RegExp('href="'+dest+'\.html"'));
-  if(file!=="index")assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+  assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+  assert.equal((html.match(/class="page-banner"/g)||[]).length,1);
+  assert.equal((html.match(/<h1\b/g)||[]).length,1);
 }
 console.log("PASS: separate navigation pages, foreign pension comparisons and source-status filters");
 
@@ -193,7 +210,7 @@ assert.doesNotMatch(assessmentPage,/Try an example:|data-impact-profile=/);
 assert.equal((assessmentPage.match(/data-assessment-panel="/g)||[]).length,4);
 assert.match(retireePage,/<select id="jurisdictionCountry">/);
 assert.doesNotMatch(retireePage,/Open assessment|<strong>Assess<\/strong>/);
-for (const anchor of ["overview","double-tax","details"]) {assert.match(assessmentPage,new RegExp('href="#compare-'+anchor+'"'));assert.match(assessmentPage,new RegExp('id="compare-'+anchor+'"'));}
+for (const anchor of ["decision","estimates","overview","double-tax","details"]) {assert.match(assessmentPage,new RegExp('href="#compare-'+anchor+'"'));assert.match(assessmentPage,new RegExp('id="compare-'+anchor+'"'));}
 assert.deepEqual(matchRetireeJurisdictions({country:"Malaysia"}).map(j=>j.country),["Malaysia"]);
 assert.equal(matchRetireeJurisdictions({country:"Mal"}).length,0);
 for(const profile of Object.values(profiles)){
@@ -204,7 +221,7 @@ for(const profile of Object.values(profiles)){
 assert.match(renderComparison(evaluateProfile(profiles.retiree)),/Legal references and sources/);
 const el=(value="")=>({value,hidden:false,innerHTML:"",textContent:"",options:[],events:{},attributes:{},dataset:{},append(o){this.options.push(o)},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]},focus(){},scrollIntoView(){},querySelector(){return this},click(){this.events.click?.()},get selectedOptions(){return [{textContent:this.value}]},classList:{toggle(){}}});
 const form=el(), apNodes=new Map(), panels=[0,1,2,3].map(()=>el()), steps=panels.map((_,i)=>({...el(),dataset:{assessmentStep:String(i)}}));
-const selectNames=["country","residence","days","employment","history","niit","ssTax","pensionType"];
+const selectNames=["country","residence","days","employment","history","niit","ssTax","pensionType","foreignTax","niitPaid","transitionTax"];
 form.elements=Object.fromEntries(selectNames.map(n=>[n,el(n==="pensionType"?"all":"unknown")]));
 const incomeBoxes=["foreign-work","foreign-pension","social-security","us-pension","investment","foreign-rent","us-income"].map(value=>({...el(value),checked:false,closest(){return {textContent:value}}}));
 const assetBoxes=["bank","marketable","home","foreign-rental","foreign-pension","us-pension","illiquid","trust","us-property"].map(value=>({...el(value),checked:false,closest(){return {textContent:value}}}));
@@ -237,6 +254,8 @@ assert.match(ap("#impactResults").innerHTML,/Overseas main home/);
 assert.match(ap("#impactResults").innerHTML,/<details class="impact-result-group"[^>]*><summary>/);
 assert.match(ap("#impactResults").innerHTML,/Transition and filing/);
 assert.match(ap("#impactOverview").innerHTML,/Advantages/);
+assert.match(ap("#impactDecision").innerHTML,/More information needed/);
+assert.match(ap("#impactDecision").innerHTML,/Factors favoring CBT/);
 assert.match(ap("#impactOverview").innerHTML,/Disadvantages/);
 assert.match(ap("#impactOverview").innerHTML,/Risks to verify/);
 assert.match(ap("#impactDoubleTax").innerHTML,/Government \/ public foreign pension/);
@@ -301,3 +320,52 @@ assert.match(summarizeProfile(blockedProfile,blockedResult).note,/hypothetical/)
 assert.match(renderOverview(summarizeProfile(blockedProfile,blockedResult),true),/Hypothetical/);
 assert.match(renderDoubleTax(summarizeProfile(blockedProfile,blockedResult),true),/Hypothetical/);
 console.log("PASS: conditional advantages, disadvantages, double-taxation risks, pension types, NIIT, Social Security and incomplete or blocked assessments");
+
+// Directional advantage: do not treat every favorable rule as equally valuable.
+const basic={country:"Germany",residence:"yes",days:"low",employment:"private",history:"three",transitionTax:"zero",niit:"below",assets:["bank"],income:["foreign-work"]};
+assert.equal(assessAdvantage({...basic,foreignTax:"positive"}).code,"rbt");
+assert.equal(assessAdvantage({...basic,foreignTax:"zero"}).code,"cbt");
+assert.equal(assessAdvantage({...basic,foreignTax:"unknown"}).code,"rbt-potential");
+assert.equal(assessAdvantage({...basic,foreignTax:"positive",transitionTax:"positive"}).code,"mixed");
+assert.equal(assessAdvantage({...basic,foreignTax:"positive",days:"high"}).code,"blocked");
+assert.equal(assessAdvantage({...basic,country:"unknown"}).code,"unknown");
+assert.equal(assessAdvantage({...basic,foreignTax:"none"}).code,"unknown");
+const retiree={...basic,country:"Malaysia",employment:"none",income:["social-security"],ssTax:"none"};
+assert.equal(assessAdvantage(retiree).code,"cbt");
+assert.match(renderDecision(assessAdvantage(retiree)),/\$255 per \$1,000/);
+assert.equal(assessAdvantage({...retiree,income:["foreign-pension","social-security"],foreignTax:"positive"}).code,"mixed");
+assert.equal(assessAdvantage({...retiree,country:"Canada",ssTax:"some"}).code,"rbt-potential");
+assert.equal(assessAdvantage({...basic,income:["investment"],foreignTax:"zero",niit:"above",niitPaid:"yes"}).code,"rbt");
+assert.equal(assessAdvantage({...basic,income:["investment"],foreignTax:"zero",niit:"above",niitPaid:"no"}).code,"cbt");
+assert.equal(assessAdvantage({...basic,income:["investment"],foreignTax:"zero",niit:"below",niitPaid:"yes"}).code,"unknown");
+assert.equal(assessAdvantage({...basic,foreignTax:"positive",assets:["trust"]}).code,"mixed");
+assert.equal(assessAdvantage({...basic,foreignTax:"positive",history:"neither",transitionTax:"unknown",assets:["marketable"]}).code,"mixed");
+const costs=compareEstimatedCosts({cbtTax:"2000",cbtFees:"800",rbtTax:"1000",rbtFees:"200",once:"3000"});
+assert.equal(costs.complete,true);
+assert.equal(costs.annual,160000);
+assert.equal(costs.first,-140000);
+assert.equal(costs.five,500000);
+assert.equal(costs.firstPreference,"CBT");assert.equal(costs.fivePreference,"RBT");
+assert.equal(costs.breakEven,1.875);
+assert.match(renderCostEstimate(costs),/RBT costs \$5,000.00 less over five years/);
+assert.match(renderCostEstimate(costs),/CBT costs \$1,400.00 less in the first full election year/);
+assert.match(renderDecision(assessAdvantage({...basic,days:"high"}),costs),/hypothetical only/);
+assert.equal(compareEstimatedCosts({cbtTax:"",cbtFees:0,rbtTax:0,rbtFees:0,once:0}).complete,false);
+assert.equal(compareEstimatedCosts({cbtTax:-1,cbtFees:0,rbtTax:0,rbtFees:0,once:0}).complete,false);
+assert.equal(compareEstimatedCosts({cbtTax:0,cbtFees:0,rbtTax:0,rbtFees:0,once:0}).fivePreference,"Equal");
+// On-page estimator must recompute from inputs; edits invalidate estimates.
+form.elements.country.value="Germany";form.elements.residence.value="yes";form.elements.days.value="low";form.elements.employment.value="private";form.elements.history.value="three";form.elements.foreignTax.value="positive";form.elements.transitionTax.value="zero";
+incomeBoxes.find(x=>x.value==="foreign-work").checked=true;
+assetBoxes.find(x=>x.value==="bank").checked=true;
+form.events.submit({preventDefault(){}});
+assert.match(ap("#impactDecision").innerHTML,/RBT appears more advantageous/);
+for(const [name,value] of Object.entries({estimateCbtTax:"2000",estimateCbtFees:"800",estimateRbtTax:"1000",estimateRbtFees:"200",estimateOnce:"3000"}))ap("#"+name).value=value;
+ap("#estimateCalculate").click();
+assert.match(ap("#impactEstimateResult").innerHTML,/RBT costs \$5,000.00 less/);
+assert.match(ap("#impactDecision").innerHTML,/RBT costs \$5,000.00 less/);
+ap("#estimateOnce").value="4000";ap("#estimateOnce").events.input();
+assert.equal(ap("#impactEstimateResult").innerHTML,"");
+assert.doesNotMatch(ap("#impactDecision").innerHTML,/\$5,000.00/);
+ap("#estimateClear").click();
+assert.equal(ap("#estimateOnce").value,"");
+console.log("PASS: preference outcomes, conditional Social Security and NIIT, transition risk, cost model, break-even and invalidation");

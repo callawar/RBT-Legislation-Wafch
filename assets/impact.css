@@ -262,3 +262,51 @@
   .impact-result-group>summary{padding:14px 12px;font-size:14px}
   .impact-group-cards{padding:8px}
 }
+
+/* Decision outcome and optional cost comparison. */
+.decision-section-title{margin-bottom:12px!important}
+.decision-card{background:white;border:1px solid #cad9d0;border-radius:10px;overflow:hidden}
+.decision-head{padding:21px 24px;background:#edf4ee;border-left:5px solid #39755c}
+.decision-head h4{font:normal clamp(24px,3vw,32px)/1.2 var(--serif);color:#173e32;margin:0 0 8px}
+.decision-head p{margin:0;color:#3e5750;font-size:14px;line-height:1.6}
+.decision-cbt .decision-head{background:#eef2f4;border-left-color:#456879}.decision-cbt .decision-head h4{color:#244c5c}
+.decision-mixed .decision-head,.decision-unknown .decision-head{background:#fcf4e6;border-left-color:#af792e}.decision-mixed .decision-head h4,.decision-unknown .decision-head h4{color:#795421}
+.decision-blocked .decision-head{background:#f9ece8;border-left-color:#a43d30}.decision-blocked .decision-head h4{color:#83372e}
+.decision-factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.decision-factors>div{padding:17px 22px;min-width:0}
+.decision-factors>div+div{border-left:1px solid var(--line);background:#f8faf7}
+.decision-factors h5{font-size:14px;margin:0 0 9px;color:var(--green-dark)}
+.decision-card ul{padding-left:19px;margin:0;color:#415656;font-size:13px;line-height:1.55}
+.decision-card li+li{margin-top:7px}
+.decision-detail{padding:13px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--green-dark)}
+.decision-detail summary,.assessment-estimate-panel summary{cursor:pointer;font-weight:750;color:var(--green-dark)}
+.decision-detail[open] ul{margin-top:11px}
+.decision-footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.decision-footer a.assessment-button{text-decoration:none}
+.decision-condition{margin:10px 0 0!important}
+.decision-estimate{padding:14px 22px;background:#e7f2ea;border-top:1px solid #cddfd1}
+.decision-estimate strong{font-size:17px;color:var(--green-dark)}
+.decision-estimate p{font-size:13px;color:#3e5750;margin:4px 0 6px}
+.decision-estimate a{font-size:12px;font-weight:750;color:var(--green)}
+.assessment-estimate-panel{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.assessment-estimate-panel>summary{padding:15px 20px}
+.assessment-estimate-panel[open]>summary{border-bottom:1px solid var(--line)}
+.estimate-body{padding:18px 20px}
+.estimate-body>.impact-help:first-child{margin:0 0 15px;font-size:13px}
+.estimate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.estimate-column{padding:15px;border:1px solid var(--line);border-radius:7px;background:#fbfcfa;min-width:0}
+.estimate-column h4{font-size:15px;color:var(--green-dark);margin:0 0 12px}
+.estimate-body label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+.estimate-body input{width:100%;min-width:0;padding:10px 12px;border:1px solid #bacdc1;border-radius:5px;background:white;font-size:14px;color:var(--ink)}
+#estimateOnce{max-width:400px}
+.estimate-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.estimate-outcome{border-top:1px solid var(--line);padding-top:16px}
+.estimate-outcome h4{font-size:18px;color:var(--green-dark);margin:0 0 5px}
+.estimate-outcome>p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.estimate-table{width:100%;border:1px solid var(--line);border-collapse:collapse;font-size:13px;table-layout:fixed}
+.estimate-table th,.estimate-table td{padding:10px;border:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.estimate-table thead{background:#edf3ed}.estimate-table th:first-child{width:42%}
+.estimate-table td{text-align:right;font-variant-numeric:tabular-nums}
+.estimate-total{font-weight:750;background:#f2f7f3}
+.estimate-break-even{padding:12px 0}
+@media(max-width:580px){.decision-head{padding:16px}.decision-factors,.estimate-grid{grid-template-columns:1fr}.decision-factors>div{padding:15px}.decision-factors>div+div{border-left:none;border-top:1px solid var(--line)}.decision-detail,.decision-footer,.decision-estimate{padding:12px 15px}.estimate-body{padding:14px}.estimate-table th,.estimate-table td{padding:7px 5px;font-size:12px}}

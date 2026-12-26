@@ -3,17 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your situation | RBT Legislation Watch</title>
 <meta name="description" content="Independent legislative research for Americans abroad: citizenship-based taxation and proposed residence-based taxation.">
-<link rel="stylesheet" href="assets/styles.css?v=pages-20261226g">
-<link rel="stylesheet" href="assets/impact.css?v=pages-20261226g">
+<link rel="stylesheet" href="assets/styles.css?v=pages-20261226h">
+<link rel="stylesheet" href="assets/impact.css?v=pages-20261226h">
 </head><body id="top" class="page-assessment">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">R</span><span><strong>RBT Legislation Watch</strong><small>Americans abroad</small></span></a><nav aria-label="Main navigation"><a href="legislation.html">Legislation</a><a href="assessment.html" aria-current="page">Your situation</a><a href="retirees.html">Retirees</a><a href="issues.html">Issue tracker</a><a href="monitor.html">Live monitor</a><a href="sources.html">Sources & scope</a></nav></div></header>
 
-<main id="main-content"><div class="wrap page-content"><section id="impact" class="impact-section" aria-labelledby="impact-title">
-<div class="assessment-heading"><div><h1 id="impact-title">Your situation</h1><p>Compare staying on citizenship-based taxation (CBT) with electing proposed residence-based taxation (RBT).</p></div></div>
-<div class="impact-disclaimer"><strong>Proposed legislation, not current law.</strong> All RBT outcomes assume enactment and a valid election. <details class="assessment-scope"><summary>Scope of the assessment</summary><p>The CBT column reflects current law and relevant non-election provisions of the December 15, 2026 working draft. The official bill’s textual equivalence to that draft remains unverified. Neither column provides a tax calculation or eligibility determination.</p></details></div>
+<main id="main-content"><div class="page-banner"><div class="wrap"><h1 id="impact-title">Your situation</h1><p>Compare staying on citizenship-based taxation (CBT) with electing proposed residence-based taxation (RBT).</p></div></div><div class="wrap page-content"><section id="impact" class="impact-section" aria-labelledby="impact-title">
+
+<div class="impact-disclaimer"><strong>Proposed legislation, not current law.</strong> All RBT outcomes assume enactment and a valid election. <details class="assessment-scope"><summary>Scope of the assessment</summary><p>The CBT column reflects current law and relevant non-election provisions of the December 15, 2026 working draft. The official bill’s textual equivalence to that draft remains unverified. The conclusions are conditional screening results. The optional financial comparison uses your estimates, rather than calculating your tax return or determining eligibility.</p></details></div>
 <div id="impactQuestionnaire" class="assessment-questionnaire">
-  <div class="assessment-intro"><h2>Tell us about your circumstances</h2><p>Choose your circumstances, then review the summary and detailed comparison. Leave uncertain answers as “Unsure.”</p></div>
+  <div class="assessment-intro"><h2>Tell us about your circumstances</h2><p>Choose your circumstances to identify the more advantageous option and the financial trade-offs. Leave uncertain answers as “Unsure.”</p></div>
   <p id="impactStepStatus" class="assessment-step-status" aria-live="polite">Step 1 of 4 · Residence</p>
   <ol class="assessment-steps" aria-label="Assessment steps">
     <li><button type="button" data-assessment-step="0" aria-current="step"><span class="step-number">1</span><span>Residence<small>Country &amp; travel</small></span></button></li>
@@ -44,8 +44,14 @@
           <label><input type="checkbox" name="income" value="us-pension">U.S. pension / IRA / 401(k)</label>
         </div>
       </div>
+      <div id="impactForeignTaxDetails" class="assessment-followup" hidden>
+        <label for="impactForeignTax">Do you still owe U.S. regular income tax on foreign-source income?</label>
+        <select name="foreignTax" id="impactForeignTax"><option value="unknown">Unsure / not selected</option><option value="positive">Yes — some U.S. tax remains after relief</option><option value="zero">No — credits, exclusions or other relief eliminate it</option><option value="none">I have no foreign-source income</option></select>
+        <p class="impact-help">Consider income tax after eligible foreign tax credits, exclusions and treaty relief. Exclude U.S.-source income, U.S. Social Security, NIIT and payroll or self-employment taxes.</p>
+      </div>
       <div id="impactSSDetails" class="assessment-followup" hidden><label for="impactSSTax">Were any of your U.S. Social Security benefits taxable under CBT?</label><select name="ssTax" id="impactSSTax"><option value="unknown">Unsure / not selected</option><option value="none">No benefits were taxable</option><option value="some">Some benefits were taxable</option></select><p class="impact-help">Use the taxable portion from your current tax calculation, not the amount of tax withheld.</p></div>
       <div class="assessment-followup"><label for="impactNiit">Income relative to the net investment income tax (NIIT) threshold</label><select name="niit" id="impactNiit"><option value="unknown">Unsure / not selected</option><option value="below">At or below applicable threshold</option><option value="above">Above applicable threshold</option></select><details class="assessment-help-details"><summary>What are the current thresholds?</summary><p class="impact-help">Current modified adjusted gross income thresholds: $250,000 married filing jointly or qualifying surviving spouse; $125,000 married filing separately; $200,000 otherwise. Not a test of asset value.</p></details></div>
+      <div id="impactNiitPaidDetails" class="assessment-followup" hidden><label for="impactNiitPaid">Do you actually owe NIIT on your investment income?</label><select name="niitPaid" id="impactNiitPaid"><option value="unknown">Unsure / not selected</option><option value="yes">Yes — NIIT remains due</option><option value="no">No — no NIIT is due</option></select><p class="impact-help">Look at Form 8960 or a tax calculation. Crossing the income threshold alone does not establish NIIT liability.</p></div>
     </fieldset>
     <fieldset data-assessment-panel="2" hidden><legend tabindex="-1">Your assets and accounts</legend><p class="assessment-step-help">Select every type of asset you own or hold an interest in. The proposed election can affect reporting, valuation, or deemed-sale rules.</p>
       <div class="assessment-choice-grid impact-options">
@@ -71,6 +77,7 @@
       </div>
       <p class="impact-help">Both routes require foreign tax residence and customary residence in that country as of bill introduction.</p>
       <div class="assessment-followup"><label for="impactHistory">Which proposed transitional-relief path might apply?</label><select name="history" id="impactHistory"><option value="unknown">Unsure / not selected</option><option value="three">Three-of-five-year route</option><option value="long">Longstanding nonresidence route</option><option value="neither">Neither appears to apply</option></select></div>
+      <div class="assessment-followup"><label for="impactTransitionTax">Have you assessed the proposed one-time departure tax?</label><select name="transitionTax" id="impactTransitionTax"><option value="unknown">Unsure / not yet assessed</option><option value="zero">No departure tax expected after reviewing relief and assets</option><option value="positive">Some departure tax or accelerated pension tax expected</option></select><p class="impact-help">Include the proposed deemed sale and any taxable deferred compensation; exclude the separate certificate fee. A selected transitional route alone does not prove eligibility.</p></div>
     </fieldset>
     <div id="impactPensionDetails" class="assessment-followup assessment-pension-followup" hidden><label for="impactPensionType">Type of foreign pension or retirement plan</label><select name="pensionType" id="impactPensionType"><option value="all">Unsure / compare all three</option><option value="private">Private / personal pension or annuity</option><option value="government">Government / public pension</option><option value="occupational">Occupational / employer pension</option></select><p class="impact-help">Local notes assume a pension earned and paid in your residence jurisdiction; pensions sourced elsewhere require separate analysis.</p></div>
     <div class="assessment-form-actions">
@@ -82,13 +89,44 @@
 </div>
 <section id="impactComparison" class="impact-output assessment-output" aria-labelledby="impactResultsTitle" hidden>
   <div class="impact-output-header"><div><h2 id="impactResultsTitle" tabindex="-1">Your CBT vs. RBT comparison</h2><p id="impactSummary" role="status"></p></div><button class="assessment-button secondary" type="button" id="impactEdit">← Edit circumstances</button></div>
-  <div class="impact-condition" id="impactRbtCondition" role="status"></div>
+  <section id="compare-decision" class="assessment-result-section" aria-labelledby="decision-title">
+    <h3 id="decision-title" class="decision-section-title">Which option appears more advantageous?</h3>
+    <div id="impactDecision" aria-live="polite"></div>
+    <p class="impact-condition decision-condition" id="impactRbtCondition" role="status"></p><p class="assessment-source-note">Legal basis: draft § 2(a), proposed I.R.C. §§ 900–900B; <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit">foreign tax credits</a>; <a href="https://www.irs.gov/publications/p915">Social Security (IRS Pub. 915)</a>; <a href="https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax">NIIT rules</a> (I.R.C. § 1411). See detailed comparison for the applicable statutory and treaty references.</p>
+  </section>
   <details class="assessment-selection-summary"><summary>Your selected circumstances</summary><dl id="impactSelectionSummary"></dl></details>
   <nav class="assessment-results-nav" aria-label="Results navigation">
+    <a class="assessment-topic-link" href="#compare-decision">Overall assessment</a>
+    <a class="assessment-topic-link" href="#compare-estimates">Financial estimates</a>
     <a class="assessment-topic-link" href="#compare-overview">Summary</a>
     <a class="assessment-topic-link" href="#compare-double-tax">Double taxation</a>
     <a class="assessment-topic-link" href="#compare-details">Detailed comparison</a>
   </nav>
+  <section class="assessment-result-section" id="compare-estimates" aria-labelledby="estimates-title">
+    <h3 id="estimates-title">Compare estimated financial costs</h3>
+    <p class="assessment-result-intro">Optional: enter your own annual tax and filing-cost estimates in U.S. dollars. Compare the first full election year and five years, including one-time election costs. The figures are calculated only from your estimates; the website does not calculate your underlying tax liability.</p>
+    <details id="impactEstimatePanel" class="assessment-estimate-panel">
+      <summary>Enter financial estimates</summary>
+      <div class="estimate-body">
+        <p class="impact-help">Include combined income taxes in all relevant countries after credits and exemptions, including NIIT and applicable withholding after refunds. Include annual preparation, reporting and related professional fees separately. Enter 0 only if you expect no cost; leave unknown amounts blank.</p>
+        <div class="estimate-grid">
+          <div class="estimate-column"><h4>Remain on CBT</h4>
+            <label for="estimateCbtTax">Annual combined income taxes ($)</label><input id="estimateCbtTax" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+            <label for="estimateCbtFees">Annual filing and compliance costs ($)</label><input id="estimateCbtFees" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+          </div>
+          <div class="estimate-column"><h4>Elect RBT (proposed)</h4>
+            <label for="estimateRbtTax">Annual combined income taxes ($)</label><input id="estimateRbtTax" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+            <label for="estimateRbtFees">Annual filing and compliance costs ($)</label><input id="estimateRbtFees" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+          </div>
+        </div>
+        <label for="estimateOnce">One-time RBT election costs ($)</label><input id="estimateOnce" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+        <p class="impact-help">Include any departure tax, accelerated tax, valuation and setup fees, and the <strong>$250 proposed certificate issuance fee</strong> (indexed after 2027; exception for specified children). Include only incremental election costs. See draft §§ 900A, 900B(d).</p>
+        <div class="estimate-actions"><button type="button" id="estimateCalculate" class="assessment-button primary">Compare estimated costs</button><button type="button" id="estimateClear" class="assessment-button secondary">Clear estimates</button></div>
+        <div id="impactEstimateResult" aria-live="polite"></div>
+        <p class="assessment-source-note">Illustration assumes flat annual costs, no inflation or discounting, and one initial election; future changes, early-termination recapture, payroll tax and later certificate fees require separate estimates. Numbers remain in this page and are not submitted. Revising the assessment clears these estimates.</p>
+      </div>
+    </details>
+  </section>
   <section class="assessment-result-section" id="compare-overview" aria-labelledby="overview-title">
     <h3 id="overview-title">Advantages, disadvantages and risks</h3>
     <p class="assessment-result-intro">Key trade-offs for the circumstances you selected. Neither option guarantees lower overall tax.</p>
@@ -112,5 +150,5 @@
 <noscript><p>JavaScript is required for the interactive assessment. Read the <a href="issues.html">issue tracker</a> and official treaty sources for further information.</p></noscript>
 </section></div></main>
 <footer><div class="wrap foot"><div><strong>RBT Legislation Watch</strong><br>Independent legislative research · Not legal or tax advice</div><div>Source: legislative draft dated Dec. 15, 2026 (119th Cong., 2d Sess.).<br>See the <a href="monitor.html">congressional monitor</a> for source verification.</div><a href="#top">Back to top ↑</a></div></footer>
-<script type="module" src="assets/impact.js?v=pages-20261226g"></script>
+<script type="module" src="assets/impact.js?v=pages-20261226h"></script>
 </body></html>

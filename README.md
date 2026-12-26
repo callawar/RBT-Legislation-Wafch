@@ -7,7 +7,7 @@ This repository contains a static, responsive website and a version-controlled r
 ## Start here
 
 - [Website entry point](index.html)
-- [Legislation](legislation.html), [guided personal assessment with a tailored overview, double-taxation comparisons and expandable legal detail](assessment.html), [retirees with country picker](retirees.html), [issues](issues.html), [monitor](monitor.html), and [sources](sources.html)
+- [Legislation](legislation.html), [guided personal assessment with a conditional preferred option, optional annual/first-year/five-year cost comparison, double-taxation comparisons and expandable legal detail](assessment.html), [retirees with country picker](retirees.html), [issues](issues.html), [monitor](monitor.html), and [sources](sources.html)
 - [Pension type reference](assets/pension-types.js) — 127 jurisdictions, 381 comparisons of government/public, private/personal and occupational pension payouts; dated country-specific sources and explicitly unresolved rules.
 - [Research records and source register](data/research.json)
 - [Editorial and source-verification policy](docs/editorial-policy.md)
@@ -36,4 +36,4 @@ Each research item has a stable ID and identifies a proposed provision, possible
 
 The public website is published on [GitHub Pages](https://callawar.github.io/RBT-Legislation-Wafch/). The automation workflow collects official records, archives deduplicated source changes, and deploys updated static files. Set the repository secret and select GitHub Actions as the Pages publishing source before running the live monitor; see the [automation guide](docs/automation.md).
 
-Research content is informational; it is not individualized legal or tax advice.
+Research content is informational; it is not individualized legal or tax advice. The assessment applies eligibility-first branching to identify potential advantages without arbitrary scoring. Uncertain or competing tax outcomes require additional information. Financial illustrations use only explicitly supplied estimates, with no assumed zero inputs. The monitoring scope links to filtered congressional records and separate official research sources; the automated monitor does not claim to scan all agency, judicial, or scholarly sources.

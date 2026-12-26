@@ -143,7 +143,7 @@ export function mountRetireeDirectory(doc){
     body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view,type.value,isPension?local.value:"all"):'<tr><td colspan="'+(isPension?4:6)+'" class="jurisdiction-empty">No jurisdictions match. Change the country or clear the filters.</td></tr>';
     count.textContent=rows.length?(rows.length===1?"Showing "+rows[0].country:showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
     prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
-    dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions · "+Object.keys(pensionTypes).length*3+" pension-type comparisons";
+    (doc.querySelector("#jurisdictionTotal")||dir.querySelector("#jurisdictionTotal")).textContent=countries.length+" jurisdictions · "+Object.keys(pensionTypes).length*3+" pension-type comparisons";
     const unresolved=Object.values(pensionTypes).flatMap(j=>pensionKeys.map(k=>j[k])).filter(x=>x.status==="unknown").length;
     dir.querySelector("#jurisdictionEvidence").textContent=unresolved+" of "+Object.keys(pensionTypes).length*3+" type-level local payout rules remain unresolved; use the Local rule not verified filter to find them.";
   };
@@ -427,6 +427,119 @@ export function renderDoubleTax(summary,blocked=false){
     (summary.doubleTax.length?summary.doubleTax.map(r=>'<section class="assessment-summary-row"><h4>'+esc(r.title)+'</h4><div class="assessment-summary-pair"><div class="assessment-summary-cell cbt"><span class="mobile-regime">Remain on CBT</span><p>'+esc(r.cbt)+'</p></div><div class="assessment-summary-cell rbt"><span class="mobile-regime">Elect RBT ('+(blocked?"hypothetical":"proposed")+')</span><p>'+esc(r.rbt)+'</p></div></div></section>').join(""):'<p class="assessment-incomplete">No relevant income or assets selected. A double-taxation risk cannot be assessed from these answers alone.</p>')+'</div>';
 }
 
+// Directional decision screen: legal eligibility first; no arbitrary point score.
+// A current taxable amount is not the same as actual tax paid.
+const foreignIncomeChoices=["foreign-work","foreign-pension","foreign-rent","investment"];
+const investmentChoices=["investment","foreign-rent"];
+export function assessAdvantage(p={}, result=evaluateProfile(p)){
+  const inc=new Set(p.income||[]), assets=new Set(p.assets||[]);
+  const foreign=foreignIncomeChoices.some(k=>inc.has(k)), specificallyForeign=["foreign-work","foreign-pension","foreign-rent"].some(k=>inc.has(k));
+  const inv=investmentChoices.some(k=>inc.has(k));
+  const ss=inc.has("social-security"), ssRule=getRetireeJurisdiction(p.country).rbt;
+  const treaty=treatyStatus(p.country), countryKnown=countries.includes(p.country)||p.country==="other-no-treaty";
+  const transitionRoute=p.history==="three"||p.history==="long";
+  const departureAssets=["marketable","home","foreign-rental","foreign-pension","illiquid","trust"].some(k=>assets.has(k))||inc.has("foreign-pension");
+  const transitionKnownZero=p.transitionTax==="zero", transitionPositive=p.transitionTax==="positive";
+  const transitionRisk=transitionPositive||(!transitionKnownZero&&!transitionRoute&&(departureAssets||!assets.size));
+  const retained=assets.has("trust")||assets.has("illiquid")||assets.has("foreign-rental")||inc.has("foreign-rent");
+  const usIncome=inc.has("us-income")||inc.has("us-pension");
+  const foreignConflict=specificallyForeign&&p.foreignTax==="none";
+  const foreignYes=foreign&&p.foreignTax==="positive";
+  const foreignZero=foreign&&!foreignConflict&&(p.foreignTax==="zero"||p.foreignTax==="none");
+  const foreignUnknown=foreign&&!foreignYes&&!foreignZero;
+  // The threshold is not proof of liability; explicit actual liability is more probative.
+  const niitConflict=inv&&p.niit==="below"&&p.niitPaid==="yes";
+  const niitYes=inv&&p.niit!=="below"&&p.niitPaid==="yes";
+  const niitKnownZero=!inv||(!niitConflict&&(p.niit==="below"||p.niitPaid==="no"));
+  const niitUnknown=inv&&!niitYes&&!niitKnownZero;
+  // No taxable benefits under CBT implies no U.S. benefit income inclusion.
+  // A taxable portion alone cannot establish the actual CBT tax or savings.
+  const ssLoss=ss&&p.ssTax==="none"&&ssRule!=="exempt";
+  const ssPotentialSaving=ss&&p.ssTax==="some"&&ssRule==="exempt";
+  const ssUncertain=ss&&((!p.ssTax||p.ssTax==="unknown")||(p.ssTax==="some"&&ssRule!=="exempt"));
+  const ssPotentialBenefit=ss&&ssRule==="exempt"&&p.ssTax!=="none";
+  const cbt=[],rbt=[],checks=[],financial=[];
+  const add=(a,x)=>{if(x&&!a.includes(x))a.push(x)};
+  if(foreignYes)add(rbt,"You report residual U.S. tax on foreign-source income after existing relief. RBT can remove ordinary U.S. tax on qualifying foreign-source, non-effectively connected income.");
+  else if(foreignZero)add(cbt,"You report no remaining regular U.S. tax on foreign-source income. RBT therefore offers no proven additional saving on that income.");
+  else if(foreignUnknown)add(rbt,"Foreign-source income may leave the U.S. tax base under RBT, but existing CBT exclusions, treaty relief and credits could already eliminate your regular U.S. tax.");
+  if(foreignYes||foreignUnknown) {add(financial,"Foreign-source tax: removing $1 of eligible residual U.S. tax saves $1 before other changes. Check whether foreign tax credits already remove the overlap; foreign taxes remain subject to local law."); if(foreignUnknown)add(checks,"Current regular U.S. income tax on foreign-source income after relief; confirm foreign source and special asset rules.");}
+  if(niitYes){add(rbt,"You report actual NIIT liability. Ordinary nonresident treatment generally excludes individuals from NIIT, subject to retained U.S.-person treatment and other exceptions.");add(financial,"NIIT: the 3.8% levy equals $38 per $1,000 of its taxable base (the lesser of net investment income and excess MAGI). Ordinary foreign tax credits generally do not offset it.");}
+  else if(niitUnknown){add(rbt,"Potential NIIT relief if you owe the tax; crossing the income threshold alone does not prove liability.");add(checks,"Actual NIIT after applicable rules (Form 8960); neither asset value nor an income threshold establishes the amount.");add(financial,"If NIIT applies, its rate is 3.8% of the statutory base, not asset value. Ordinary foreign tax credits generally cannot offset it.");}
+  else if(inv)add(cbt,"The selected answers do not indicate a current NIIT bill; do not count NIIT relief as an actual saving.");
+  if(ss){
+    const rate=ssRule==="exempt"?"$0 per $1,000 of benefits if treaty exemption applies ($255 absent relief).":ssRule==="reduced"?"$150 per $1,000 of benefits under the qualifying Swiss treaty rate ($255 absent relief).":ssRule==="conditional"?"$0 if the narrow treaty exemption applies; otherwise ordinarily $255 per $1,000 of benefits.":"$255 per $1,000 of gross benefits at the ordinary 25.5% nonresident rate, absent treaty relief.";
+    add(financial,"U.S. Social Security under proposed nonresident treatment: "+rate+" These are U.S. tax illustrations, not total income tax.");
+    if(ssLoss)add(cbt,"You report no taxable U.S. Social Security benefits under CBT. RBT could introduce withholding and reduce your disposable retirement income.");
+    if(ssPotentialSaving)add(rbt,"The IRS lists a potential nonresident treaty exemption for your residence country; it could remove U.S. tax on benefits if you qualify and currently pay tax.");
+    if(ssRule==="exempt"&&p.ssTax==="none")add(cbt,"Your Social Security already has no taxable inclusion under CBT; a qualifying RBT treaty exemption would not create a new benefit-tax saving.");
+    if(ssUncertain||ssLoss||ssPotentialBenefit)add(checks,"Actual CBT tax attributable to Social Security (not the taxable percentage), RBT treaty eligibility, gross benefits, local tax and applicable credits.");
+    if(ssUncertain)add(cbt,"The current tax on Social Security could be lower than proposed nonresident withholding; compare the actual amounts before concluding.");
+  }
+  if(inc.has("foreign-pension")) add(checks,"Confirm pension type, foreign source, local payout tax and whether a trust or nonqualified deferred-compensation rule retains U.S. exposure.");
+  if(usIncome){add(cbt,"Ordinary individual rules currently apply to the selected U.S.-source income or pension; the proposed nonresident framework can change rates, deductions and withholding.");add(checks,"Estimate U.S.-source tax and withholding under RBT, and local credits, rather than assuming tax disappears.");}
+  if(retained){add(cbt,"Remaining on CBT avoids the election-specific property inventory and transition choices. Trust or nonmarketable holdings can retain U.S. exposure under RBT.");add(checks,"Classify trust interests, private businesses and nonmarketable property; verify the tax and reporting exceptions.");}
+  if(transitionPositive){add(cbt,"You expect a one-time departure or accelerated pension tax under RBT. Remaining on CBT avoids that tax solely from making the election.");add(checks,"Actual proposed departure tax, timing, liquidity and foreign basis/credit treatment.");}
+  else if(transitionKnownZero){add(rbt,"You expect no departure tax after reviewing transition relief and assets; certify that estimate against the final text.");}
+  else if(transitionRoute){add(rbt,"Your selected residence history suggests a possible transition exemption, but every statutory condition must be established.");add(checks,"Verify the selected § 900A(f) route and effective date before assuming a zero departure tax.");}
+  else if(transitionRisk){add(cbt,"RBT may trigger an immediate tax on accrued gains or deferred compensation despite no sale or cash receipt.");add(checks,"Calculate departure-tax exposure, including the $1 million net-gain exclusion, exceptions and timing of foreign tax credits.");}
+  else add(checks,"Confirm whether election-time taxes apply; no asset selection is not proof that none exist.");
+  add(cbt,"No RBT certificate fee or election-specific certification and early-termination recapture merely from remaining on CBT.");
+  if(assets.has("bank")||assets.has("marketable"))add(rbt,"Specified foreign-account reporting relief and potential FATCA classification changes can reduce recurring compliance burdens; account access is not guaranteed.");
+  else add(rbt,"Specified reporting relief can reduce compliance even where regular tax is unchanged.");
+  add(financial,"Election costs: the draft imposes $250 on each certificate issuance (indexed after 2027, except specified children). The separate departure tax and valuation or professional fees can exceed this amount. Compare annual expenses and any one-time costs.");
+  if(transitionRisk||transitionRoute||departureAssets)add(financial,"Departure tax: the draft's $1 million net-gain exclusion is not an asset-value threshold. A qualifying transition route can waive § 900A, but otherwise tax before an actual sale can create cash-flow and double-tax timing problems.");
+  if(p.employment==="self"||inc.has("foreign-work"))add(checks,"Payroll and self-employment tax, including any applicable totalization agreement, remains a separate calculation.");
+  if(treaty==="partial"||treaty==="unknown")add(checks,"Verify which treaty provisions, if any, are operative.");
+  if(foreignConflict||niitConflict)add(checks,"Reconcile conflicting income or NIIT answers before evaluating the tax advantage.");
+  const provenDrivers=foreignYes||niitYes;
+  const possibleDrivers=provenDrivers||foreignUnknown||niitUnknown||ssPotentialBenefit;
+  const conflicts=ssLoss||ssUncertain||usIncome||retained||transitionRisk;
+  let code,title,reason;
+  if(result.blocked){code="blocked";title="CBT remains the applicable option under your selections";reason="A residence, U.S. travel or federal-employment condition prevents relying on proposed RBT nonresident treatment. Any RBT cost or relief shown below is hypothetical.";}
+  else if(result.unresolved||!countryKnown||!inc.size||foreignConflict||niitConflict){code="unknown";title="More information needed to identify an advantageous option";reason="An eligibility condition, country, income selection or conflicting answer is unresolved. Complete the missing circumstances before treating a preference as reliable.";if(result.unresolved||!countryKnown)add(checks,"Confirm foreign tax residence, country, U.S. travel and employment status.");if(!inc.size)add(checks,"Select applicable income sources; a blank selection does not establish that income is zero.");}
+  else if(possibleDrivers&&conflicts){code="mixed";title=ssLoss?"Mixed result — CBT protects currently untaxed Social Security; RBT may reduce other taxes":"Mixed result — compare the recurring savings with the new exposures";reason="Your selections identify possible RBT savings as well as offsetting tax, withholding, asset or election-time risks. No overall financial winner can be established without comparing their amounts.";}
+  else if(provenDrivers){code="rbt";title="RBT appears more advantageous, subject to verification";reason="Your reported remaining U.S. tax or NIIT provides a concrete reason to consider RBT. No specific competing recurring-tax risk was identified in your selected answers; savings must exceed election costs. This is conditional on qualifying income, valid election and final law.";}
+  else if(possibleDrivers){code="rbt-potential";title="RBT has the stronger potential tax advantage";reason="The selected income may benefit from source-based treatment or treaty relief, and specified reporting burdens could decline. Actual tax saved is unverified. If existing CBT relief already eliminates tax, the comparison may reverse after election costs.";}
+  else if(ssLoss&&!ssUncertain&&!usIncome&&!retained){code="cbt";title="CBT appears more advantageous for your retirement income";reason="You report no taxable Social Security under CBT and selected no proven competing RBT income-tax saving. Nonresident taxation could reduce benefits; annual compliance savings under RBT must be compared separately.";}
+  else if(ssUncertain||usIncome||retained){code="mixed";title="No clear financial advantage without tax estimates";reason="U.S.-source, Social Security or retained-asset tax may differ under the proposed nonresident rules. Compare actual total taxes and fees; reporting relief alone does not quantify a net saving.";}
+  else if(!foreignUnknown&&niitKnownZero){code="cbt";title="CBT appears more advantageous for near-term tax costs";reason="Your selected answers identify no additional recurring income-tax saving from RBT. Staying on CBT avoids incremental election costs. RBT may nevertheless have a longer-term compliance or banking advantage if those savings exceed its costs.";}
+  else{code="unknown";title="More information needed to compare the options";reason="Verify current tax liability and proposed tax treatment before estimating a financial advantage.";}
+  if(result.blocked)add(checks,"Resolve the identified eligibility barrier before relying on any RBT outcome.");
+  return {code,title,reason,cbt,rbt,financial,checks};
+}
+// Cost illustration uses explicit user estimates; missing values are never treated as zero.
+// All money is rounded to cents before arithmetic; sum over a fixed five-year horizon.
+export function compareEstimatedCosts(values={}){
+  const names=["cbtTax","cbtFees","rbtTax","rbtFees","once"], cents={};
+  for(const n of names){
+    const raw=values[n], val=Number(raw);
+    if(raw===undefined||raw===null||String(raw).trim()===""||!Number.isFinite(val)||val<0||val>1000000000000)return {complete:false};
+    cents[n]=Math.round(val*100);
+  }
+  const {cbtTax,cbtFees,rbtTax,rbtFees,once}=cents;
+  const cbtAnnual=cbtTax+cbtFees,rbtAnnual=rbtTax+rbtFees;
+  const annual=cbtAnnual-rbtAnnual,first=annual-once,five=5*annual-once;
+  const prefer=x=>x>0?"RBT":x<0?"CBT":"Equal";
+  return {complete:true,cbtTax,rbtTax,cbtFees,rbtFees,once,cbtAnnual,rbtAnnual,cbtFirst:cbtAnnual,rbtFirst:rbtAnnual+once,cbtFive:cbtAnnual*5,rbtFive:rbtAnnual*5+once,annual,first,five,annualPreference:prefer(annual),firstPreference:prefer(first),fivePreference:prefer(five),breakEven:annual>0?once/annual:null};
+}
+const dollars=cents=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(Math.abs(cents)/100);
+const advantageText=(value,period)=>value===0?"Equal estimated costs "+period:(value>0?"RBT":"CBT")+" costs "+dollars(value)+" less "+period;
+export function renderCostEstimate(c,blocked=false){
+  if(!c.complete)return '<p class="assessment-incomplete">Enter all five estimates, including an explicit 0 if appropriate. Unknown costs cannot be assumed to be zero.</p>';
+  const rows=[["Annual income taxes",c.cbtTax,c.rbtTax],["Annual filing/compliance costs",c.cbtFees,c.rbtFees],["Annual total",c.cbtAnnual,c.rbtAnnual],["One-time election costs",0,c.once],["First full year incl. election costs",c.cbtFirst,c.rbtFirst],["Five-year total",c.cbtFive,c.rbtFive]];
+  return '<div class="estimate-outcome"><h4>'+esc(advantageText(c.five,"over five years"))+'</h4><p>'+esc(advantageText(c.first,"in the first full election year"))+'. '+esc(advantageText(c.annual,"per recurring year"))+'.</p>'+(blocked?'<p><strong>Hypothetical only:</strong> eligibility is blocked or incomplete; the arithmetic does not establish availability.</p>':'')+
+    '<table class="estimate-table"><thead><tr><th scope="col">Estimated cost</th><th scope="col">CBT</th><th scope="col">RBT</th></tr></thead><tbody>'+rows.map(([n,a,b],i)=>'<tr'+(i===2||i===4||i===5?' class="estimate-total"':'')+'><th scope="row">'+esc(n)+'</th><td>'+dollars(a)+'</td><td>'+dollars(b)+'</td></tr>').join("")+'</tbody></table>'+
+    '<p class="estimate-break-even"><strong>Break-even:</strong> '+(c.breakEven===null?(c.once===0&&c.annual===0?"Both options have equal estimated costs.":"No recovery of additional election costs from annual savings under these estimates."):(c.breakEven===0?"Immediate if all other assumptions hold.":c.breakEven<0.01?"Less than 0.01 years of recurring savings.":c.breakEven.toLocaleString("en-US",{maximumFractionDigits:2})+" years of recurring savings to offset the one-time election costs."))+'</p>'+
+    (c.once<25000?'<p class="assessment-incomplete">One-time costs are below the draft’s $250 certificate issuance fee. If a certificate is issued and no exception applies, review that estimate.</p>':'')+'</div>';
+}
+export function renderDecision(d,estimate=null){
+  const list=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+  const estimateLine=estimate?.complete?'<div class="decision-estimate"><strong>'+esc(advantageText(estimate.five,"over five years"))+'</strong><p>'+esc(advantageText(estimate.first,"in the first full election year"))+'. Arithmetic from your estimates; '+(d.code==="blocked"||d.code==="unknown"?"hypothetical only, because availability is unresolved.":"verify that the figures include all relevant tax and cost exposures.")+'</p><a href="#compare-estimates">Review estimates →</a></div>':'';
+  return '<div class="decision-card decision-'+esc(d.code)+'"><div class="decision-head"><h4>'+esc(d.title)+'</h4><p>'+esc(d.reason)+'</p></div>'+estimateLine+
+    '<div class="decision-factors"><div><h5>Factors favoring CBT</h5>'+list(d.cbt)+'</div><div><h5>Factors favoring RBT (proposed)</h5>'+list(d.rbt)+'</div></div><details class="decision-detail" open><summary>Potential financial consequences and amounts to compare</summary>'+list(d.financial)+'</details><details class="decision-detail"><summary>What to verify before relying on this result</summary>'+list(d.checks)+'</details><div class="decision-footer"><a class="assessment-button secondary" href="#compare-estimates">Compare estimated dollar costs →</a><a class="assessment-return" href="#compare-double-tax">Review double-taxation risks →</a></div></div>';
+}
+
 export function mountImpact(doc=document){
   const form=doc.querySelector("#impactForm");
   if(!form)return;
@@ -438,12 +551,17 @@ export function mountImpact(doc=document){
   const panels=[...form.querySelectorAll("[data-assessment-panel]")], steps=[...doc.querySelectorAll("[data-assessment-step]")];
   const next=doc.querySelector("#impactNext"), back=doc.querySelector("#impactBack"), quick=doc.querySelector("#impactCompareNow"), final=doc.querySelector("#impactCompareFinal");
   const nextLabels=["Continue to income →","Continue to assets →","Continue to filing history →"], stepLabels=["Residence","Income","Assets","Filing history"];
-  let activeStep=0;
+  let activeStep=0, decision=null;
+  const estimateFields={cbtTax:"estimateCbtTax",cbtFees:"estimateCbtFees",rbtTax:"estimateRbtTax",rbtFees:"estimateRbtFees",once:"estimateOnce"};
+  const estimateInput=n=>doc.querySelector("#"+estimateFields[n]);
+  const resetEstimates=()=>{for(const n of Object.keys(estimateFields))estimateInput(n).value="";doc.querySelector("#impactEstimateResult").innerHTML="";if(decision)doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);};
   const checked=n=>[...form.querySelectorAll('[name="'+n+'"]:checked')];
-  const get=()=>({country:country.value,residence:form.elements.residence.value,days:form.elements.days.value,employment:form.elements.employment.value,history:form.elements.history.value,niit:form.elements.niit.value,ssTax:form.elements.ssTax.value,pensionType:form.elements.pensionType.value,income:checked("income").map(x=>x.value),assets:checked("assets").map(x=>x.value)});
+  const get=()=>({country:country.value,residence:form.elements.residence.value,days:form.elements.days.value,employment:form.elements.employment.value,history:form.elements.history.value,niit:form.elements.niit.value,ssTax:form.elements.ssTax.value,foreignTax:form.elements.foreignTax.value,niitPaid:form.elements.niit.value==="below"?"unknown":form.elements.niitPaid.value,transitionTax:form.elements.transitionTax.value,pensionType:form.elements.pensionType.value,income:checked("income").map(x=>x.value),assets:checked("assets").map(x=>x.value)});
   const conditionals=()=>{
     const p=get();
     doc.querySelector("#impactSSDetails").hidden=!p.income.includes("social-security");
+    doc.querySelector("#impactForeignTaxDetails").hidden=!foreignIncomeChoices.some(k=>p.income.includes(k));
+    doc.querySelector("#impactNiitPaidDetails").hidden=p.niit==="below"||!investmentChoices.some(k=>p.income.includes(k));
     doc.querySelector("#impactPensionDetails").hidden=!(activeStep===1||activeStep===2)||!(p.income.includes("foreign-pension")||p.assets.includes("foreign-pension"));
   };
   const showStep=(index,focus=false)=>{
@@ -465,11 +583,15 @@ export function mountImpact(doc=document){
     const items=[["Tax residence",fieldLabel("country")],["Foreign tax resident",fieldLabel("residence")],["Counted U.S. days",fieldLabel("days")],["Employment",fieldLabel("employment")],["Income sources",selection("income")],["Assets",selection("assets")],["NIIT threshold",fieldLabel("niit")],["Transitional relief",fieldLabel("history")]];
     if(p.income.includes("foreign-pension")||p.assets.includes("foreign-pension"))items.push(["Foreign pension type",fieldLabel("pensionType")]);
     if(p.income.includes("social-security"))items.push(["Social Security tax under CBT",fieldLabel("ssTax")]);
+    if(foreignIncomeChoices.some(k=>p.income.includes(k)))items.push(["Current residual foreign-source income tax",fieldLabel("foreignTax")]);
+    if(p.niit!=="below"&&investmentChoices.some(k=>p.income.includes(k)))items.push(["Actual NIIT",fieldLabel("niitPaid")]);
+    items.push(["Expected departure tax",fieldLabel("transitionTax")]);
     return items.map(([label,text])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(text)+'</dd></div>').join("");
   };
   const render=()=>{
     const p=get(), result=evaluateProfile(p), overview=summarizeProfile(p,result);
-    heading.textContent=result.blocked?"RBT barrier identified — proposed outcomes are hypothetical.":result.unresolved?"Residence or employment details need confirmation.":"Basic residence conditions appear consistent — verify all election requirements.";
+    decision=assessAdvantage(p,result);resetEstimates();
+    heading.textContent="Conditional assessment based on your selected circumstances.";
     doc.querySelector("#impactRbtCondition").textContent=overview.note+" RBT assumes enactment, an effective election and continued nonresident status.";
     doc.querySelector("#impactOverview").innerHTML=renderOverview(overview,result.blocked);
     doc.querySelector("#impactDoubleTax").innerHTML=renderDoubleTax(overview,result.blocked);
@@ -478,9 +600,13 @@ export function mountImpact(doc=document){
     doc.querySelector("#impactCount").textContent="Expand any topic group for side-by-side treatment, verification questions and primary sources ("+result.cards.length+" topics).";
     doc.querySelector("#impactSelectionSummary").innerHTML=summary();
   };
-  const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});conditionals();};
+  const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax","foreignTax","niitPaid","transitionTax"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});conditionals();};
   const edit=()=>{comparison.hidden=true;questionnaire.hidden=false;showStep(activeStep,true);};
   const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;doc.querySelector("#impactResultsTitle").focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
+  const calcEstimate=()=>{if(!decision)return;const c=compareEstimatedCosts(Object.fromEntries(Object.keys(estimateFields).map(n=>[n,estimateInput(n).value])));doc.querySelector("#impactEstimateResult").innerHTML=renderCostEstimate(c,decision.code==="blocked"||decision.code==="unknown");doc.querySelector("#impactDecision").innerHTML=renderDecision(decision,c);};
+  doc.querySelector("#estimateCalculate").addEventListener("click",calcEstimate);
+  doc.querySelector("#estimateClear").addEventListener("click",resetEstimates);
+  for(const n of Object.keys(estimateFields))estimateInput(n).addEventListener("input",()=>{if(decision){doc.querySelector("#impactEstimateResult").innerHTML="";doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);}});
   form.addEventListener("change",conditionals);
   form.addEventListener("submit",e=>{e.preventDefault();compare();});
   steps.forEach(b=>b.addEventListener("click",()=>showStep(Number(b.dataset.assessmentStep),true)));
