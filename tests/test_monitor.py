@@ -4,7 +4,8 @@ import copy
 import importlib.util
 import json
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError
 spec=importlib.util.spec_from_file_location("monitor",Path(__file__).resolve().parents[1]/"scripts/monitor.py")
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 CONFIG=json.loads((m.ROOT/"data/monitor-config.json").read_text())
@@ -20,9 +21,8 @@ class Fake:
     def list(self,path,field,params=None,allow_missing=False):
         self.requests+=1
         if self.fail:raise m.MonitorError("Mock failure")
-        if path=="bill/119":return [self.bill]
-        if path=="amendment/119":return [self.amend]
-        if path in ("bill/118","amendment/118"):return []
+        if path=="bill":return [self.bill]
+        if path=="amendment":return [self.amend]
         key=path.rsplit("/",1)[0]
         if field=="textVersions":
             if self.no_text:return []
@@ -101,6 +101,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(out["candidate"]["status"],"title-confirmed")
         self.assertGreater(out["coverage"]["statistics"]["recordsWithUnavailableText"],0)
         self.assertIn("bill/119/hr/11496",out["records"])
+    def test_transient_http_520_is_retried(self):
+        client=m.Client("fixture-key",100)
+        error=HTTPError("https://api.congress.gov/v3/amendment",520,"upstream failure",{},None)
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=b'{"amendments":[]}'
+        with patch.object(client.opener,"open",side_effect=[error,response]), patch.object(m.time,"sleep"):
+            self.assertEqual(client.json("amendment"),{"amendments":[]})
+        self.assertEqual(client.requests,2)
     def test_missing_key(self):
         with self.assertRaisesRegex(m.MonitorError,"CONGRESS_API_KEY"):m.Client("",100)
 if __name__=="__main__":unittest.main()

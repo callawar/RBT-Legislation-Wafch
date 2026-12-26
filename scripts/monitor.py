@@ -33,6 +33,7 @@ PATTERNS={
 }
 RX={k:re.compile(v,re.I) for k,v in PATTERNS.items()}
 MAX_DOC=16*1024*1024
+TRANSIENT_HTTP={408,429,500,502,503,504,520,521,522,523,524}
 
 class MonitorError(Exception): pass
 class Missing(MonitorError): pass
@@ -79,10 +80,10 @@ class Client:
                 code=e.code
                 if code==404 and allow_missing: raise Missing("Official record or text is unavailable.") from None
                 if code in (401,403) and api: raise MonitorError("API authentication or permission denied; verify the GitHub secret.") from None
-                if code in (408,429,500,502,503,504) and trial<attempts-1:
+                if code in TRANSIENT_HTTP and trial<attempts-1:
                     retry=e.headers.get("Retry-After","")
                     time.sleep(min(60,int(retry)) if retry.isdigit() else 2**(trial+1)); continue
-                if not api and code in (403,404,405,408,410,429,451,500,502,503,504): raise SourceUnavailable("Official text unavailable in machine-readable format.") from None
+                if not api and (code in TRANSIENT_HTTP or code in (403,404,405,410,451)): raise SourceUnavailable("Official text unavailable in machine-readable format.") from None
                 if not api and code in (301,302,303,307,308):
                     # A redirected document is marked unavailable rather than allowing credential-bearing redirects.
                     raise SourceUnavailable("Official text redirects; use the official source link for manual review.") from None
@@ -213,11 +214,14 @@ def run(client,old,config,now):
     if end<=start: raise MonitorError("Invalid scan cursor.")
     params={"fromDateTime":utc(start),"toDateTime":utc(end)}
     rows={}; packages={}
-    for c in sorted({cc,cc-1}):
-        for kind,field in (("bill","bills"),("amendment","amendments")):
-            client.stage=f"discovering {kind} records in Congress {c}"
-            for row in client.list(f"{kind}/{c}",field,params):
-                rows[rid(kind,row)]=row
+    # Congress.gov documents date-window parameters on both collection-level
+    # endpoints. Filter their results locally to the monitored Congresses.
+    for kind,field in (("bill","bills"),("amendment","amendments")):
+        client.stage=f"discovering {kind} records for current and previous Congress"
+        for row in client.list(kind,field,params):
+            key=rid(kind,row)
+            if int(key.split("/")[1]) in {cc,cc-1}:
+                rows[key]=row
     client.stage="discovering GovInfo bill packages"
     for row in client.gov_packages(start,end):
         pkg=row.get("packageId",""); m=re.fullmatch(r"BILLS-(\d+)(hr|s|hjres|sjres|hconres|sconres|hres|sres)(\d+)[a-z]+",pkg,re.I)
