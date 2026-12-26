@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
-for path in ("index.html", "assets/styles.css", "assets/app.js", "data/research.json", "README.md", ".nojekyll"):
+for path in ("index.html", "legislation.html", "assessment.html", "retirees.html", "issues.html", "monitor.html", "sources.html", "assets/styles.css", "assets/app.js", "assets/impact.js", "assets/pension-rules.js", "data/research.json", "README.md", ".nojekyll"):
     assert (root / path).is_file(), f"Missing {path}"
 data = json.loads((root / "data/research.json").read_text(encoding="utf-8"))
 assert data["schemaVersion"] == 1
@@ -20,7 +20,7 @@ for item in data["issues"]:
     ids.add(item["id"])
     assert item["priority"] in {"high", "review"}
     assert item["sourceId"] in sources
-    assert f'data-filter="{item["category"]}"' in (root / "index.html").read_text(), f"Missing category filter: {item['category']}"
+    assert f'data-filter="{item["category"]}"' in (root / "issues.html").read_text(), f"Missing category filter: {item['category']}"
 for item in data["topics"]:
     assert all(item.get(k) for k in ("tag", "title", "description"))
 for item in data["researchActivity"]:

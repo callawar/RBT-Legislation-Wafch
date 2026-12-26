@@ -27,34 +27,34 @@ async function boot() {
   if (!response.ok) throw new Error("Research file unavailable");
   data = await response.json();
   if (!Array.isArray(data.issues) || !Array.isArray(data.topics) || !Array.isArray(data.researchActivity) || !Array.isArray(data.legislativeEvents)) throw new Error("Unexpected dataset format");
-  $("#snapshotLabel").textContent = "Research snapshot · "+fmtDate(data.snapshot);
-  $("#issueCount").textContent = data.issues.length;
-  $("#highCount").textContent = data.issues.filter(i=>i.priority==="high").length;
-  $("#topicCount").textContent = data.topics.length;
-  $("#researchActivity").innerHTML = timeline(data.researchActivity);
-  $("#legislativeEvents").innerHTML = data.legislativeEvents.length
+  if($("#snapshotLabel")) $("#snapshotLabel").textContent = "Research snapshot · "+fmtDate(data.snapshot);
+  if($("#issueCount")) $("#issueCount").textContent = data.issues.length;
+  if($("#highCount")) $("#highCount").textContent = data.issues.filter(i=>i.priority==="high").length;
+  if($("#topicCount")) $("#topicCount").textContent = data.topics.length;
+  if($("#researchActivity")) $("#researchActivity").innerHTML = timeline(data.researchActivity);
+  if($("#legislativeEvents")) $("#legislativeEvents").innerHTML = data.legislativeEvents.length
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
-  $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></article>`).join("");
+  if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></article>`).join("");
   document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;
     document.querySelectorAll("#issues [data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
     render();
   }));
-  $("#search").addEventListener("input",render);
-  $("#download").disabled=false;
-  $("#download").addEventListener("click",()=>{
+  if($("#search")) $("#search").addEventListener("input",render);
+  if($("#download")) $("#download").disabled=false;
+  if($("#download")) $("#download").addEventListener("click",()=>{
     const a=document.createElement("a");
     const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
     a.href=blobUrl;a.download="rbt-watch-research.json";a.click();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
   });
-  render();
+  if($("#issuesList")) render();
 }
 boot().catch(error=>{
   console.error(error);
-  $("#dataStatus").textContent="Research data could not load.";
-  $("#issuesList").innerHTML='<div class="empty">Try reloading the page, or <a class="snapshot-link" href="data/research.json">open the research dataset directly</a>.</div>';
-  $("#legislativeEvents").textContent="Research data unavailable.";
+  if($("#dataStatus")) $("#dataStatus").textContent="Research data could not load.";
+  if($("#issuesList")) $("#issuesList").innerHTML='<div class="empty">Try reloading the page, or <a class="snapshot-link" href="data/research.json">open the research dataset directly</a>.</div>';
+  if($("#legislativeEvents")) $("#legislativeEvents").textContent="Research data unavailable.";
 });
 const allowedHosts = new Set(["www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"]);
 function sourceLink(raw,label="Official source ↗") {
@@ -71,11 +71,12 @@ function loadMonitor(){
     const coverage=m.coverage,stats=coverage?.statistics;
     const stale=m.lastSuccessfulCheck && Date.now()-Date.parse(m.lastSuccessfulCheck)>24*60*60*1000;
     const attempt=m.lastAttempt;
-    $("#monitorState").innerHTML=attempt?.status==="incomplete"?`<div class="monitor-state pending"><strong>Latest source check incomplete</strong><p>Attempted: ${esc(friendlyTime(attempt.checkedAt))} · ${esc(attempt.errorCount)} source checks failed. Independently verified observations are shown below; complete coverage has not been established.</p><p>Last complete check: ${esc(friendlyTime(m.lastSuccessfulCheck))}. Coverage cursor unchanged.</p><details><summary>Source coverage limitations</summary><ul>${(attempt.errors||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></details></div>`:coverage?`<div class="monitor-state ${coverage.catchingUp||stale?"pending":""}"><strong>${stale?"Source snapshot is stale":coverage.catchingUp?"Initial coverage catching up":"Source check completed"}</strong><p>Last successful check: ${esc(friendlyTime(m.lastSuccessfulCheck))}</p><p>Incremental window: ${esc(friendlyTime(coverage.from))} – ${esc(friendlyTime(coverage.through))}</p><p>${esc(stats.billRecordsScreened)} bill records and ${esc(stats.amendmentRecordsScreened)} amendment records screened · ${esc(stats.textVersionsScreened)} text versions checked · ${esc(stats.recordsWithUnavailableText)} records had unavailable text.</p></div>`:
+    if($("#monitorState")) $("#monitorState").innerHTML=attempt?.status==="incomplete"?`<div class="monitor-state pending"><strong>Latest source check incomplete</strong><p>Attempted: ${esc(friendlyTime(attempt.checkedAt))} · ${esc(attempt.errorCount)} source checks failed. Independently verified observations are shown below; complete coverage has not been established.</p><p>Last complete check: ${esc(friendlyTime(m.lastSuccessfulCheck))}. Coverage cursor unchanged.</p><details><summary>Source coverage limitations</summary><ul>${(attempt.errors||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></details></div>`:coverage?`<div class="monitor-state ${coverage.catchingUp||stale?"pending":""}"><strong>${stale?"Source snapshot is stale":coverage.catchingUp?"Initial coverage catching up":"Source check completed"}</strong><p>Last successful check: ${esc(friendlyTime(m.lastSuccessfulCheck))}</p><p>Incremental window: ${esc(friendlyTime(coverage.from))} – ${esc(friendlyTime(coverage.through))}</p><p>${esc(stats.billRecordsScreened)} bill records and ${esc(stats.amendmentRecordsScreened)} amendment records screened · ${esc(stats.textVersionsScreened)} text versions checked · ${esc(stats.recordsWithUnavailableText)} records had unavailable text.</p></div>`:
     '<div class="monitor-state pending"><strong>Awaiting first successful API check</strong><p>The website is live. No automated source observations have been verified yet.</p></div>';
     const candidate=m.candidate;
     const candidateLabels={"title-confirmed":"Official candidate title matches the expected draft title; compare versions before equating the texts.","title-mismatch":"Candidate identifier resolved to another title. Draft bill number remains unverified.","official-record-not-found":"Candidate bill record was not found. Draft bill number remains unverified.","awaiting-api-check":"Draft bill identifier awaits API verification."};
     $("#candidateStatus").innerHTML=`<strong>Featured draft verification:</strong> ${esc(candidateLabels[candidate?.status]||"Unverified")} ${candidate?.officialTitle?esc(candidate.officialTitle):""} ${sourceLink(candidate?.sourceUrl)}`;
+    if(!$("#monitorRecords"))return;
     const items=Object.values(m.records).sort((a,b)=>(b.latestAction?.date||b.introducedDate||"").localeCompare(a.latestAction?.date||a.introducedDate||""));
     const events=m.events.slice(0,20);
     $("#monitorEvents").innerHTML=events.length?events.map(e=>`<article class="monitor-event"><time>Observed ${esc(friendlyTime(e.observedAt))} ${e.sourceDate?" · source date "+esc(e.sourceDate):""}</time><h4>${esc(e.title)}</h4><p>${esc(e.kind==="first-observed"?"First observation":e.kind==="official-action"?"Official action":"Text version")} · ${esc(e.description)}</p>${e.previous?.text?`<p>Previous recorded action: ${esc(e.previous.text)}</p>`:""}${sourceLink(e.sourceUrl)}</article>`).join(""):'<p>No source observations available yet.</p>';
@@ -90,7 +91,7 @@ function loadMonitor(){
     $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});
     $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords()});
     renderMonitorRecords();
-  }).catch(()=>{$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently."});
+  }).catch(()=>{if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Official candidate verification unavailable.";});
 }
 
-loadMonitor();
+if($("#monitorState")||$("#candidateStatus")) loadMonitor();

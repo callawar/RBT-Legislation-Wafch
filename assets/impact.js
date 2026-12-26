@@ -1,3 +1,4 @@
+import {localPensions} from "./pension-rules.js";
 // Rules reviewed against the supplied Dec. 15, 2026 legislative draft.
 // Treaty classifications are a dated reference, not a determination of treaty entitlement.
 const incomeTreaties = "Armenia|Australia|Austria|Azerbaijan|Bangladesh|Barbados|Belgium|Bulgaria|Canada|Chile|China|Cyprus|Czech Republic|Denmark|Egypt|Estonia|Finland|France|Georgia|Germany|Greece|Iceland|India|Indonesia|Ireland|Israel|Italy|Jamaica|Japan|Kazakhstan|South Korea|Kyrgyzstan|Latvia|Lithuania|Luxembourg|Malta|Mexico|Moldova|Morocco|Netherlands|New Zealand|Norway|Pakistan|Philippines|Poland|Portugal|Romania|Slovak Republic|Slovenia|South Africa|Spain|Sri Lanka|Sweden|Switzerland|Tajikistan|Thailand|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|Ukraine|United Kingdom|Uzbekistan|Venezuela".split("|");
@@ -16,6 +17,8 @@ const links = {
   current: ["IRS: U.S. citizens abroad",IRS+"individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"],
   filing: ["IRS: filing requirements abroad",IRS+"individuals/international-taxpayers/us-citizens-and-residents-abroad-filing-requirements"],
   pub54: ["IRS Publication 54",IRS+"publications/p54"],
+  ftc: ["IRS: foreign tax credit limitations",IRS+"individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit"],
+  nraCode: ["26 U.S.C. § 872","https://uscode.house.gov/us/usc/119-120/t26/s872/"],
   pension: ["IRS: foreign pensions and treaty treatment",IRS+"businesses/the-taxation-of-foreign-pension-and-annuity-distributions"],
   se: ["IRS: self-employment abroad",IRS+"individuals/international-taxpayers/self-employment-tax-for-businesses-abroad"],
   pfic: ["IRS: Form 8621 / foreign funds",IRS+"forms-pubs/about-form-8621"],
@@ -44,11 +47,12 @@ export function getRetireeJurisdiction(country) {
 }
 const aliases={"United Kingdom":"UK Britain England Scotland Wales Northern Ireland","United Arab Emirates":"UAE Dubai Abu Dhabi","South Korea":"Korea Republic of Korea","Czech Republic":"Czechia","Türkiye":"Turkey Turkiye","Slovak Republic":"Slovakia","Hong Kong":"HK","United States":"USA"};
 const simplify=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-export function matchRetireeJurisdictions({query="",treaty="all",ss="all",cbt="all"}={}) {
+export function matchRetireeJurisdictions({query="",treaty="all",ss="all",cbt="all",local="all"}={}) {
   const q=simplify(query);
   return countries.map(getRetireeJurisdiction).filter(j=>
     (!q||simplify(j.country+" "+(aliases[j.country]||"")).includes(q)) &&
     (treaty==="all"||j.treaty===treaty) &&
+    (local==="all"||(local==="review"?!!localPensions[j.country]:local==="unknown"?!localPensions[j.country]:localPensions[j.country]?.[0]===local)) &&
     (ss==="all"||j.rbt===ss) &&
     (cbt==="all"||j.cbt===cbt||(cbt==="exempt"&&j.cbt==="review"))
   );
@@ -72,46 +76,72 @@ function treatyLabel(j){
 function pensionLabel(j){
   return j.treaty==="treaty"?"Treaty pension article and payout type":j.treaty==="partial"||j.treaty==="unknown"?"Verify operative treaty provisions":"Ordinary nonresident rules";
 }
+// Compare the same ordinary local-source pension under both U.S. regimes.
+// Local tax applies independently of the U.S. election. Foreign payer alone does not establish source.
+export function foreignPensionComparison(country) {
+  const treaty=treatyStatus(country), local=localPensions[country];
+  const treatyNote=treaty==="treaty"?"Treaty relief depends on the pension article, saving-clause exceptions and eligibility.":treaty==="none"?"No comprehensive treaty relief listed; statutory foreign tax credits can still apply.":treaty==="partial"?"Verify which treaty provisions remain effective.":"Treaty status requires verification.";
+  const cbtRisk=local?.[0]==="exempt"?"No local personal income tax in the stated scenario; U.S. tax alone can remain, with no local pension tax credit.":local?.[0]==="mixed"?"If exempt locally, U.S. tax can remain without a corresponding foreign tax credit; if taxed locally, overlap is possible.":local?.[0]==="taxable"?"Both systems can tax the pension; eligible foreign tax credits can reduce or eliminate overlap, subject to limits and timing.":"If locally taxable, both systems can tax the same pension; foreign tax credits can reduce or eliminate overlap. Local tax status is unverified.";
+  const rbtRisk=local?.[0]==="exempt"?"Ordinary U.S. tax on wholly foreign-source, non-ECI payments generally falls away; local tax remains unchanged.": "Ordinary U.S. tax on wholly foreign-source, non-ECI payments generally falls away; local tax remains. This can remove the U.S. layer of double taxation.";
+  return {local, treatyNote, cbtRisk, rbtRisk, cbt:"U.S. worldwide tax can include the pension, even if locally exempt. "+treatyNote+" "+cbtRisk,
+    rbt:"Wholly foreign-source pension income not effectively connected with a U.S. business generally falls outside ordinary U.S. income taxation after a valid election. "+(treaty==="treaty"?"Draft § 900(a)(6) would waive the U.S. saving clause to the stated extent. ":treaty==="none"?"A treaty is not required for this source-based treatment. ":"Verify operative treaty provisions. ")+rbtRisk+" Transition and trust rules can still produce U.S. tax or timing mismatches."};
+}
 export function retireeScenario(country){
   if(!countries.includes(country))return null;
   // A fresh illustrative scenario, deliberately leaving actual residence, travel,
   // transition history, assets and existing tax position unanswered.
   return {country,employment:"none",income:["social-security"],assets:[]};
 }
-export function renderJurisdictionRows(rows){
+export function renderJurisdictionRows(rows,view="social"){
   const status=(a)=>'<span class="jurisdiction-status '+esc(a[2]||a[1])+'">'+esc(a[0])+'</span>'+(a.length===3?'<small>'+esc(a[1])+'</small>':'');
+  const assess=(j,mode)=>'<a href="assessment.html?retiree='+encodeURIComponent(j.country)+'&amp;focus='+mode+'#impact" class="jurisdiction-assess" aria-label="Start retiree assessment for '+esc(j.country)+'">Assess <span aria-hidden="true">→</span></a>';
+  if(view==="pension")return rows.map(j=>{
+    const p=foreignPensionComparison(j.country), local=p.local;
+    const category=local?.[0]==="taxable"?["Generally taxable","neutral"]:local?.[0]==="mixed"?["Plan / exemption dependent","review"]:local?.[0]==="exempt"?["No general personal income tax","good"]:["Local rule not verified","review"];
+    return '<tr><th scope="row">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small></th>'+
+      '<td data-label="Local pension tax">'+status(category)+'<p>'+esc(local?.[1]||"Check domestic law, pension type, tax-free thresholds and withholding. No local conclusion is asserted.")+'</p>'+(local?'<a class="pension-source" href="'+esc(local[3])+'" target="_blank" rel="noopener noreferrer">'+esc(local[2])+' ↗</a>':'')+'</td>'+
+      '<td data-label="Remain on CBT"><strong>U.S. worldwide tax</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
+      '<td data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk.replace("Ordinary U.S. tax on wholly foreign-source, non-ECI payments generally falls away; ","").replace(/^local/,"Local"))+ '</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver, to the extent it blocks treaty double-tax relief.</p>':'')+'<p><b>Residual exposure:</b> deemed distribution or retained U.S. trust status; source and treaty rules require review.</p></td>'+
+      '<td>'+assess(j,"pension")+'</td></tr>';
+  }).join("");
   return rows.map(j=>'<tr><th scope="row">'+esc(j.country)+'</th>'+
     '<td data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
     '<td data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
     '<td data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
     '<td data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
     '<td data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td>'+
-    '<td><a href="#impact" class="jurisdiction-assess" data-retiree-country="'+esc(j.country)+'" aria-label="Start retiree assessment for '+esc(j.country)+'">Assess <span aria-hidden="true">→</span></a></td></tr>').join("");
+    '<td>'+assess(j,"social")+'</td></tr>').join("");
 }
-export function mountRetireeDirectory(doc,onAssess){
+export function mountRetireeDirectory(doc){
   const dir=doc.querySelector("#retirees");
   if(!dir)return;
   const search=dir.querySelector("#jurisdictionSearch"), treaty=dir.querySelector("#jurisdictionTreaty"), ss=dir.querySelector("#jurisdictionSS"), cbt=dir.querySelector("#jurisdictionCBT"), body=dir.querySelector("#jurisdictionRows"), count=dir.querySelector("#jurisdictionCount");
   const prev=dir.querySelector("#jurisdictionPrev"),next=dir.querySelector("#jurisdictionNext");
-  const size=10;let page=0,showAll=false;const all=dir.querySelector("#jurisdictionShowAll");
+  const size=10;let page=0,showAll=false,view="pension"; const local=dir.querySelector("#jurisdictionLocal"); const all=dir.querySelector("#jurisdictionShowAll");
   const draw=()=>{
-    const rows=matchRetireeJurisdictions({query:search.value,treaty:treaty.value,ss:ss.value,cbt:cbt.value});
+    const isPension=view==="pension";
+    const rows=matchRetireeJurisdictions({query:search.value,treaty:treaty.value,ss:isPension?"all":ss.value,cbt:isPension?"all":cbt.value,local:isPension?local.value:"all"});
+    dir.querySelector("#pensionFilters").hidden=!isPension;
+    dir.querySelector("#ssFilters").hidden=isPension;
+    dir.querySelector("#pensionNotes").hidden=!isPension;
+    dir.querySelector("#ssNotes").hidden=isPension;
+    dir.querySelector("#pensionTableHead").hidden=!isPension;
+    dir.querySelector("#ssTableHead").hidden=isPension;
+    dir.querySelector(".jurisdiction-table").classList.toggle("pension-view",isPension);
+    dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.retirementView===view)));
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     page=Math.min(page,last);
-    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size)):'<tr><td colspan="7" class="jurisdiction-empty">No jurisdictions match. Change your search or filters.</td></tr>';
+    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view):'<tr><td colspan="'+(isPension?5:7)+'" class="jurisdiction-empty">No jurisdictions match. Change your search or filters.</td></tr>';
     count.textContent=rows.length?(showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
     prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
-    dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions";
+    dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions · "+Object.keys(localPensions).length+" local tax notes";
   };
-  for(const x of [search,treaty,ss,cbt])x.addEventListener(x===search?"input":"change",()=>{page=0;draw()});
+  for(const x of [search,treaty,ss,cbt,local])x.addEventListener(x===search?"input":"change",()=>{page=0;draw()});
   prev.addEventListener("click",()=>{page=Math.max(0,page-1);draw()});
   next.addEventListener("click",()=>{page++;draw()});
   all.addEventListener("click",()=>{showAll=!showAll;page=0;draw()});
-  dir.querySelector("#jurisdictionReset").addEventListener("click",()=>{search.value="";treaty.value="all";ss.value="all";cbt.value="all";page=0;showAll=false;draw()});
-  body.addEventListener("click",e=>{
-    const link=e.target.closest("[data-retiree-country]");
-    if(link)onAssess(link.dataset.retireeCountry);
-  });
+  dir.querySelector("#jurisdictionReset").addEventListener("click",()=>{search.value="";treaty.value="all";ss.value="all";cbt.value="all";local.value="all";page=0;showAll=false;draw()});
+  dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.retirementView;page=0;showAll=false;draw()}));
   draw();
 }
 export const profiles = {
@@ -186,11 +216,14 @@ export function evaluateProfile(p={}) {
       "Compare actual CBT benefit tax (not the taxable percentage) with proposed nonresident withholding and residence-country tax. A retiree currently paying no U.S. benefit tax could face new withholding, particularly in a non-treaty country.",
       "I.R.C. § 86.","Draft § 2(a), proposed I.R.C. § 900(a)(1), (6); I.R.C. §§ 871(a)(3), 1441.",[links.ss,links.ssaWithholding,links.withholding,...(country==="Ireland"?[links.irelandTE]:[])]);
   }
-  if(income.has("foreign-pension")||assets.has("foreign-pension")) add("foreign-pension","check","Foreign pension or retirement plan",
-    "Foreign pension income may enter U.S. taxable income under current law even if the host country treats it as exempt or deferred. Treaty pension provisions, saving-clause exceptions, basis, foreign tax credits, and plan or trust reporting can affect the result.",
-    "A qualified foreign retirement plan is excluded from the proposed deemed sale; a treaty is not required for qualification. A nonqualified pension subject to the deemed-sale rule can be treated as distributed before payment. Future distributions require source, withholding and trust analysis.",
-    "Obtain plan documents. Confirm plan qualification and structure, domestic and treaty treatment of contributions, earnings and distributions.",
-    "I.R.C. §§ 61(a)(11), 72, 402(b), 6048 (as applicable).","Draft § 2(a), proposed I.R.C. §§ 900A(d)(1)(A), (d)(2), (e)(4), 900C(1).",[links.pension,links.current,links.treatyResearch]);
+  if(income.has("foreign-pension")||assets.has("foreign-pension")) {
+    const p=foreignPensionComparison(country);
+    add("foreign-pension","check","Foreign pension or retirement plan — double taxation",
+      p.cbt+" "+(p.local?"If the pension is from "+tName+": "+p.local[1]:"Local pension treatment requires verification."),
+      p.rbt+" A qualified foreign retirement plan is excluded from the proposed deemed sale; a treaty is not required for qualification. A nonqualified pension subject to the deemed-sale rule can be treated as distributed before payment.",
+      "Identify pension source (not merely payer or residence), public/private plan, trust structure, local tax and U.S. basis; compare actual liability after eligible credits, not gross withholding. A pension from a third country requires separate source/residence analysis.",
+      "I.R.C. §§ 61(a)(11), 72, 402(b), 901, 904, 6048 (as applicable).","Draft § 2(a), proposed I.R.C. §§ 900(a)(1), (6)–(8), 900A(d)(1)(A), (d)(2), (e)(4), 900C(1); I.R.C. § 872.",[links.pension,links.ftc,links.nraCode,links.treatyResearch,...(p.local?[[p.local[2],p.local[3]]]:[])]);
+  }
   if(income.has("us-pension")||assets.has("us-pension")) add("us-pension","check","U.S. pension, IRA or 401(k)",
     "Current U.S. income-tax rules govern distributions: traditional plan payments are generally taxable to the extent not previously taxed, whereas qualifying Roth distributions can be tax-free. Treaty provisions and saving-clause exceptions may affect cross-border taxation.",
     "Specified U.S. retirement arrangements are excluded from the deemed sale. U.S.-source distributions can still face tax and withholding under nonresident rules, subject to a treaty and other exceptions. The draft directs regulations addressing distributions otherwise tax-free to a U.S. person.",
@@ -277,12 +310,8 @@ export function mountImpact(doc=document){
   form.addEventListener("submit",e=>e.preventDefault());
   doc.querySelectorAll("[data-impact-profile]").forEach(b=>b.addEventListener("click",()=>{doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));set(profiles[b.dataset.impactProfile]);}));
   doc.querySelector("#impactReset").addEventListener("click",()=>{form.reset();doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed","false"));render();});
-  mountRetireeDirectory(doc,name=>{
-    const p=retireeScenario(name);
-    if(!p)return;
-    doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed","false"));
-    set(p);
-  });
-  render();
+  const params=new URLSearchParams(doc.defaultView?.location.search||"");
+  const preset=retireeScenario(params.get("retiree"));
+  if(preset){if(params.get("focus")==="pension")preset.income=["foreign-pension"];set(preset)}else render();
 }
-if(typeof document!=="undefined"&&document.querySelector("#impactForm"))mountImpact();
+if(typeof document!=="undefined"){if(document.querySelector("#impactForm"))mountImpact();if(document.querySelector("#retirees"))mountRetireeDirectory(document);}

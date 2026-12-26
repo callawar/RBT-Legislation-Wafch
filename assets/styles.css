@@ -13,3 +13,32 @@ main{padding:35px 0 55px}.brief{display:flex;align-items:center;gap:12px;backgro
 
 .monitor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:25px;margin-top:20px}.monitor-state{border:1px solid #d8e5d9;border-left:4px solid var(--green);background:#f4f8f4;border-radius:6px;padding:12px 15px}.monitor-state p{margin:4px 0}.monitor-state.pending{border-left-color:var(--amber);background:var(--amber-light)}.monitor-state strong{color:var(--ink)}.monitor-record{border-top:1px solid var(--line);padding:12px 0}.monitor-record summary{cursor:pointer;font-weight:700;color:var(--green)}.monitor-record p{color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.monitor-record ul{font-size:13px;padding-left:17px}.monitor-search{font-size:12px;color:var(--muted);display:block}.monitor-search input{width:100%;display:block;padding:7px 10px;border:1px solid #d9dfd9;border-radius:5px;margin:5px 0 8px}.monitor-grid h3{font-size:21px}.monitor-event{border-top:1px solid var(--line);padding:12px 0}.monitor-event time{color:var(--muted);font-size:11px}.monitor-event h4{margin:5px 0}.monitor-event a,.monitor-record a{font-size:12px;font-weight:700;color:var(--green)}#candidateStatus{margin-top:12px;font-size:13px}#monitorMore{margin-top:12px}.monitor-record .pill{margin-right:5px}
 @media(max-width:720px){.monitor-grid{grid-template-columns:1fr;gap:16px}.monitor-grid h3{font-size:19px}}
+
+/* Separate destinations with a shared masthead and a compact landing page. */
+[hidden]{display:none!important}
+.mast nav{gap:clamp(12px,2vw,26px)}
+.mast nav a{padding:9px 0;border-bottom:2px solid transparent}
+.mast nav a[aria-current=page]{color:var(--green);border-bottom-color:var(--green);font-weight:750}
+.page-content{min-height:65vh}
+.page-content>.watch:first-child{margin-top:0}
+.section-title h1{margin:0;font:normal clamp(30px,3vw,42px)/1.15 var(--serif);letter-spacing:-.7px}
+.home-intro h2{font:normal 30px/1.2 var(--serif);margin:0}
+.home-intro p{margin:5px 0 18px;color:var(--muted)}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-tile{display:block;text-decoration:none;background:white;padding:23px;border:1px solid var(--line);border-radius:9px;transition:border-color .15s,box-shadow .15s;min-height:165px}
+.home-tile:hover{border-color:#86a899;box-shadow:0 4px 15px #173b2510}
+.home-tile-top{display:flex;justify-content:space-between;align-items:center;color:var(--green)}
+.home-kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.home-tile h3{font:normal 24px/1.2 var(--serif);margin:12px 0 7px}
+.home-tile p{font-size:13px;margin:0;color:var(--muted)}
+.home-notice{margin-top:24px;padding:14px 18px;border-left:3px solid #bd9d68;background:#f5f1e7;color:#5a5141;font-size:13px}
+.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.leg-feature{background:var(--green-dark);border-radius:10px;margin-bottom:18px;color:white}
+.leg-feature .focus{max-width:none;background:transparent;border:0;box-shadow:none;padding:25px 30px}
+.leg-feature .focus h2{font-size:30px}
+.candidate-panel{margin-bottom:18px;font-size:13px;color:var(--muted)}
+.page-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+.action-link{font-size:13px;color:var(--green);font-weight:750}
+.page-issues .stats{margin-bottom:24px}
+@media(max-width:900px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mast{gap:15px}.mast nav{gap:12px}}
+@media(max-width:720px){.home-grid,.overview-grid{grid-template-columns:1fr}.home-tile{min-height:0}.mast nav{gap:20px}.page-content{min-height:50vh}}

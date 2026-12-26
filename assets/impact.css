@@ -67,3 +67,18 @@
 @media(max-width:1160px){.mast nav{gap:14px}.mast .prototype{display:none}}
 @media(max-width:850px){.jurisdiction-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.jurisdiction-table-wrap:focus-visible{outline:2px solid var(--green);outline-offset:-2px}.retiree-directory{scroll-margin-top:130px}}
 @media(max-width:580px){.retiree-directory{margin-bottom:30px}.retiree-directory .section-title,.impact-section .section-title{flex-wrap:wrap}.jurisdiction-total{font-size:12px}.jurisdiction-filters{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.jurisdiction-filters label:first-child{grid-column:1/-1}.jurisdiction-filters label:last-child{grid-column:1/-1}.jurisdiction-table{min-width:0}.jurisdiction-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.jurisdiction-table,.jurisdiction-table tbody,.jurisdiction-table tr{display:block;width:100%}.jurisdiction-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px;gap:5px}.jurisdiction-table tbody th:first-child{grid-column:1/-1;padding:5px;font-size:17px;width:auto}.jurisdiction-table td,.jurisdiction-table th{border:0;width:auto!important;padding:8px 6px}.jurisdiction-table td[data-label]::before{display:block;content:attr(data-label);font-weight:750;font-size:11px;color:var(--muted);margin-bottom:5px;line-height:1.35}.jurisdiction-table td:nth-child(4){border-radius:5px}.jurisdiction-table td:last-child{align-self:end;text-align:right}.jurisdiction-table td[colspan]{grid-column:1/-1}.jurisdiction-footer{align-items:start;flex-wrap:wrap}.jurisdiction-prologue,.jurisdiction-notes{padding:12px}.retiree-jump{text-align:left}}
+
+.retiree-view{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+.retiree-view button{font-size:13px;padding:10px 14px}
+.retiree-filter-group{display:contents}
+.pension-view{min-width:960px}
+.pension-view th:first-child{width:13%;min-width:116px}
+.pension-view td:nth-child(2){width:25%}
+.pension-view td:nth-child(3),.pension-view td:nth-child(4){width:28%}
+.pension-view td:last-child{width:6%;white-space:nowrap}
+.pension-view td p{margin:5px 0 7px;font-size:12px;line-height:1.47}
+.pension-view td strong{font-size:12px;color:var(--ink)}
+.pension-view td b{font-size:11px;color:var(--green-dark)}
+.pension-source{color:var(--green);font-size:11px;font-weight:650}
+.pension-view th small .jurisdiction-status{font-size:10px}
+@media(max-width:580px){.pension-view{min-width:0}.pension-view tbody tr{grid-template-columns:1fr 1fr}.pension-view td:nth-child(2){grid-column:1/-1}.pension-view td:last-child{grid-column:1/-1}.retiree-filter-group label{grid-column:1/-1}}

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario} from '../assets/impact.js';
+import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison} from '../assets/impact.js';
 const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
 const mk=()=>({innerHTML:"",textContent:"",disabled:true,value:"",events:{},attributes:{},dataset:{},addEventListener(action,fn){this.events[action]=fn},setAttribute(k,v){this.attributes[k]=v},click(){this.events.click?.()}});
@@ -125,7 +125,7 @@ assert.equal(matchRetireeJurisdictions({query:"Nonexistent country"}).length,0);
 const jurisdictionHTML=renderJurisdictionRows(matchRetireeJurisdictions({query:"Japan"}));
 assert.match(jurisdictionHTML,/Income-based tax/);
 assert.match(jurisdictionHTML,/0% if eligible/);
-assert.match(jurisdictionHTML,/data-retiree-country="Japan"/);
+assert.match(jurisdictionHTML,/assessment.html\?retiree=Japan&amp;focus=social/);
 const scenario=retireeScenario("Ecuador");
 assert.equal(scenario.country,"Ecuador");
 assert.equal(scenario.employment,"none");
@@ -137,3 +137,25 @@ assert.match(assessment(scenario)["social-security"].rbt,/25.5%/);
 assert.match(assessment(retireeScenario("Canada"))["social-security"].cbt,/already receive a U.S. tax exemption/);
 assert.match(assessment(retireeScenario("Italy"))["social-security"].cbt,/also hold Italian citizenship/);
 console.log("PASS: 127-jurisdiction retirement directory, distinct CBT/RBT treaty treatment, search filters and scenario selection");
+
+// All jurisdictions present a conditional, paired pension comparison; official local notes are explicit.
+for(const country of countries){
+  const html=renderJurisdictionRows([getRetireeJurisdiction(country)],"pension");
+  assert.match(html,/Remain on CBT/);assert.match(html,/Elect RBT \(proposed\)/);assert.match(html,/Double taxation:/);assert.match(html,/Residual exposure:/);
+  assert.match(html,/assessment.html\?retiree=/);
+  assert.ok(foreignPensionComparison(country).cbtRisk.length>30);
+}
+assert.match(foreignPensionComparison("Australia").local[1],/tax-free/);
+assert.match(foreignPensionComparison("United Arab Emirates").cbtRisk,/U.S. tax alone/);
+assert.match(foreignPensionComparison("United Kingdom").cbtRisk,/foreign tax credits/);
+assert.match(foreignPensionComparison("Albania").cbtRisk,/unverified/);
+assert.ok(matchRetireeJurisdictions({local:"review"}).length>=30);
+assert.equal(matchRetireeJurisdictions({local:"review"}).length+matchRetireeJurisdictions({local:"unknown"}).length,countries.length);
+assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/HASiL/);
+assert.match(renderJurisdictionRows([getRetireeJurisdiction("Albania")],"pension"),/Local rule not verified/);
+for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){
+  const html=fs.readFileSync(new URL("../"+file+".html",import.meta.url),"utf8");
+  for(const dest of ["legislation","assessment","retirees","issues","monitor","sources"])assert.match(html,new RegExp('href="'+dest+'\.html"'));
+  if(file!=="index")assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+}
+console.log("PASS: separate navigation pages, foreign pension comparisons and source-status filters");

@@ -7,6 +7,8 @@ This repository contains a static, responsive website and a version-controlled r
 ## Start here
 
 - [Website entry point](index.html)
+- [Legislation](legislation.html), [personal assessment](assessment.html), [retirees](retirees.html), [issues](issues.html), [monitor](monitor.html), and [sources](sources.html)
+- [Local pension reference notes](assets/pension-rules.js) — dated primary-source examples; unreviewed local rules are labeled explicitly.
 - [Research records and source register](data/research.json)
 - [Editorial and source-verification policy](docs/editorial-policy.md)
 - [Publishing and maintenance](docs/publishing.md)
