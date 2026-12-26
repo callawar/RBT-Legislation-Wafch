@@ -5,16 +5,16 @@ export const pensionSourceDate="December 26, 2026";
 export const pensionTypes = {
   "Albania": {
     "private": {
-      "status": "unknown",
-      "note": "Private-fund distribution rules need confirmation under the current pension and income-tax laws."
+      "status": "mixed",
+      "note": "Law 76/2023 arts. 156 and 158: regular monthly private-fund payments are taxed under income-tax law; early withdrawal is taxable on the full amount. Qualifying annuity contracts receive the same treatment as periodic pension payments."
     },
     "government": {
       "status": "relief",
       "note": "Mandatory social-insurance benefits are excluded under Income Tax Law 29/2023, art. 11; civil-service supplements need separate classification."
     },
     "occupational": {
-      "status": "unknown",
-      "note": "Employer-sponsored private funds have distinct contribution rules; the current payout exemption is not established."
+      "status": "mixed",
+      "note": "Law 76/2023 art. 158 governs monthly payments from private pension funds, including employer arrangements; early withdrawals are taxed. Contribution relief under arts. 156–157 does not exempt payouts."
     },
     "sources": [
       [
@@ -24,6 +24,10 @@ export const pensionTypes = {
       [
         "Financial Supervisory Authority — private pension funds regulation",
         "https://amf.gov.al/pdf/ligje/Rregullore191%2Cdate01_11_2024.pdf#page=2"
+      ],
+      [
+        "Law 76/2023, arts. 156–158 — reproduced legislative text",
+        "https://jus.al/en/laws/1201-76-2023-per-fondet-e-pensionit-privat"
       ]
     ]
   },
@@ -73,8 +77,8 @@ export const pensionTypes = {
   },
   "Angola": {
     "private": {
-      "status": "unknown",
-      "note": "No separate individual retirement-annuity payout rule established from the IRT guidance."
+      "status": "mixed",
+      "note": "Tax Benefits Code, Law 8/22, art. 23(2): qualifying retirement-only fund payments and reimbursements receive a 50% reduction in capital application tax rate, rather than a universal exemption."
     },
     "government": {
       "status": "relief",
@@ -82,7 +86,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employment remuneration is within IRT; compulsory social-protection payments are excluded. Other occupational payouts require classification."
+      "note": "Tax Benefits Code art. 23(2) halves the capital application tax rate on qualifying pension-fund and supplementary social-security payments; confirm scheme classification."
     },
     "sources": [
       [
@@ -92,6 +96,10 @@ export const pensionTypes = {
       [
         "Finance Ministry — IRT scope",
         "https://portaldocontribuinte.minfin.gov.ao/impostos-e-taxas/imposto-sobre-rendimentos-do-trabalho"
+      ],
+      [
+        "Law 8/22 art. 23 — reproduced National Assembly legislation",
+        "https://lex.ao/docs/assembleia-nacional/2022/lei-n-o-8-22-de-14-de-abril/"
       ]
     ]
   },
@@ -557,8 +565,8 @@ export const pensionTypes = {
       "note": "Prakas 192 of March 12, 2025 establishes tax procedures for administrative pensions; full payout rule requires verification."
     },
     "occupational": {
-      "status": "unknown",
-      "note": "Prakas 575 (2024) governs salary tax; actual retiree payments require current text and classification, distinct from employer contributions."
+      "status": "mixed",
+      "note": "Prakas 575 (2024) arts. 7–8 provide conditional salary-tax exemptions for pension-related benefits; confirm the Ministry's criteria. The older Circular 002 excludes employee social-security benefits; stand-alone workplace pension tax treatment depends on classification."
     },
     "sources": [
       [
@@ -568,6 +576,18 @@ export const pensionTypes = {
       [
         "Prakas 192 — legal document catalogue (non-government repository)",
         "https://data.opendevelopmentmyanmar.net/en/laws_record/prakas-no-192-on-tax-rules-and-procedures-for-administrative-pensions"
+      ],
+      [
+        "General Department of Taxation — Prakas 575 and 192 (official register)",
+        "https://www.tax.gov.kh/en/prakas"
+      ],
+      [
+        "Royal Government social-protection framework § 5.2.1 (historical Circular 002)",
+        "https://niph.org.kh/niph/uploads/library/pdf/PD089_SPPF_English_-_Final_Ver.pdf#page=66"
+      ],
+      [
+        "Prakas 575 arts. 7–8 — secondary technical interpretation; full criteria unresolved",
+        "https://kpmg.com/kh/en/insights/2024/11/technical-update.html"
       ]
     ]
   },
@@ -832,6 +852,10 @@ export const pensionTypes = {
       [
         "SRI — employer retirement pension exemption",
         "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/73cd2edb-c8a6-4f76-ba64-5836204f3423/Manual%20de%20Gasto%20Tributario%202024_V1.pdf"
+      ],
+      [
+        "SRI — Article 9 exemptions and regulation art. 22",
+        "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/a6bc15a8-d663-45f6-ad47-d26660633b53/Art.%2B9%2BExenciones.pdf#page=2"
       ]
     ]
   },
@@ -1041,8 +1065,8 @@ export const pensionTypes = {
   },
   "Guatemala": {
     "private": {
-      "status": "unknown",
-      "note": "Personal annuities outside past-employment pensions require classification."
+      "status": "mixed",
+      "note": "Tax Update Law, Decree 10-2012 art. 84: lifetime or fixed-term annuities from invested capital and insurance contracts generally constitute taxable movable-capital income; employment pensions follow different rules."
     },
     "government": {
       "status": "relief",
@@ -1060,6 +1084,14 @@ export const pensionTypes = {
       [
         "Congress — Decree 10-2012",
         "https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/2012/010-2012.pdf#page=2"
+      ],
+      [
+        "Congress — Decree 10-2012, art. 84",
+        "https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/2012/010-2012.pdf"
+      ],
+      [
+        "Current art. 84 — consolidated statutory reproduction",
+        "https://abo.gt/ley-de-actualizacion-tributaria/articulo/84"
       ]
     ]
   },
@@ -1069,8 +1101,8 @@ export const pensionTypes = {
       "note": "Approved pension schemes have a statutory tax-free lump-sum limit; tax on other personal pension income requires scheme verification."
     },
     "government": {
-      "status": "unknown",
-      "note": "State pension and civil-service pension treatment not separately verified in the approved-scheme budget source."
+      "status": "taxable",
+      "note": "The Policy & Resources Committee expressly includes States pensions in taxable income (2026 parliamentary answer); liability depends on personal allowances."
     },
     "occupational": {
       "status": "mixed",
@@ -1080,6 +1112,10 @@ export const pensionTypes = {
       [
         "States of Deliberation — 2026 budget, pension lump-sum limit",
         "https://statesvoting-records.gov.gg/Propositions/Details/2413"
+      ],
+      [
+        "Policy & Resources Committee — 2026 parliamentary answer on taxable pensions",
+        "https://parliament.gg/parliamentary-business/assets/questions/2026-17#page=1"
       ]
     ]
   },
@@ -1498,7 +1534,7 @@ export const pensionTypes = {
   "Kyrgyzstan": {
     "private": {
       "status": "unknown",
-      "note": "Tax Code pension exclusion applies within employment context; individual voluntary products need authoritative classification."
+      "note": "Article 191 exempts pensions established by Kyrgyz legislation; the scope for privately negotiated pension contracts outside that category remains unresolved."
     },
     "government": {
       "status": "relief",
@@ -1516,21 +1552,25 @@ export const pensionTypes = {
       [
         "Tax Code consolidated as of August 2026 — text reproduction",
         "https://prg.kz/m/amp/document/31756556/13/1840000/"
+      ],
+      [
+        "Consolidated Tax Code art. 191 — reproduced statutory text",
+        "https://dalil.kg/document/112340/st-191"
       ]
     ]
   },
   "Laos": {
     "private": {
-      "status": "unknown",
-      "note": "The superseded 2019 Law exempted specified pension income. Current individual annuity treatment under Law 88/NA (2026) not established."
+      "status": "mixed",
+      "note": "Income Tax Law 88/NA art. 34(3) expressly exempts pensions; art. 34(13) addresses insurance compensation. Confirm that a personal annuity qualifies as a pension or exempt insurance payment rather than another taxable return."
     },
     "government": {
-      "status": "unknown",
-      "note": "2019 Law No. 67/NA art. 35 listed pension benefits as exempt; the 2026 replacement law must be checked before relying on the exemption."
+      "status": "relief",
+      "note": "Income Tax Law 88/NA, effective 2026, art. 34(3) expressly includes pension payments among exempt income; verify classification of separate supplements."
     },
     "occupational": {
-      "status": "unknown",
-      "note": "2019 Law listed pension income among exemptions, but current employer-plan treatment in the replacement law has not been confirmed."
+      "status": "mixed",
+      "note": "Article 34(3) exempts pension payments. Employer payments classified as pensions can qualify; other deferred remuneration can remain taxable under art. 33."
     },
     "sources": [
       [
@@ -1542,12 +1582,8 @@ export const pensionTypes = {
         "https://directoryofngos.org/wp-content/uploads/2023/07/Tax-Law_English.pdf#page=13"
       ],
       [
-        "2026 replacement Law 88/NA — secondary legal analysis (current official text not retrieved)",
-        "https://la.rajahtannasia.com/viewpoints/amended-income-tax-law-comes-into-force-on-1-july-2026/"
-      ],
-      [
-        "Income Tax Law 88/NA (2025), effective 2026 — reproduced Lao-language text; payout provisions unresolved",
-        "https://legal.org.la/law/70-%E0%BA%81%E0%BA%BB%E0%BA%94%E0%BB%9D%E0%BA%B2%E0%BA%8D%E0%BA%A7%E0%BB%88%E0%BA%B2%E0%BA%94%E0%BB%89%E0%BA%A7%E0%BA%8D%E0%BA%AD%E0%BA%B2%E0%BA%81%E0%BA%AD%E0%BA%99%E0%BA%A5%E0%BA%B2%E0%BA%8D%E0%BB%84%E0%BA%94%E0%BB%89-2025-769b96fa"
+        "National Assembly — current Income Tax Law 88/NA, arts. 33–34, PDF pp. 16–18",
+        "https://na.gov.la/wp-content/uploads/2021/11/70.-%E0%BA%81%E0%BA%BB%E0%BA%94%E0%BB%9D%E0%BA%B2%E0%BA%8D%E0%BA%A7%E0%BB%88%E0%BA%B2%E0%BA%94%E0%BB%89%E0%BA%A7%E0%BA%8D%E0%BA%AD%E0%BA%B2%E0%BA%81%E0%BA%AD%E0%BA%99%E0%BA%A5%E0%BA%B2%E0%BA%8D%E0%BB%84%E0%BA%94%E0%BB%89-2025.pdf#page=18"
       ]
     ]
   },

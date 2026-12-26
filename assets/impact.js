@@ -1,4 +1,4 @@
-import {pensionTypes} from "./pension-types.js";
+import {pensionTypes} from "./pension-types.js?v=20261226d";
 export const pensionKinds={private:"Private / personal",government:"Government / public",occupational:"Occupational / employer"};
 const pensionKeys=Object.keys(pensionKinds);
 const selectedKinds=type=>pensionKeys.includes(type)?[type]:pensionKeys;
@@ -145,6 +145,8 @@ export function mountRetireeDirectory(doc){
     count.textContent=rows.length?(showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
     prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
     dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions · "+Object.keys(pensionTypes).length*3+" pension-type comparisons";
+    const unresolved=Object.values(pensionTypes).flatMap(j=>pensionKeys.map(k=>j[k])).filter(x=>x.status==="unknown").length;
+    dir.querySelector("#jurisdictionEvidence").textContent=unresolved+" of "+Object.keys(pensionTypes).length*3+" type-level local payout rules remain unresolved; use the Local rule not verified filter to find them.";
   };
   for(const x of [search,treaty,ss,cbt,local,type])x.addEventListener(x===search?"input":"change",()=>{page=0;draw()});
   prev.addEventListener("click",()=>{page=Math.max(0,page-1);draw()});

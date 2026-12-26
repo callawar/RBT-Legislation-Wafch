@@ -149,7 +149,7 @@ for(const country of countries){
 assert.match(foreignPensionComparison("Australia","occupational").local.note,/tax-free/);
 assert.match(foreignPensionComparison("United Arab Emirates").cbtRisk,/U.S. tax alone/);
 assert.match(foreignPensionComparison("United Kingdom").cbtRisk,/foreign tax credits/);
-assert.match(foreignPensionComparison("Albania","private").cbtRisk,/unverified/);
+assert.match(foreignPensionComparison("Ecuador","private").cbtRisk,/unverified/);
 assert.equal(Object.keys(pensionTypes).length,countries.length);
 let comparisons=0, unresolved=0;
 for(const country of countries){
@@ -169,13 +169,13 @@ for(const country of countries){
   }
 }
 assert.equal(comparisons,381);
-assert.equal(matchRetireeJurisdictions({query:"Albania",local:"unknown",type:"private"}).length,1);
-assert.equal(matchRetireeJurisdictions({query:"Albania",local:"unknown",type:"government"}).length,0);
+assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"private"}).length,1);
+assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"government"}).length,0);
 assert.equal((renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension").match(/<tr /g)||[]).length,3);
 assert.equal(assessment({...profiles.retiree,pensionType:"government"})["foreign-pension"].title,"Government / public foreign pension — double taxation");
 console.log("PASS: "+comparisons+" pension-type comparisons; "+unresolved+" unresolved local payout tax rules");
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/HASiL/);
-assert.match(renderJurisdictionRows([getRetireeJurisdiction("Albania")],"pension"),/Local rule not verified/);
+assert.match(renderJurisdictionRows([getRetireeJurisdiction("Ecuador")],"pension"),/Local rule not verified/);
 for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){
   const html=fs.readFileSync(new URL("../"+file+".html",import.meta.url),"utf8");
   for(const dest of ["legislation","assessment","retirees","issues","monitor","sources"])assert.match(html,new RegExp('href="'+dest+'\.html"'));
