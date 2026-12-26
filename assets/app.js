@@ -36,9 +36,9 @@ async function boot() {
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
   $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></article>`).join("");
-  document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;
-    document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+    document.querySelectorAll("#issues [data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
     render();
   }));
   $("#search").addEventListener("input",render);

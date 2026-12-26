@@ -6,8 +6,10 @@ const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.met
 const mk=()=>({innerHTML:"",textContent:"",disabled:true,value:"",events:{},attributes:{},dataset:{},addEventListener(action,fn){this.events[action]=fn},setAttribute(k,v){this.attributes[k]=v},click(){this.events.click?.()}});
 const nodes=new Map();
 const filters=['All','Banking','Retirement','Transition','Compliance','Investment income'].map(filter=>({...mk(),dataset:{filter}}));
+const impactPreset={...mk(),dataset:{impactProfile:"retiree"}};
+const monitorMore={...mk(),dataset:{}};
 let download;
-globalThis.document={querySelector(sel){if(!nodes.has(sel))nodes.set(sel,mk());return nodes.get(sel)},querySelectorAll(sel){return filters},createElement(){return {...mk(),click(){download=this.download}}}};
+globalThis.document={querySelector(sel){if(!nodes.has(sel))nodes.set(sel,mk());return nodes.get(sel)},querySelectorAll(sel){return sel==="#issues [data-filter]"?filters:sel===".filter"?[...filters,impactPreset,monitorMore]:[]},createElement(){return {...mk(),click(){download=this.download}}}};
 globalThis.fetch=async(url)=>({ok:true,json:async()=>String(url).endsWith("monitor.json")?monitor:data});
 await import(new URL('../assets/app.js',import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
@@ -17,6 +19,10 @@ assert.equal($("#highCount").textContent,data.issues.filter(i=>i.priority==="hig
 assert.equal($("#topicCount").textContent,data.topics.length);
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
 assert.doesNotMatch($("#issuesList").innerHTML,/<dt>Revision<\/dt>/);
+impactPreset.click();
+assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
+assert.equal(impactPreset.events.click,undefined);
+assert.equal(monitorMore.events.click,undefined);
 assert.match($("#issuesList").innerHTML,/<dt>Provision<\/dt>[\s\S]*<dt>Consequence<\/dt>/);
 filters.at(-1).click();
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.filter(i=>i.category==="Investment income").length);
