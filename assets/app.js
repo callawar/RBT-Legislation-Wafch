@@ -60,9 +60,27 @@ function renderImpactWatch(entries) {
           <div class="watch-consequence"><h4>Practical consequence</h4><p>${esc(w.consequence)}</p></div>
         </aside>
       </div>
-      <div class="watch-amendments"><h4>What to look for in new text</h4>
-        <ul>${w.watch.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>
-      </div>
+      <section class="watch-recommendations" aria-labelledby="recommendations-${esc(w.id)}">
+        <div class="watch-rec-head"><h4 id="recommendations-${esc(w.id)}">Recommended amendments &amp; harm assessment</h4><p>Proposed statutory corrections, adverse alternatives to watch for, and safeguards against unintended harm.</p></div>
+        <div class="watch-rec-list">
+          ${w.amendments.map((a,i)=>`
+            <details class="watch-rec" ${i===0?"open":""} id="amend-${esc(w.id)}-${i+1}">
+              <summary>
+                <span class="watch-rec-heading"><strong>${esc(a.title)}</strong><span class="watch-rec-citation">${esc(a.citation)}</span></span>
+                <span class="watch-rec-harm-preview"><strong>Harm at stake:</strong> ${esc(a.harm)}</span>
+                <span class="watch-rec-chevron" aria-hidden="true">＋</span>
+              </summary>
+              <div class="watch-rec-detail">
+                <div class="watch-rec-change"><h5>Recommended statutory change</h5><p>${esc(a.change)}</p></div>
+                <div class="watch-rec-adverse"><h5>Harmful amendment or omission to monitor</h5><p>${esc(a.adverse)}</p><h5>Effect on Americans abroad</h5><p>${esc(a.harm)}</p></div>
+                <div class="watch-rec-guardrail"><h5>Potential cost or risk of the recommendation &amp; safeguards</h5><p>${esc(a.safeguard)}</p></div>
+              </div>
+            </details>`).join("")}
+        </div>
+        <details class="watch-amendments watch-screening"><summary>What to look for in new text — screening checklist</summary>
+          <ul>${w.watch.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>
+        </details>
+      </section>
       <details class="watch-provision"><summary>Statutory references and related analysis</summary>
         <p>${esc(w.current)}</p>
         ${w.references.length?`<ul class="scope-issue-links">${w.references.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a></li>`).join("")}</ul>`:""}
@@ -76,7 +94,8 @@ function renderImpactWatch(entries) {
       </div>
     </article>`).join("");
   const id=globalThis.location?.hash?.slice(1);
-  if(id&&/^watch-[a-z-]+$/.test(id)) document.getElementById?.(id)?.scrollIntoView?.({block:"start"});
+  if(id&&/^amend-[a-z-]+-\d+$/.test(id)){const item=document.getElementById?.(id);if(item){item.open=true;item.scrollIntoView?.({block:"start"});}}
+  else if(id&&/^watch-[a-z-]+$/.test(id)) document.getElementById?.(id)?.scrollIntoView?.({block:"start"});
 }
 async function boot() {
   const response = await fetch(new URL("../data/research.json", import.meta.url), {cache:"no-cache"});

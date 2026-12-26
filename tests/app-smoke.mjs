@@ -413,6 +413,17 @@ assert.match($('#impactWatch').innerHTML,/Christensen opinion/);
 assert.match($('#impactWatch').innerHTML,/Statutory references and related analysis/);
 assert.match($('#impactWatch').innerHTML,/loss of foreign tax residence/);
 assert.match($('#impactWatch').innerHTML,/What to look for in new text/);
+assert.equal(data.impactWatch.reduce((sum,w)=>sum+w.amendments.length,0),39);
+assert.equal(($('#impactWatch').innerHTML.match(/class="watch-rec"/g)||[]).length,39);
+assert.equal(($('#impactWatch').innerHTML.match(/Recommended statutory change/g)||[]).length,39);
+assert.equal(($('#impactWatch').innerHTML.match(/Harmful amendment or omission to monitor/g)||[]).length,39);
+assert.equal(($('#impactWatch').innerHTML.match(/Potential cost or risk of the recommendation/g)||[]).length,39);
+for(const entry of data.impactWatch){
+  entry.amendments.forEach((a,i)=>assert.ok($('#impactWatch').innerHTML.includes(`id="amend-${entry.id}-${i+1}"`)));
+}
+assert.match($('#impactWatch').innerHTML,/Replace § 900\(e\)\(4\)/);
+assert.match($('#impactWatch').innerHTML,/direct foreign tax credit against NIIT/);
+assert.match($('#impactWatch').innerHTML,/Section 1411|§ 1411/);
 assert.match($('#impactWatch').innerHTML,/NIIT: double taxation and future surtax increases/);
 assert.match($('#impactWatch').innerHTML,/25.5%/);
 assert.match(assessmentPage,/id="compare-jurisdiction"/);

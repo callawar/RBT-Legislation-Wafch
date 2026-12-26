@@ -184,3 +184,37 @@ main{padding-top:0}
 .watch-impact-links a.watch-return{margin-left:auto;color:#536c67;font-weight:650}
 @media(max-width:900px){.watch-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-impact-body{grid-template-columns:1fr}.watch-case{border-left:0;border-top:1px solid #dbe1ea}}
 @media(max-width:650px){.watch-impact,.watch-topic-panel{scroll-margin-top:150px}.watch-topic-panel{padding:15px}.watch-jump{gap:6px}.watch-jump a{font-size:12px;padding:8px 9px}.watch-impact-top,.watch-impact-body>.watch-problem,.watch-case,.watch-amendments{padding:16px}.watch-provision{padding:12px 16px}.watch-impact-links{padding:0 16px 16px}.watch-impact-links a.watch-return{margin-left:0}}
+
+
+/* Paired legislative amendments and adverse outcomes, independently expandable by proposal. */
+.watch-recommendations{padding:20px 24px 21px;border-top:1px solid var(--line);background:#f7f9f7}
+.watch-rec-head h4{font:normal 23px/1.25 var(--serif);margin:0 0 5px;color:#153c37}
+.watch-rec-head p{font-size:13px;color:#5a6c63;margin-bottom:14px}
+.watch-rec-list{display:grid;gap:10px}
+.watch-rec{border:1px solid #ceddd3;background:#fff;border-radius:8px;overflow:hidden;scroll-margin-top:100px}
+.watch-rec:target{outline:2px solid #679c88}
+.watch-rec>summary{position:relative;cursor:pointer;padding:14px 42px 14px 16px;list-style:none}
+.watch-rec>summary::-webkit-details-marker{display:none}
+.watch-rec>summary:hover{background:#f0f6f2}
+.watch-rec>summary:focus-visible{outline:3px solid #b6c75b;outline-offset:-3px}
+.watch-rec-heading{display:block}
+.watch-rec-heading strong{display:block;font-size:15px;color:#234f45;line-height:1.4}
+.watch-rec-citation{display:block;color:#5e6f70;font-size:12px;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
+.watch-rec-harm-preview{display:block;font-size:13px;color:#704d3b;border-left:3px solid #c39579;padding-left:10px;margin-top:10px;line-height:1.55}
+.watch-rec[open] .watch-rec-harm-preview{display:none}
+.watch-rec-chevron{position:absolute;right:15px;top:14px;font-size:20px;font-weight:700;line-height:1;color:#356458}
+.watch-rec[open] .watch-rec-chevron{transform:rotate(45deg)}
+.watch-rec-detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-top:1px solid #dbe4de}
+.watch-rec-detail>div{padding:15px 16px;min-width:0}
+.watch-rec-detail h5{font-size:13px;line-height:1.35;margin:0 0 7px;color:#235849}
+.watch-rec-detail p{font-size:13px;line-height:1.65}
+.watch-rec-change{background:#f2f8f3}
+.watch-rec-adverse{background:#fdf4f0;border-left:1px solid #e9d9d3}
+.watch-rec-adverse h5{color:#925039}
+.watch-rec-adverse p+h5{margin-top:12px}
+.watch-rec-guardrail{grid-column:1/-1;background:#f5f5fa;border-top:1px solid #e2e2ed}
+.watch-rec-guardrail h5{color:#554e79}
+.watch-screening{margin:12px 0 0;border:1px solid #d8e4dc;border-radius:6px;padding:10px 13px;background:#fff}
+.watch-screening summary{font-size:13px;font-weight:700;color:#315c51;cursor:pointer}
+.watch-screening ul{margin-top:8px}
+@media(max-width:750px){.watch-recommendations{padding:16px}.watch-rec-detail{grid-template-columns:1fr}.watch-rec-adverse{border-left:0;border-top:1px solid #e9d9d3}.watch-rec{scroll-margin-top:150px}}
