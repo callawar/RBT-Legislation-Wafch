@@ -6,10 +6,10 @@ let data;
 
 function render() {
   const term = $("#search").value.trim().toLowerCase();
-  const entries = data.issues.filter(item => (selected === "All" || item.category === selected) && Object.values(item).join(" ").toLowerCase().includes(term));
+  const entries = data.issues.filter(item => (selected === "All" || item.category === selected) && Object.entries(item).filter(([key])=>key!=="recommendation").map(([,value])=>value).join(" ").toLowerCase().includes(term));
   $("#dataStatus").textContent = `${entries.length} of ${data.issues.length} issues`;
   $("#issuesList").innerHTML = entries.length ? entries.map(item =>
-    `<details class="issue" id="${esc(item.id)}"><summary><div><div class="issue-top"><span class="pill ${item.priority === "high" ? "high" : "review"}">${item.priority === "high" ? "Priority" : "Review"}</span><span class="category">${esc(item.category)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p></div><span class="arrow" aria-hidden="true">›</span></summary><div class="details"><dl><dt>Provision</dt><dd>${esc(item.section)}</dd><dt>Consequence</dt><dd>${esc(item.impact)}</dd><dt>Revision</dt><dd>${esc(item.recommendation)}</dd><dt>Record</dt><dd>${esc(item.id)} · ${esc(item.status)}</dd></dl></div></details>`
+    `<details class="issue" id="${esc(item.id)}"><summary><div><div class="issue-top"><span class="pill ${item.priority === "high" ? "high" : "review"}">${item.priority === "high" ? "Priority" : "Review"}</span><span class="category">${esc(item.category)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p></div><span class="arrow" aria-hidden="true">›</span></summary><div class="details"><dl><dt>Provision</dt><dd>${esc(item.section)}</dd><dt>Consequence</dt><dd>${esc(item.impact)}</dd><dt>Record</dt><dd>${esc(item.id)} · ${esc(item.status)}</dd></dl></div></details>`
   ).join("") : '<div class="empty">No issues match your search. Try another term or select All issues.</div>';
 }
 function timeline(items) {
