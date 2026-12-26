@@ -25,13 +25,24 @@ SOURCE_HOSTS={"www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"}
 BILL_TYPES={"hr":"house-bill","s":"senate-bill","hjres":"house-joint-resolution","sjres":"senate-joint-resolution","hconres":"house-concurrent-resolution","sconres":"senate-concurrent-resolution","hres":"house-resolution","sres":"senate-resolution"}
 AMEND_TYPES={"hamdt":"house-amendment","samdt":"senate-amendment"}
 PATTERNS={
- "RBT / CBT":r"residence[-\s]+based (?:income )?tax|citizenship[-\s]+based tax|nonresident citizens? of the united states|americans? abroad|citizens? (?:residing|living) abroad|certificate of nonresidence|section 911\b|section 877a\b",
- "FATCA / FBAR":r"foreign account tax compliance act|\bFATCA\b|\bFBAR\b|foreign bank and financial accounts|foreign financial institutions|section 147[1-4]\b|section 6038d\b|31\s+u\.?s\.?c\.?\s+5314\b",
- "NIIT / investment income":r"net investment income|\bNIIT\b|section\s+1411\b|(?:investment income|capital gains).{0,70}(?:surtax|additional tax)",
- "Social Security / payroll":r"social security (?:act|benefits|tax|financ|trust fund)|old[-\s]age,? survivors|self[-\s]employment tax|payroll tax|taxable wage (?:base|cap)|contribution and benefit base|section\s+86\b|section\s+1401\b|section\s+3101\b|section\s+3111\b",
- "Foreign tax / pensions":r"foreign tax credit|double taxation|foreign retirement plans?|foreign pensions?|foreign income tax|tax treaty|income tax treaty|section\s+901\b|section\s+904\b"
+ "RBT / CBT":r"residence[-\s]+based (?:income )?tax|citizenship[-\s]+based tax|nonresident citizens? of the united states|americans? abroad|citizens? (?:residing|living) abroad|certificate of nonresidence",
+ "FATCA / FBAR":r"foreign account tax compliance act|\bFATCA\b|\bFBAR\b|foreign bank and financial account(?:s| reporting)|foreign information return penalties|foreign financial institutions",
+ "NIIT / investment income":r"net investment income|\bNIIT\b|(?:investment income|capital gains).{0,70}(?:surtax|additional tax)",
+ "Social Security / payroll":r"social security (?:benefits|tax|financ|trust fund)|old[-\s]age,? survivors|self[-\s]+employment (?:tax|income)|payroll tax|taxable wage (?:base|cap)|contribution and benefit base|title\s+II\s+of\s+the\s+Social Security Act",
+ "Foreign tax / pensions":r"foreign tax credit|double taxation|foreign retirement plans?|foreign pensions?|foreign income tax|income tax treat(?:y|ies)|tax treat(?:y|ies)"
+}
+CODE_SECTIONS={
+ "RBT / CBT":r"900[a-c]?|911|877a",
+ "FATCA / FBAR":r"147[1-4]|6038d|6039f|6048",
+ "NIIT / investment income":r"1411",
+ "Social Security / payroll":r"86|140[12]|3101|3111|3121",
+ "Foreign tax / pensions":r"901|904"
 }
 RX={k:re.compile(v,re.I) for k,v in PATTERNS.items()}
+# Match the actual IRC citation, rather than identically numbered provisions of another law.
+CODE_RX={k:re.compile(r"(?:\b26\s*U\.?\s*S\.?\s*C\.?\s*(?:§\s*)?(?:"+v+r")\b|\b(?:section|sec\.|§)\s*(?:"+v+r")\b(?:\s*\([a-z0-9]+\))*\s+of\s+(?:the\s+)?(?:Internal Revenue Code(?: of 1986)?|title\s+26))",re.I) for k,v in CODE_SECTIONS.items()}
+PINS_EXTRA={"bill/119/s/5922":["NIIT / investment income","Social Security / payroll"],"bill/119/hr/11373":["RBT / CBT","FATCA / FBAR","Foreign tax / pensions"],"bill/119/hr/11496":["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"]}
+SCREENING_VERSION=2
 MAX_DOC=16*1024*1024
 TRANSIENT_HTTP={408,429,500,502,503,504,520,521,522,523,524}
 
@@ -143,20 +154,49 @@ def parse_document(payload):
     if "<" in text[:2000]:
         p=TextParser();p.feed(text);text=" ".join(p.parts)
     return norm(html.unescape(text))
-# Exact normalized statutory comparison from the short-title clause through document end.
-# Verified against the official GPO introduced House text, Dec. 16, 2026.
-HOUSE_BODY_SHA256="a3aaf0efb856969d9120e6b051a78c9cad87fe0ee0d8f461794cd197282e8d49"
-def house_body_match(content):
+# Section fingerprints of the operative GPO introduced House body (sections 1–5).
+# The complete normalized text was independently verified against the supplied copy.
+HOUSE_SECTION_HEADS=['thisactmaybecitedas', 'sec2establishmentofelectiveresidencebasedincometax', 'sec3authoritytoestablishvoluntarycomplianceprogram', 'sec4coordinationofcertificatesofnonresidence', 'sec5participatingforeignfinancialinstitutions']
+HOUSE_END='entsatisfiessuchrequirementatalltimesduringsuchperiodwithoutregardtowhethersuchrequirementisincludedinsuchagreement'
+HOUSE_SECTION_HASHES=['9b9d30650715ba11f1323766ffe680507ad08179c5cf997a93f51e859e10ddb0', '18a1b1c4b3e1f11bc50c3959ded3713c573b5fbba8c7432a42c796bd91c9feb9', '51ac72717b348d56711ed97f7851ee6c784034e50a59844836ccafabb8f99fc3', '633ae4d593c67ab2840a308a5f0828507b57779aa052672d885a3244cce222d4', '3ea2c5b78ca413274a6581138504466d3afd68a7190239d1c9a548e32d7825b5']
+def house_body_comparison(content):
     normalized=re.sub(r"[^a-z0-9]","",content.lower())
-    start=normalized.find("thisactmaybecitedas")
-    return start>=0 and hashlib.sha256(normalized[start:].encode()).hexdigest()==HOUSE_BODY_SHA256
+    # Reject partial or reordered text; comparison failure is not evidence of a change.
+    bounds=[]; pos=0
+    for head in HOUSE_SECTION_HEADS:
+        i=normalized.find(head,pos)
+        if i<0:return {"status":"inconclusive-format-or-heading","sections":[]}
+        bounds.append(i);pos=i+len(head)
+    tail=normalized.find(HOUSE_END,pos)
+    if tail<0:return {"status":"inconclusive-ending","sections":[]}
+    end=tail+len(HOUSE_END)
+    # Unknown trailing text might be a substantive addition; do not silently drop it.
+    if normalized[end:] not in ("","end","endofbill","endofdocument","all"):
+        return {"status":"inconclusive-trailing-text","sections":[]}
+    bounds.append(end)
+    sections=[{"section":i+1,"matches":hashlib.sha256(normalized[a:b].encode()).hexdigest()==HOUSE_SECTION_HASHES[i]} for i,(a,b) in enumerate(zip(bounds,bounds[1:]))]
+    return {"status":"normalized-match" if all(x["matches"] for x in sections) else "section-fingerprint-difference-review-required","sections":sections}
 
 def matches(text):
     result=[]
     for category,rx in RX.items():
-        m=rx.search(text)
-        if m: result.append({"topic":category,"phrase":m.group(0)[:150],"context":text[max(0,m.start()-80):m.end()+90]})
+        candidates=[m for m in [rx.search(text),CODE_RX[category].search(text)] if m]
+        if candidates:
+            m=min(candidates,key=lambda x:x.start())
+            result.append({"topic":category,"phrase":m.group(0)[:150],"context":text[max(0,m.start()-100):m.end()+100]})
+    fbar=re.search(r"\b(?:31\s*U\.?\s*S\.?\s*C\.?\s*(?:§\s*)?5314|section\s+5314\s+of\s+title\s+31)\b",text,re.I)
+    if fbar and not any(m["topic"]=="FATCA / FBAR" for m in result):
+        result.append({"topic":"FATCA / FBAR","phrase":fbar.group(0),"context":text[max(0,fbar.start()-100):fbar.end()+100]})
     return result
+
+def retained_matches(previous):
+    # Old versions may only have excerpts. Re-screen stored contexts; retain raw
+    # original source history in prior commits and the downloadable observations.
+    reviewed=[]
+    for item in previous:
+        for match in matches(item.get("context") or item.get("phrase") or ""):
+            if match["topic"]==item["topic"]:reviewed.append(match)
+    return reviewed
 def rid(kind,row):
     try:
         c=int(row["congress"]); t=str(row["type"]).lower(); n=int(row["number"])
@@ -181,6 +221,10 @@ def scan_text(client,key,gpackages):
     versions=[]; unavailable=[]
     try: raw=list(client.list(key+"/text","textVersions",allow_missing=True))
     except Missing: raw=[]
+    # Pin the independently reviewed authoritative rendering for the House
+    # reference self-check; API XML and GPO HTML can differ in structure.
+    if key=="bill/119/hr/11496":
+        raw.append({"type":"GPO introduced House reference","date":"2026-12-16","formats":[{"type":"Formatted Text","url":"https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"}],"packageId":"BILLS-119hr11496ih"})
     # GovInfo's independent modified-date feed identifies text-only changes.
     for pkg in sorted(gpackages):
         url=f"https://www.govinfo.gov/content/pkg/{pkg}/html/{pkg}.htm"
@@ -198,7 +242,7 @@ def scan_text(client,key,gpackages):
             try: content=parse_document(client.read(url,allow_missing=True))
             except (Missing,SourceUnavailable): continue
             if not content: continue
-            versions.append({"type":label,"date":d,"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),"matches":matches(content),"packageId":v.get("packageId"),**({"matchesReviewedHouseBody":house_body_match(content)} if key in {"bill/119/hr/11496","bill/119/s/5999"} else {})})
+            versions.append({"type":label,"date":d,"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),"matches":matches(content),"packageId":v.get("packageId"),**({"houseBodyComparison":house_body_comparison(content)} if key in {"bill/119/hr/11496","bill/119/s/5999"} else {})})
             found=True;break
         if not found: unavailable.append({"type":label,"date":d,"sourceUrl":options[0][1] if options else record_url(key)})
     if not raw: unavailable.append({"type":"Official text has not been supplied","date":None,"sourceUrl":record_url(key)})
@@ -248,13 +292,14 @@ def run(client,old,config,now,*,allow_partial=False):
     except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
         failed(exc)
     # Poll already-followed records even if absent from a changed-record list.
-    for key in records:
-        if int(key.split("/")[1]) in {cc,cc-1}:rows.setdefault(key,{})
-    for pin in (config["candidate"],config["knownPriorBill"],config.get("senateCompanion")):
+    for key,record in records.items():
+        if int(key.split("/")[1]) in {cc,cc-1} and (record.get("topics") or key in PINS_EXTRA):rows.setdefault(key,{})
+    pin_configs=[config["candidate"],config["knownPriorBill"],config.get("senateCompanion"),*config.get("relatedBills",[])]
+    for pin in pin_configs:
         if pin: rows.setdefault(pin["id"],{})
     stats={"billRecordsScreened":0,"amendmentRecordsScreened":0,"textVersionsScreened":0,"recordsWithUnavailableText":0,"recordsMatched":0,"govInfoPackages":sum(map(len,packages.values()))}
     print(f"Discovery complete: {len(rows)} candidate records, {sum(map(len,packages.values()))} GovInfo packages.",flush=True)
-    pins={p["id"] for p in (config["candidate"],config["knownPriorBill"],config.get("senateCompanion")) if p}
+    pins={p["id"] for p in pin_configs if p}
     for key,row in sorted(rows.items(),key=lambda item:(item[0] not in pins,item[0])):
         client.stage=f"retrieving official detail for {key}"
         kind=key.split("/")[0]; is_candidate=key==config["candidate"]["id"]; is_prior=key==config["knownPriorBill"]["id"]
@@ -281,17 +326,17 @@ def run(client,old,config,now,*,allow_partial=False):
             versions,unavailable=scan_text(client,key,packages.get(key,set()))
         except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
             failed(exc)
-            versions=copy.deepcopy(previous["textVersions"]) if previous else []
+            versions=[dict(v,matches=retained_matches(v["matches"])) for v in previous["textVersions"]] if previous else []
             unavailable=[{"type":"Text-version check incomplete; manual review required","date":None,"sourceUrl":record_url(key)}]
         stats["billRecordsScreened" if kind=="bill" else "amendmentRecordsScreened"]+=1
         stats["textVersionsScreened"]+=len(versions)
         stats["recordsWithUnavailableText"]+=bool(unavailable)
-        topics=sorted({m["topic"] for m in metadata_match}|{m["topic"] for v in versions for m in v["matches"]})
+        topics=sorted(set(PINS_EXTRA.get(key,[]))|{m["topic"] for m in metadata_match}|{m["topic"] for v in versions for m in v["matches"]})
         parent=None
         if kind=="amendment" and isinstance(detail.get("amendedBill"),dict):
             try: parent=rid("bill",detail["amendedBill"])
             except MonitorError: pass
-        if not (topics or named_match or previous or parent in records):continue
+        if not (topics or named_match or key in pins or previous or parent in records):continue
         stats["recordsMatched"]+=1
         client.stage=f"retrieving official actions for {key}"
         try:
@@ -300,10 +345,10 @@ def run(client,old,config,now,*,allow_partial=False):
             failed(exc)
             actions=copy.deepcopy(previous["actions"]) if previous else []
         latest=detail.get("latestAction") or {}
-        rec={"id":key,"identifier":display_id(key),"kind":kind,"title":title,"sourceUrl":record_url(key),"introducedDate":str(detail.get("introducedDate") or detail.get("submittedDate") or "")[:10] or None,"latestAction":{"date":latest.get("actionDate"),"text":norm(latest.get("text"))},"topics":topics,"metadataMatches":metadata_match,"textVersions":versions,"unavailableText":unavailable,"actions":actions,"parentBill":parent}
+        rec={"id":key,"identifier":display_id(key),"kind":kind,"title":title,"sourceUrl":record_url(key),"introducedDate":str(detail.get("introducedDate") or detail.get("submittedDate") or "")[:10] or None,"latestAction":{"date":latest.get("actionDate"),"text":norm(latest.get("text"))},"topics":topics,"metadataMatches":metadata_match,"textVersions":versions,"unavailableText":unavailable,"actions":actions,"parentBill":parent,"screeningVersion":SCREENING_VERSION}
         # Keep older independently indexed GovInfo versions that were not in this window.
         if previous:
-            oldv={(v["url"],v["type"]):v for v in previous["textVersions"] if v.get("packageId")}
+            oldv={(v["url"],v["type"]):dict(v,matches=retained_matches(v["matches"])) for v in previous["textVersions"] if v.get("packageId")}
             for v in versions:oldv.pop((v["url"],v["type"]),None)
             rec["textVersions"]=sorted(versions+list(oldv.values()),key=lambda v:(v["date"] or "",v["type"],v["url"]))
             rec["topics"]=sorted(set(topics)|{m["topic"] for v in rec["textVersions"] for m in v["matches"]})
@@ -321,6 +366,7 @@ def run(client,old,config,now,*,allow_partial=False):
                 if before and before["sha256"]==v["sha256"]:continue
                 change=event(key,"text-version",v["date"],title,"Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",v["url"],{"sha256":before["sha256"],"url":before["url"]} if before else None,{"sha256":v["sha256"],"url":v["url"],"type":v["type"],"topics":[m["topic"] for m in v["matches"]]},now);events.setdefault(change["id"],change)
         records[key]=rec
+    state["screeningVersion"]=SCREENING_VERSION
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)
     attempted={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
     state["lastAttempt"]={"checkedAt":utc(now),"status":"incomplete" if failures else "complete","errorCount":len(failures),"errors":failures[:20],"attemptedWindow":attempted}

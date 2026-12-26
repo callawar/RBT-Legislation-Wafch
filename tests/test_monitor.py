@@ -42,13 +42,26 @@ class Fake:
             return {"bill":self.candidate}
         if path=="bill/119/hr/88":return {"bill":self.bill}
         if path=="amendment/119/samdt/21":return {"amendment":self.amend}
-        if path in ("bill/118/hr/10468","bill/119/s/5999"):raise m.Missing("record unavailable")
+        if path in ("bill/118/hr/10468","bill/119/s/5999","bill/119/hr/11373","bill/119/s/5922"):raise m.Missing("record unavailable")
         raise AssertionError(path)
     def read(self,url,params=None,api=False,allow_missing=False):
         self.requests+=1
         return (b"<bill><text>Amend section 1411 and net investment income. Social Security benefits.</text></bill>" if not self.change else b"<bill><text>Amend section 1411 and raise net investment income tax. Social Security benefits.</text></bill>")
 
 class Tests(unittest.TestCase):
+    def test_strict_relevance_and_comparison(self):
+        for unrelated in ("section 1473 of the farm bill", "section 901 of the Omnibus Crime Control Act", "Section 3101 of title 40", "Title XVIII of the Social Security Act"):
+            self.assertFalse(m.matches(unrelated), unrelated)
+        for relevant in ("section 1411 of the Internal Revenue Code of 1986", "26 U.S.C. 1402", "section 5314 of title 31", "Net investment income", "foreign retirement plans"):
+            self.assertTrue(m.matches(relevant), relevant)
+        reference=(m.ROOT/"tests/house-body-fixture.txt").read_text()
+        self.assertEqual(m.house_body_comparison(reference)["status"],"normalized-match")
+        self.assertTrue(all(x["matches"] for x in m.house_body_comparison(m.parse_document(("<html><body>"+reference+"</body></html>").encode()))["sections"]))
+        changed=reference.replace("120days","121days",1)
+        self.assertNotEqual(reference,changed)
+        self.assertEqual(m.house_body_comparison(changed)["status"],"section-fingerprint-difference-review-required")
+        self.assertEqual(m.house_body_comparison(reference+" additional substantive text")["status"],"inconclusive-trailing-text")
+        self.assertTrue(m.house_body_comparison("partial text")["status"].startswith("inconclusive"))
     def test_rollover(self):
         self.assertEqual(m.current_congress(NOW),119)
         self.assertEqual(m.current_congress(datetime(2027,1,2,tzinfo=timezone.utc)),119)
@@ -56,7 +69,7 @@ class Tests(unittest.TestCase):
     def test_text_link_security(self):
         with self.assertRaises(m.MonitorError):m.safeurl("https://bogus.invalid/test",m.SOURCE_HOSTS)
         self.assertEqual(m.safeurl("https://www.congress.gov/test?api_key=secret",m.SOURCE_HOSTS),"https://www.congress.gov/test")
-        self.assertIn("NIIT / investment income",{x["topic"] for x in m.matches("Subtitle C. Amend section 1411.")})
+        self.assertIn("NIIT / investment income",{x["topic"] for x in m.matches("Amend section 1411 of the Internal Revenue Code of 1986.")})
     def test_unrelated_title_full_text_and_candidate(self):
         client=Fake()
         out=m.run(client,EMPTY,CONFIG,NOW)

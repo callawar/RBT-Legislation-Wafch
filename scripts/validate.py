@@ -38,7 +38,7 @@ for item in data["impactWatch"]:
         assert all(len(amendment[k])>40 for k in ("change","adverse","harm","safeguard")), "Incomplete amendment analysis"
     assert isinstance(item["references"], list)
     for ref in item["references"]:
-        assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and urlsplit(ref["url"]).hostname in {"www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov"}, ref
+        assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and urlsplit(ref["url"]).hostname in {"www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov","www.govinfo.gov"}, ref
     assert item["category"] in {"RBT / CBT", "FATCA / FBAR", "NIIT / investment income", "Social Security / payroll", "Foreign tax / pensions"}
     assert set(item["issueIds"]) <= ids
 for item in data["researchActivity"]:

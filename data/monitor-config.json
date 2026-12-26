@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "initialLookbackDays": 7,
-  "maximumWindowHours": 24,
+  "maximumWindowHours": 36,
   "overlapHours": 2,
   "requestBudget": 3800,
   "candidate": {
@@ -15,5 +15,15 @@
   "senateCompanion": {
     "id": "bill/119/s/5999",
     "expectedTitle": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes."
-  }
+  },
+  "relatedBills": [
+    {
+      "id": "bill/119/s/5922",
+      "expectedTitle": "Social Security SECURED and IMPROVED Act"
+    },
+    {
+      "id": "bill/119/hr/11373",
+      "expectedTitle": "SECURE 2.0 Technical Corrections Act of 2026"
+    }
+  ]
 }

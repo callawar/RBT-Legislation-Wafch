@@ -221,7 +221,7 @@ for(const profile of Object.values(profiles)){
 assert.match(renderComparison(evaluateProfile(profiles.retiree)),/Legal references and sources/);
 const el=(value="")=>({value,hidden:false,innerHTML:"",textContent:"",options:[],events:{},attributes:{},dataset:{},append(o){this.options.push(o)},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]},focus(){},scrollIntoView(){},querySelector(){return this},click(){this.events.click?.()},get selectedOptions(){return [{textContent:this.value}]},classList:{toggle(){}}});
 const form=el(), apNodes=new Map(), panels=[0,1,2,3].map(()=>el()), steps=panels.map((_,i)=>({...el(),dataset:{assessmentStep:String(i)}}));
-const selectNames=["country","residence","days","employment","history","niit","ssTax","pensionType","pensionOrigin","foreignTax","niitPaid","transitionTax"];
+const selectNames=["country","residence","days","employment","history","niit","ssTax","pensionType","pensionOrigin","foreignTax","niitPaid","transitionTax","filingStatus","family","spouse","investmentOrigin"];
 form.elements=Object.fromEntries(selectNames.map(n=>[n,el(n==="pensionType"?"all":"unknown")]));
 const incomeBoxes=["foreign-work","foreign-pension","social-security","us-pension","investment","foreign-rent","us-income"].map(value=>({...el(value),checked:false,closest(){return {textContent:value}}}));
 const assetBoxes=["bank","marketable","home","foreign-rental","foreign-pension","us-pension","illiquid","trust","us-property"].map(value=>({...el(value),checked:false,closest(){return {textContent:value}}}));
@@ -322,7 +322,7 @@ assert.match(renderDoubleTax(summarizeProfile(blockedProfile,blockedResult),true
 console.log("PASS: conditional advantages, disadvantages, double-taxation risks, pension types, NIIT, Social Security and incomplete or blocked assessments");
 
 // Directional advantage: do not treat every favorable rule as equally valuable.
-const basic={country:"Germany",residence:"yes",days:"low",employment:"private",history:"three",transitionTax:"zero",niit:"below",assets:["bank"],income:["foreign-work"]};
+const basic={filingStatus:"single",family:"none",investmentOrigin:"foreign",country:"Germany",residence:"yes",days:"low",employment:"private",history:"three",transitionTax:"zero",niit:"below",assets:["bank"],income:["foreign-work"]};
 assert.equal(assessAdvantage({...basic,foreignTax:"positive"}).code,"rbt");
 assert.equal(assessAdvantage({...basic,foreignTax:"zero"}).code,"cbt");
 assert.equal(assessAdvantage({...basic,foreignTax:"unknown"}).code,"rbt-potential");
@@ -350,6 +350,19 @@ assert.equal(costs.breakEven,1.875);
 assert.match(renderCostEstimate(costs),/RBT costs \$5,000.00 less over five years/);
 assert.match(renderCostEstimate(costs),/CBT costs \$1,400.00 less in the first full election year/);
 assert.match(renderDecision(assessAdvantage({...basic,days:"high"}),costs),/hypothetical only/);
+const reverse=compareEstimatedCosts({cbtTax:1,cbtFees:0,rbtTax:0,rbtFees:0,once:250});
+const reverseHTML=renderDecision(assessAdvantage({...basic,foreignTax:"positive"}),reverse);
+assert.match(reverseHTML,/<h4>CBT has the lower estimated five-year cost/);
+assert.match(reverseHTML,/CBT costs \$245.00 less/);
+assert.equal(assessAdvantage({...basic,foreignTax:"positive",family:"children"}).code,"mixed");
+assert.equal(assessAdvantage({...basic,foreignTax:"positive",income:["investment"],investmentOrigin:"mixed"}).code,"mixed");
+assert.match(renderComparison(evaluateProfile({...basic,family:"children"})),/152\(b\)\(4\)/);
+const {niitScenario}=await import("../assets/impact.js");
+assert.equal(niitScenario(100000).at(-1).increase,620000);
+assert.equal(niitScenario(100000)[0].proposed,483000);
+assert.equal(niitScenario(""),null);
+assert.match(foreignPensionComparison("United Kingdom","government").treatyNote,/Article 19\(2\)/);
+assert.match(foreignPensionComparison("United Kingdom","private").treatyNote,/Article 17\(4\)/);
 assert.equal(compareEstimatedCosts({cbtTax:"",cbtFees:0,rbtTax:0,rbtFees:0,once:0}).complete,false);
 assert.equal(compareEstimatedCosts({cbtTax:-1,cbtFees:0,rbtTax:0,rbtFees:0,once:0}).complete,false);
 assert.equal(compareEstimatedCosts({cbtTax:0,cbtFees:0,rbtTax:0,rbtFees:0,once:0}).fivePreference,"Equal");
@@ -358,7 +371,7 @@ form.elements.country.value="Germany";form.elements.residence.value="yes";form.e
 incomeBoxes.find(x=>x.value==="foreign-work").checked=true;
 assetBoxes.find(x=>x.value==="bank").checked=true;
 form.events.submit({preventDefault(){}});
-assert.match(ap("#impactDecision").innerHTML,/RBT appears more advantageous/);
+assert.match(ap("#impactDecision").innerHTML,/Potential RBT tax savings/);
 for(const [name,value] of Object.entries({estimateCbtTax:"2000",estimateCbtFees:"800",estimateRbtTax:"1000",estimateRbtFees:"200",estimateOnce:"3000"}))ap("#"+name).value=value;
 ap("#estimateCalculate").click();
 assert.match(ap("#impactEstimateResult").innerHTML,/RBT costs \$5,000.00 less/);
@@ -395,11 +408,11 @@ assert.equal(treatyDetail('Chile','treaty').pensionRate,15);
 assert.match(treatyDetail('Chile','treaty').note,/18\(3\)/);
 assert.equal(treatyDetail('Russia','partial').pensionRate,null);
 assert.match(treatyDetail('Hungary','none').note,/January 1, 2024/);
-assert.equal(data.impactWatch.length,13);
-assert.equal(($('#impactWatch').innerHTML.match(/class="watch-impact"/g)||[]).length,13);
-assert.equal(($('#impactWatch').innerHTML.match(/Potential problems in the legislation/g)||[]).length,13);
-assert.equal(($('#impactWatch').innerHTML.match(/Illustrative scenario/g)||[]).length,13);
-assert.equal(($('#impactWatch').innerHTML.match(/Practical consequence/g)||[]).length,13);
+assert.equal(data.impactWatch.length,14);
+assert.equal(($('#impactWatch').innerHTML.match(/class="watch-impact"/g)||[]).length,14);
+assert.equal(($('#impactWatch').innerHTML.match(/Potential problems in the legislation/g)||[]).length,14);
+assert.equal(($('#impactWatch').innerHTML.match(/Illustrative scenario/g)||[]).length,14);
+assert.equal(($('#impactWatch').innerHTML.match(/Practical consequence/g)||[]).length,14);
 for(const entry of data.impactWatch) {
   assert.ok($('#watchJump').innerHTML.includes(`href="#watch-${entry.id}"`));
   assert.ok($('#impactWatch').innerHTML.includes(`id="watch-${entry.id}"`));
@@ -413,11 +426,11 @@ assert.match($('#impactWatch').innerHTML,/Christensen opinion/);
 assert.match($('#impactWatch').innerHTML,/Statutory references and related analysis/);
 assert.match($('#impactWatch').innerHTML,/loss of foreign tax residence/);
 assert.match($('#impactWatch').innerHTML,/What to look for in new text/);
-assert.equal(data.impactWatch.reduce((sum,w)=>sum+w.amendments.length,0),39);
-assert.equal(($('#impactWatch').innerHTML.match(/class="watch-rec"/g)||[]).length,39);
-assert.equal(($('#impactWatch').innerHTML.match(/Recommended statutory change/g)||[]).length,39);
-assert.equal(($('#impactWatch').innerHTML.match(/Harmful amendment or omission to monitor/g)||[]).length,39);
-assert.equal(($('#impactWatch').innerHTML.match(/Potential cost or risk of the recommendation/g)||[]).length,39);
+assert.equal(data.impactWatch.reduce((sum,w)=>sum+w.amendments.length,0),42);
+assert.equal(($('#impactWatch').innerHTML.match(/class="watch-rec"/g)||[]).length,42);
+assert.equal(($('#impactWatch').innerHTML.match(/Recommended statutory change/g)||[]).length,42);
+assert.equal(($('#impactWatch').innerHTML.match(/Harmful amendment or omission to monitor/g)||[]).length,42);
+assert.equal(($('#impactWatch').innerHTML.match(/Potential cost or risk of the recommendation/g)||[]).length,42);
 for(const entry of data.impactWatch){
   entry.amendments.forEach((a,i)=>assert.ok($('#impactWatch').innerHTML.includes(`id="amend-${entry.id}-${i+1}"`)));
 }
@@ -433,4 +446,4 @@ for(const file of ['index','legislation','assessment','retirees','issues','monit
  assert.match(html,/<div class="page-banner"><div class="wrap"><div class="banner-copy">/);
  assert.doesNotMatch(html,/class="leg-feature/);
 }
-console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and thirteen detailed material legislative monitoring priorities");
+console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and fourteen detailed material legislative monitoring priorities");

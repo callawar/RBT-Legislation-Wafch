@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your situation | RBT Legislation Watch</title>
 <meta name="description" content="Independent legislative research for Americans abroad: citizenship-based taxation and proposed residence-based taxation.">
-<link rel="stylesheet" href="assets/styles.css?v=pages-20261226j">
-<link rel="stylesheet" href="assets/impact.css?v=pages-20261226j">
+<link rel="stylesheet" href="assets/styles.css?v=pages-20261226k">
+<link rel="stylesheet" href="assets/impact.css?v=pages-20261226k">
 </head><body id="top" class="page-assessment">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">R</span><span><strong>RBT Legislation Watch</strong><small>Americans abroad</small></span></a><nav aria-label="Main navigation"><a href="legislation.html">Legislation</a><a href="assessment.html" aria-current="page">Your situation</a><a href="retirees.html">Retirees</a><a href="issues.html">Issue tracker</a><a href="monitor.html">Live monitor</a><a href="sources.html">Sources & scope</a></nav></div></header>
@@ -29,6 +29,11 @@
         <div><label for="impactDays">Counted days in the United States this calendar year</label><select name="days" id="impactDays"><option value="unknown">Unsure / not selected</option><option value="low">Fewer than 120</option><option value="high">120 or more</option></select></div>
         <div><label for="impactEmployment">Employment status</label><select name="employment" id="impactEmployment"><option value="unknown">Unsure / not selected</option><option value="private">Employee (nonfederal)</option><option value="self">Self-employed</option><option value="none">Retired / not employed</option><option value="federal">U.S. federal government employee</option></select></div>
       </div>
+    <div class="assessment-followup"><h3>Household tax circumstances</h3>
+ <label for="impactFilingStatus">Current U.S. filing status</label><select id="impactFilingStatus" name="filingStatus"><option value="unknown">Unsure / not selected</option><option value="single">Single</option><option value="joint">Married filing jointly</option><option value="separate">Married filing separately</option><option value="head">Head of household / qualifying surviving spouse</option></select>
+ <label for="impactFamily">Dependents or qualifying children affected by an election?</label><select id="impactFamily" name="family"><option value="unknown">Unsure / not selected</option><option value="none">None affected</option><option value="dependent">I can be claimed as a dependent</option><option value="children">I claim children or other dependents</option><option value="both">Both circumstances may apply</option></select>
+ <label for="impactSpouse">If married, would your spouse also elect RBT?</label><select id="impactSpouse" name="spouse"><option value="unknown">Unsure / not applicable</option><option value="both">Both would elect</option><option value="one">Only one would elect / spouse not a U.S. citizen</option></select>
+ <p class="impact-help">H.R. 11496 § 2(c) proposes that electors (including specified children) cannot be dependents or qualifying children during the election period. Review family credits and filing status separately.</p></div>
     </fieldset>
     <fieldset data-assessment-panel="1" hidden><legend tabindex="-1">Your income sources</legend><p class="assessment-step-help">Select every income source that applies. Different sources can receive different tax treatment.</p>
       <div class="assessment-choice-grid impact-options">
@@ -44,6 +49,7 @@
           <label><input type="checkbox" name="income" value="us-pension">U.S. pension / IRA / 401(k)</label>
         </div>
       </div>
+      <div id="impactInvestmentOrigin" class="assessment-followup" hidden><label for="investmentOrigin">Source of interest, dividends and gains</label><select id="investmentOrigin" name="investmentOrigin"><option value="unknown">Unsure / not selected</option><option value="foreign">Foreign-source only</option><option value="us">U.S.-source only</option><option value="mixed">Both U.S. and foreign source</option></select><p class="impact-help">Determine statutory source, not the broker's address. Different rules govern interest, dividends and property gains.</p></div>
       <div id="impactForeignTaxDetails" class="assessment-followup" hidden>
         <label for="impactForeignTax">Do you still owe U.S. regular income tax on foreign-source income?</label>
         <select name="foreignTax" id="impactForeignTax"><option value="unknown">Unsure / not selected</option><option value="positive">Yes — some U.S. tax remains after relief</option><option value="zero">No — credits, exclusions or other relief eliminate it</option><option value="none">I have no foreign-source income</option></select>
@@ -98,7 +104,7 @@
   <nav class="assessment-results-nav" aria-label="Results navigation">
     <a class="assessment-topic-link" href="#compare-decision">Overall assessment</a>
     <a class="assessment-topic-link jurisdiction-tab" href="#compare-jurisdiction">Jurisdiction &amp; treaties</a>
-    <a class="assessment-topic-link" href="#compare-estimates">Financial estimates</a>
+    <a class="assessment-topic-link" href="#compare-niit">NIIT proposal</a><a class="assessment-topic-link" href="#compare-estimates">Financial estimates</a>
     <a class="assessment-topic-link" href="#compare-overview">Summary</a>
     <a class="assessment-topic-link" href="#compare-double-tax">Double taxation</a>
     <a class="assessment-topic-link" href="#compare-details">Detailed comparison</a>
@@ -107,20 +113,26 @@
     <h3 id="jurisdiction-title">Your jurisdiction: treaty and local tax consequences</h3>
     <div id="impactJurisdiction"></div>
   </section>
+  <section class="assessment-result-section" id="compare-niit" aria-labelledby="niit-scenario-title">
+    <h3 id="niit-scenario-title">Pending NIIT legislation: separate scenario</h3>
+    <p>S. 5922 § 5(a), as introduced, would increase the rate under I.R.C. § 1411 from 3.8% to 10% by 2032. It is not current law. The calculation assumes a constant, already determined NIIT taxable base (the lesser of net investment income and excess MAGI); it is not your asset value or total income.</p>
+    <div class="assessment-followup"><label for="niitScenarioBase">Illustrative annual NIIT taxable base ($)</label><input id="niitScenarioBase" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" value="100000"><div id="niitScenarioResult" aria-live="polite"></div></div>
+    <p class="impact-help">Ordinary RBT nonresident status, if enacted separately and effective, generally excludes an individual from NIIT under § 1411(e)(1); retained U.S.-person interests, trust taxation and other exceptions need review. If S. 5922 alone becomes law, CBT taxpayers subject to NIIT would face the increased rates. Check both bills' current status. <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5922is/xhtml/BILLS-119s5922is.html">Official S. 5922 § 5</a>.</p>
+  </section>
   <section class="assessment-result-section" id="compare-estimates" aria-labelledby="estimates-title">
     <h3 id="estimates-title">Compare estimated financial costs</h3>
-    <p class="assessment-result-intro">Optional: enter your own annual tax and filing-cost estimates in U.S. dollars. Compare the first full election year and five years, including one-time election costs. The figures are calculated only from your estimates; the website does not calculate your underlying tax liability.</p>
+    <p class="assessment-result-intro">Optional: enter your own annual tax and filing-cost estimates in U.S. dollars. Compare the first full election year and five years, including one-time election costs. Use the same legal scenario, income and assumptions for both options; the separate NIIT proposal below does not automatically change these inputs. The figures are calculated only from your estimates; the website does not calculate your underlying tax liability.</p>
     <details id="impactEstimatePanel" class="assessment-estimate-panel">
       <summary>Enter financial estimates</summary>
       <div class="estimate-body">
-        <p class="impact-help">Include combined income taxes in all relevant countries after credits and exemptions, including NIIT and applicable withholding after refunds. Include annual preparation, reporting and related professional fees separately. Enter 0 only if you expect no cost; leave unknown amounts blank.</p>
+        <p class="impact-help">Include combined household income taxes after credits and exemptions in all relevant countries, including NIIT, applicable withholding after refunds, and applicable employee or self-employment taxes. Include changes in credits and deductions. Include annual preparation, reporting and related professional fees separately. Enter 0 only if you expect no cost; leave unknown amounts blank.</p>
         <div class="estimate-grid">
           <div class="estimate-column"><h4>Remain on CBT</h4>
-            <label for="estimateCbtTax">Annual combined income taxes ($)</label><input id="estimateCbtTax" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+            <label for="estimateCbtTax">Annual combined household taxes ($)</label><input id="estimateCbtTax" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
             <label for="estimateCbtFees">Annual filing and compliance costs ($)</label><input id="estimateCbtFees" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
           </div>
           <div class="estimate-column"><h4>Elect RBT (proposed)</h4>
-            <label for="estimateRbtTax">Annual combined income taxes ($)</label><input id="estimateRbtTax" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+            <label for="estimateRbtTax">Annual combined household taxes ($)</label><input id="estimateRbtTax" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
             <label for="estimateRbtFees">Annual filing and compliance costs ($)</label><input id="estimateRbtFees" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
           </div>
         </div>
@@ -155,5 +167,5 @@
 <noscript><p>JavaScript is required for the interactive assessment. Read the <a href="issues.html">issue tracker</a> and official treaty sources for further information.</p></noscript>
 </section></div></main>
 <footer><div class="wrap foot"><div><strong>RBT Legislation Watch</strong><br>Independent legislative research · Not legal or tax advice</div><div>Analysis: <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html" target="_blank" rel="noopener noreferrer">H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026)</a>.<br>See the <a href="monitor.html">congressional monitor</a> for subsequent text and actions.</div><a href="#top">Back to top ↑</a></div></footer>
-<script type="module" src="assets/impact.js?v=pages-20261226j"></script>
+<script type="module" src="assets/impact.js?v=pages-20261226k"></script>
 </body></html>

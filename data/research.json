@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "snapshot": "2026-12-26",
-  "bill": "H.R. 11496 (119th Congress); S. 5999 (reported Senate companion)",
+  "bill": "H.R. 11496 (119th Congress); S. 5999 (official Senate record confirmed)",
   "billTitle": "Residence-Based Taxation for Americans Abroad Act",
   "congress": 119,
-  "legislativeStatus": "House introduced Dec. 16, 2026; referred to Ways and Means. Senate sponsor announced introduction Dec. 16; official Senate identifier/action and filed text await independent verification. Not enacted.",
+  "legislativeStatus": "House introduced Dec. 16, 2026; referred to Ways and Means. S. 5999 introduced Dec. 16 and referred to Senate Finance (official API verified); filed Senate text not retrieved. Not enacted.",
   "source": "H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026). Official GPO House text compared with the supplied December 15 research copy: normalized statutory text identical.",
   "sources": [
     {
@@ -53,9 +53,9 @@
     },
     {
       "id": "senate-record",
-      "title": "S. 5999 — reported Senate companion; Congress.gov link",
+      "title": "S. 5999 — official Senate companion record",
       "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5999",
-      "status": "Official API record and filed text pending independent verification"
+      "status": "Official API confirms Dec. 16 introduction and referral to Senate Finance; filed text pending"
     },
     {
       "id": "senate-sponsor",
@@ -75,6 +75,20 @@
       "title": "House precedents, ch. 1, § 8",
       "url": "https://www.govinfo.gov/content/pkg/GPO-HPREC-PRECEDENTS-V1/html/GPO-HPREC-PRECEDENTS-V1.htm",
       "status": "Pending business does not carry forward to the next Congress"
+    },
+    {
+      "id": "s5922-introduced",
+      "title": "S. 5922 — Social Security SECURED and IMPROVED Act, § 5",
+      "status": "Introduced December 10; proposal not enacted",
+      "citation": "S. 5922, 119th Cong. §§ 2–5 (2026).",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5922is/xhtml/BILLS-119s5922is.html"
+    },
+    {
+      "id": "hr11373-enrolled",
+      "title": "H.R. 11373 — SECURE 2.0 Technical Corrections Act of 2026, title II, subtitle B",
+      "status": "Enrolled and presented to President Dec. 22; enactment not verified as of Dec. 26",
+      "citation": "H.R. 11373, 119th Cong. §§ 2201–2205 (enrolled Dec. 22, 2026).",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm"
     }
   ],
   "issues": [
@@ -233,6 +247,18 @@
       "id": "RBT-013",
       "status": "Open analytical question",
       "sourceId": "hr11496-ih"
+    },
+    {
+      "category": "Compliance",
+      "priority": "high",
+      "title": "Household dependent-status and filing consequences",
+      "summary": "The election creates an express exclusion of electors from dependent and qualifying-child status.",
+      "section": "H.R. 11496 § 2(c), proposed I.R.C. § 152(b)(4); proposed § 900(b)(2).",
+      "impact": "An electing individual, including an automatically electing specified child, cannot be treated as another taxpayer's dependent or qualifying child during the applicable election period. Depending on existing eligibility this can affect household credits and filing status. Nonresident deduction and joint-return rules require separate comparison.",
+      "recommendation": "Remove the categorical § 152(b)(4) restriction; preserve otherwise applicable dependent status and qualifying-child treatment. Clarify §§ 63 and 6013 for mixed-election spouses, and coordinate credit rules without duplicating benefits.",
+      "id": "RBT-014",
+      "status": "Confirmed introduced text; effects conditional on family circumstances",
+      "sourceId": "hr11496-ih"
     }
   ],
   "topics": [
@@ -291,6 +317,18 @@
       "title": "Introduced House text verified",
       "description": "Compared the full statutory text (sections 1–5) of the December 15 research copy against GPO H.R. 11496 (introduced December 16). All normalized letters and digits match; citations and statutory screening now use the official introduced House bill. Senate filed text remains separately subject to verification.",
       "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Senate sponsor-copy differences identified",
+      "description": "The unnumbered Young sponsor text differs from the House introduced bill in proposed § 900(b)(2)(A)(i) (dependency clause), bill § 3(a) (Secretary or delegate), and bill § 4(b) (plural amendments). This is not a comparison with the filed Senate text. The five numerical screening parameters match.",
+      "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Accuracy audit corrections",
+      "description": "Corrected comparison headline, household consequences, SECA classification, treaty pension categories, pending NIIT rates, H.R. 11373 analysis and monitoring safeguards. Four private/public pension payout questions still require authoritative clarification.",
+      "kind": "Research milestone"
     }
   ],
   "legislativeEvents": [
@@ -300,6 +338,13 @@
       "description": "Rep. Darin LaHood introduced the Residence-Based Taxation for Americans Abroad Act; referred to the Committee on Ways and Means.",
       "status": "Introduced; proposal, not enacted",
       "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Senate companion introduced",
+      "description": "S. 5999 read twice and referred to the Committee on Finance, as verified by the Congress.gov API. Official filed Senate text not retrieved.",
+      "status": "Introduced; referred to Finance",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
     }
   ],
   "impactWatch": [
@@ -1073,6 +1118,68 @@
           "adverse": "Require federal certificates as exclusive proof of state nonresidence or market RBT as automatically eliminating all state liability.",
           "harm": "People abroad can overlook state filing obligations or continue to face state domicile disputes after federal relief, with interest and penalties.",
           "safeguard": "Federal guidance cannot control individual state law; any state safe harbor requires that state’s legislative action and must protect genuine overseas residents without creating sham domicile."
+        }
+      ]
+    },
+    {
+      "id": "household-election",
+      "title": "Households and dependent status",
+      "priority": "Family taxation",
+      "category": "RBT / CBT",
+      "affected": "Electors who are dependents, parents of specified children, and households with mixed CBT/RBT status.",
+      "current": "H.R. 11496 § 2(c), proposed § 152(b)(4); proposed § 900(b)(2); current I.R.C. §§ 63, 152, 6013.",
+      "problem": [
+        "Section 2(c) disqualifies all electing individuals as dependents or qualifying children for the relevant tax period, even where the household otherwise satisfies § 152. Specified children can be automatically treated as electors under § 900(b)(2).",
+        "The nonresident classification interacts with ordinary filing status, deductions and credit eligibility; mixed-election spouses can face a different household result even where an individual saves tax."
+      ],
+      "example": "A parent elects RBT and a child qualifies as a specified child. The child's election-specific dependent exclusion requires reassessment of qualifying-child benefits even if the child otherwise meets normal requirements.",
+      "watch": [
+        "Preserve otherwise eligible dependent and qualifying-child status under § 152.",
+        "Clarify mixed-spouse filing and deductions under §§ 63 and 6013.",
+        "Prevent duplicate benefits without penalizing families for legitimate residence-based elections."
+      ],
+      "consequence": "Household-level loss of credits or deductions can offset individual income-tax relief; evaluate the actual credits and eligibility rather than assuming every family loses a particular benefit.",
+      "issueIds": [
+        "RBT-014"
+      ],
+      "references": [
+        {
+          "label": "Introduced H.R. 11496 § 2(c)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        },
+        {
+          "label": "26 U.S.C. § 152",
+          "url": "https://uscode.house.gov/us/usc/t26/s152/"
+        },
+        {
+          "label": "26 U.S.C. § 6013",
+          "url": "https://uscode.house.gov/us/usc/t26/s6013/"
+        }
+      ],
+      "amendments": [
+        {
+          "title": "Preserve ordinary dependent status",
+          "citation": "H.R. 11496 § 2(c); I.R.C. § 152(b).",
+          "change": "Strike bill § 2(c) and conform the exceptions in proposed § 900(b)(2) and (c) to preserve the existing § 152 tests without election-based disqualification.",
+          "adverse": "Retain the categorical election-only restriction.",
+          "harm": "Otherwise eligible household members can lose dependent or qualifying-child status solely because an election applies.",
+          "safeguard": "Preserve ordinary age, residence, relationship, support, joint-return and other statutory eligibility tests."
+        },
+        {
+          "title": "Clarify mixed-election filing treatment",
+          "citation": "I.R.C. §§ 63(c)(6)(B), 6013(a), (g)–(h); proposed § 900.",
+          "change": "Specify whether spouses with different election status can elect a joint computation without automatically terminating foreign-source treatment and clarify deduction allocation and income reporting.",
+          "adverse": "Force mixed-election spouses into a less favorable filing position without transition or explanation.",
+          "harm": "Additional household tax and compliance work can negate the election's benefit.",
+          "safeguard": "Prevent duplicate deductions or credits and require consistent income allocation."
+        },
+        {
+          "title": "Protect qualifying family benefits",
+          "citation": "I.R.C. §§ 24, 152; proposed § 900(b)(2).",
+          "change": "Preserve eligibility for otherwise available child-related benefits where election status is the only disqualifying factor; retain all other credit requirements and explicit anti-duplication rules.",
+          "adverse": "Automatically disqualify children because a parent elects residence-based treatment.",
+          "harm": "Families with the same income and residence can experience different household tax costs solely because of election status.",
+          "safeguard": "Do not create entitlement where other existing credit requirements are not met."
         }
       ]
     }

@@ -558,17 +558,18 @@ export const pensionTypes = {
   "Cambodia": {
     "private": {
       "status": "unknown",
-      "note": "Private annuity payouts remain unresolved. Prakas 192 governs trusts, including possible pension-fund structures; trust-level taxation does not establish resident beneficiary-level payout tax."
+      "note": "Private annuity payout rules remain unresolved. Prakas 575 arts. 7–8 concerns conditional salary-tax treatment of employment-related pension benefits; Prakas 192 concerns trusts. Neither establishes a blanket exemption for private annuity receipts. Verify contract, payer withholding and beneficiary tax."
     },
     "government": {
       "status": "unknown",
-      "note": "The Royal Government's social protection framework reports the Circular 002 exemption for workers' social-security benefits, but identifies uncertainty for other groups. Current general public-service and statutory pension payout rules remain unresolved."
+      "note": "The Royal Government's social protection framework reports the Circular 002 exemption for workers' social-security benefits, but identifies uncertainty for other groups. Sub-Decree 59 (1997), arts. 1–4 establishes monthly civil-service retirement benefits, but entitlement is not a tax exemption. Verify current public-service payout taxation separately from NSSF benefits."
     },
     "occupational": {
       "status": "mixed",
       "note": "Prakas 575 (2024) arts. 7–8 provide conditional salary-tax exemptions for pension-related benefits; confirm the Ministry's criteria. The older Circular 002 excludes employee social-security benefits; stand-alone workplace pension tax treatment depends on classification."
     },
     "sources": [
+      ["Cambodia NCDD — Sub-Decree 59 (1997), retirement of civil servants (official-hosted translation)", "https://library.ncdd.gov.kh/detail/7858/download"],
       [
         "General Department of Taxation — Prakas 575 on salary tax (official register)",
         "https://www.tax.gov.kh/en/prakas"
@@ -834,7 +835,7 @@ export const pensionTypes = {
   "Ecuador": {
     "private": {
       "status": "unknown",
-      "note": "Private retirement annuity outside statutory social benefit or employer retirement pension exemption not established."
+      "note": "LRTI art. 9 exempts specified statutory retirement benefits and employer retirement pensions; art. 9(16) exempts insurance indemnities except lost-profit compensation. An ordinary private annuity is not automatically an indemnity. Classify the contract, return of capital and taxable earnings; payout-specific exemption remains unverified."
     },
     "government": {
       "status": "relief",
@@ -845,6 +846,7 @@ export const pensionTypes = {
       "note": "Qualifying employer retirement pensions under Labor Code exempt; distinguish voluntary private supplements."
     },
     "sources": [
+      ["SRI — LRTI art. 9(16), insurance indemnities (2023 consolidated text; check current amendments)", "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/d5dd15bb-7b8e-4245-a709-840045a90e9f/LRTI_27122023.pdf"],
       [
         "SRI — social benefit exemptions, art. 22",
         "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/a6bc15a8-d663-45f6-ad47-d26660633b53/Art.%2B9%2BExenciones.pdf#page=14"
@@ -1534,7 +1536,7 @@ export const pensionTypes = {
   "Kyrgyzstan": {
     "private": {
       "status": "unknown",
-      "note": "Article 191 exempts pensions established by Kyrgyz legislation; the scope for privately negotiated pension contracts outside that category remains unresolved."
+      "note": "Tax Code art. 189(1)(10) includes pensions in annual income; art. 191(3)(2) exempts pensions established by Kyrgyz legislation, and art. 191(3)(11) exempts specified personal insurance refunds, surrender amounts and insured-event payments. Private annuities require contract classification; no general exemption is verified."
     },
     "government": {
       "status": "relief",
@@ -1545,6 +1547,7 @@ export const pensionTypes = {
       "note": "Employment-related statutory pension exclusion may apply; private employer-funded plan outside statutory pension rules requires classification."
     },
     "sources": [
+      ["National Investment Agency — 2022 Tax Code, arts. 189 and 191 (official-hosted unofficial English translation)", "https://invest.gov.kg/wp-content/uploads/2022/12/11-Tax-Code-of-the-Kyrgyz-Republic-unofficial-translation.pdf#page=122"],
       [
         "Ministry of Justice — Tax Code, official publication",
         "https://cbd.minjust.gov.kg/112340/edition/57656/ru"

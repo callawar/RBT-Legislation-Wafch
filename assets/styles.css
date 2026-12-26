@@ -218,3 +218,13 @@ main{padding-top:0}
 .watch-screening summary{font-size:13px;font-weight:700;color:#315c51;cursor:pointer}
 .watch-screening ul{margin-top:8px}
 @media(max-width:750px){.watch-recommendations{padding:16px}.watch-rec-detail{grid-template-columns:1fr}.watch-rec-adverse{border-left:0;border-top:1px solid #e9d9d3}.watch-rec{scroll-margin-top:150px}}
+
+/* Reviewed statutory analysis remains visually distinct from automated candidates. */
+.reviewed-developments{margin:20px 0 24px;padding:22px;border:1px solid var(--line);border-radius:8px;background:#f9fbf9}
+.reviewed-developments h2{margin:0 0 14px}
+.reviewed-developments article+article{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.reviewed-developments h3{margin:0 0 7px}
+.reviewed-developments p,.reviewed-developments li{line-height:1.55}
+.reviewed-developments li{margin:0 0 6px}
+.monitor-search input[type="checkbox"]{width:auto;display:inline-block;margin:0 6px 0 0;vertical-align:middle;accent-color:var(--green)}
+#monitorAll{min-width:15px;min-height:15px}
