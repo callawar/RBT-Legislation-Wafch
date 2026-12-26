@@ -50,9 +50,10 @@ export function getRetireeJurisdiction(country) {
 }
 const aliases={"United Kingdom":"UK Britain England Scotland Wales Northern Ireland","United Arab Emirates":"UAE Dubai Abu Dhabi","South Korea":"Korea Republic of Korea","Czech Republic":"Czechia","Türkiye":"Turkey Turkiye","Slovak Republic":"Slovakia","Hong Kong":"HK","United States":"USA"};
 const simplify=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-export function matchRetireeJurisdictions({query="",treaty="all",ss="all",cbt="all",local="all",type="all"}={}) {
+export function matchRetireeJurisdictions({query="",country="all",treaty="all",ss="all",cbt="all",local="all",type="all"}={}) {
   const q=simplify(query);
   return countries.map(getRetireeJurisdiction).filter(j=>
+    (country==="all"||j.country===country) &&
     (!q||simplify(j.country+" "+(aliases[j.country]||"")).includes(q)) &&
     (treaty==="all"||j.treaty===treaty) &&
     (local==="all"||selectedKinds(type).some(k=>(pensionTypes[j.country]?.[k]?.status||"unknown")===local)) &&
@@ -125,12 +126,13 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
 export function mountRetireeDirectory(doc){
   const dir=doc.querySelector("#retirees");
   if(!dir)return;
-  const search=dir.querySelector("#jurisdictionSearch"), treaty=dir.querySelector("#jurisdictionTreaty"), ss=dir.querySelector("#jurisdictionSS"), cbt=dir.querySelector("#jurisdictionCBT"), body=dir.querySelector("#jurisdictionRows"), count=dir.querySelector("#jurisdictionCount");
+  const country=dir.querySelector("#jurisdictionCountry"), treaty=dir.querySelector("#jurisdictionTreaty"), ss=dir.querySelector("#jurisdictionSS"), cbt=dir.querySelector("#jurisdictionCBT"), body=dir.querySelector("#jurisdictionRows"), count=dir.querySelector("#jurisdictionCount");
+  for(const name of countries){const option=doc.createElement("option");option.value=name;option.textContent=name;country.append(option);}
   const prev=dir.querySelector("#jurisdictionPrev"),next=dir.querySelector("#jurisdictionNext");
   let page=0,showAll=false,view="pension"; const local=dir.querySelector("#jurisdictionLocal"), type=dir.querySelector("#jurisdictionPensionType"); const all=dir.querySelector("#jurisdictionShowAll");
   const draw=()=>{
     const isPension=view==="pension", size=isPension&&type.value==="all"?5:10;
-    const rows=matchRetireeJurisdictions({query:search.value,treaty:treaty.value,ss:isPension?"all":ss.value,cbt:isPension?"all":cbt.value,local:isPension?local.value:"all",type:isPension?type.value:"all"});
+    const rows=matchRetireeJurisdictions({country:country.value,treaty:treaty.value,ss:isPension?"all":ss.value,cbt:isPension?"all":cbt.value,local:isPension?local.value:"all",type:isPension?type.value:"all"});
     dir.querySelector("#pensionFilters").hidden=!isPension;
     dir.querySelector("#ssFilters").hidden=isPension;
     dir.querySelector("#pensionNotes").hidden=!isPension;
@@ -141,18 +143,18 @@ export function mountRetireeDirectory(doc){
     dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.retirementView===view)));
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     page=Math.min(page,last);
-    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view,type.value,isPension?local.value:"all"):'<tr><td colspan="'+(isPension?5:7)+'" class="jurisdiction-empty">No jurisdictions match. Change your search or filters.</td></tr>';
-    count.textContent=rows.length?(showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
+    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view,type.value,isPension?local.value:"all"):'<tr><td colspan="'+(isPension?5:7)+'" class="jurisdiction-empty">No jurisdictions match. Change the country or clear the filters.</td></tr>';
+    count.textContent=rows.length?(rows.length===1?"Showing "+rows[0].country:showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
     prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
     dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions · "+Object.keys(pensionTypes).length*3+" pension-type comparisons";
     const unresolved=Object.values(pensionTypes).flatMap(j=>pensionKeys.map(k=>j[k])).filter(x=>x.status==="unknown").length;
     dir.querySelector("#jurisdictionEvidence").textContent=unresolved+" of "+Object.keys(pensionTypes).length*3+" type-level local payout rules remain unresolved; use the Local rule not verified filter to find them.";
   };
-  for(const x of [search,treaty,ss,cbt,local,type])x.addEventListener(x===search?"input":"change",()=>{page=0;draw()});
+  for(const x of [country,treaty,ss,cbt,local,type])x.addEventListener("change",()=>{page=0;showAll=false;draw()});
   prev.addEventListener("click",()=>{page=Math.max(0,page-1);draw()});
   next.addEventListener("click",()=>{page++;draw()});
   all.addEventListener("click",()=>{showAll=!showAll;page=0;draw()});
-  dir.querySelector("#jurisdictionReset").addEventListener("click",()=>{search.value="";treaty.value="all";ss.value="all";cbt.value="all";local.value="all";type.value="all";page=0;showAll=false;draw()});
+  dir.querySelector("#jurisdictionReset").addEventListener("click",()=>{country.value="all";treaty.value="all";ss.value="all";cbt.value="all";local.value="all";type.value="all";page=0;showAll=false;draw()});
   dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.retirementView;page=0;showAll=false;draw()}));
   draw();
 }
@@ -299,9 +301,22 @@ export function evaluateProfile(p={}) {
 const labels={risk:"Potential RBT exposure",check:"Different treatment — verify",relief:"Potential RBT relief"};
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 export function renderComparison(result){
-  const sourceLinks=sources=>sources.map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a>').join(' · ');
-  const column=(kind,label,body,cite)=>'<div class="impact-column impact-'+kind+'"><h5>'+label+'</h5><p>'+esc(body)+'</p><div class="impact-law">'+esc(cite)+'</div></div>';
-  return result.cards.map(c=>'<article class="impact-result '+esc(c.level)+'" data-impact-topic="'+esc(c.id)+'"><div class="impact-row-heading"><h4>'+esc(c.title)+'</h4><span class="impact-tag">'+(result.blocked?"Hypothetical RBT comparison":labels[c.level])+'</span></div><div class="impact-comparison">'+column("cbt","Remain on CBT",c.cbt,c.cbtCite)+column("rbt",result.blocked?"Elect RBT (hypothetical)":"Elect RBT (proposed)",c.rbt,c.draftCite)+'</div><p class="impact-check"><strong>What to verify:</strong> '+esc(c.check)+'</p>'+(c.sources.length?'<div class="impact-cite">'+sourceLinks(c.sources)+'</div>':'')+'</article>').join("");
+  const sourceLinks=sources=>sources.map(s=>'<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a></li>').join('');
+  const column=(kind,label,body)=>'<div class="impact-column impact-'+kind+'"><h5>'+label+'</h5><p>'+esc(body)+'</p></div>';
+  return result.cards.map(c=>'<article class="impact-result '+esc(c.level)+'" data-impact-topic="'+esc(c.id)+'"><div class="impact-row-heading"><h4>'+esc(c.title)+'</h4><span class="impact-tag">'+(result.blocked?"Hypothetical RBT comparison":labels[c.level])+'</span></div><div class="impact-comparison">'+column("cbt","Remain on CBT",c.cbt)+column("rbt",result.blocked?"Elect RBT (hypothetical)":"Elect RBT (proposed)",c.rbt)+'</div><p class="impact-check"><strong>What to verify:</strong> '+esc(c.check)+'</p><details class="impact-references"><summary>Legal references and sources</summary><div class="impact-reference-grid"><div><strong>CBT</strong><p>'+esc(c.cbtCite)+'</p></div><div><strong>Proposed RBT</strong><p>'+esc(c.draftCite)+'</p></div></div>'+(c.sources.length?'<ul class="impact-cite">'+sourceLinks(c.sources)+'</ul>':'')+'</details></article>').join("");
+}
+const topicGroups=[
+  {id:"eligibility",title:"Residence and treaty",match:c=>["residence","treaty"].includes(c.id)},
+  {id:"income",title:"Income and retirement",match:c=>["foreign-work","social-insurance","us-income","social-security","us-pension","investment"].includes(c.id)||c.id.startsWith("foreign-pension")},
+  {id:"property",title:"Assets and accounts",match:c=>["foreign-rental","home","marketable","illiquid","trust","banking"].includes(c.id)},
+  {id:"election",title:"Transition and filing",match:c=>["transition","election"].includes(c.id)}
+];
+export function groupComparisonTopics(result){
+  const groups=topicGroups.map(g=>({id:g.id,title:g.title,cards:result.cards.filter(g.match)})).filter(g=>g.cards.length);
+  const assigned=new Set(groups.flatMap(g=>g.cards));
+  const other=result.cards.filter(c=>!assigned.has(c));
+  if(other.length)groups.push({id:"other",title:"Other considerations",cards:other});
+  return groups;
 }
 export function mountImpact(doc=document){
   const form=doc.querySelector("#impactForm");
@@ -309,24 +324,62 @@ export function mountImpact(doc=document){
   const country=form.elements.country;
   for(const name of countries){const o=doc.createElement("option");o.value=name;o.textContent=name+(suspended.includes(name)?" — partial suspension":name==="Hungary"?" — treaty terminated":"");country.append(o);}
   const other=doc.createElement("option");other.value="other-no-treaty";other.textContent="Other country — confirmed no income-tax treaty";country.append(other);
+  const questionnaire=doc.querySelector("#impactQuestionnaire"), comparison=doc.querySelector("#impactComparison");
   const output=doc.querySelector("#impactResults"), heading=doc.querySelector("#impactSummary");
-  const get=()=>({country:country.value,residence:form.elements.residence.value,days:form.elements.days.value,employment:form.elements.employment.value,history:form.elements.history.value,niit:form.elements.niit.value,ssTax:form.elements.ssTax.value,pensionType:form.elements.pensionType.value,income:[...form.querySelectorAll('[name="income"]:checked')].map(x=>x.value),assets:[...form.querySelectorAll('[name="assets"]:checked')].map(x=>x.value)});
-  const render=()=>{
-    const p=get(), result=evaluateProfile(p);
+  const panels=[...form.querySelectorAll("[data-assessment-panel]")], steps=[...doc.querySelectorAll("[data-assessment-step]")];
+  const next=doc.querySelector("#impactNext"), back=doc.querySelector("#impactBack"), quick=doc.querySelector("#impactCompareNow"), final=doc.querySelector("#impactCompareFinal");
+  const nextLabels=["Continue to income →","Continue to assets →","Continue to filing history →"];
+  let activeStep=0;
+  const checked=n=>[...form.querySelectorAll('[name="'+n+'"]:checked')];
+  const get=()=>({country:country.value,residence:form.elements.residence.value,days:form.elements.days.value,employment:form.elements.employment.value,history:form.elements.history.value,niit:form.elements.niit.value,ssTax:form.elements.ssTax.value,pensionType:form.elements.pensionType.value,income:checked("income").map(x=>x.value),assets:checked("assets").map(x=>x.value)});
+  const conditionals=()=>{
+    const p=get();
     doc.querySelector("#impactSSDetails").hidden=!p.income.includes("social-security");
-    doc.querySelector("#impactPensionDetails").hidden=!(p.income.includes("foreign-pension")||p.assets.includes("foreign-pension"));
-    heading.textContent=result.blocked?"RBT barrier identified — proposed outcomes are hypothetical.":result.unresolved?"Confirm your residence and employment facts; RBT outcomes are conditional.":"Basic residence conditions appear consistent — verify election requirements.";
-    doc.querySelector("#impactRbtCondition").textContent=result.blocked?"Your selections identify a barrier to an effective election. The RBT column illustrates hypothetical treatment only; do not rely on it as available relief.":result.unresolved?"Your residence or employment facts remain incomplete; RBT outcomes assume a valid election and nonresident status.":"RBT outcomes assume enactment, a valid election and continued nonresident status.";
-    output.innerHTML=renderComparison(result);
-    doc.querySelector("#impactCount").textContent=result.cards.length+" relevant topics";
+    doc.querySelector("#impactPensionDetails").hidden=!(activeStep===1||activeStep===2)||!(p.income.includes("foreign-pension")||p.assets.includes("foreign-pension"));
   };
-  const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});render();};
-  form.addEventListener("change",()=>{doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed","false"));render();});
-  form.addEventListener("submit",e=>e.preventDefault());
-  doc.querySelectorAll("[data-impact-profile]").forEach(b=>b.addEventListener("click",()=>{doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));set(profiles[b.dataset.impactProfile]);}));
-  doc.querySelector("#impactReset").addEventListener("click",()=>{form.reset();doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed","false"));render();});
+  const showStep=(index,focus=false)=>{
+    activeStep=Math.max(0,Math.min(index,panels.length-1));
+    panels.forEach((panel,i)=>panel.hidden=i!==activeStep);
+    steps.forEach((step,i)=>{if(i===activeStep)step.setAttribute("aria-current","step");else step.removeAttribute("aria-current")});
+    back.hidden=activeStep===0;
+    const last=activeStep===panels.length-1;
+    next.hidden=last;quick.hidden=last;final.hidden=!last;
+    if(!last)next.textContent=nextLabels[activeStep];
+    conditionals();
+    if(focus){const legend=panels[activeStep].querySelector("legend");legend.focus({preventScroll:true});questionnaire.scrollIntoView({block:"start"});}
+  };
+  const summary=()=>{
+    const fieldLabel=n=>form.elements[n].selectedOptions[0]?.textContent||"Unsure";
+    const selection=n=>checked(n).map(x=>x.closest("label").textContent.trim()).join("; ")||"None selected";
+    const p=get();
+    const items=[["Tax residence",fieldLabel("country")],["Foreign tax resident",fieldLabel("residence")],["Counted U.S. days",fieldLabel("days")],["Employment",fieldLabel("employment")],["Income sources",selection("income")],["Assets",selection("assets")],["NIIT threshold",fieldLabel("niit")],["Transitional relief",fieldLabel("history")]];
+    if(p.income.includes("foreign-pension")||p.assets.includes("foreign-pension"))items.push(["Foreign pension type",fieldLabel("pensionType")]);
+    if(p.income.includes("social-security"))items.push(["Social Security tax under CBT",fieldLabel("ssTax")]);
+    return items.map(([label,text])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(text)+'</dd></div>').join("");
+  };
+  const render=()=>{
+    const result=evaluateProfile(get());
+    heading.textContent=result.blocked?"RBT barrier identified — proposed outcomes are hypothetical.":result.unresolved?"Residence or employment details need confirmation.":"Basic residence conditions appear consistent — verify all election requirements.";
+    doc.querySelector("#impactRbtCondition").textContent=result.blocked?"Your selections identify a barrier to an effective election. The RBT column illustrates hypothetical treatment only; do not rely on it as available relief.":result.unresolved?"Your residence or employment facts remain incomplete; RBT outcomes assume a valid election and nonresident status.":"RBT outcomes assume enactment, a valid election and continued nonresident status.";
+    const groups=groupComparisonTopics(result);
+    output.innerHTML=groups.map(g=>'<section class="impact-result-group" id="compare-'+g.id+'"><h3>'+esc(g.title)+'</h3><div class="impact-group-cards">'+renderComparison({...result,cards:g.cards})+'</div></section>').join("");
+    doc.querySelector("#impactTopicLinks").innerHTML=groups.map(g=>'<a class="assessment-topic-link" href="#compare-'+g.id+'">'+esc(g.title)+'</a>').join("");
+    doc.querySelector("#impactCount").textContent=result.cards.length+" relevant topics";
+    doc.querySelector("#impactSelectionSummary").innerHTML=summary();
+  };
+  const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});conditionals();};
+  const edit=()=>{comparison.hidden=true;questionnaire.hidden=false;showStep(activeStep,true);};
+  const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;doc.querySelector("#impactResultsTitle").focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
+  form.addEventListener("change",conditionals);
+  form.addEventListener("submit",e=>{e.preventDefault();compare();});
+  steps.forEach(b=>b.addEventListener("click",()=>showStep(Number(b.dataset.assessmentStep),true)));
+  next.addEventListener("click",()=>showStep(activeStep+1,true));
+  back.addEventListener("click",()=>showStep(activeStep-1,true));
+  doc.querySelector("#impactEdit").addEventListener("click",edit);
+  doc.querySelector("#impactReset").addEventListener("click",()=>{form.reset();showStep(0,true);});
   const params=new URLSearchParams(doc.defaultView?.location.search||"");
   const preset=retireeScenario(params.get("retiree"));
-  if(preset){if(params.get("focus")==="pension"){preset.income=["foreign-pension"];preset.pensionType=pensionKeys.includes(params.get("pensionType"))?params.get("pensionType"):"all";}set(preset)}else render();
+  if(preset){if(params.get("focus")==="pension"){preset.income=["foreign-pension"];preset.pensionType=pensionKeys.includes(params.get("pensionType"))?params.get("pensionType"):"all";}set(preset)}
+  showStep(0);
 }
 if(typeof document!=="undefined"){if(document.querySelector("#impactForm"))mountImpact();if(document.querySelector("#retirees"))mountRetireeDirectory(document);}
