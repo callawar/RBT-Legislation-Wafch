@@ -23,8 +23,16 @@ for item in data["issues"]:
     assert f'data-filter="{item["category"]}"' in (root / "issues.html").read_text(), f"Missing category filter: {item['category']}"
 for item in data["topics"]:
     assert all(item.get(k) for k in ("tag", "title", "description"))
+watch_ids = set()
 for item in data["impactWatch"]:
-    assert all(item.get(k) for k in ("title", "priority", "category", "affected", "current", "watch", "consequence"))
+    assert all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "title", "priority", "category", "affected", "current", "example", "consequence"))
+    assert item["id"] not in watch_ids and all(c.islower() or c == "-" for c in item["id"]), "Invalid/duplicate watch anchor"
+    watch_ids.add(item["id"])
+    assert isinstance(item["problem"], list) and len(item["problem"]) >= 2 and all(isinstance(p,str) and len(p)>80 for p in item["problem"])
+    assert isinstance(item["watch"], list) and len(item["watch"]) >= 2 and all(isinstance(p,str) and len(p)>20 for p in item["watch"])
+    assert isinstance(item["references"], list)
+    for ref in item["references"]:
+        assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and urlsplit(ref["url"]).hostname in {"www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov"}, ref
     assert item["category"] in {"RBT / CBT", "FATCA / FBAR", "NIIT / investment income", "Social Security / payroll", "Foreign tax / pensions"}
     assert set(item["issueIds"]) <= ids
 for item in data["researchActivity"]:

@@ -34,6 +34,50 @@ const topicLinks={
   "Judicial and policy developments":[["View legislative records","monitor.html#tracked-records"],["U.S. Tax Court opinions","https://ustaxcourt.gov/find-an-opinion/"],["Federal Register","https://www.federalregister.gov/"]]
 };
 const renderTopicLinks=t=>(topicLinks[t.title]||[["View monitoring records","monitor.html#tracked-records"]]).map(([label,url])=>'<a href="'+esc(url)+'"'+(url.startsWith("https:")?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+' →</a>').join("");
+// Each priority separates the reviewed draft, a hypothetical consequence and a specific amendment checklist.
+function renderImpactWatch(entries) {
+  const navLabels={
+    "retirement-income":"Retirement income","eligibility":"Eligibility & emergency travel",
+    "departure-tax":"Departure tax & grandfathering","foreign-plans":"Foreign pension plans & trusts",
+    "niit":"NIIT & new surtaxes","double-tax":"Treaties & double taxation","banking":"Bank access, FATCA & FBAR",
+    "payroll":"Social Security contributions","compliance":"Election costs & penalties","employment":"Employment & business income",
+    "us-income":"U.S. investments & property","foreign-business":"Foreign assets & re-entry","estate-tax":"Estate, gift & state taxes"
+  };
+  if($("#watchJump")) $("#watchJump").innerHTML=entries.map(w=>`<a href="#watch-${esc(w.id)}">${esc(navLabels[w.id]||w.title)} <span aria-hidden="true">↓</span></a>`).join("");
+  $("#impactWatch").innerHTML=entries.map(w=>`
+    <article class="watch-impact" id="watch-${esc(w.id)}" aria-labelledby="watch-title-${esc(w.id)}">
+      <div class="watch-impact-top">
+        <span class="watch-priority">${esc(w.priority)}</span>
+        <h3 id="watch-title-${esc(w.id)}">${esc(w.title)}</h3>
+        <p class="watch-affected"><strong>Who is affected:</strong> ${esc(w.affected)}</p>
+      </div>
+      <div class="watch-impact-body">
+        <div class="watch-problem"><h4>Potential problems in the legislation</h4>
+          ${w.problem.map(p=>`<p>${esc(p)}</p>`).join("")}
+        </div>
+        <aside class="watch-case"><h4>Illustrative scenario</h4>
+          <p>${esc(w.example)}</p>
+          <div class="watch-consequence"><h4>Practical consequence</h4><p>${esc(w.consequence)}</p></div>
+        </aside>
+      </div>
+      <div class="watch-amendments"><h4>What to look for in new text</h4>
+        <ul>${w.watch.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>
+      </div>
+      <details class="watch-provision"><summary>Statutory references and related analysis</summary>
+        <p>${esc(w.current)}</p>
+        ${w.references.length?`<ul class="scope-issue-links">${w.references.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a></li>`).join("")}</ul>`:""}
+        ${w.issueIds.length?`<ul class="scope-issue-links">${w.issueIds.map(id=>`<li><a href="issues.html#${esc(id)}">${esc(data.issues.find(x=>x.id===id)?.title||id)}</a></li>`).join("")}</ul>`:""}
+      </details>
+      <div class="watch-impact-links">
+        <a class="watch-records" href="${esc(monitorTopicUrl(w.category))}">View related legislative records →</a>
+        ${w.category==="Foreign tax / pensions"?'<a class="watch-issue" href="retirees.html">Compare jurisdictions →</a>':""}
+        <a href="assessment.html">Assess your situation →</a>
+        <a class="watch-return" href="#watch-topics">Return to topics ↑</a>
+      </div>
+    </article>`).join("");
+  const id=globalThis.location?.hash?.slice(1);
+  if(id&&/^watch-[a-z-]+$/.test(id)) document.getElementById?.(id)?.scrollIntoView?.({block:"start"});
+}
 async function boot() {
   const response = await fetch(new URL("../data/research.json", import.meta.url), {cache:"no-cache"});
   if (!response.ok) throw new Error("Research file unavailable");
@@ -47,7 +91,7 @@ async function boot() {
   if($("#legislativeEvents")) $("#legislativeEvents").innerHTML = data.legislativeEvents.length
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
-  if($("#impactWatch")) $("#impactWatch").innerHTML=(data.impactWatch||[]).map((w,i)=>`<article class="watch-impact" id="watch-impact-${i+1}"><div class="watch-impact-top"><span class="watch-priority">${esc(w.priority)}</span><h3>${esc(w.title)}</h3><p><strong>Who is affected:</strong> ${esc(w.affected)}</p></div><div class="watch-impact-body"><div><h4>What to look for in new text</h4><p>${esc(w.watch)}</p></div><div><h4>Why it matters financially</h4><p>${esc(w.consequence)}</p></div></div><details class="watch-provision"><summary>Current draft and statutory references</summary><p>${esc(w.current)}</p>${w.issueIds.length?`<ul class="scope-issue-links">${w.issueIds.map(id=>`<li><a href="issues.html#${esc(id)}">${esc(data.issues.find(x=>x.id===id)?.title||id)}</a></li>`).join("")}</ul>`:""}</details><div class="watch-impact-links"><a class="watch-records" href="${esc(monitorTopicUrl(w.category))}">View legislative records →</a>${w.issueIds.length?`<a class="watch-issue" href="issues.html#${esc(w.issueIds[0])}">See related issue analysis →</a>`:""}${w.category==="Foreign tax / pensions"?'<a href="retirees.html">Compare jurisdictions →</a>':""}</div></article>`).join("");
+  if($("#impactWatch")) renderImpactWatch(data.impactWatch||[]);
   if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="topic-links">${renderTopicLinks(t)}</div></article>`).join("");
   document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;

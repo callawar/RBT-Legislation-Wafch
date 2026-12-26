@@ -395,9 +395,25 @@ assert.equal(treatyDetail('Chile','treaty').pensionRate,15);
 assert.match(treatyDetail('Chile','treaty').note,/18\(3\)/);
 assert.equal(treatyDetail('Russia','partial').pensionRate,null);
 assert.match(treatyDetail('Hungary','none').note,/January 1, 2024/);
-assert.equal(data.impactWatch.length,9);
+assert.equal(data.impactWatch.length,13);
+assert.equal(($('#impactWatch').innerHTML.match(/class="watch-impact"/g)||[]).length,13);
+assert.equal(($('#impactWatch').innerHTML.match(/Potential problems in the legislation/g)||[]).length,13);
+assert.equal(($('#impactWatch').innerHTML.match(/Illustrative scenario/g)||[]).length,13);
+assert.equal(($('#impactWatch').innerHTML.match(/Practical consequence/g)||[]).length,13);
+for(const entry of data.impactWatch) {
+  assert.ok($('#watchJump').innerHTML.includes(`href="#watch-${entry.id}"`));
+  assert.ok($('#impactWatch').innerHTML.includes(`id="watch-${entry.id}"`));
+  assert.ok($('#impactWatch').innerHTML.includes("monitor.html?topic="+encodeURIComponent(entry.category)+"#tracked-records"));
+  assert.ok(entry.problem.length>=2 && entry.watch.length>=2);
+}
+assert.match($('#impactWatch').innerHTML,/\$5,100/);
+assert.match($('#impactWatch').innerHTML,/\$6,000/);
+assert.match($('#impactWatch').innerHTML,/\$3,800/);
+assert.match($('#impactWatch').innerHTML,/Christensen opinion/);
+assert.match($('#impactWatch').innerHTML,/Statutory references and related analysis/);
+assert.match($('#impactWatch').innerHTML,/loss of foreign tax residence/);
 assert.match($('#impactWatch').innerHTML,/What to look for in new text/);
-assert.match($('#impactWatch').innerHTML,/NIIT and changes to investment-income taxes/);
+assert.match($('#impactWatch').innerHTML,/NIIT: double taxation and future surtax increases/);
 assert.match($('#impactWatch').innerHTML,/25.5%/);
 assert.match(assessmentPage,/id="compare-jurisdiction"/);
 assert.match(assessmentPage,/id="impactPensionOrigin"/);
@@ -406,4 +422,4 @@ for(const file of ['index','legislation','assessment','retirees','issues','monit
  assert.match(html,/<div class="page-banner"><div class="wrap"><div class="banner-copy">/);
  assert.doesNotMatch(html,/class="leg-feature/);
 }
-console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and nine material legislative monitoring priorities");
+console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and thirteen detailed material legislative monitoring priorities");

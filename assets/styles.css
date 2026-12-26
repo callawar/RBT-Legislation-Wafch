@@ -146,3 +146,41 @@ main{padding-top:0}
 .scope-issue-links li+li{margin-top:4px}
 .page-content>.page-toolbar+.watch{margin-top:0}
 .page-sources #sources{scroll-margin-top:100px}
+
+
+/* Monitoring analysis: readable long-form explanations, scenario panels and anchored topic index. */
+.watch-topic-panel{padding:18px 20px 20px;border:1px solid #dbe4de;border-radius:10px;background:#fff;margin:0 0 24px;scroll-margin-top:95px}
+.watch-topic-panel h3{font:normal 21px/1.2 var(--serif);margin:0 0 13px}
+.watch-jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.watch-jump a{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;padding:10px 12px;border:1px solid #dbe4de;border-radius:6px;background:#f4f7f4;color:#204d44;text-decoration:none;font-size:13px;font-weight:700;line-height:1.35}
+.watch-jump a:hover{background:#e5f0e8;border-color:#98b8a7}
+.watch-jump a span{color:#50806d}
+.watch-impact-list{gap:23px}
+.watch-impact{scroll-margin-top:100px}
+.watch-impact:target{border-color:#83ab9a;box-shadow:0 0 0 2px #c8e0d4}
+.watch-impact-top{padding:20px 24px 16px}
+.watch-impact h3{font-size:clamp(23px,2.6vw,30px);color:#153c37;margin:8px 0 10px;letter-spacing:-.4px}
+.watch-impact p{font-size:14px;line-height:1.65;color:#344d51}
+.watch-impact p.watch-affected{font-size:13px;color:#5b6a6e}
+.watch-impact-body{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch}
+.watch-impact-body>.watch-problem{padding:20px 24px 22px}
+.watch-impact h4{font:750 15px/1.4 var(--sans);color:#294f46;margin:0 0 10px}
+.watch-problem p+p{margin-top:12px}
+.watch-case{padding:20px 22px;background:#f3f6fa;border-left:1px solid #dbe1ea}
+.watch-case h4{color:#365c83}
+.watch-case p{color:#34475b}
+.watch-consequence{border-top:1px solid #d5e0ec;margin-top:20px;padding-top:17px}
+.watch-consequence h4{color:#884e39}
+.watch-consequence p{font-weight:650;color:#654739}
+.watch-amendments{padding:18px 24px 20px;border-top:1px solid var(--line);background:#f4f8f4}
+.watch-amendments h4{margin-bottom:6px}
+.watch-amendments ul{margin:0;padding-left:20px;color:#344d43;font-size:14px;line-height:1.6}
+.watch-amendments li+li{margin-top:7px}
+.watch-amendments li::marker{color:#347466}
+.watch-provision{padding:13px 24px}
+.watch-provision summary{font-size:13px}
+.watch-provision p{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.watch-impact-links{padding:0 24px 17px;gap:9px 14px}
+.watch-impact-links a.watch-return{margin-left:auto;color:#536c67;font-weight:650}
+@media(max-width:900px){.watch-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-impact-body{grid-template-columns:1fr}.watch-case{border-left:0;border-top:1px solid #dbe1ea}}
+@media(max-width:650px){.watch-impact,.watch-topic-panel{scroll-margin-top:150px}.watch-topic-panel{padding:15px}.watch-jump{gap:6px}.watch-jump a{font-size:12px;padding:8px 9px}.watch-impact-top,.watch-impact-body>.watch-problem,.watch-case,.watch-amendments{padding:16px}.watch-provision{padding:12px 16px}.watch-impact-links{padding:0 16px 16px}.watch-impact-links a.watch-return{margin-left:0}}
