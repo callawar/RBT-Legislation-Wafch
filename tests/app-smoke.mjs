@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {evaluateProfile, treatyStatus, profiles} from '../assets/impact.js';
+import {evaluateProfile, treatyStatus, profiles, renderComparison} from '../assets/impact.js';
 const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
 const mk=()=>({innerHTML:"",textContent:"",disabled:true,value:"",events:{},attributes:{},dataset:{},addEventListener(action,fn){this.events[action]=fn},setAttribute(k,v){this.attributes[k]=v},click(){this.events.click?.()}});
@@ -54,24 +54,50 @@ console.log("PASS: incomplete coverage and escaped diagnostic shown separately")
 
 const assessment=(p)=>Object.fromEntries(evaluateProfile(p).cards.map(c=>[c.id,c]));
 const malaysia=assessment(profiles.retiree);
-assert.match(malaysia["social-security"].body,/25.5%/);
-assert.match(malaysia["foreign-pension"].body,/treaty is not required/);
-assert.match(malaysia.trust.body,/foreign pension held in trust/);
+assert.match(malaysia["social-security"].rbt,/25.5%/);
+assert.match(malaysia["foreign-pension"].rbt,/treaty is not required/);
+assert.match(malaysia.trust.rbt,/foreign pension held in trust/);
 assert.equal(treatyStatus("Malaysia"),"none");
 assert.equal(treatyStatus("Hungary"),"none");
 assert.equal(treatyStatus("Russia"),"partial");
 assert.equal(treatyStatus("Germany"),"treaty");
 assert.equal(treatyStatus("unknown"),"unknown");
-assert.match(assessment({...profiles.retiree,country:"Canada"})["social-security"].body,/treaty exemption/);
+assert.match(assessment({...profiles.retiree,country:"Canada"})["social-security"].rbt,/treaty exemption/);
 assert.equal(evaluateProfile({...profiles.employee,days:"high"}).blocked,true);
 assert.equal(evaluateProfile({...profiles.employee,residence:"no"}).blocked,true);
 assert.equal(evaluateProfile({...profiles.employee,employment:"federal"}).blocked,true);
 assert.equal(evaluateProfile({}).unresolved,true);
 assert.equal(evaluateProfile(profiles.employee).blocked,false);
-assert.match(assessment(profiles.contractor)["social-insurance"].body,/Brazil has a Social Security totalization agreement/);
-assert.match(assessment(profiles.investor).transition.body,/no express net-worth ceiling/);
-assert.match(assessment({...profiles.investor,history:"neither"}).transition.body,/gain exclusion/);
-assert.match(assessment(profiles.investor).investment.body,/does not expressly fix NIIT/);
+assert.match(assessment(profiles.contractor)["social-insurance"].cbt,/Brazil has a Social Security totalization agreement/);
+assert.match(assessment(profiles.investor).transition.rbt,/no express net-worth ceiling/);
+assert.match(assessment({...profiles.investor,history:"neither"}).transition.rbt,/gain exclusion/);
+assert.match(assessment(profiles.investor).investment.cbt,/does not expressly fix NIIT/);
 assert.ok(!assessment(profiles.employee)["social-security"]);
 assert.ok(!assessment(profiles.employee).trust);
 console.log("PASS: impact explorer treaty classifications, residence barriers, pension and Social Security cases, transition and NIIT branching");
+
+// Each row explicitly compares both regimes, with independent source citations.
+for (const p of [{},...Object.values(profiles),{...profiles.retiree,days:"high"},{...profiles.investor,history:"neither"}]) {
+  const result=evaluateProfile(p);
+  for (const c of result.cards) {
+    assert.ok(c.cbt.length>30 && c.rbt.length>30 && c.cbt!==c.rbt);
+    assert.ok(c.cbtCite && c.draftCite);
+  }
+  const html=renderComparison(result);
+  assert.equal((html.match(/class="impact-column impact-cbt"/g)||[]).length,result.cards.length);
+  assert.equal((html.match(/class="impact-column impact-rbt"/g)||[]).length,result.cards.length);
+  assert.match(html,/Remain on CBT/);
+  assert.match(html,result.blocked?/Elect RBT \(hypothetical\)/:/Elect RBT \(proposed\)/);
+  assert.doesNotMatch(html,/<dt>Revision<\/dt>/);
+}
+assert.match(malaysia["social-security"].cbt,/none of your benefits were taxable/);
+assert.match(malaysia["social-security"].rbt,/25.5%/);
+assert.match(assessment({...profiles.retiree,country:"Switzerland"})["social-security"].rbt,/15% rate/);
+assert.match(assessment({...profiles.retiree,ssTax:"some"})["social-security"].cbt,/a portion of your benefits was taxable/);
+assert.match(malaysia.banking.cbt,/regardless of election/);
+assert.match(malaysia.banking.rbt,/certificate/);
+assert.match(assessment(profiles.investor).transition.cbt,/does not itself trigger the proposed deemed-sale tax/);
+assert.match(assessment(profiles.contractor).investment.rbt,/NIIT relief/);
+assert.ok(assessment(profiles.investor).marketable);
+assert.ok(!assessment(profiles.retiree).marketable);
+console.log("PASS: paired CBT/RBT columns, tailored Social Security, transition, banking and hypothetical blocked scenarios");
