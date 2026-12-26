@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "2026-12-26",
+  "bill": "H.R. 11496 (working identifier; unverified)",
+  "billTitle": "Residence-Based Taxation for Americans Abroad Act",
+  "congress": 119,
+  "legislativeStatus": "Draft reviewed; official bill record unverified",
+  "source": "Residence-Based Taxation for Americans Abroad Act, legislative draft dated Dec. 15, 2026 (39 pages), 119th Cong., 2d Sess. (unnumbered on face of draft).",
+  "sources": [
+    {
+      "id": "draft-2026-12-15",
+      "title": "Residence-Based Taxation for Americans Abroad Act — supplied legislative draft",
+      "date": "2026-12-15",
+      "status": "Source text reviewed; bill number and introduction status not verified",
+      "citation": "Residence-Based Taxation for Americans Abroad Act, 119th Cong., 2d Sess., draft (Dec. 15, 2026).",
+      "url": null
+    },
+    {
+      "id": "candidate-congress",
+      "title": "Candidate official bill record",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11496",
+      "status": "Unverified candidate identifier"
+    },
+    {
+      "id": "congress",
+      "title": "Congress.gov",
+      "url": "https://www.congress.gov/"
+    },
+    {
+      "id": "govinfo",
+      "title": "GovInfo",
+      "url": "https://www.govinfo.gov/"
+    },
+    {
+      "id": "irs",
+      "title": "IRS",
+      "url": "https://www.irs.gov/"
+    },
+    {
+      "id": "treasury",
+      "title": "U.S. Treasury",
+      "url": "https://home.treasury.gov/"
+    },
+    {
+      "id": "federal-register",
+      "title": "Federal Register",
+      "url": "https://www.federalregister.gov/"
+    },
+    {
+      "id": "congress-api",
+      "title": "Congress.gov API",
+      "url": "https://api.congress.gov/"
+    }
+  ],
+  "issues": [
+    {
+      "category": "Banking",
+      "priority": "high",
+      "title": "Equal access to foreign bank accounts",
+      "summary": "Certification creates a potential timing gap for existing account holders.",
+      "section": "Proposed §§ 900B(a), 1474(f)(1)(B) (draft pp. 29, 37); review item 11",
+      "impact": "An existing-account verification date can precede the issuance of a certificate for an election taking effect the following year.",
+      "recommendation": "Permit first-year verification after issuance and recognize the certificate from the appropriate election date.",
+      "id": "RBT-001",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Banking",
+      "priority": "review",
+      "title": "Identity verification and privacy",
+      "summary": "The certificate database needs a secure matching procedure.",
+      "section": "Proposed §§ 900B(c), 1474(f)(1) (draft pp. 29–30, 37); review item 10",
+      "impact": "The working text raises questions about linking a bank customer to a certificate without exposing personal information.",
+      "recommendation": "Establish secure identity verification with privacy protections and clear Treasury procedures.",
+      "id": "RBT-002",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Retirement",
+      "priority": "high",
+      "title": "Foreign pensions held in trust",
+      "summary": "An exemption from the deemed sale does not necessarily settle subsequent trust taxation.",
+      "section": "Proposed §§ 900(a)(7), 900A(d)(1)(A), (d)(2) (draft pp. 4, 18–22); review item 18",
+      "impact": "The draft excludes qualified foreign retirement plans from the deemed sale but separately preserves U.S.-person status for trustors and beneficiaries, with a narrower express exception. Subsequent tax and reporting consequences require separate analysis.",
+      "recommendation": "Expressly address qualified foreign retirement plans in the trust exception and clarify reporting duties.",
+      "id": "RBT-003",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Transition",
+      "priority": "high",
+      "title": "Transitional relief and illiquid assets",
+      "summary": "The interaction between transitional relief and asset exclusions remains unclear.",
+      "section": "Proposed §§ 900(e), 900A(d)(5), (f)(1) (draft pp. 14–16, 24, 27–29); review item 16",
+      "impact": "Longtime overseas residents face uncertainty about which asset definitions, elections, and reporting duties survive transitional relief.",
+      "recommendation": "Specify surviving definitions and elections, and address inventory, annual reporting, and eventual gains separately.",
+      "id": "RBT-004",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Transition",
+      "priority": "high",
+      "title": "Retroactive asset valuation",
+      "summary": "A valuation date can reach back to a year for which a return has already been filed.",
+      "section": "Proposed §§ 900(c)(1), 900A(a), (c) (draft pp. 7, 16–18); review item 12",
+      "impact": "The working example anticipates a deemed-sale valuation date before the year of election, potentially creating amended-return burdens.",
+      "recommendation": "Align the valuation date with the period immediately before the election becomes effective.",
+      "id": "RBT-005",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Compliance",
+      "priority": "review",
+      "title": "Personal property inventories",
+      "summary": "The residual asset category may encompass ordinary household property.",
+      "section": "Proposed §§ 900(e), 900A(d)(1)(G), 6678 (draft pp. 14–16, 19, 34–35); review item 17",
+      "impact": "Without clear value thresholds, taxpayers could face reporting duties involving vehicles, furniture, and other personal property.",
+      "recommendation": "Exclude ordinary personal-use items and establish de minimis values and practical valuation rules.",
+      "id": "RBT-006",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Compliance",
+      "priority": "high",
+      "title": "Loss of elective status",
+      "summary": "Late payment of tax attributable to § 900A triggers termination under the draft.",
+      "section": "Proposed § 900(c)(4)(A)(i)(II) (draft p. 10); review item 13",
+      "impact": "The text triggers termination upon failure to pay tax attributable to § 900A when due. It does not expressly supply a general cure period for that payment failure.",
+      "recommendation": "Require notice, a meaningful opportunity to cure, reasonable-cause protection, and reinstatement procedures.",
+      "id": "RBT-007",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Retirement",
+      "priority": "review",
+      "title": "Emergency stays in the United States",
+      "summary": "Extended medical treatment can conflict with residence-related day limits.",
+      "section": "Proposed § 900(a)(2), (c)(4)(A)(i)(I), (d)(3) (draft pp. 3, 10, 13–14); review item 14",
+      "impact": "The 120-day test can terminate status. The draft recognizes severe medical issues as reasonable cause for the short-term-nonresidence tax recapture exception, but does not expressly exclude medical-treatment days from the residence test.",
+      "recommendation": "Exclude qualifying emergency-treatment days from the applicable count.",
+      "id": "RBT-008",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Banking",
+      "priority": "high",
+      "title": "Unequal FATCA treatment after election",
+      "summary": "The nondiscrimination requirement and certificate-based reporting relief operate under different conditions.",
+      "section": "Bill §§ 4–5; proposed §§ 1474(f)(1), 1471(b)(1)(G) (draft pp. 37–39)",
+      "impact": "Two U.S. citizens residing and banking in the same foreign country can face different U.S. reporting classifications if only one has an effective certificate. Section 5 separately prohibits specified discriminatory policies and practices at participating institutions.",
+      "recommendation": "Evaluate residence-based reporting relief independent of the tax election and align implementation of the nondiscrimination rule.",
+      "id": "RBT-009",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Compliance",
+      "priority": "high",
+      "title": "Illiquid-asset election cross-reference",
+      "summary": "Proposed § 900(e)(4) points to a subsection that contains no paragraph (5).",
+      "section": "Proposed §§ 900(e)(4), 900A(d)(5), (f) (draft pp. 16, 24, 27–29)",
+      "impact": "The cross-reference directs readers to § 900A(f)(5), which does not appear in the supplied draft. The item-by-item illiquid-asset election appears at § 900A(d)(5).",
+      "recommendation": "Replace “900A(f)(5)” with “900A(d)(5)” subject to legislative counsel confirmation.",
+      "id": "RBT-010",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Retirement",
+      "priority": "review",
+      "title": "Deferred-compensation cross-reference",
+      "summary": "The definition points to the transitional rule rather than an apparent deferred-compensation exclusion.",
+      "section": "Proposed § 900A(e)(4)(B)(ii), (f)(1) (draft pp. 26–28)",
+      "impact": "The phrase referring to deferred compensation not described in subsection (f)(1) points to a transitional rule for specified foreign residents. The intended category of excluded compensation is unclear.",
+      "recommendation": "Have legislative counsel identify the intended compensation provision and replace the reference explicitly; do not assume the intended destination.",
+      "id": "RBT-011",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Transition",
+      "priority": "high",
+      "title": "Grandfathered transition relief",
+      "summary": "The draft contains two alternative eligibility routes for relief from § 900A.",
+      "section": "Proposed § 900A(f)(1)–(4) (draft pp. 27–29)",
+      "impact": "The longstanding-nonresidence alternative contains no express net-worth cap. The distinct routes can produce different transition outcomes for individuals with comparable present-day assets.",
+      "recommendation": "Review the distributional consequences, treatment of ordinary retirement assets, and appropriate safeguards for high-wealth electors.",
+      "id": "RBT-012",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    },
+    {
+      "category": "Investment income",
+      "priority": "high",
+      "title": "Net investment income tax and foreign tax credits",
+      "summary": "The draft does not expressly amend I.R.C. § 1411.",
+      "section": "Draft §§ 1–5 (Dec. 15, 2026); I.R.C. § 1411",
+      "impact": "The tax consequences for electors depend on the proposed residence classification and applicable law; the draft contains no express general NIIT foreign-tax-credit remedy for citizens who remain subject to citizenship-based taxation.",
+      "recommendation": "Evaluate the NIIT interaction independently, including relief from double taxation and equitable treatment of high-wealth taxpayers.",
+      "id": "RBT-013",
+      "status": "Open analytical question",
+      "sourceId": "draft-2026-12-15"
+    }
+  ],
+  "topics": [
+    {
+      "title": "Citizenship-based taxation",
+      "tag": "CBT / RBT",
+      "description": "Election rules, certificate eligibility, departures, and treaty treatment."
+    },
+    {
+      "title": "Foreign financial accounts",
+      "tag": "FATCA / FBAR",
+      "description": "Reporting obligations, financial access, privacy, and compliance penalties."
+    },
+    {
+      "title": "Investment income",
+      "tag": "NIIT · I.R.C. § 1411",
+      "description": "Rate or base changes, foreign tax credits, Social Security revenue proposals, and surtaxes."
+    },
+    {
+      "title": "Retirement and pensions",
+      "tag": "Foreign plans",
+      "description": "Foreign pension recognition, trust classification, and tax treatment of retirement income."
+    },
+    {
+      "title": "International agreements",
+      "tag": "Treaties & IGAs",
+      "description": "Tax treaties, FATCA agreements, Treasury and IRS guidance, and regulations."
+    },
+    {
+      "title": "Judicial and policy developments",
+      "tag": "Courts & scholarship",
+      "description": "Relevant court decisions, original research, legislative amendments, and enacted laws."
+    }
+  ],
+  "researchActivity": [
+    {
+      "date": "2026-12-21",
+      "title": "Working legislative review",
+      "description": "Identified textual, substantive, and cross-reference questions in the proposal.",
+      "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Watch prototype prepared",
+      "description": "Organized research questions for interactive review.",
+      "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Repository initialization",
+      "description": "Reviewed draft pinpoints, added priority questions, and separated the underlying research data.",
+      "kind": "Research milestone"
+    }
+  ],
+  "legislativeEvents": []
+}
