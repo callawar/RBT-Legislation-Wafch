@@ -4,6 +4,7 @@ import argparse
 import copy
 import hashlib
 import html
+from http.client import HTTPException
 from html.parser import HTMLParser
 import json
 import os
@@ -54,18 +55,23 @@ class NoRedirect(HTTPRedirectHandler):
 class Client:
     def __init__(self,key,budget):
         if not key or not key.strip(): raise MonitorError("CONGRESS_API_KEY is missing; configure the repository Actions secret.")
-        self.key=key.strip(); self.budget=budget; self.requests=0; self.opener=build_opener(NoRedirect())
+        self.key=key.strip(); self.budget=budget; self.requests=0; self.opener=build_opener(NoRedirect()); self.stage="initialization"; self.last_operation="none"
     def read(self,url,params=None,api=False,allow_missing=False):
         expected=API_HOSTS if api else SOURCE_HOSTS
         base=safeurl(url,expected)
+        host=urlsplit(base).hostname
+        self.last_operation=f"{'API' if api else 'public text'} request to {host}"
         if params: base += "?"+urlencode(params)
-        for trial in range(4):
+        attempts=4 if api else 2
+        for trial in range(attempts):
             self.requests+=1
             if self.requests>self.budget: raise MonitorError("Request budget exhausted; no scan cursor was advanced.")
+            if self.requests==1 or self.requests%25==0:
+                print(f"Collection progress: {self.requests} requests; {self.stage}; {self.last_operation}.",flush=True)
             headers={"User-Agent":"RBT-Legislation-Watch/1.0 (public legislative research)","Accept":"application/json" if api else "text/html,application/xml,text/plain"}
             if api: headers["X-Api-Key"]=self.key
             try:
-                with self.opener.open(Request(base,headers=headers),timeout=30) as resp:
+                with self.opener.open(Request(base,headers=headers),timeout=30 if api else 12) as resp:
                     payload=resp.read(MAX_DOC+1)
                     if len(payload)>MAX_DOC: raise SourceUnavailable("Source document exceeds size limit.")
                     return payload
@@ -73,17 +79,19 @@ class Client:
                 code=e.code
                 if code==404 and allow_missing: raise Missing("Official record or text is unavailable.") from None
                 if code in (401,403) and api: raise MonitorError("API authentication or permission denied; verify the GitHub secret.") from None
-                if code in (408,429,500,502,503,504) and trial<3:
+                if code in (408,429,500,502,503,504) and trial<attempts-1:
                     retry=e.headers.get("Retry-After","")
                     time.sleep(min(60,int(retry)) if retry.isdigit() else 2**(trial+1)); continue
-                if not api and code in (403,404,405,410,451): raise SourceUnavailable("Official text unavailable in machine-readable format.") from None
+                if not api and code in (403,404,405,408,410,429,451,500,502,503,504): raise SourceUnavailable("Official text unavailable in machine-readable format.") from None
                 if not api and code in (301,302,303,307,308):
                     # A redirected document is marked unavailable rather than allowing credential-bearing redirects.
                     raise SourceUnavailable("Official text redirects; use the official source link for manual review.") from None
                 raise MonitorError(f"Official source returned HTTP {code}; scan stopped without advancing cursor.") from None
-            except URLError:
-                if trial<3: time.sleep(2**(trial+1)); continue
-                raise MonitorError("Official source connection failed; scan stopped without advancing cursor.") from None
+            except (URLError,TimeoutError,ConnectionError,HTTPException):
+                if trial<attempts-1: time.sleep(2**(trial+1)); continue
+                if not api:
+                    raise SourceUnavailable("Official text connection failed; manual review required.") from None
+                raise MonitorError("Official API connection failed; scan stopped without advancing cursor.") from None
         raise MonitorError("Official source request failed.")
     def json(self,path,params=None,gov=False,allow_missing=False):
         try: return json.loads(self.read((GOVINFO if gov else CONGRESS)+path,params,True,allow_missing))
@@ -207,8 +215,10 @@ def run(client,old,config,now):
     rows={}; packages={}
     for c in sorted({cc,cc-1}):
         for kind,field in (("bill","bills"),("amendment","amendments")):
+            client.stage=f"discovering {kind} records in Congress {c}"
             for row in client.list(f"{kind}/{c}",field,params):
                 rows[rid(kind,row)]=row
+    client.stage="discovering GovInfo bill packages"
     for row in client.gov_packages(start,end):
         pkg=row.get("packageId",""); m=re.fullmatch(r"BILLS-(\d+)(hr|s|hjres|sjres|hconres|sconres|hres|sres)(\d+)[a-z]+",pkg,re.I)
         if m and int(m[1]) in {cc,cc-1}:
@@ -218,7 +228,9 @@ def run(client,old,config,now):
         if int(key.split("/")[1]) in {cc,cc-1}:rows.setdefault(key,{})
     for pin in (config["candidate"],config["knownPriorBill"]): rows.setdefault(pin["id"],{})
     stats={"billRecordsScreened":0,"amendmentRecordsScreened":0,"textVersionsScreened":0,"recordsWithUnavailableText":0,"recordsMatched":0,"govInfoPackages":sum(map(len,packages.values()))}
+    print(f"Discovery complete: {len(rows)} candidate records, {sum(map(len,packages.values()))} GovInfo packages.",flush=True)
     for key,row in sorted(rows.items()):
+        client.stage=f"retrieving official detail for {key}"
         kind=key.split("/")[0]; is_candidate=key==config["candidate"]["id"]; is_prior=key==config["knownPriorBill"]["id"]
         try: detail=client.json(key,{"format":"json"},allow_missing=is_candidate or is_prior or bool(packages.get(key))).get(kind)
         except Missing:
@@ -234,6 +246,7 @@ def run(client,old,config,now):
         expected=(config["candidate"] if is_candidate else config["knownPriorBill"] if is_prior else {}).get("expectedTitle")
         named_match=bool(expected and title_key(title).removesuffix(" of 2026").removesuffix(" of 2024")==title_key(expected))
         if is_candidate:state["candidate"]={"status":"title-confirmed" if named_match else "title-mismatch","identifier":key,"officialTitle":title,"sourceUrl":record_url(key)}
+        client.stage=f"screening text for {key}"
         versions,unavailable=scan_text(client,key,packages.get(key,set()))
         stats["billRecordsScreened" if kind=="bill" else "amendmentRecordsScreened"]+=1
         stats["textVersionsScreened"]+=len(versions)
@@ -246,6 +259,7 @@ def run(client,old,config,now):
         previous=records.get(key)
         if not (topics or named_match or previous or parent in records):continue
         stats["recordsMatched"]+=1
+        client.stage=f"retrieving official actions for {key}"
         actions=action_rows(client,key)
         latest=detail.get("latestAction") or {}
         rec={"id":key,"identifier":display_id(key),"kind":kind,"title":title,"sourceUrl":record_url(key),"introducedDate":str(detail.get("introducedDate") or detail.get("submittedDate") or "")[:10] or None,"latestAction":{"date":latest.get("actionDate"),"text":norm(latest.get("text"))},"topics":topics,"metadataMatches":metadata_match,"textVersions":versions,"unavailableText":unavailable,"actions":actions,"parentBill":parent}
@@ -276,6 +290,7 @@ def run(client,old,config,now):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--data",type=Path,default=ROOT/"data/monitor.json");parser.add_argument("--config",type=Path,default=ROOT/"data/monitor-config.json");parser.add_argument("--dry-run",action="store_true");args=parser.parse_args()
+    client=None
     try:
         old=json.loads(args.data.read_text());config=json.loads(args.config.read_text());client=Client(os.environ.get("CONGRESS_API_KEY",""),config["requestBudget"])
         updated=run(client,old,config,datetime.now(timezone.utc))
@@ -284,6 +299,9 @@ def main():
         print(f"Completed scan: {updated['coverage']['through']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {updated['coverage']['statistics']['recordsWithUnavailableText']} records with unavailable text.")
     except (MonitorError,ValueError,KeyError,TypeError,OSError) as e:
         # Never print request URLs, headers, API responses or secret values.
-        print("Monitoring failed: "+str(e) if isinstance(e,MonitorError) else "Monitoring failed: unexpected data or local file error. Prior published results preserved.",file=sys.stderr);return 1
+        # Only controlled labels and the exception class are reported, never arbitrary exception text.
+        message=str(e) if isinstance(e,MonitorError) else f"unexpected {type(e).__name__}; prior published results preserved."
+        where=f" Stage: {client.stage}; {client.last_operation}; {client.requests} requests." if client else ""
+        print("Monitoring failed: "+message+where,file=sys.stderr,flush=True);return 1
     return 0
 if __name__=="__main__": raise SystemExit(main())

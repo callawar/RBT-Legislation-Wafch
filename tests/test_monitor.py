@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import unittest
+from unittest.mock import patch
 spec=importlib.util.spec_from_file_location("monitor",Path(__file__).resolve().parents[1]/"scripts/monitor.py")
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 CONFIG=json.loads((m.ROOT/"data/monitor-config.json").read_text())
@@ -84,6 +85,22 @@ class Tests(unittest.TestCase):
         client.fail=True;baseline=copy.deepcopy(out)
         with self.assertRaises(m.MonitorError):m.run(client,out,CONFIG,NOW)
         self.assertEqual(out,baseline)
+    def test_text_timeout_is_visible_gap_but_api_timeout_stops_scan(self):
+        client=m.Client("fixture-key",100)
+        with patch.object(client.opener,"open",side_effect=TimeoutError("private fixture diagnostic")), patch.object(m.time,"sleep"):
+            with self.assertRaisesRegex(m.SourceUnavailable,"manual review"):
+                client.read("https://www.govinfo.gov/content/pkg/test/html/test.htm")
+            self.assertEqual(client.requests,2)
+            with self.assertRaisesRegex(m.MonitorError,"API connection failed"):
+                client.json("bill/119",{"format":"json"})
+            self.assertEqual(client.requests,6)
+    def test_source_failure_preserves_other_metadata(self):
+        client=Fake()
+        with patch.object(client,"read",side_effect=m.SourceUnavailable("unavailable")):
+            out=m.run(client,EMPTY,CONFIG,NOW)
+        self.assertEqual(out["candidate"]["status"],"title-confirmed")
+        self.assertGreater(out["coverage"]["statistics"]["recordsWithUnavailableText"],0)
+        self.assertIn("bill/119/hr/11496",out["records"])
     def test_missing_key(self):
         with self.assertRaisesRegex(m.MonitorError,"CONGRESS_API_KEY"):m.Client("",100)
 if __name__=="__main__":unittest.main()
