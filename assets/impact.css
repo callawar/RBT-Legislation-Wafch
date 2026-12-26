@@ -24,3 +24,46 @@
 #impactSSDetails[hidden]{display:none!important}
 @media(max-width:900px){.impact-layout{grid-template-columns:1fr;gap:24px}.impact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.impact-form-footer{grid-column:1/-1}}
 @media(max-width:580px){.impact-form{display:block}.impact-comparison{grid-template-columns:1fr}.impact-cbt{border-right:0;border-bottom:1px solid var(--line)}.impact-row-heading{padding:12px;flex-direction:column;align-items:flex-start;gap:4px}.impact-row-heading .impact-tag{max-width:none;text-align:left}.impact-column{padding:12px}.impact-result p.impact-check,.impact-result .impact-cite{padding:10px 12px}}
+
+/* Retirement directory: a compact, searchable cross-jurisdiction comparison. */
+.retiree-directory{margin-bottom:44px;scroll-margin-top:95px}
+.jurisdiction-total{font-size:13px;font-weight:700;color:var(--green);white-space:nowrap}
+.jurisdiction-panel{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.jurisdiction-prologue{padding:13px 17px;font-size:13px;line-height:1.55;background:#f6f3eb;border-bottom:1px solid #e7dfce;color:#5a4e37}
+.jurisdiction-filters{display:grid;grid-template-columns:minmax(190px,1.3fr) repeat(3,minmax(0,1fr));gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.jurisdiction-filters label{font-size:12px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:5px;min-width:0}
+.jurisdiction-filters input,.jurisdiction-filters select{width:100%;min-width:0;border:1px solid #cbd6cd;background:#fff;color:var(--ink);border-radius:5px;padding:9px 10px;font-size:13px}
+.jurisdiction-filters select:focus-visible{outline:3px solid #b6c75b;outline-offset:2px}
+.jurisdiction-table-wrap{width:100%;overflow-x:auto}
+.jurisdiction-table{border-collapse:collapse;width:100%;min-width:940px;font-size:13px;line-height:1.45;table-layout:auto}
+.jurisdiction-table thead th{background:#f1f5f0;font-weight:750;color:var(--ink);text-align:left;font-size:12px;line-height:1.35;vertical-align:bottom;letter-spacing:0}
+.jurisdiction-table thead th span:not(.jurisdiction-sr-only){color:var(--green);font-size:11px;font-weight:700}
+.jurisdiction-table th,.jurisdiction-table td{border-bottom:1px solid #e7ebe6;padding:12px 11px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.jurisdiction-table th:first-child{padding-left:17px;min-width:115px;width:14%}
+.jurisdiction-table td:nth-child(2){width:12%}
+.jurisdiction-table td:nth-child(3),.jurisdiction-table td:nth-child(4){width:18%}
+.jurisdiction-table td:nth-child(4){background:#f6faf6}
+.jurisdiction-table td:nth-child(5){width:21%}
+.jurisdiction-table td:nth-child(6){width:12%}
+.jurisdiction-table tbody tr:hover th,.jurisdiction-table tbody tr:hover td{background:#f3f7f2}
+.jurisdiction-table tbody th{font-size:13px;font-weight:750}
+.jurisdiction-table small{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.35}
+.jurisdiction-status{font-weight:750;display:inline-block;color:#455659;padding:3px 6px;border-radius:4px;font-size:12px;line-height:1.4}
+.jurisdiction-status.good{background:var(--green-light);color:var(--green-dark)}
+.jurisdiction-status.review{background:var(--amber-light);color:#7b4b16}
+.jurisdiction-status.exposure{background:var(--red-light);color:#963429}
+.jurisdiction-status.neutral{background:#eef0ed;color:#455659}
+.jurisdiction-assess{white-space:nowrap;color:var(--green);font-weight:750;text-decoration:none;font-size:12px}
+.jurisdiction-assess:hover{text-decoration:underline}
+.jurisdiction-empty{text-align:center!important;padding:26px!important;color:var(--muted)}
+.jurisdiction-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:white}
+.jurisdiction-footer p{font-size:12px;color:var(--muted);margin:0;font-weight:650}
+.jurisdiction-footer div{display:flex;gap:6px;flex-wrap:wrap}
+.jurisdiction-footer button:disabled{opacity:.4;cursor:default}
+.jurisdiction-notes{border-top:1px solid var(--line);padding:13px 16px;color:var(--muted);font-size:12px;line-height:1.55;background:#fcfcfa}
+.jurisdiction-notes p{margin:0 0 8px}.jurisdiction-notes p strong{color:#415553}.jurisdiction-sources a{color:var(--green);font-weight:700}
+.jurisdiction-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.retiree-jump{font-size:12px;text-align:right;white-space:nowrap}
+@media(max-width:1160px){.mast nav{gap:14px}.mast .prototype{display:none}}
+@media(max-width:850px){.jurisdiction-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.jurisdiction-table-wrap:focus-visible{outline:2px solid var(--green);outline-offset:-2px}.retiree-directory{scroll-margin-top:130px}}
+@media(max-width:580px){.retiree-directory{margin-bottom:30px}.retiree-directory .section-title,.impact-section .section-title{flex-wrap:wrap}.jurisdiction-total{font-size:12px}.jurisdiction-filters{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.jurisdiction-filters label:first-child{grid-column:1/-1}.jurisdiction-filters label:last-child{grid-column:1/-1}.jurisdiction-table{min-width:0}.jurisdiction-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.jurisdiction-table,.jurisdiction-table tbody,.jurisdiction-table tr{display:block;width:100%}.jurisdiction-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px;gap:5px}.jurisdiction-table tbody th:first-child{grid-column:1/-1;padding:5px;font-size:17px;width:auto}.jurisdiction-table td,.jurisdiction-table th{border:0;width:auto!important;padding:8px 6px}.jurisdiction-table td[data-label]::before{display:block;content:attr(data-label);font-weight:750;font-size:11px;color:var(--muted);margin-bottom:5px;line-height:1.35}.jurisdiction-table td:nth-child(4){border-radius:5px}.jurisdiction-table td:last-child{align-self:end;text-align:right}.jurisdiction-table td[colspan]{grid-column:1/-1}.jurisdiction-footer{align-items:start;flex-wrap:wrap}.jurisdiction-prologue,.jurisdiction-notes{padding:12px}.retiree-jump{text-align:left}}

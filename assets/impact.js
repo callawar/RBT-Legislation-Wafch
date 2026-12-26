@@ -2,10 +2,15 @@
 // Treaty classifications are a dated reference, not a determination of treaty entitlement.
 const incomeTreaties = "Armenia|Australia|Austria|Azerbaijan|Bangladesh|Barbados|Belgium|Bulgaria|Canada|Chile|China|Cyprus|Czech Republic|Denmark|Egypt|Estonia|Finland|France|Georgia|Germany|Greece|Iceland|India|Indonesia|Ireland|Israel|Italy|Jamaica|Japan|Kazakhstan|South Korea|Kyrgyzstan|Latvia|Lithuania|Luxembourg|Malta|Mexico|Moldova|Morocco|Netherlands|New Zealand|Norway|Pakistan|Philippines|Poland|Portugal|Romania|Slovak Republic|Slovenia|South Africa|Spain|Sri Lanka|Sweden|Switzerland|Tajikistan|Thailand|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|Ukraine|United Kingdom|Uzbekistan|Venezuela".split("|");
 const totalization = "Australia|Austria|Belgium|Brazil|Canada|Chile|Czech Republic|Denmark|Finland|France|Germany|Greece|Hungary|Iceland|Ireland|Italy|Japan|South Korea|Luxembourg|Netherlands|Norway|Poland|Portugal|Romania|Slovak Republic|Slovenia|Spain|Sweden|Switzerland|United Kingdom|Uruguay".split("|");
+// IRS Publication 915 (2026), separate rules for citizens and nonresident aliens.
+const citizenSocialSecurityExempt = "Canada|Egypt|Germany|Ireland|Israel|Romania|United Kingdom".split("|");
 const socialSecurityExempt = "Canada|Egypt|Germany|Ireland|Israel|Italy|Japan|Romania|United Kingdom".split("|");
 const suspended = ["Belarus","Russia"];
-const noTreaty = ["Brazil","Hong Kong","Hungary","Malaysia","Singapore","United Arab Emirates","Uruguay","other-no-treaty"];
-export const countries = [...new Set([...incomeTreaties,...totalization,...suspended,...noTreaty.filter(x=>x!=="other-no-treaty")])].sort((a,b)=>a.localeCompare(b,"en"));
+// Selected additional jurisdictions absent from the IRS comprehensive treaty directory.
+// Status is a directory-based reference as of Dec. 26, 2026, not a final treaty determination.
+const noTreaty = "Albania|Algeria|Andorra|Angola|Argentina|Bahamas|Bahrain|Belize|Bermuda|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Cambodia|Cayman Islands|Colombia|Costa Rica|Dominican Republic|Ecuador|El Salvador|Fiji|Guatemala|Guernsey|Guyana|Honduras|Hong Kong|Hungary|Isle of Man|Jersey|Kenya|Kosovo|Kuwait|Laos|Lebanon|Malaysia|Maldives|Mauritius|Monaco|Montenegro|Namibia|Nepal|Nicaragua|North Macedonia|Oman|Panama|Paraguay|Peru|Qatar|Saudi Arabia|Senegal|Serbia|Seychelles|Singapore|Tanzania|United Arab Emirates|Uruguay|Zambia|Zimbabwe|other-no-treaty".split("|");
+const verifyTreaty = ["Taiwan","Vietnam"];
+export const countries = [...new Set([...incomeTreaties,...totalization,...suspended,...verifyTreaty,...noTreaty.filter(x=>x!=="other-no-treaty")])].sort((a,b)=>a.localeCompare(b,"en"));
 const IRS = "https://www.irs.gov/";
 const links = {
   current: ["IRS: U.S. citizens abroad",IRS+"individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"],
@@ -21,12 +26,94 @@ const links = {
   treatyResearch: ["IRS: researching treaty benefits",IRS+"individuals/international-taxpayers/researching-tax-treaties"],
   ssa: ["SSA: totalization agreements","https://secure.ssa.gov/poms.NSF/lnx/0201701005"],
   ss: ["IRS Publication 915: Social Security",IRS+"publications/p915"],
+  ssaWithholding: ["SSA: nonresident withholding","https://secure.ssa.gov/poms.nsf/lnx/0205010010"],
+  pensionRates: ["IRS treaty tables: pensions and annuities",IRS+"individuals/international-taxpayers/tax-treaty-tables"],
+  irelandTE: ["Treasury: Ireland treaty technical explanation",IRS+"pub/irs-trty/iretech.pdf"],
   withholding: ["IRS: nonresident withholding",IRS+"individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens"],
   nonresident: ["IRS: nonresident income rules",IRS+"individuals/international-taxpayers/nonresident-aliens-exclusions-from-income"],
   niit: ["IRS: NIIT rules",IRS+"newsroom/questions-and-answers-on-the-net-investment-income-tax"],
   niitCode: ["26 U.S.C. § 1411","https://uscode.house.gov/us/usc/119-120/t26/s1411/"],
 };
 export const treatyStatus = country => suspended.includes(country) ? "partial" : incomeTreaties.includes(country) ? "treaty" : noTreaty.includes(country) ? "none" : "unknown";
+// Country-level reference: citizen treatment is NOT the same as NRA withholding.
+export function getRetireeJurisdiction(country) {
+  const treaty=treatyStatus(country);
+  const cbt=country==="Ireland"?"review":citizenSocialSecurityExempt.includes(country)?"exempt":country==="Italy"?"dual":"income";
+  const rbt=socialSecurityExempt.includes(country)?"exempt":country==="Switzerland"?"reduced":country==="India"?"conditional":treaty==="partial"||treaty==="unknown"?"review":"standard";
+  return {country,treaty,cbt,rbt,totalization:totalization.includes(country)};
+}
+const aliases={"United Kingdom":"UK Britain England Scotland Wales Northern Ireland","United Arab Emirates":"UAE Dubai Abu Dhabi","South Korea":"Korea Republic of Korea","Czech Republic":"Czechia","Türkiye":"Turkey Turkiye","Slovak Republic":"Slovakia","Hong Kong":"HK","United States":"USA"};
+const simplify=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+export function matchRetireeJurisdictions({query="",treaty="all",ss="all",cbt="all"}={}) {
+  const q=simplify(query);
+  return countries.map(getRetireeJurisdiction).filter(j=>
+    (!q||simplify(j.country+" "+(aliases[j.country]||"")).includes(q)) &&
+    (treaty==="all"||j.treaty===treaty) &&
+    (ss==="all"||j.rbt===ss) &&
+    (cbt==="all"||j.cbt===cbt||(cbt==="exempt"&&j.cbt==="review"))
+  );
+}
+const cbtCell={
+  exempt:["0% if eligible","IRS lists citizen exemption","good"],
+  review:["Exemption listed; verify","IRS guidance and treaty interpretation need reconciliation","review"],
+  dual:["0% if Italian citizen","Otherwise ordinary CBT rules","review"],
+  income:["Income-based tax","Ordinary § 86 rules; treaty exceptions require review","neutral"],
+};
+const rbtCell={
+  exempt:["0% if eligible","Treaty exemption (nonresident rules)","good"],
+  reduced:["15% if eligible","Swiss treaty rate on total benefits","review"],
+  conditional:["Conditional exemption","India: nationality and government-service conditions","review"],
+  review:["Verify applicable rate","25.5% ordinary rate absent applicable relief","review"],
+  standard:["25.5% ordinary rate","30% of 85% of benefits absent relief","exposure"],
+};
+function treatyLabel(j){
+  return j.country==="Hungary"?["Terminated","review"]:j.treaty==="treaty"?["Listed","good"]:j.treaty==="partial"?["Partial suspension","review"]:j.treaty==="none"?["None listed","neutral"]:["Verify current status","review"];
+}
+function pensionLabel(j){
+  return j.treaty==="treaty"?"Treaty pension article and payout type":j.treaty==="partial"||j.treaty==="unknown"?"Verify operative treaty provisions":"Ordinary nonresident rules";
+}
+export function retireeScenario(country){
+  if(!countries.includes(country))return null;
+  // A fresh illustrative scenario, deliberately leaving actual residence, travel,
+  // transition history, assets and existing tax position unanswered.
+  return {country,employment:"none",income:["social-security"],assets:[]};
+}
+export function renderJurisdictionRows(rows){
+  const status=(a)=>'<span class="jurisdiction-status '+esc(a[2]||a[1])+'">'+esc(a[0])+'</span>'+(a.length===3?'<small>'+esc(a[1])+'</small>':'');
+  return rows.map(j=>'<tr><th scope="row">'+esc(j.country)+'</th>'+
+    '<td data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
+    '<td data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
+    '<td data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
+    '<td data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
+    '<td data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td>'+
+    '<td><a href="#impact" class="jurisdiction-assess" data-retiree-country="'+esc(j.country)+'" aria-label="Start retiree assessment for '+esc(j.country)+'">Assess <span aria-hidden="true">→</span></a></td></tr>').join("");
+}
+export function mountRetireeDirectory(doc,onAssess){
+  const dir=doc.querySelector("#retirees");
+  if(!dir)return;
+  const search=dir.querySelector("#jurisdictionSearch"), treaty=dir.querySelector("#jurisdictionTreaty"), ss=dir.querySelector("#jurisdictionSS"), cbt=dir.querySelector("#jurisdictionCBT"), body=dir.querySelector("#jurisdictionRows"), count=dir.querySelector("#jurisdictionCount");
+  const prev=dir.querySelector("#jurisdictionPrev"),next=dir.querySelector("#jurisdictionNext");
+  const size=10;let page=0,showAll=false;const all=dir.querySelector("#jurisdictionShowAll");
+  const draw=()=>{
+    const rows=matchRetireeJurisdictions({query:search.value,treaty:treaty.value,ss:ss.value,cbt:cbt.value});
+    const last=Math.max(0,Math.ceil(rows.length/size)-1);
+    page=Math.min(page,last);
+    body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size)):'<tr><td colspan="7" class="jurisdiction-empty">No jurisdictions match. Change your search or filters.</td></tr>';
+    count.textContent=rows.length?(showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
+    prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
+    dir.querySelector("#jurisdictionTotal").textContent=countries.length+" jurisdictions";
+  };
+  for(const x of [search,treaty,ss,cbt])x.addEventListener(x===search?"input":"change",()=>{page=0;draw()});
+  prev.addEventListener("click",()=>{page=Math.max(0,page-1);draw()});
+  next.addEventListener("click",()=>{page++;draw()});
+  all.addEventListener("click",()=>{showAll=!showAll;page=0;draw()});
+  dir.querySelector("#jurisdictionReset").addEventListener("click",()=>{search.value="";treaty.value="all";ss.value="all";cbt.value="all";page=0;showAll=false;draw()});
+  body.addEventListener("click",e=>{
+    const link=e.target.closest("[data-retiree-country]");
+    if(link)onAssess(link.dataset.retireeCountry);
+  });
+  draw();
+}
 export const profiles = {
   employee:{country:"Germany",residence:"yes",days:"low",employment:"private",history:"three",niit:"below",income:["foreign-work"],assets:["bank"]},
   retiree:{country:"Malaysia",residence:"yes",days:"low",employment:"none",history:"unknown",ssTax:"none",income:["foreign-pension","social-security"],assets:["bank","home","foreign-pension"]},
@@ -56,7 +143,7 @@ export function evaluateProfile(p={}) {
   const commonTreatyCheck="Confirm treaty residence, the income-specific article, protocols and effective dates. Income-tax treaties and Social Security agreements are separate.";
   add("treaty",treaty==="treaty"?"relief":"check","Income-tax treaty",
     treaty==="treaty"?tName+" has a treaty listed by the IRS. Treaty benefits for U.S. citizens are often restricted by the saving clause; exceptions and foreign tax credits depend on the income and treaty.":
-    treaty==="none"?tName+(country==="Hungary"?" has a terminated U.S. income-tax treaty.":" has no comprehensive U.S. income-tax treaty in the referenced directory.")+" Domestic U.S. and local tax rules apply; statutory exclusions and credits may still reduce double taxation.":
+    treaty==="none"?tName+(country==="Hungary"?" has a terminated U.S. income-tax treaty.":" has no comprehensive U.S. income-tax treaty listed in the referenced IRS directory.")+" Domestic U.S. and local tax rules apply; statutory exclusions and credits may still reduce double taxation.":
     treaty==="partial"?tName+" has a partially suspended treaty; verify which articles remain in force. U.S. worldwide income taxation otherwise continues.":
     "Worldwide income is generally taxable, with treaty relief if applicable and statutory exclusions or credits if eligible. Select a country or verify the treaty's status.",
     treaty==="treaty"?"The draft waives treaty saving clauses insofar as they prevent an elector from benefiting from provisions eliminating double taxation. Available relief still varies by article and income class.":
@@ -86,15 +173,18 @@ export function evaluateProfile(p={}) {
     const ssText=socialSecurityExempt.includes(country)?tName+" is among the jurisdictions IRS Publication 915 identifies for treaty exemption of nonresident recipients' U.S. Social Security. If treaty conditions and the proposed waiver apply, U.S. tax on benefits could be eliminated.":
     country==="Switzerland"?"IRS Publication 915 identifies a 15% rate on total U.S. Social Security benefits for nonresident recipients who qualify as Swiss residents under the treaty. Confirm its application to an elector.":
     country==="India"?"The India treaty exemption identified by IRS Publication 915 is limited to specified residence, nationality and government-service circumstances. A general exemption cannot be assumed.":
-    treaty==="none"?"With no applicable treaty, the ordinary nonresident framework imposes an effective 25.5% federal tax on U.S. Social Security benefits (30% on 85% of benefits), if that framework applies to the elector.":
+    treaty==="none"?"Without an applicable treaty provision, the ordinary nonresident framework imposes an effective 25.5% federal tax on U.S. Social Security benefits (30% on 85% of benefits), if that framework applies to the elector.":
     treaty==="partial"?"Do not assume a suspended treaty provision protects benefits. The ordinary nonresident framework imposes an effective 25.5% tax absent applicable relief.":
     "Ordinary nonresident taxation is 25.5% of U.S. Social Security benefits unless an operative treaty grants a reduction or exemption. Verify the particular treaty.";
     add("social-security",socialSecurityExempt.includes(country)?"check":"risk","U.S. Social Security benefits",
-      (p.ssTax==="none"?"You indicated that none of your benefits were taxable under your current CBT calculation. ":p.ssTax==="some"?"You indicated that a portion of your benefits was taxable under your current CBT calculation. ":"Under current citizenship-based taxation, benefits can be entirely tax-free for a person with sufficiently low combined income. ")+
-      "Depending on combined income and filing status, up to 85% of benefits can enter taxable income; the applicable ordinary income-tax rate applies to that taxable portion.",
+      (p.ssTax==="none"?"You indicated that none of your benefits were taxable under your current CBT calculation. ":p.ssTax==="some"?"You indicated that a portion of your benefits was taxable under your current CBT calculation. ":"")+
+      (country==="Ireland"?"IRS Publication 915 (2026) lists a current exemption for U.S. citizens resident in Ireland, but the treaty technical explanation describes the saving clause as potentially preserving U.S. tax. Reconcile the applicable treaty and IRS guidance before treating CBT benefits as exempt.":
+      citizenSocialSecurityExempt.includes(country)?"IRS Publication 915 (2026) lists "+tName+" as a jurisdiction where resident U.S. citizens already receive a U.S. tax exemption for Social Security benefits. Verify current treaty eligibility; RBT is not necessary to obtain existing treaty relief.":
+      country==="Italy"?"IRS Publication 915 lists an existing exemption for U.S. citizens resident in Italy only if they also hold Italian citizenship. Otherwise, ordinary citizenship-based taxation and applicable treaty provisions must be examined.":
+      "Under current citizenship-based taxation, benefits can be entirely tax-free for an individual with sufficiently low combined income. Up to 85% of benefits may enter taxable income depending on combined income and filing status; ordinary income-tax rates apply to the taxable portion."),
       ssText+" The draft supplies no express universal exemption for electors.",
       "Compare actual CBT benefit tax (not the taxable percentage) with proposed nonresident withholding and residence-country tax. A retiree currently paying no U.S. benefit tax could face new withholding, particularly in a non-treaty country.",
-      "I.R.C. § 86.","Draft § 2(a), proposed I.R.C. § 900(a)(1), (6); I.R.C. §§ 871(a)(3), 1441.",[links.ss,links.withholding]);
+      "I.R.C. § 86.","Draft § 2(a), proposed I.R.C. § 900(a)(1), (6); I.R.C. §§ 871(a)(3), 1441.",[links.ss,links.ssaWithholding,links.withholding,...(country==="Ireland"?[links.irelandTE]:[])]);
   }
   if(income.has("foreign-pension")||assets.has("foreign-pension")) add("foreign-pension","check","Foreign pension or retirement plan",
     "Foreign pension income may enter U.S. taxable income under current law even if the host country treats it as exempt or deferred. Treaty pension provisions, saving-clause exceptions, basis, foreign tax credits, and plan or trust reporting can affect the result.",
@@ -187,6 +277,12 @@ export function mountImpact(doc=document){
   form.addEventListener("submit",e=>e.preventDefault());
   doc.querySelectorAll("[data-impact-profile]").forEach(b=>b.addEventListener("click",()=>{doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));set(profiles[b.dataset.impactProfile]);}));
   doc.querySelector("#impactReset").addEventListener("click",()=>{form.reset();doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed","false"));render();});
+  mountRetireeDirectory(doc,name=>{
+    const p=retireeScenario(name);
+    if(!p)return;
+    doc.querySelectorAll("[data-impact-profile]").forEach(x=>x.setAttribute("aria-pressed","false"));
+    set(p);
+  });
   render();
 }
 if(typeof document!=="undefined"&&document.querySelector("#impactForm"))mountImpact();
