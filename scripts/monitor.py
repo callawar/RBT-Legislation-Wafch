@@ -205,53 +205,75 @@ def action_rows(client,key):
 def event(key,kind,source_date,title,description,url,previous,current,observed):
     identifier=digest({"record":key,"kind":kind,"current":current,"sourceDate":source_date})
     return {"id":identifier,"recordId":key,"kind":kind,"sourceDate":source_date,"observedAt":utc(observed),"title":title,"description":description,"sourceUrl":url,"previous":previous,"current":current,"reviewStatus":"Official source record; legal relevance and practical effect require review."}
-def run(client,old,config,now):
+def run(client,old,config,now,*,allow_partial=False):
     state=copy.deepcopy(old); records=state["records"]; events={e["id"]:e for e in state["events"]}; cc=current_congress(now)
     initial=not state.get("coverage")
-    last=parse_utc(state["coverage"]["through"]) if not initial else now-timedelta(days=config["initialLookbackDays"])
+    last=parse_utc(state["coverage"]["through"]) if not initial else (parse_utc(state["lastAttempt"]["attemptedWindow"]["from"]) if state.get("lastAttempt") else now-timedelta(days=config["initialLookbackDays"]))
     start=last-timedelta(hours=config["overlapHours"]) if not initial else last
     end=min(now,last+timedelta(hours=config["maximumWindowHours"]))
     if end<=start: raise MonitorError("Invalid scan cursor.")
     params={"fromDateTime":utc(start),"toDateTime":utc(end)}
-    rows={}; packages={}
-    # Congress.gov documents date-window parameters on both collection-level
-    # endpoints. Filter their results locally to the monitored Congresses.
-    for kind,field in (("bill","bills"),("amendment","amendments")):
-        client.stage=f"discovering {kind} records for current and previous Congress"
-        for row in client.list(kind,field,params):
-            key=rid(kind,row)
-            if int(key.split("/")[1]) in {cc,cc-1}:
-                rows[key]=row
+    rows={}; packages={}; failures=[]
+    def failed(exc):
+        if not allow_partial or (isinstance(exc,MonitorError) and ("API authentication" in str(exc) or "Request budget exhausted" in str(exc))):
+            raise exc
+        diagnostic=str(exc) if isinstance(exc,MonitorError) else f"Unexpected {type(exc).__name__}."
+        msg=f"{client.stage}: {diagnostic}"
+        failures.append(msg)
+        print("Incomplete collection: "+msg,flush=True)
+    # Query separately so an unavailable historical list does not discard
+    # independently verified records from other collections.
+    for c in (cc,cc-1):
+        for kind,field in (("bill","bills"),("amendment","amendments")):
+            client.stage=f"discovering {kind} records in Congress {c}"
+            try:
+                for row in client.list(f"{kind}/{c}",field,params):
+                    rows[rid(kind,row)]=row
+            except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
+                failed(exc)
     client.stage="discovering GovInfo bill packages"
-    for row in client.gov_packages(start,end):
-        pkg=row.get("packageId",""); m=re.fullmatch(r"BILLS-(\d+)(hr|s|hjres|sjres|hconres|sconres|hres|sres)(\d+)[a-z]+",pkg,re.I)
-        if m and int(m[1]) in {cc,cc-1}:
-            key=f"bill/{m[1]}/{m[2].lower()}/{m[3]}"; packages.setdefault(key,set()).add(pkg); rows.setdefault(key,{})
+    try:
+        for row in client.gov_packages(start,end):
+            pkg=row.get("packageId",""); m=re.fullmatch(r"BILLS-(\d+)(hr|s|hjres|sjres|hconres|sconres|hres|sres)(\d+)[a-z]+",pkg,re.I)
+            if m and int(m[1]) in {cc,cc-1}:
+                key=f"bill/{m[1]}/{m[2].lower()}/{m[3]}"; packages.setdefault(key,set()).add(pkg); rows.setdefault(key,{})
+    except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
+        failed(exc)
     # Poll already-followed records even if absent from a changed-record list.
     for key in records:
         if int(key.split("/")[1]) in {cc,cc-1}:rows.setdefault(key,{})
     for pin in (config["candidate"],config["knownPriorBill"]): rows.setdefault(pin["id"],{})
     stats={"billRecordsScreened":0,"amendmentRecordsScreened":0,"textVersionsScreened":0,"recordsWithUnavailableText":0,"recordsMatched":0,"govInfoPackages":sum(map(len,packages.values()))}
     print(f"Discovery complete: {len(rows)} candidate records, {sum(map(len,packages.values()))} GovInfo packages.",flush=True)
-    for key,row in sorted(rows.items()):
+    pins={config["candidate"]["id"],config["knownPriorBill"]["id"]}
+    for key,row in sorted(rows.items(),key=lambda item:(item[0] not in pins,item[0])):
         client.stage=f"retrieving official detail for {key}"
         kind=key.split("/")[0]; is_candidate=key==config["candidate"]["id"]; is_prior=key==config["knownPriorBill"]["id"]
-        try: detail=client.json(key,{"format":"json"},allow_missing=is_candidate or is_prior or bool(packages.get(key))).get(kind)
+        try:
+            detail=client.json(key,{"format":"json"},allow_missing=is_candidate or is_prior or bool(packages.get(key))).get(kind)
+            if not isinstance(detail,dict):raise MonitorError("Official detail record missing.")
+            if rid(kind,detail)!=key: raise MonitorError("Official identifier mismatch.")
+            title=row_title(kind,detail)
         except Missing:
             if is_candidate:state["candidate"]={"status":"official-record-not-found","identifier":key}
             if packages.get(key):
-                # Congress.gov may lag a new GovInfo package. Do not silently advance past it.
-                raise MonitorError("Congress.gov has not yet indexed a GovInfo bill package; retry the window.")
+                failed(MonitorError("Congress.gov has not yet indexed a GovInfo bill package; retry the window."))
             continue
-        if not isinstance(detail,dict):raise MonitorError("Official detail record missing.")
-        if rid(kind,detail)!=key: raise MonitorError("Official identifier mismatch.")
-        title=row_title(kind,detail)
+        except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
+            failed(exc)
+            continue
         metadata_match=matches(norm(" ".join(str(detail.get(k) or "") for k in ("title","description","purpose"))))
         expected=(config["candidate"] if is_candidate else config["knownPriorBill"] if is_prior else {}).get("expectedTitle")
         named_match=bool(expected and title_key(title).removesuffix(" of 2026").removesuffix(" of 2024")==title_key(expected))
         if is_candidate:state["candidate"]={"status":"title-confirmed" if named_match else "title-mismatch","identifier":key,"officialTitle":title,"sourceUrl":record_url(key)}
+        previous=records.get(key)
         client.stage=f"screening text for {key}"
-        versions,unavailable=scan_text(client,key,packages.get(key,set()))
+        try:
+            versions,unavailable=scan_text(client,key,packages.get(key,set()))
+        except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
+            failed(exc)
+            versions=copy.deepcopy(previous["textVersions"]) if previous else []
+            unavailable=[{"type":"Text-version check incomplete; manual review required","date":None,"sourceUrl":record_url(key)}]
         stats["billRecordsScreened" if kind=="bill" else "amendmentRecordsScreened"]+=1
         stats["textVersionsScreened"]+=len(versions)
         stats["recordsWithUnavailableText"]+=bool(unavailable)
@@ -260,11 +282,14 @@ def run(client,old,config,now):
         if kind=="amendment" and isinstance(detail.get("amendedBill"),dict):
             try: parent=rid("bill",detail["amendedBill"])
             except MonitorError: pass
-        previous=records.get(key)
         if not (topics or named_match or previous or parent in records):continue
         stats["recordsMatched"]+=1
         client.stage=f"retrieving official actions for {key}"
-        actions=action_rows(client,key)
+        try:
+            actions=action_rows(client,key)
+        except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
+            failed(exc)
+            actions=copy.deepcopy(previous["actions"]) if previous else []
         latest=detail.get("latestAction") or {}
         rec={"id":key,"identifier":display_id(key),"kind":kind,"title":title,"sourceUrl":record_url(key),"introducedDate":str(detail.get("introducedDate") or detail.get("submittedDate") or "")[:10] or None,"latestAction":{"date":latest.get("actionDate"),"text":norm(latest.get("text"))},"topics":topics,"metadataMatches":metadata_match,"textVersions":versions,"unavailableText":unavailable,"actions":actions,"parentBill":parent}
         # Keep older independently indexed GovInfo versions that were not in this window.
@@ -288,8 +313,11 @@ def run(client,old,config,now):
                 change=event(key,"text-version",v["date"],title,"Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",v["url"],{"sha256":before["sha256"],"url":before["url"]} if before else None,{"sha256":v["sha256"],"url":v["url"],"type":v["type"],"topics":[m["topic"] for m in v["matches"]]},now);events.setdefault(change["id"],change)
         records[key]=rec
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)
-    state["coverage"]={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
-    state["lastSuccessfulCheck"]=utc(now)
+    attempted={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
+    state["lastAttempt"]={"checkedAt":utc(now),"status":"incomplete" if failures else "complete","errorCount":len(failures),"errors":failures[:20],"attemptedWindow":attempted}
+    if not failures:
+        state["coverage"]=attempted
+        state["lastSuccessfulCheck"]=utc(now)
     return state
 
 def main():
@@ -297,10 +325,15 @@ def main():
     client=None
     try:
         old=json.loads(args.data.read_text());config=json.loads(args.config.read_text());client=Client(os.environ.get("CONGRESS_API_KEY",""),config["requestBudget"])
-        updated=run(client,old,config,datetime.now(timezone.utc))
+        updated=run(client,old,config,datetime.now(timezone.utc),allow_partial=True)
         if not args.dry_run:
             temp=args.data.with_suffix(".tmp");temp.write_text(json.dumps(updated,indent=2,ensure_ascii=False)+"\n");temp.replace(args.data)
-        print(f"Completed scan: {updated['coverage']['through']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {updated['coverage']['statistics']['recordsWithUnavailableText']} records with unavailable text.")
+        attempt=updated["lastAttempt"]; window=attempt["attemptedWindow"]
+        if attempt["status"]=="incomplete":
+            print(f"::warning::Incomplete monitoring scan: {attempt['errorCount']} source checks failed. Coverage cursor unchanged; validated observations and explicit limitations saved.")
+        else:
+            print(f"Completed scan: {window['through']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {window['statistics']['recordsWithUnavailableText']} records with unavailable text.")
+        print(f"Snapshot: {attempt['status']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {window['requestCount']} requests.",flush=True)
     except (MonitorError,ValueError,KeyError,TypeError,OSError) as e:
         # Never print request URLs, headers, API responses or secret values.
         # Only controlled labels and the exception class are reported, never arbitrary exception text.

@@ -41,6 +41,12 @@ if monitor["coverage"]:
     assert monitor["lastSuccessfulCheck"]
     datetime.fromisoformat(monitor["lastSuccessfulCheck"].replace("Z","+00:00"))
     assert monitor["coverage"]["from"]<=monitor["coverage"]["through"]
+if monitor.get("lastAttempt"):
+    attempt=monitor["lastAttempt"]
+    assert attempt["status"] in {"complete","incomplete"}
+    datetime.fromisoformat(attempt["checkedAt"].replace("Z","+00:00"))
+    assert isinstance(attempt["errors"],list) and 0<=len(attempt["errors"])<=attempt["errorCount"]
+    assert (attempt["status"]=="complete")==(attempt["errorCount"]==0)
 for key,record in monitor["records"].items():
     assert key==record["id"] and record["title"] and record["sourceUrl"].startswith("https://www.congress.gov/")
     assert all(isinstance(record[field],list) for field in ("actions","textVersions","unavailableText","topics"))

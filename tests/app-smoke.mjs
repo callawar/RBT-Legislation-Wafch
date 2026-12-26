@@ -32,5 +32,13 @@ if (!data.legislativeEvents.length) assert.match($("#legislativeEvents").innerHT
 assert.equal(($("#researchActivity").innerHTML.match(/<article /g)||[]).length,data.researchActivity.length);
 console.log('PASS: data load, counts, category filters, search, empty state, export and timeline rendering in mocked DOM');
 
-assert.match($("#monitorState").innerHTML,monitor.coverage?/Source check completed|Source snapshot is stale|Initial coverage catching up/:/Awaiting first successful API check/);
+assert.match($("#monitorState").innerHTML,monitor.lastAttempt?.status==="incomplete"?/Latest source check incomplete/:monitor.coverage?/Source check completed|Source snapshot is stale|Initial coverage catching up/:/Awaiting first successful API check/);
 console.log("PASS: monitoring panel loads separately");
+
+monitor.lastAttempt={status:"incomplete",checkedAt:"2026-12-26T00:00:00Z",errorCount:1,errors:["Fixture upstream error <unsafe>"]};
+await import(new URL('../assets/app.js?partial-test',import.meta.url).href);
+await new Promise(resolve=>setTimeout(resolve,50));
+assert.match($("#monitorState").innerHTML,/Latest source check incomplete/);
+assert.match($("#monitorState").innerHTML,/Coverage cursor unchanged/);
+assert.match($("#monitorState").innerHTML,/&lt;unsafe&gt;/);
+console.log("PASS: incomplete coverage and escaped diagnostic shown separately");

@@ -21,8 +21,9 @@ class Fake:
     def list(self,path,field,params=None,allow_missing=False):
         self.requests+=1
         if self.fail:raise m.MonitorError("Mock failure")
-        if path=="bill":return [self.bill]
-        if path=="amendment":return [self.amend]
+        if path=="bill/119":return [self.bill]
+        if path=="amendment/119":return [self.amend]
+        if path in ("bill/118","amendment/118"):return []
         key=path.rsplit("/",1)[0]
         if field=="textVersions":
             if self.no_text:return []
@@ -109,6 +110,21 @@ class Tests(unittest.TestCase):
         with patch.object(client.opener,"open",side_effect=[error,response]), patch.object(m.time,"sleep"):
             self.assertEqual(client.json("amendment"),{"amendments":[]})
         self.assertEqual(client.requests,2)
+    def test_partial_collection_keeps_verified_records_without_advancing_cursor(self):
+        client=Fake(); client.fail=True
+        out=m.run(client,EMPTY,CONFIG,NOW,allow_partial=True)
+        self.assertEqual(out["lastAttempt"]["status"],"incomplete")
+        self.assertGreater(out["lastAttempt"]["errorCount"],0)
+        self.assertIsNone(out["coverage"])
+        self.assertIsNone(out["lastSuccessfulCheck"])
+        self.assertEqual(out["candidate"]["status"],"title-confirmed")
+        self.assertIn("bill/119/hr/11496",out["records"])
+        self.assertEqual(EMPTY["records"],{})
+        client.fail=False
+        recovered=m.run(client,out,CONFIG,NOW+timedelta(hours=6),allow_partial=True)
+        self.assertEqual(recovered["lastAttempt"]["status"],"complete")
+        self.assertIsNotNone(recovered["coverage"])
+        self.assertEqual(recovered["coverage"]["from"],out["lastAttempt"]["attemptedWindow"]["from"])
     def test_missing_key(self):
         with self.assertRaisesRegex(m.MonitorError,"CONGRESS_API_KEY"):m.Client("",100)
 if __name__=="__main__":unittest.main()
