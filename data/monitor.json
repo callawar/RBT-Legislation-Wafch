@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-26T06:09:01Z",
+  "lastSuccessfulCheck": "2026-12-26T10:56:10Z",
   "coverage": {
-    "from": "2026-12-19T06:09:01Z",
-    "through": "2026-12-20T06:09:01Z",
+    "from": "2026-12-20T04:09:01Z",
+    "through": "2026-12-21T06:09:01Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 240,
-      "amendmentRecordsScreened": 9,
-      "textVersionsScreened": 725,
-      "recordsWithUnavailableText": 23,
-      "recordsMatched": 24,
-      "govInfoPackages": 113
+      "billRecordsScreened": 60,
+      "amendmentRecordsScreened": 8,
+      "textVersionsScreened": 161,
+      "recordsWithUnavailableText": 11,
+      "recordsMatched": 26,
+      "govInfoPackages": 23
     },
-    "requestCount": 1263,
+    "requestCount": 333,
     "initialLookbackDays": 7,
     "catchingUp": true
   },
@@ -148,7 +148,8 @@
               "context": "United States waives the application of each saving clause in any United States income tax treaty with respect to electing individuals. For purposes of the preceding sentence, the term sa"
             }
           ],
-          "packageId": null
+          "packageId": null,
+          "matchesReviewedHouseBody": false
         }
       ],
       "unavailableText": [],
@@ -3670,9 +3671,213 @@
         }
       ],
       "parentBill": null
+    },
+    "bill/119/s/5999": {
+      "id": "bill/119/s/5999",
+      "identifier": "S. 5999 (119th Congress)",
+      "kind": "bill",
+      "title": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999",
+      "introducedDate": "2026-12-16",
+      "latestAction": {
+        "date": "2026-12-16",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "RBT / CBT"
+      ],
+      "metadataMatches": [
+        {
+          "topic": "RBT / CBT",
+          "phrase": "residence-based income tax",
+          "context": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes."
+        }
+      ],
+      "textVersions": [],
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
+        }
+      ],
+      "actions": [
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null
+    },
+    "bill/119/hres/5": {
+      "id": "bill/119/hres/5",
+      "identifier": "H.Res. 5 (119th Congress)",
+      "kind": "bill",
+      "title": "Adopting the Rules of the House of Representatives for the One Hundred Nineteenth Congress, and for other purposes.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/5",
+      "introducedDate": "2025-01-03",
+      "latestAction": {
+        "date": "2025-01-03",
+        "text": "Motion to reconsider laid on the table Agreed to without objection."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Engrossed in House",
+          "date": "2025-01-03",
+          "url": "https://www.congress.gov/119/bills/hres5/BILLS-119hres5eh.xml",
+          "sha256": "913d3fc0bfc824b283b1535f357a35470d11267d101f97a4dd8eed31c3f9ad82",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Old-Age, Survivors",
+              "context": " certain legislation affecting the Federal Hospital Insurance Trust Fund or the Old-Age, Survivors, and Disability Insurance Trust Fund During the One Hundred Nineteenth Congress, if an es"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-01-03",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Submitted in House",
+          "code": "1025"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "16:38:56",
+          "type": "Floor",
+          "text": "Considered as privileged matter. (consideration: CR H8-23)",
+          "code": "H30000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "16:39:13",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with one hour of debate on H. Res. 5.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "16:54:01",
+          "type": "Floor",
+          "text": "DEBATE - The House resumed debate on H. Res. 5.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "17:23:51",
+          "type": "Floor",
+          "text": "ORDER OF PROCEDURE - Mr. Fishbach asked unanimous consent that the Chair may reduce to 5 minutes the minimum time for electronic voting on any question relating to H. Res. 5 that follows a 15 minute vote. Agreed to without objection.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "17:23:52",
+          "type": "Floor",
+          "text": "DEBATE - The House resumed debate on H. Res. 5.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "17:57:16",
+          "type": "Floor",
+          "text": "On ordering the previous question Agreed to by the Yeas and Nays: 216 - 210 (Roll no. 3).",
+          "code": "H35000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "18:02:10",
+          "type": "Floor",
+          "text": "Ms. DeLauro moved to commit the resolution to a select committee composed of the Majority Leader and the Minority Leader with instructions to report the same back to the House forthwith with an amendment.",
+          "code": "H36600"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "18:02:11",
+          "type": "Floor",
+          "text": "The previous question on the motion to commit was ordered without objection.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "18:06:14",
+          "type": "Floor",
+          "text": "On motion to commit the resolution to a select committee with instructions Failed by the Yeas and Nays: 209 - 214 (Roll no. 4).",
+          "code": "H36610"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "18:12:00",
+          "type": "Floor",
+          "text": "On agreeing to the resolution Agreed to by the Yeas and Nays: 215 - 209 (Roll no. 5). (text: CR H8-14)",
+          "code": "H37100"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "18:12:00",
+          "type": "Floor",
+          "text": "Passed/agreed to in House: On agreeing to the resolution Agreed to by the Yeas and Nays: 215 - 209 (Roll no. 5). (text: CR H8-14)",
+          "code": "8000"
+        },
+        {
+          "date": "2025-01-03",
+          "time": "18:12:02",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        }
+      ],
+      "parentBill": null
     }
   },
   "events": [
+    {
+      "id": "55672fcf1566bf9c4baadf8fba172ff1c35b1dd9cd725189189f8f8ea218deb6",
+      "recordId": "bill/119/hres/5",
+      "kind": "first-observed",
+      "sourceDate": "2025-01-03",
+      "observedAt": "2026-12-26T10:56:10Z",
+      "title": "Adopting the Rules of the House of Representatives for the One Hundred Nineteenth Congress, and for other purposes.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/5",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hres/5"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "2084b3aad0826ea039aea8644a16df2a40ca51b865cb340a5b4bbfd2ee05a3c0",
+      "recordId": "bill/119/s/5999",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-16",
+      "observedAt": "2026-12-26T10:56:10Z",
+      "title": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/5999"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "f4f8beb5dab9080b3efaba5d06ecb245f87a7aac85f4939c02795ac1bc42f7e1",
       "recordId": "bill/119/s/4394",
@@ -4035,26 +4240,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-26T06:09:01Z",
+    "checkedAt": "2026-12-26T10:56:10Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-19T06:09:01Z",
-      "through": "2026-12-20T06:09:01Z",
+      "from": "2026-12-20T04:09:01Z",
+      "through": "2026-12-21T06:09:01Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 240,
-        "amendmentRecordsScreened": 9,
-        "textVersionsScreened": 725,
-        "recordsWithUnavailableText": 23,
-        "recordsMatched": 24,
-        "govInfoPackages": 113
+        "billRecordsScreened": 60,
+        "amendmentRecordsScreened": 8,
+        "textVersionsScreened": 161,
+        "recordsWithUnavailableText": 11,
+        "recordsMatched": 26,
+        "govInfoPackages": 23
       },
-      "requestCount": 1263,
+      "requestCount": 333,
       "initialLookbackDays": 7,
       "catchingUp": true
     }
