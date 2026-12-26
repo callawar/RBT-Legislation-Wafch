@@ -558,11 +558,11 @@ export const pensionTypes = {
   "Cambodia": {
     "private": {
       "status": "unknown",
-      "note": "Current private annuity distribution treatment not established in reviewed source."
+      "note": "Private annuity payouts remain unresolved. Prakas 192 governs trusts, including possible pension-fund structures; trust-level taxation does not establish resident beneficiary-level payout tax."
     },
     "government": {
       "status": "unknown",
-      "note": "Prakas 192 of March 12, 2025 establishes tax procedures for administrative pensions; full payout rule requires verification."
+      "note": "The Royal Government's social protection framework reports the Circular 002 exemption for workers' social-security benefits, but identifies uncertainty for other groups. Current general public-service and statutory pension payout rules remain unresolved."
     },
     "occupational": {
       "status": "mixed",
@@ -570,15 +570,7 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "General Department of Taxation — Prakas 192 on administrative pensions and Prakas 575 on salary tax (official register)",
-        "https://www.tax.gov.kh/en/prakas"
-      ],
-      [
-        "Prakas 192 — legal document catalogue (non-government repository)",
-        "https://data.opendevelopmentmyanmar.net/en/laws_record/prakas-no-192-on-tax-rules-and-procedures-for-administrative-pensions"
-      ],
-      [
-        "General Department of Taxation — Prakas 575 and 192 (official register)",
+        "General Department of Taxation — Prakas 575 on salary tax (official register)",
         "https://www.tax.gov.kh/en/prakas"
       ],
       [
@@ -588,6 +580,14 @@ export const pensionTypes = {
       [
         "Prakas 575 arts. 7–8 — secondary technical interpretation; full criteria unresolved",
         "https://kpmg.com/kh/en/insights/2024/11/technical-update.html"
+      ],
+      [
+        "General Department of Taxation — Prakas 192 on taxation of trusts (Khmer text)",
+        "https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/a47c5919-fdbb-400f-aa0a-e3ee39e78896"
+      ],
+      [
+        "Prakas 192 trust taxation — secondary technical interpretation",
+        "https://kpmg.com/kh/en/insights/2025/06/kpmg-technical-update.html"
       ]
     ]
   },
