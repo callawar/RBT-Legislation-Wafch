@@ -459,3 +459,11 @@ for(const file of ['index','legislation','assessment','retirees','issues','monit
  assert.doesNotMatch(html,/class="leg-feature/);
 }
 console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and fourteen detailed material legislative monitoring priorities");
+
+// All destinations use the same design system after their base component styles.
+for (const file of ['index','legislation','assessment','retirees','issues','monitor','sources']) {
+ const html=fs.readFileSync(new URL('../'+file+'.html',import.meta.url),'utf8');
+ assert.equal((html.match(/assets\/theme\.css\?v=/g)||[]).length,1);
+ assert.ok(html.indexOf('assets/theme.css') > html.indexOf('assets/impact.css'));
+}
+console.log("PASS: shared typography and color system on all seven destinations");

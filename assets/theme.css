@@ -1,0 +1,210 @@
+/* Shared typography and color system — loaded after component styles on every page.
+   Accent colors convey destination or meaning; readable copy uses one neutral palette. */
+:root {
+  --civic-navy: #132a47;
+  --civic-navy-deep: #0d2039;
+  --civic-red: #a12b3d;
+  --civic-link: #174d88;
+  --ink: #26384e;
+  --muted: #52647a;
+  --line: #dce1e7;
+  --paper: #faf8f4;
+  --white: #fff;
+  --green: #236b61;
+  --green-dark: #194e47;
+  --green-light: #edf5f1;
+  --red: #a12b3d;
+  --red-light: #faeff0;
+  --amber: #85591f;
+  --amber-light: #fcf3e2;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --type-page: clamp(30px, 3.2vw, 40px);
+  --type-section: clamp(25px, 2.5vw, 30px);
+  --type-card: 23px;
+  --type-subhead: 16px;
+  --type-body: 15px;
+  --type-control: 14px;
+  --type-note: 13px;
+  --type-label: 12px;
+  --type-leading: 1.6;
+  --focus-ring: #a12b3d;
+}
+body { font: var(--type-body)/var(--type-leading) var(--sans); color: var(--ink); }
+button, input, select, textarea { font-family: var(--sans); }
+.brand strong { font: 750 19px/1.15 var(--sans); letter-spacing: -.5px; }
+.brand small { font-size: 11px; color: var(--muted); letter-spacing: .07em; }
+.mast nav a { font: 650 var(--type-control)/1.35 var(--sans); color: var(--civic-navy); }
+.mast nav a:hover, .mast nav a[aria-current=page] { color: var(--civic-red); }
+.page-banner h1 { font: 400 var(--type-page)/1.15 var(--serif); color: #fff; letter-spacing: -.6px; }
+.page-banner p { font: 400 var(--type-body)/var(--type-leading) var(--sans); color: #e4ebf5; }
+.page-content :is(h2, h3, h4, h5, h6, legend) { color: var(--civic-navy); }
+.page-content :is(h2, .section-title h2, .home-intro h2, .assessment-intro h2,
+  .assessment-output .impact-output-header h2, .assessment-result-section>h3,
+  .proposal-card .focus h2, .home-feature .focus h2, .assessment-form legend) {
+  font: 400 var(--type-section)/1.2 var(--serif);
+  letter-spacing: -.35px; color: var(--civic-navy);
+}
+.page-content :is(h3, .panel h3, .home-tile h3, .leg-subject h3,
+  .watch-impact h3, .watch-topic-panel h3, .monitor-layout .reviewed-developments article>h3,
+  .monitor-grid>.panel>h3, .watch-rec-head h4, .country-head h4,
+  .decision-head h4) {
+  font: 400 var(--type-card)/1.25 var(--serif);
+  letter-spacing: -.2px; color: var(--civic-navy);
+}
+.page-content :is(h4, h5, h6, .topic h3, .issue summary h3,
+  .watch-impact h4, .watch-rec-heading strong, .watch-rec-detail h5,
+  .assessment-choice-group h3, .assessment-route-grid h3,
+  .impact-row-heading h4, .impact-column h5, .country-pair h5,
+  .country-pension h5, .country-financial h5, .country-pension .pension-row h6,
+  .assessment-summary-row h4, .estimate-outcome h4, .estimate-column h4) {
+  font: 700 var(--type-subhead)/1.4 var(--sans);
+  letter-spacing: 0; color: var(--civic-navy);
+}
+/* Long-form reading content: consistent sizing and ink, including JS-rendered content. */
+.page-content :is(p, li, dd, .details, .assessment-summary-cell, .estimate-table,
+  .jurisdiction-table, .pension-view td p, .decision-card ul, .watch-amendments ul,
+  .country-financial ul, .monitor-record ul, .watch-impact p, .watch-rec-detail p,
+  .leg-subject p, .text-review-details li, .proposal-card .focus p,
+  .assessment-output .impact-column p, .panel p, .home-tile p) {
+  font-size: var(--type-body); line-height: var(--type-leading); color: var(--ink);
+}
+.page-content :is(.section-title p, .home-intro p, .assessment-step-help,
+  .assessment-result-intro, .assessment-intro p, .impact-output-header p) {
+  font-size: var(--type-body); color: var(--muted); line-height: var(--type-leading);
+}
+/* Compact secondary text remains readable and subordinate. */
+.page-content :is(small, .panel-note, .data-state, .scope-note, .impact-help,
+  .impact-end, .impact-cite, .impact-law, .assessment-source-note, .assessment-privacy,
+  .assessment-step-status, .assessment-help-details, .assessment-help-details .impact-help,
+  .assessment-selection-summary dt, .assessment-selection-summary dd,
+  .decision-condition, .impact-condition, .watch-rec-citation, .watch-rec-head p,
+  .watch-impact p.watch-affected, .watch-provision p, .leg-subject .subject-cite,
+  .source-links small, .country-source-list, .country-brief, .country-preview,
+  .jurisdiction-notes, .jurisdiction-notes p, .jurisdiction-footer p,
+  .jurisdiction-table small, .pension-source-list, .pension-source-list li,
+  .pension-source, .impact-references, .impact-references ul,
+  .monitor-event time, .focus-meta, .candidate-panel, .assessment-results-nav p,
+  .stat small) {
+  font-size: var(--type-note); line-height: 1.5; color: var(--muted);
+}
+.page-content :is(.impact-reference-grid p) {
+  font-size: var(--type-note)!important; color: var(--muted)!important;
+}
+.page-content :is(.home-kicker, .proposal-card .focus .label, .status,
+  .pill, .category, .watch-priority, .impact-tag, .impact-row-heading .impact-tag,
+  .pension-kind, .jurisdiction-status, .country-head .treaty-chip,
+  .mobile-regime, .step-number) {
+  font-size: var(--type-label); line-height: 1.4; font-weight: 700;
+}
+.page-content .proposal-card .focus .label { color: var(--civic-red); }
+.page-content :is(.filter, .page-toolbar a, .page-actions .action-link,
+  .assessment-button, .assessment-reset, .assessment-topic-link, .assessment-return,
+  .retiree-view button, .method button, .watch-jump a, .watch-impact-links a,
+  .impact-form label, .impact-form select, .assessment-fields label,
+  .assessment-followup label, .assessment-steps button, .estimate-body label,
+  .estimate-body input, .jurisdiction-filters label, .jurisdiction-filters input,
+  .jurisdiction-filters select, .monitor-search, .monitor-search input, .search input) {
+  font-size: var(--type-control); line-height: 1.45;
+}
+.page-content :is(.assessment-steps button small, .assessment-summary-head small) {
+  font-size: var(--type-note); color: inherit; opacity: .88;
+}
+.page-content :is(.jurisdiction-table th, .jurisdiction-table td,
+  .jurisdiction-table tbody th, .pension-view td p, .pension-view td strong,
+  .pension-view td b, .estimate-table th, .estimate-table td) {
+  font-size: var(--type-control); line-height: 1.5;
+}
+.page-content .jurisdiction-table thead th { background: #edf2f8; color: var(--civic-navy); }
+.page-content .jurisdiction-table thead th span:not(.jurisdiction-sr-only) {
+  font-size: var(--type-label); color: var(--muted);
+}
+.page-content :is(.source-links a, .subject-link, .topic-links a, .monitor-record a,
+  .monitor-event a, .impact-help a, .impact-cite a, .impact-references a,
+  .assessment-source-note a, .country-source-list a, .jurisdiction-sources a,
+  .pension-source, .pension-source-list a, .assessment-return, .snapshot-link,
+  .details a, .watch-provision a, .watch-impact-links a.watch-return,
+  .text-review a, .home-notice a, .scope-alert a, .brief a, .watch-affected a,
+  .official-history a, .reviewed-developments a) {
+  color: var(--civic-link); text-decoration: underline; text-underline-offset: 3px;
+}
+.page-content :is(.source-links a, .subject-link, .topic-links a, .monitor-record a,
+  .monitor-event a, .watch-provision summary, .watch-screening summary,
+  .text-review-details summary, .official-history summary, .impact-references summary,
+  .assessment-selection-summary summary, .assessment-estimate-panel>summary,
+  .decision-detail summary, .monitor-record summary, .country-source-list summary,
+  .pension-source-list summary) {
+  font-size: var(--type-control); font-weight: 700; line-height: 1.45;
+}
+.page-content :is(.watch-provision summary, .watch-screening summary,
+  .text-review-details summary, .official-history summary, .impact-references summary,
+  .assessment-selection-summary summary, .assessment-estimate-panel>summary,
+  .decision-detail summary, .monitor-record summary, .country-source-list summary,
+  .pension-source-list summary, .assessment-help-details summary) { color: var(--civic-link); }
+.page-content :is(.source-links a, .subject-link, .topic-links a, .monitor-record a, .monitor-event a, .impact-help a, .impact-cite a, .impact-references a, .assessment-source-note a, .country-source-list a, .jurisdiction-sources a, .pension-source, .pension-source-list a, .assessment-return, .snapshot-link, .details a, .watch-provision a, .watch-impact-links a.watch-return, .text-review a, .home-notice a, .scope-alert a, .brief a, .watch-affected a, .official-history a, .reviewed-developments a):hover { color: var(--civic-red); }
+.page-content .proposal-card .focus p a,
+.page-content .proposal-card .candidate-panel a { font-size: inherit; color: var(--civic-link); }
+.page-content .proposal-card .focus p a:hover,
+.page-content .proposal-card .candidate-panel a:hover { color: var(--civic-red); }
+.page-content :is(.assessment-steps button[aria-current="step"], .assessment-summary-head>span:first-child) {
+  background: var(--civic-navy); color: white; border-color: var(--civic-navy);
+}
+.page-content .assessment-steps button[aria-current="step"] .step-number { background: #e4ebf5; color: var(--civic-navy); }
+.page-content .assessment-steps button[aria-current="step"] small { color: #e4ebf5; }
+.page-content .assessment-steps button:not([aria-current="step"]) { color: var(--civic-navy); }
+.page-content .assessment-steps button:not([aria-current="step"]) .step-number { background: #edf2f8; color: var(--civic-navy); }
+.page-content :is(.assessment-summary-head>span, .decision-estimate strong) { font-size: var(--type-subhead); }
+.page-content :is(.assessment-form select, .jurisdiction-filters select, .jurisdiction-filters input,
+  .search input, .monitor-search input, .estimate-body input) { color: var(--ink); border-color: #afbdcd; }
+.page-content :is(.watch-jump a, .assessment-topic-link) { background: #f3f6fa; border-color: #d2dfec; color: var(--civic-link); }
+.page-content :is(.watch-jump a:hover, .assessment-topic-link:hover) { background: #e6eef7; border-color: #a4bad3; }
+.page-content :is(.country-head, .assessment-summary-row h4, .impact-cbt, .estimate-column) { background: #f5f7fa; }
+.page-content :is(.watch-impact-body .watch-case, .reviewed-developments, .watch-recommendations) { background: #f5f7fa; }
+.page-content :is(.impact-rbt, .assessment-summary-cell.rbt, .country-pair>div+div) { background: #f1f6f3; }
+.page-content :is(.impact-disclaimer, .scope-alert, .jurisdiction-prologue, .assessment-incomplete, .home-notice, .brief) {
+  font-size: var(--type-control); line-height: var(--type-leading); color: #634b2b;
+}
+.page-content :is(.impact-disclaimer p, .scope-alert p, .assessment-incomplete p, .home-notice p, .brief p) { color: #634b2b; }
+.page-content :is(.watch-consequence h4, .watch-rec-adverse h5, .decision-blocked .decision-head h4) { color: #952f40; }
+.page-content .watch-rec-harm-preview { color: #7b3945; font-size: var(--type-control); }
+.page-content :is(.watch-rec-change h5, .decision-card:not(.decision-cbt):not(.decision-mixed):not(.decision-unknown):not(.decision-blocked) .decision-head h4) { color: var(--green-dark); }
+.page-content :is(.decision-mixed .decision-head h4, .decision-unknown .decision-head h4) { color: #795421; }
+.page-content :is(.decision-cbt .decision-head h4) { color: var(--civic-navy); }
+.page-content :is(.impact-form select, .jurisdiction-filters select, .jurisdiction-table-wrap, button, a, input, summary):focus-visible {
+  outline: 3px solid var(--focus-ring); outline-offset: 3px;
+}
+.foot { font-size: var(--type-note); line-height: 1.5; color: var(--muted); }
+.foot strong { font-size: var(--type-control); color: var(--civic-navy); }
+@media (max-width: 780px) {
+  :root { --type-card: 22px; }
+  .brand strong { font-size: 17px; }
+  .mast nav a { font-size: 13px; }
+}
+@media (max-width: 580px) {
+  :root { --type-page: 30px; --type-section: 25px; --type-card: 21px; }
+  .page-content .assessment-steps button { font-size: 13px; }
+  .page-content .assessment-steps button small { font-size: 12px; }
+  .page-content .jurisdiction-table tbody th:first-child { font-size: 18px; }
+  .page-content .jurisdiction-table td[data-label]::before { font-size: var(--type-label); }
+}
+
+/* Headings of comparison sections and decision cards retain the section hierarchy. */
+.page-content .assessment-output .assessment-result-section>h3 {
+  font: 400 var(--type-section)/1.2 var(--serif); color: var(--civic-navy);
+}
+.page-content .decision-card .decision-head h4 {
+  font: 400 var(--type-card)/1.25 var(--serif);
+}
+.page-content .watch-impact .watch-rec-head h4 {
+  font: 400 var(--type-card)/1.25 var(--serif);
+}
+.page-content .status { color: var(--amber); }
+.page-content .impact-tag { color: var(--amber); }
+.page-content .impact-result.relief .impact-tag { color: var(--green-dark); }
+.page-content .impact-result.risk .impact-tag { color: var(--red); }
+@media (min-width: 721px) and (max-width: 1000px) {
+  .mast { flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+  .mast nav { width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; white-space: nowrap; }
+  section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section,
+  .assessment-questionnaire, .assessment-output, .impact-result-group, .retiree-directory { scroll-margin-top: 145px; }
+}
