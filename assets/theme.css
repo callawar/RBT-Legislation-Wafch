@@ -672,3 +672,195 @@ main { padding-bottom:var(--page-gap); }
 @media(max-width:1000px) {
   .page-content .source-links a { min-height:44px; }
 }
+
+/* Shared controls: color expresses action/state, not a button's position.
+   Native select menus retain platform behavior and keyboard accessibility. */
+:root {
+  --control-radius:6px;
+  --control-height:44px;
+  --field-height:46px;
+  --control-border:#74879e;
+  --control-surface:#eef3f8;
+  --control-hover:#dce7f3;
+  --control-text:#132a47;
+  --control-selected:#132a47;
+  --action-blue:#244f7e;
+  --action-blue-hover:#183b60;
+  --action-teal:#236b61;
+  --action-teal-hover:#17594f;
+  --action-amber:#f8eedb;
+  --action-amber-text:#684719;
+  --action-amber-border:#9c763c;
+  --action-red:#8e2436;
+  --action-red-bg:#fbf0f1;
+  --action-red-border:#9b5763;
+  --control-disabled:#eef1f4;
+  --control-disabled-border:#c0c8d1;
+}
+.page-content :is(button,.page-toolbar a,.page-actions .action-link,
+  .assessment-button,.assessment-topic-link,.assessment-return,.watch-jump a,
+  .watch-impact-links a) {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:var(--control-height); max-width:100%; min-width:0;
+  gap:6px; padding:8px 12px; border-radius:var(--control-radius);
+  border:1px solid var(--control-border);
+  background:var(--control-surface); color:var(--control-text);
+  font:700 var(--type-control)/1.35 var(--sans);
+  text-align:center; text-decoration:none; white-space:normal;
+  overflow-wrap:anywhere; cursor:pointer;
+}
+.page-content :is(button,.assessment-button,.assessment-topic-link,.assessment-return,
+  .watch-jump a,.watch-impact-links a):hover {
+  background:var(--control-hover); color:var(--control-text);
+  border-color:var(--action-blue); text-decoration:none;
+}
+/* All general navigation actions share blue; forward/compute actions use teal. */
+.page-content .page-toolbar a[href],
+.page-content .page-actions .action-link,
+.page-content .watch-impact-links .watch-records {
+  background:var(--action-blue); color:#fff; border-color:var(--action-blue);
+}
+.page-content .page-toolbar a[href]:hover,
+.page-content .page-actions .action-link:hover,
+.page-content .watch-impact-links .watch-records:hover {
+  background:var(--action-blue-hover); color:#fff; border-color:var(--action-blue-hover);
+}
+.page-content .assessment-button.primary,
+.page-content .watch-impact-links a[href="assessment.html"] {
+  background:var(--action-teal); color:#fff; border-color:var(--action-teal);
+}
+.page-content .assessment-button.primary:hover,
+.page-content .watch-impact-links a[href="assessment.html"]:hover {
+  background:var(--action-teal-hover); color:#fff; border-color:var(--action-teal-hover);
+}
+.page-content .assessment-button.secondary,
+.page-content .watch-impact-links .watch-issue,
+.page-content .watch-impact-links a.watch-return,
+.page-content .assessment-topic-link,
+.page-content a.assessment-return[href] {
+  background:var(--control-surface); color:var(--control-text); border-color:var(--control-border);
+  text-decoration:none;
+}
+.page-content .assessment-button.secondary:hover,
+.page-content .watch-impact-links .watch-issue:hover,
+.page-content .watch-impact-links a.watch-return:hover,
+.page-content .assessment-topic-link:hover,
+.page-content a.assessment-return[href]:hover {
+  background:var(--control-hover); color:var(--control-text); border-color:var(--action-blue);
+}
+.page-content :is(.method button,.page-toolbar a[download]) {
+  background:var(--action-amber); color:var(--action-amber-text); border-color:var(--action-amber-border);
+}
+.page-content :is(.method button,.page-toolbar a[download]):hover {
+  background:#f0dfbf; color:var(--action-amber-text); border-color:var(--action-amber-border);
+}
+/* A reset never looks like a submit or selected filter. */
+.page-content :is(.assessment-reset,#estimateClear,#jurisdictionReset) {
+  background:var(--action-red-bg); color:var(--action-red);
+  border-color:var(--action-red-border); font-weight:700; font-size:var(--type-control);
+  text-decoration:none;
+}
+.page-content :is(.assessment-reset,#estimateClear,#jurisdictionReset):hover {
+  background:#f4e0e4; color:var(--action-red); border-color:var(--action-red-border);
+}
+/* Uniform pressed/current states, including dynamically rendered navigation. */
+.page-content :is(.filter[aria-pressed="true"],.assessment-steps button[aria-current="step"]) {
+  background:var(--control-selected); color:#fff; border-color:var(--control-selected);
+}
+.page-content :is(.filter[aria-pressed="true"],.assessment-steps button[aria-current="step"]):hover {
+  background:var(--action-blue-hover); color:#fff; border-color:var(--action-blue-hover);
+}
+.page-content .assessment-steps button[data-assessment-step] { justify-content:flex-start; text-align:left; padding:8px; gap:7px; }
+.page-content .assessment-steps button:not([aria-current="step"]) { color:var(--control-text); }
+.page-content .assessment-steps button[aria-current="step"] small { color:#e4ebf5; opacity:1; }
+.page-content .assessment-steps button[aria-current="step"] .step-number { color:var(--control-text); background:#e4ebf5; }
+.page-content .watch-jump a[href] { justify-content:space-between; text-align:left; }
+.page-content .watch-jump a span { color:inherit; }
+.page-content .trend-signals a {
+  min-height:var(--control-height); padding:8px 12px; border:1px solid var(--control-border);
+  border-radius:var(--control-radius); background:var(--control-surface); color:var(--control-text);
+}
+.page-content .trend-signals a:hover { background:var(--control-hover); border-color:var(--action-blue); }
+.page-content .stat-link:hover { background:var(--control-hover); color:var(--control-text); }
+/* Native select/search/number fields use one outline, size and text hierarchy. */
+.page-content :is(select,input[type="search"],input[type="number"],input[type="text"],input:not([type]),textarea),
+.page-content .assessment-followup input[type="number"] {
+  min-height:var(--field-height); max-width:100%; min-width:0;
+  padding:8px 12px; border:1px solid var(--control-border);
+  border-radius:var(--control-radius); background:#fff; color:var(--ink);
+  font:500 var(--type-control)/1.4 var(--sans);
+}
+.page-content select:not([multiple]) { padding-right:28px; cursor:pointer; }
+.page-content .jurisdiction-country-picker select { font-weight:700; }
+.page-content .search input { padding-left:34px; }
+.page-content .search svg { top:50%; left:10px; transform:translateY(-50%); pointer-events:none; color:var(--muted); }
+.page-content :is(input,textarea)::placeholder { color:var(--muted); opacity:1; }
+.page-content :is(input[type="checkbox"],input[type="radio"]) {
+  accent-color:var(--control-selected); width:20px; height:20px; flex:none;
+}
+.page-content .monitor-search:has(input[type="checkbox"]) {
+  display:flex; align-items:center; gap:8px; min-height:var(--control-height);
+  color:var(--control-text); font-size:var(--type-control);
+}
+.page-content .monitor-search input[type="checkbox"] { padding:0; margin:0; }
+.page-content .assessment-choice-group label { min-height:var(--control-height); border-radius:var(--control-radius); }
+.page-content .assessment-choice-group label:hover { background:var(--control-surface); }
+.page-content .assessment-choice-group label:has(input:checked) {
+  background:var(--control-surface); border-color:var(--control-border); color:var(--control-text);
+}
+.page-content .assessment-choice-group label:has(input:focus-visible) {
+  outline:3px solid var(--focus-ring); outline-offset:2px;
+}
+/* Disclosures stay recognizable as summaries; text links stay underlined. */
+.page-content summary { min-height:var(--control-height); cursor:pointer; }
+.page-content :is(.issue>summary,.trend-card>summary,.impact-result-group>summary,
+  .assessment-estimate-panel>summary,.watch-rec>summary):hover {
+  background:#eef3f8;
+}
+.page-content :is(.assessment-help-details,.pension-source-list,.country-source-list,
+  .impact-references,.decision-detail,.assessment-selection-summary,.official-history,
+  .watch-provision,.watch-screening,.text-review-details,.assessment-scope)>summary {
+  color:var(--civic-link); font:700 var(--type-control)/1.45 var(--sans);
+}
+.page-content :is(.assessment-help-details,.pension-source-list,.country-source-list,
+  .impact-references,.decision-detail,.assessment-selection-summary,.official-history,
+  .watch-provision,.watch-screening,.text-review-details,.assessment-scope)>summary:hover {
+  color:var(--civic-red);
+}
+.page-content .assessment-scope>summary { display:inline-block; padding-block:8px; }
+.page-content summary:focus-visible { outline:3px solid var(--focus-ring); outline-offset:-3px; }
+.page-content a:where(:not(.home-tile,.stat-link,.action-link,.assessment-button,
+  .assessment-topic-link,.assessment-return,.page-toolbar a,.watch-impact-links a,
+  .watch-jump a,.trend-signals a)) { color:var(--civic-link); text-decoration:underline; text-underline-offset:3px; }
+.page-content a:where(:not(.home-tile,.stat-link,.action-link,.assessment-button,
+  .assessment-topic-link,.assessment-return,.page-toolbar a,.watch-impact-links a,
+  .watch-jump a,.trend-signals a)):hover { color:var(--civic-red); }
+/* Disabled controls remain legible and visibly inactive, without opacity shifts. */
+.page-content button:disabled:not(:enabled),
+.page-content button:disabled:not(:enabled):hover,
+.page-content :is(input:disabled,select:disabled,textarea:disabled),
+.page-content .assessment-followup input[type="number"]:disabled,
+.page-content :is(.assessment-reset,#estimateClear,#jurisdictionReset):disabled {
+  background:var(--control-disabled); color:var(--muted); border-color:var(--control-disabled-border);
+  opacity:1; cursor:not-allowed; box-shadow:none; text-decoration:none;
+}
+.mobile-menu-toggle {
+  min-height:var(--control-height); border-radius:var(--control-radius);
+  border-color:var(--control-border); background:var(--control-surface); color:var(--control-text);
+}
+.mobile-menu-toggle[aria-expanded="true"] { background:var(--control-selected); border-color:var(--control-selected); color:#fff; }
+@media(max-width:1000px) {
+  .page-content :is(select,input[type="search"],input[type="number"],input[type="text"],input:not([type]),textarea),
+  .page-content .assessment-followup input[type="number"] { font-size:16px; }
+  .page-content .assessment-steps button[data-assessment-step] { min-height:54px; }
+}
+@media(max-width:380px) {
+  .page-content :is(button,.assessment-button,.assessment-topic-link,.assessment-return,
+    .watch-jump a,.watch-impact-links a,.page-toolbar a,.page-actions .action-link) {
+    padding-inline:9px;
+  }
+}
+@media(forced-colors:active) {
+  .page-content :is(.filter[aria-pressed="true"],.assessment-steps button[aria-current="step"]),
+  .mobile-menu-toggle[aria-expanded="true"] { background:Highlight; color:HighlightText; border-color:Highlight; }
+}

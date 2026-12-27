@@ -71,6 +71,26 @@ try {
        await page.locator('#impactWatch .watch-monitoring>summary').first().click();
      }
      await noOverflow(page,`${width}px ${slug}`);
+     await page.mouse.move(0,0);
+     for(const button of await page.locator('main button').all()) {
+       if(!await button.isVisible()) continue;
+       const {height,radius}=await button.evaluate(el=>({height:el.getBoundingClientRect().height,radius:getComputedStyle(el).borderTopLeftRadius}));
+       assert.ok(height>=44,`${width}px ${slug}: undersized button`);
+       assert.equal(radius,'6px',`${width}px ${slug}: inconsistent button shape`);
+     }
+     for(const field of await page.locator('main select,main input[type="search"],main input[type="number"]').all()) {
+       if(!await field.isVisible()) continue;
+       const style=await field.evaluate(el=>({height:el.getBoundingClientRect().height,radius:getComputedStyle(el).borderTopLeftRadius,border:getComputedStyle(el).borderTopColor,font:getComputedStyle(el).fontSize,disabled:el.matches(':disabled')}));
+       assert.ok(style.height>=46,`${width}px ${slug}: undersized form field`);
+       assert.equal(style.radius,'6px');
+       assert.equal(style.border,style.disabled?'rgb(192, 200, 209)':'rgb(116, 135, 158)',`${width}px ${slug}: inconsistent field outline`);
+       assert.equal(style.font,width<=1000?'16px':'14px',`${width}px ${slug}: inconsistent field font`);
+     }
+     for(const selected of await page.locator('main .filter[aria-pressed="true"],main .assessment-steps button[aria-current="step"]').all()) {
+       if(!await selected.isVisible()||!await selected.isEnabled()) continue;
+       assert.equal(await selected.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(19, 42, 71)',`${width}px ${slug}: inconsistent selected state`);
+     }
+
      const expectedSpacing=width<=780?12:16;
      const contentSpacing=await page.locator('.page-content').evaluate(el=>{const s=getComputedStyle(el);return {gap:parseFloat(s.rowGap),top:parseFloat(s.paddingTop),minHeight:s.minHeight};});
      assert.equal(contentSpacing.gap,expectedSpacing,`${width}px ${slug}: inconsistent section gap`);
@@ -178,7 +198,7 @@ try {
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
    if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
-   console.log(`PASS: ${width}px — eight pages, compact masthead, banner, footer, cards, tables and section spacing, menu, assessment steps/results, estimates, pension and Social Security cards`);
+   console.log(`PASS: ${width}px — eight pages, compact masthead, banner, footer, cards, tables, controls and section spacing, menu, assessment steps/results, estimates, pension and Social Security cards`);
    await context.close();
  }
  const noJS=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
