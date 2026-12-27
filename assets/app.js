@@ -135,9 +135,6 @@ async function boot() {
   data = await response.json();
   if (!Array.isArray(data.issues) || !Array.isArray(data.topics) || !Array.isArray(data.researchActivity) || !Array.isArray(data.legislativeEvents)) throw new Error("Unexpected dataset format");
   if($("#snapshotLabel")) $("#snapshotLabel").textContent = "Research snapshot · "+fmtDate(data.snapshot);
-  if($("#issueCount")) $("#issueCount").textContent = data.issues.length;
-  if($("#highCount")) $("#highCount").textContent = data.issues.filter(i=>i.priority==="high").length;
-  if($("#topicCount")) $("#topicCount").textContent = data.topics.length;
   if($("#researchActivity")) $("#researchActivity").innerHTML = timeline(data.researchActivity);
   if($("#legislativeEvents")) $("#legislativeEvents").innerHTML = data.legislativeEvents.length
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'

@@ -15,9 +15,9 @@ globalThis.fetch=async(url)=>({ok:true,json:async()=>String(url).endsWith("monit
 await import(new URL('../assets/app.js',import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
 const $=selector=>document.querySelector(selector);
-assert.equal($("#issueCount").textContent,data.issues.length);
-assert.equal($("#highCount").textContent,data.issues.filter(i=>i.priority==="high").length);
-assert.equal($("#topicCount").textContent,data.topics.length);
+const issuePage=fs.readFileSync(new URL("../issues.html",import.meta.url),"utf8");
+assert.doesNotMatch(issuePage,/class="stats"|id="(?:issueCount|highCount|topicCount)"|View topics and sources|Open analytical questions|Priority issues/);
+assert.match(issuePage,/id="dataStatus" role="status"/);
 assert.equal(($("#topics").innerHTML.match(/class="topic-links"/g)||[]).length,data.topics.length);
 for(const topic of ["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"])assert.ok($("#topics").innerHTML.includes("monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records"));
 assert.match($("#topics").innerHTML,/ustaxcourt.gov\/find-an-opinion/);
