@@ -94,6 +94,20 @@ for(const t of data.legislativeTrends) {
   assert.ok($("#legislativeTrends").innerHTML.includes(url));
   assert.ok($("#trendSignals").innerHTML.includes(url));
 }
+// The live archive changes after each scan; require the new fixture to increment
+// its own category by exactly one, rather than assuming the other records are fixed.
+const capitalTrendUrl="monitor.html?topic="+encodeURIComponent("Capital gains / asset transfers")+"#tracked-records";
+const capitalTrendCount=()=>{
+  const link=$("#trendSignals").innerHTML.split(`<a href="${capitalTrendUrl}">`)[1]?.split("</a>")[0];
+  assert.ok(link,"Capital gains trend link is rendered");
+  if(link.includes("<small>No stored matches yet</small>"))return 0;
+  const match=link.match(/<small>(\d+) screened records?<\/small>/);
+  assert.ok(match,"Capital gains trend count is rendered");
+  const n=Number(match[1]);
+  assert.equal(match[0],`<small>${n} screened record${n===1?"":"s"}</small>`);
+  return n;
+};
+const capitalTrendBefore=capitalTrendCount();
 globalThis.location={search:"?topic="+encodeURIComponent("Capital gains / asset transfers")};
 monitor.records.trendfixture={identifier:"H.R. trendfixture",title:"Capital gains fixture",topics:["Capital gains / asset transfers"],latestAction:{date:"2026-12-26",text:"Fixture"},textVersions:[],unavailableText:[],sourceUrl:"https://www.congress.gov/",screeningVersion:3};
 await import(new URL("../assets/app.js?expanded-trend-test",import.meta.url).href);
@@ -101,7 +115,7 @@ await new Promise(resolve=>setTimeout(resolve,50));
 assert.equal($("#monitorSearch").value,"Capital gains / asset transfers");
 assert.match($("#monitorRecords").innerHTML,/Capital gains fixture/);
 assert.doesNotMatch($("#monitorRecords").innerHTML,/NIIT fixture/);
-assert.match($("#trendSignals").innerHTML,/1 screened record/);
+assert.equal(capitalTrendCount(),capitalTrendBefore+1);
 delete globalThis.location;
 console.log("PASS: eight trend comparisons, screening links and expanded-category filter");
 
