@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 
 const require=createRequire(import.meta.url);
 const axeSource=await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8');
-const root=fileURLToPath(new URL('..',import.meta.url));
+const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.xml':'application/xml; charset=utf-8'};
 const seen=[];
 const server=createServer(async(req,res)=>{
@@ -66,7 +66,7 @@ try{
    }
   }
   // Audit dynamic, potentially sensitive assessment content and clearing without navigation.
-  await page.goto(base+'/assessment.html');await ready(page,'assessment');
+  await page.goto(base+'/assessment.html');await ready(page,'assessment');await page.waitForLoadState('networkidle');
   const start=seen.length;
   await page.locator('#impactCountry').selectOption('Malaysia');
   await page.locator('#impactResidence').selectOption('yes');
