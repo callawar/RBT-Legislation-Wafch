@@ -71,6 +71,22 @@ try {
        await page.locator('#impactWatch .watch-monitoring>summary').first().click();
      }
      await noOverflow(page,`${width}px ${slug}`);
+     const expectedSpacing=width<=780?12:16;
+     const contentSpacing=await page.locator('.page-content').evaluate(el=>{const s=getComputedStyle(el);return {gap:parseFloat(s.rowGap),top:parseFloat(s.paddingTop),minHeight:s.minHeight};});
+     assert.equal(contentSpacing.gap,expectedSpacing,`${width}px ${slug}: inconsistent section gap`);
+     assert.equal(contentSpacing.top,expectedSpacing,`${width}px ${slug}: inconsistent content padding`);
+     assert.equal(contentSpacing.minHeight,'0px');
+     const cardSelectors={index:'.home-tile',legislation:'.leg-subject',assessment:'.impact-form.assessment-form',retirees:'.jurisdiction-filters',issues:'.issue>summary',monitor:'.monitor-grid>.panel',sources:'.watch-topic-panel',privacy:'.privacy-panel'};
+     const compactCard=page.locator(cardSelectors[slug]).first();
+     await compactCard.waitFor({state:'visible'});
+     const cardSpacing=await compactCard.evaluate(el=>{const s=getComputedStyle(el);return [parseFloat(s.paddingTop),parseFloat(s.paddingLeft)];});
+     assert.deepEqual(cardSpacing,[expectedSpacing,expectedSpacing],`${width}px ${slug}: inconsistent card padding`);
+     if(slug==='retirees'){
+       const cell=page.locator('#jurisdictionRows tr td').first();
+       const cellPadding=await cell.evaluate(el=>parseFloat(getComputedStyle(el).paddingTop));
+       assert.equal(cellPadding,width<=780?8:10,`${width}px retirement table: inconsistent cell spacing`);
+     }
+
      const footer=page.locator('footer');
      const footerBox=await footer.boundingBox();
      const privacy=footer.locator('a[href="privacy.html"]'), top=footer.locator('a[href="#top"]');
@@ -162,7 +178,7 @@ try {
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
    if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
-   console.log(`PASS: ${width}px — eight pages, compact masthead, banner and footer, menu, assessment steps/results, estimates, pension and Social Security cards`);
+   console.log(`PASS: ${width}px — eight pages, compact masthead, banner, footer, cards, tables and section spacing, menu, assessment steps/results, estimates, pension and Social Security cards`);
    await context.close();
  }
  const noJS=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});

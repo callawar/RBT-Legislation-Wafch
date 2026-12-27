@@ -492,3 +492,183 @@ section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section
   .mast .brand strong { font-size:16px; }
   .mobile-menu-toggle { padding-inline:8px; gap:6px; }
 }
+
+/* One compact content rhythm. Typography, contrast and responsive table semantics
+   remain unchanged; spacing adapts to the available width. */
+:root {
+  --page-gap:16px;
+  --panel-padding:16px;
+  --panel-radius:8px;
+  --card-gap:10px;
+  --detail-padding:12px;
+  --section-space:18px;
+  --heading-gap:8px;
+  --table-cell-padding:10px;
+  --paragraph-gap:6px;
+}
+@media(max-width:780px) {
+  :root {
+    --page-gap:12px;
+    --panel-padding:12px;
+    --card-gap:8px;
+    --detail-padding:10px;
+    --section-space:14px;
+    --heading-gap:6px;
+    --table-cell-padding:8px;
+    --paragraph-gap:5px;
+  }
+}
+main { padding-bottom:var(--page-gap); }
+.page-content {
+  padding-top:var(--page-gap);
+  gap:var(--page-gap);
+  min-height:0;
+}
+.page-content .section-title,
+.page-content .home-directory .home-intro,
+.page-content .assessment-intro,
+.page-content .legislative-pathway .section-title,
+.page-content .retiree-directory .section-title {
+  margin-bottom:var(--heading-gap);
+}
+.page-content .section-title p,
+.page-content .home-intro p { margin-top:4px; }
+.page-content :is(.home-grid,.leg-subject-grid,.overview-grid,.topics,.notice-stack,
+  .issue-list,.monitor-grid,.trend-list,.trend-pair,.trend-signals,.watch-impact-list,
+  .watch-jump,.assessment-fields,.assessment-choice-grid,.assessment-route-grid,
+  .assessment-results-nav,.estimate-grid,.impact-results,.impact-group-cards,
+  .impact-reference-grid,.assessment-selection-summary dl) { gap:var(--card-gap); }
+.page-content .monitor-layout,
+.page-content .monitor-layout .monitor-grid,
+.page-sources .page-content .overview-grid,
+.page-sources .page-content .watch-impact-list { gap:var(--page-gap); }
+.page-content :is(.panel,.home-tile,.leg-subject,.topic,.stat,.watch-topic-panel,
+  .reviewed-developments,.method,.jurisdiction-filters,.assessment-choice-group,
+  .assessment-followup,.assessment-route-grid>div,.estimate-column) {
+  padding:var(--panel-padding);
+}
+.page-content .home-tile { min-height:0; }
+.page-content .home-tile h3 { margin:6px 0 4px; }
+.page-content .leg-subject h3 { margin-bottom:var(--paragraph-gap); }
+.page-content .leg-subject p { margin-bottom:var(--heading-gap); }
+.page-content .leg-subject .subject-cite { margin-bottom:var(--paragraph-gap); }
+.page-content .leg-subject .subject-link { padding-top:var(--paragraph-gap); }
+.page-content .topic .topic-links { padding-top:var(--heading-gap); }
+.page-content .panel>h3 { margin:0 0 var(--heading-gap); }
+.page-content .panel-note { padding-top:var(--paragraph-gap); margin-top:var(--heading-gap); }
+.page-content :is(.brief,.home-notice,.scope-alert,.jurisdiction-prologue,
+  .jurisdiction-notes,.jurisdiction-footer,.impact-disclaimer,.impact-condition,
+  .assessment-incomplete) { padding:var(--detail-padding); }
+.page-content :is(.page-toolbar,.page-actions,.filters,.retiree-view) { gap:var(--card-gap); }
+.page-content .filters { margin-bottom:var(--heading-gap); }
+.page-content :is(.page-toolbar a,.page-actions .action-link) { padding:7px 12px; }
+.page-content .issue summary {
+  padding:var(--panel-padding);
+  min-height:44px;
+  gap:var(--card-gap);
+}
+.page-content .issue summary h3 { margin:4px 0; }
+.page-content .issue .details { padding:var(--detail-padding) var(--panel-padding); }
+.page-content .issue .details dl { gap:var(--paragraph-gap) var(--card-gap); }
+/* Monitoring disclosures and source cards. */
+.page-content .watch-topic-panel { margin:0 0 var(--page-gap); }
+.page-content .watch-topic-panel h3 { margin-bottom:var(--heading-gap); }
+.page-content .scope-alert { margin-bottom:var(--heading-gap); }
+.page-sources .page-content .section-title.scope-coverage { margin-top:var(--section-space); }
+.page-content :is(.trend-card>summary,.trend-content,.watch-impact-top,
+  .watch-impact-body>.watch-problem,.watch-case) { padding:var(--panel-padding); }
+.page-content .trend-card>summary { min-height:44px; gap:var(--card-gap); }
+.page-content .trend-content { gap:var(--card-gap); }
+.page-content .trend-pair>div { padding:var(--detail-padding); }
+.page-content .watch-impact h3 { margin:var(--paragraph-gap) 0; }
+.page-content .watch-impact h4 { margin-bottom:var(--paragraph-gap); }
+.page-content .watch-problem p+p { margin-top:var(--heading-gap); }
+.page-content .watch-consequence { margin-top:var(--card-gap); padding-top:var(--heading-gap); }
+.page-content .watch-provision { padding:var(--detail-padding) var(--panel-padding); }
+.page-content .watch-impact-links { padding:0 var(--panel-padding) var(--panel-padding); gap:var(--card-gap); }
+.page-content .watch-screening { margin-top:var(--heading-gap); padding:var(--detail-padding); }
+.page-content .monitor-record,.page-content .monitor-event { padding-block:var(--heading-gap); }
+.page-content .monitor-record p { margin-top:var(--paragraph-gap); }
+.page-content .official-history #legislativeEvents { margin-top:var(--heading-gap); }
+.page-content .monitor-grid>.panel>.panel-note { margin:0 0 var(--heading-gap); padding:0; }
+/* Retirement tables: original columns, mobile labels and regime shading preserved. */
+.page-content .retiree-view { margin-bottom:var(--heading-gap); }
+.page-content .jurisdiction-filters { gap:var(--card-gap); }
+.page-content :is(.jurisdiction-table th,.jurisdiction-table td,
+  .estimate-table th,.estimate-table td) { padding:var(--table-cell-padding); }
+.page-content .jurisdiction-table th:first-child { padding-left:var(--table-cell-padding); }
+.page-content .pension-view td p { margin:4px 0 var(--paragraph-gap); }
+.page-content .pension-source-list { margin-top:var(--paragraph-gap); }
+.page-content .jurisdiction-notes p { margin-bottom:var(--paragraph-gap); }
+/* Assessment: smaller internal gaps while preserving input/decision hierarchy. */
+.page-assessment .page-content .impact-disclaimer { margin-bottom:var(--page-gap); padding:var(--detail-padding); }
+.page-content .assessment-step-status { margin-bottom:var(--heading-gap); }
+.page-content .assessment-steps { gap:var(--card-gap); margin-bottom:var(--heading-gap); }
+.page-content .assessment-steps button { padding:8px; gap:7px; min-height:44px; }
+.page-content .impact-form.assessment-form { padding:var(--panel-padding) var(--panel-padding) 0; }
+.page-content .assessment-form fieldset { padding-bottom:var(--page-gap); }
+.page-content .assessment-step-help { margin:var(--paragraph-gap) 0 var(--page-gap); }
+.page-content .assessment-fields label,.page-content .assessment-followup label { margin-bottom:var(--paragraph-gap); }
+.page-content .assessment-followup { margin-top:var(--card-gap); }
+.page-content .assessment-followup label:not(:first-child) { margin-top:var(--card-gap); }
+.page-content .assessment-choice-group h3 { margin-bottom:var(--paragraph-gap); }
+.page-content .assessment-choice-group label { margin:2px 0; padding:7px 8px; gap:8px; }
+.page-content .assessment-pension-followup { margin-bottom:var(--page-gap); }
+.page-content .assessment-form-actions { padding-block:var(--detail-padding); gap:var(--card-gap); }
+.page-content .assessment-output .impact-output-header { margin-bottom:var(--heading-gap); padding-bottom:var(--heading-gap); }
+.page-content .assessment-selection-summary { padding:var(--detail-padding); margin-bottom:var(--page-gap); }
+.page-content .assessment-selection-summary dl { margin-top:var(--heading-gap); padding-top:var(--heading-gap); }
+.page-content .assessment-results-nav { margin-bottom:var(--page-gap); padding-block:0 4px; }
+.page-content .assessment-result-section { margin-bottom:var(--section-space); }
+.page-content .assessment-result-intro { margin-bottom:var(--heading-gap); }
+.page-content :is(.assessment-summary-head>span,.assessment-summary-cell,.decision-head,
+  .decision-factors>div,.decision-estimate,.estimate-body,.country-pair>div,
+  .country-pension,.country-financial,.country-source-list,.jurisdiction-summary .country-head,
+  .country-brief,.assessment-output .impact-column,.assessment-output .impact-row-heading) {
+  padding:var(--panel-padding);
+}
+.page-content :is(.assessment-summary-row h4,.decision-detail,.decision-footer,
+  .assessment-estimate-panel>summary,.impact-result-group>summary,.impact-references,
+  .assessment-output .impact-result p.impact-check) { padding:var(--detail-padding) var(--panel-padding); }
+.page-content .impact-group-cards { padding:var(--detail-padding); }
+.page-content .assessment-summary-cell li+li,.page-content .decision-card li+li,
+.page-content .country-financial li+li { margin-top:var(--paragraph-gap); }
+.page-content .estimate-grid { margin-bottom:var(--heading-gap); }
+.page-content .estimate-column h4 { margin-bottom:var(--heading-gap); }
+.page-content .estimate-actions { margin:var(--card-gap) 0; gap:var(--card-gap); }
+.page-content .estimate-outcome { padding-top:var(--card-gap); }
+.page-content .assessment-end-actions { margin-top:var(--card-gap); gap:var(--card-gap); }
+/* Privacy notice uses the same panel rhythm, with no extra inter-panel margin. */
+.page-content>.privacy-panel { margin:0; }
+.page-content .privacy-panel h2 { margin-bottom:var(--heading-gap); }
+.page-content .privacy-panel h3 { margin:var(--card-gap) 0 var(--paragraph-gap); }
+.page-content .privacy-panel p { margin:0 0 var(--paragraph-gap); }
+@media (max-width:980px) {
+  .page-content .jurisdiction-table tbody tr { padding:var(--table-cell-padding); gap:var(--card-gap); }
+  .page-content .jurisdiction-table tbody tr>*,
+  .page-content .jurisdiction-table tbody th:first-child { padding:var(--table-cell-padding); }
+  .page-content .jurisdiction-table td[data-label]::before { margin-bottom:var(--paragraph-gap); padding-bottom:4px; }
+}
+@media (max-width:1000px) {
+  /* Retain generous touch targets after reducing purely decorative spacing. */
+  .page-content :is(.issue summary,.trend-card>summary,.pension-source-list summary,
+    .assessment-form select,.retiree-view button,.assessment-steps button,
+    .assessment-choice-group label,.assessment-estimate-panel>summary,
+    .impact-result-group>summary,.assessment-help-details summary,
+    .official-history>summary,.watch-provision summary) { min-height:44px; }
+}
+@media (max-width:720px) {
+  .page-content .assessment-steps button { min-height:54px; }
+  .page-content .assessment-form-actions,.page-content .assessment-right-actions { gap:var(--card-gap); }
+  .page-content .mobile-regime { margin-bottom:var(--paragraph-gap); }
+}
+
+.page-content .reviewed-developments article+article { margin-top:var(--page-gap); padding-top:var(--card-gap); }
+.page-content .timeline { gap:var(--card-gap); }
+.page-content .monitor-state,.page-content .text-review-details { padding:var(--detail-padding); }
+.page-content .text-review-details { margin-top:var(--heading-gap); }
+.page-content :is(.data-state,.scope-note) { margin-bottom:var(--heading-gap); }
+.page-content .source-links a { padding-block:var(--paragraph-gap); }
+@media(max-width:1000px) {
+  .page-content .source-links a { min-height:44px; }
+}
