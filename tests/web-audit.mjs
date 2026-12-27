@@ -34,6 +34,7 @@ async function audit(page,label){
   violations.push({label,id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary})).slice(0,8),count:v.nodes.length});
  }
  console.log('AXE',label,result.violations.length,'violated rules;',result.incomplete.length,'rules require manual review.');
+ for (const item of result.incomplete) console.log('AXE MANUAL REVIEW',label,item.id,JSON.stringify(item.nodes.slice(0,3).map(node=>node.target)));
 }
 async function ready(page,slug){
  const selectors={assessment:'#impactForm fieldset:not([disabled]) #impactCountry',retirees:'#jurisdictionRows tr',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};

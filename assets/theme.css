@@ -441,3 +441,9 @@ button, input, select, textarea { font-family: var(--sans); }
 html { scroll-padding-top:100px; }
 @media(max-width:720px) { .assessment-output-actions { align-items:stretch; flex-direction:column; width:100%; } html { scroll-padding-top:85px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+/* Summary headers use dark backgrounds in both comparison columns. */
+.page-content .assessment-summary-grid .assessment-summary-head > span > small,
+.page-content .assessment-double-grid .assessment-summary-head > span > small {
+  color:#fff;
+  opacity:1;
+}
