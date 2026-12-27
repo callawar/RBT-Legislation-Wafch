@@ -25,24 +25,30 @@ SOURCE_HOSTS={"www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"}
 BILL_TYPES={"hr":"house-bill","s":"senate-bill","hjres":"house-joint-resolution","sjres":"senate-joint-resolution","hconres":"house-concurrent-resolution","sconres":"senate-concurrent-resolution","hres":"house-resolution","sres":"senate-resolution"}
 AMEND_TYPES={"hamdt":"house-amendment","samdt":"senate-amendment"}
 PATTERNS={
- "RBT / CBT":r"residence[-\s]+based (?:income )?tax|citizenship[-\s]+based tax|nonresident citizens? of the united states|americans? abroad|citizens? (?:residing|living) abroad|certificate of nonresidence",
- "FATCA / FBAR":r"foreign account tax compliance act|\bFATCA\b|\bFBAR\b|foreign bank and financial account(?:s| reporting)|foreign information return penalties|foreign financial institutions",
- "NIIT / investment income":r"net investment income|\bNIIT\b|(?:investment income|capital gains).{0,70}(?:surtax|additional tax)",
- "Social Security / payroll":r"social security (?:benefits|tax|financ|trust fund)|old[-\s]age,? survivors|self[-\s]+employment (?:tax|income)|payroll tax|taxable wage (?:base|cap)|contribution and benefit base|title\s+II\s+of\s+the\s+Social Security Act",
- "Foreign tax / pensions":r"foreign tax credit|double taxation|foreign retirement plans?|foreign pensions?|foreign income tax|income tax treat(?:y|ies)|tax treat(?:y|ies)"
+ "RBT / CBT":r"residence[-\s]+based (?:income )?tax|citizenship[-\s]+based tax|nonresident citizens? of the united states|americans? abroad|citizens? (?:residing|living) abroad|certificate of nonresidence|foreign earned income (?:exclusion|excluded)|foreign housing (?:exclusion|deduction)|expatriation tax|covered expatriate|individual income tax (?:rate|surtax|bracket)|income tax (?:on|for) individuals|alternative minimum tax (?:on individuals|for individuals|exemption)|(?:surtax|additional tax) on (?:modified )?adjusted gross income",
+ "FATCA / FBAR":r"foreign account tax compliance act|\bFATCA\b|\bFBAR\b|foreign bank and financial account(?:s| reporting)|foreign information return penalties|foreign financial institutions|foreign (?:gift|trust|asset|account) (?:reporting|information return|disclosure|penalt(?:y|ies))|specified foreign financial assets|\bforms?\s+(?:3520-A|8938)\b",
+ "NIIT / investment income":r"net investment income|\bNIIT\b|tax on unearned income|unearned income (?:tax|surtax|medicare contribution)|(?:investment income|capital gains|unearned income).{0,75}(?:surtax|additional tax|medicare contribution)|(?:surtax|additional tax).{0,75}(?:investment income|unearned income|capital gains)",
+ "Social Security / payroll":r"social security (?:benefits|tax|financ|trust fund)|old[-\s]age,? survivors|self[-\s]+employment (?:tax|income)|payroll tax|taxable wage (?:base|cap)|contribution and benefit base|totalization agreement|social security benefits.{0,60}(?:tax|withhold)",
+ "Foreign tax / pensions":r"foreign tax credit|double taxation|foreign retirement plans?|foreign pensions?|foreign income tax|income tax treat(?:y|ies)|tax treat(?:y|ies)|foreign social (?:security|insurance)|treaty saving clause|(?:foreign|overseas) (?:annuit(?:y|ies)|occupational pension|government pension|deferred compensation)",
+ "Capital gains / asset transfers":r"capital gains? (?:tax|rate|exclusion|inclusion)|(?:taxation|tax rate|rate of tax) (?:of|on) capital gains|tax (?:on|rate on) (?:long[-\s]term )?capital gains|principal residence.{0,70}(?:gain|sale|exclusion)|foreign currency (?:gains?|losses?|transactions?)|foreign real property|foreign real estate|deemed sale|mark[-\s]to[-\s]market (?:tax|gain|assessment)|foreign investment in real property tax act|\bFIRPTA\b",
+ "Foreign business / investments":r"passive foreign investment compan(?:y|ies)|\bPFIC\b|controlled foreign corporations?|\bGILTI\b|global intangible low[-\s]taxed income|net CFC tested income|subpart F income|foreign (?:grantor |nongrantor )?trusts?|foreign (?:corporate|corporation|company) ownership|section 951A of the Internal Revenue Code",
+ "Households / estate and gift":r"estate (?:and gift )?tax (?:rate|exemption|exclusion|credit|liability)|(?:increase|decrease|repeal|reduce|raise|eliminate).{0,40}(?:estate|gift) tax|gift tax (?:rate|exemption|exclusion|credit|liability)|generation[-\s]skipping transfer tax|noncitizen spouse|non[-\s]citizen spouse|nonresident (?:alien )?spouse|(?:citizens?|taxpayers?) (?:living|residing) abroad.{0,90}(?:dependen(?:t|cy)|child tax credit|filing status)|(?:dependent|child tax credit|filing status).{0,90}(?:citizens?|taxpayers?) (?:living|residing) abroad"
 }
 CODE_SECTIONS={
- "RBT / CBT":r"900[a-c]?|911|877a",
- "FATCA / FBAR":r"147[1-4]|6038d|6039f|6048",
+ "RBT / CBT":r"900[a-c]?|911|877a|1\s*\([a-dj]\)|55|63",
+ "FATCA / FBAR":r"147[1-4]|6038[a-d]?|6039f|6046a?|6048|6677|6752",
  "NIIT / investment income":r"1411",
- "Social Security / payroll":r"86|140[12]|3101|3111|3121",
- "Foreign tax / pensions":r"901|904"
+ "Social Security / payroll":r"86|140[12]|310[12]|3111|3121|871\s*\(a\)\s*\(3\)",
+ "Foreign tax / pensions":r"894|901|904|402\s*\(b\)",
+ "Capital gains / asset transfers":r"1\s*\(h\)|121|865|897|988|1445",
+ "Foreign business / investments":r"951a?|956|962|1248|129[1-8]",
+ "Households / estate and gift":r"152|6013|2001|2010|2501|2511|2523|2601"
 }
 RX={k:re.compile(v,re.I) for k,v in PATTERNS.items()}
 # Match the actual IRC citation, rather than identically numbered provisions of another law.
-CODE_RX={k:re.compile(r"(?:\b26\s*U\.?\s*S\.?\s*C\.?\s*(?:§\s*)?(?:"+v+r")\b|\b(?:section|sec\.|§)\s*(?:"+v+r")\b(?:\s*\([a-z0-9]+\))*\s+of\s+(?:the\s+)?(?:Internal Revenue Code(?: of 1986)?|title\s+26))",re.I) for k,v in CODE_SECTIONS.items()}
+CODE_RX={k:re.compile(r"(?:\b26\s*U\.?\s*S\.?\s*C\.?\s*(?:§\s*)?(?:"+v+r")(?![a-z0-9])|\b(?:section|sec\.|§)\s*(?:"+v+r")(?![a-z0-9])(?:\s*\([a-z0-9]+\))*\s+of\s+(?:the\s+)?(?:Internal Revenue Code(?: of 1986)?|title\s+26))",re.I) for k,v in CODE_SECTIONS.items()}
 PINS_EXTRA={"bill/119/s/5922":["NIIT / investment income","Social Security / payroll"],"bill/119/hr/11373":["RBT / CBT","FATCA / FBAR","Foreign tax / pensions"],"bill/119/hr/11496":["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"]}
-SCREENING_VERSION=2
+SCREENING_VERSION=3
 MAX_DOC=16*1024*1024
 TRANSIENT_HTTP={408,429,500,502,503,504,520,521,522,523,524}
 
@@ -187,6 +193,10 @@ def matches(text):
     fbar=re.search(r"\b(?:31\s*U\.?\s*S\.?\s*C\.?\s*(?:§\s*)?5314|section\s+5314\s+of\s+title\s+31)\b",text,re.I)
     if fbar and not any(m["topic"]=="FATCA / FBAR" for m in result):
         result.append({"topic":"FATCA / FBAR","phrase":fbar.group(0),"context":text[max(0,fbar.start()-100):fbar.end()+100]})
+    # Totalization treaties and Social Security contributions are also governed outside Title 26.
+    totalization=re.search(r"\b(?:42\s*U\.?\s*S\.?\s*C\.?\s*(?:§\s*)?433|section\s+233\s+of\s+the\s+Social Security Act)\b",text,re.I)
+    if totalization and not any(m["topic"]=="Social Security / payroll" for m in result):
+        result.append({"topic":"Social Security / payroll","phrase":totalization.group(0),"context":text[max(0,totalization.start()-100):totalization.end()+100]})
     return result
 
 def retained_matches(previous):

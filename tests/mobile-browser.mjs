@@ -43,7 +43,20 @@ try {
      await visible(page,'.page-banner h1');
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
+     if(slug==='monitor') {
+       await visible(page,'#trendSignals .trend-signals a');
+       assert.equal(await page.locator('#trendSignals .trend-signals a').count(),8);
+     }
      if(slug==='sources') {
+       await visible(page,'#legislativeTrends .trend-card');
+       assert.equal(await page.locator('#legislativeTrends .trend-card').count(),8);
+       const second=page.locator('#legislativeTrends .trend-card').nth(1);
+       await second.locator('summary').first().click();
+       await visible(page,'#legislativeTrends .trend-card[open] .trend-cbt');
+       assert.equal(await second.getAttribute('open'),'');
+       await noOverflow(page,`${width}px expanded legislative trend comparison`);
+       await second.locator('summary').first().click();
+
        await visible(page,'#impactWatch .watch-impact');
        assert.equal(await page.locator('#impactWatch .watch-impact').count(),14);
        assert.equal(await page.locator('#impactWatch .watch-rec').count(),0);

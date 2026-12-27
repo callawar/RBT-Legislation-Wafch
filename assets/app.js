@@ -23,7 +23,7 @@ function officialEvent(item) {
   return `<article class="event"><time datetime="${esc(item.date)}">${esc(fmtDate(item.date))}</time><h4>${esc(item.title)}</h4><p>${esc(item.description)}</p><p><strong>Legal status:</strong> ${esc(item.status)}</p><p><a class="snapshot-link" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">Official source ↗</a></p></article>`;
 }
 // The linked areas map to actual monitor screening labels, or to separate official sources.
-const monitorCategories=["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"];
+const monitorCategories=["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions","Capital gains / asset transfers","Foreign business / investments","Households / estate and gift"];
 const monitorTopicUrl=topic=>"monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records";
 const topicLinks={
   "Citizenship-based taxation":[["View CBT/RBT records",monitorTopicUrl("RBT / CBT")],["Bill analysis","legislation.html"]],
@@ -34,6 +34,25 @@ const topicLinks={
   "Judicial and policy developments":[["View legislative records","monitor.html#tracked-records"],["U.S. Tax Court opinions","https://ustaxcourt.gov/find-an-opinion/"],["Federal Register","https://www.federalregister.gov/"]]
 };
 const renderTopicLinks=t=>(topicLinks[t.title]||[["View monitoring records","monitor.html#tracked-records"]]).map(([label,url])=>'<a href="'+esc(url)+'"'+(url.startsWith("https:")?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+' →</a>').join("");
+// Trend profiles are editorial explanations, separate from automated record screening.
+function renderTrends(entries) {
+  $("#legislativeTrends").innerHTML=entries.map((t,i)=>`<details class="trend-card" id="trend-${esc(t.id)}"${i===0?' open':''}>
+    <summary><div><h3>${esc(t.title)}</h3><p>${esc(t.financial)}</p></div></summary>
+    <div class="trend-content"><p class="trend-watch"><strong>What the monitor screens:</strong> ${esc(t.watch)}</p>
+      <div class="trend-pair"><div class="trend-cbt"><h4>Remain on CBT</h4><p>${esc(t.cbt)}</p></div><div class="trend-rbt"><h4>Elect RBT (proposed)</h4><p>${esc(t.rbt)}</p></div></div>
+      <p class="trend-example"><strong>Example or legislative signal:</strong> ${esc(t.example)}</p>
+      <details class="watch-provision"><summary>Primary sources and related analysis</summary>
+        <ul>${t.references.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a></li>`).join("")}</ul>
+        <ul>${t.relatedImpactIds.map(id=>`<li><a href="#watch-${esc(id)}">${esc(data.impactWatch.find(x=>x.id===id)?.title||id)} ↓</a></li>`).join("")}</ul>
+      </details>
+      <p class="trend-links"><a href="${esc(monitorTopicUrl(t.category))}">View screened legislative records →</a></p>
+    </div></details>`).join("");
+  const hash=globalThis.location?.hash?.slice(1);
+  if(hash&&/^trend-[a-z-]+$/.test(hash)){
+    const el=document.getElementById?.(hash);
+    if(el){el.open=true;el.scrollIntoView?.({block:"start"});}
+  }
+}
 // Each topic separates the reviewed proposal, an illustrative scenario, practical consequences and neutral monitoring questions.
 function renderImpactWatch(entries) {
   const navLabels={
@@ -101,6 +120,7 @@ async function boot() {
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
   if($("#impactWatch")) renderImpactWatch(data.impactWatch||[]);
+  if($("#legislativeTrends")) renderTrends(data.legislativeTrends||[]);
   if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="topic-links">${renderTopicLinks(t)}</div></article>`).join("");
   document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;
@@ -121,6 +141,7 @@ boot().catch(error=>{
   if($("#dataStatus")) $("#dataStatus").textContent="Research data could not load.";
   if($("#issuesList")) $("#issuesList").innerHTML='<div class="empty">Try reloading the page, or <a class="snapshot-link" href="data/research.json">open the research dataset directly</a>.</div>';
   if($("#legislativeEvents")) $("#legislativeEvents").textContent="Research data unavailable.";
+  if($("#legislativeTrends")) $("#legislativeTrends").textContent="Trend explanations could not load. Open the research dataset or live monitor.";
   if($("#impactWatch")) $("#impactWatch").innerHTML='<p class="empty">Potential legislative impacts could not load. <a href="data/research.json">Open the research dataset directly.</a></p>';
 });
 const allowedHosts = new Set(["www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"]);
@@ -160,6 +181,13 @@ function loadMonitor(){
     };
     const relevant=r=>pinned.has(r.id)||!r.id||(r.screeningVersion>=2?r.topics.length>0:[...(r.metadataMatches||[]),...r.textVersions.flatMap(v=>v.matches||[])].some(contextual));
     const items=Object.values(m.records).sort((a,b)=>(b.latestAction?.date||b.introducedDate||"").localeCompare(a.latestAction?.date||a.introducedDate||""));
+    if($("#trendSignals")) {
+      // Count distinct official records, not keyword hits, text versions or duplicated actions.
+      // A category count is a navigation aid, never proof of an increasing policy trend.
+      const screened=items.filter(relevant);
+      const labels={"RBT / CBT":"Worldwide income and RBT eligibility","FATCA / FBAR":"Banking and reporting","NIIT / investment income":"Investment surtaxes","Social Security / payroll":"Social Security and payroll","Foreign tax / pensions":"Pensions and double taxation","Capital gains / asset transfers":"Asset sales and currency","Foreign business / investments":"Foreign funds and businesses","Households / estate and gift":"Households and inheritance"};
+      $("#trendSignals").innerHTML=`<p class="panel-note">Distinct screened records in the available archive, including older measures. Counts indicate review candidates, not confirmed trends or changes in law. ${m.screeningVersion>=3?"Expanded screening applies to records checked under the new rules; older records may retain earlier classifications.":"Expanded screening is configured; this snapshot predates it."} See the coverage status above.</p><div class="trend-signals">${monitorCategories.map(t=>{const candidates=screened.filter(r=>r.topics.includes(t));const n=candidates.length;const latest=candidates.map(r=>r.latestAction?.date).filter(Boolean).sort().at(-1);return `<a href="${esc(monitorTopicUrl(t))}"><span>${esc(labels[t]||t)}</span><small>${n?n+" screened "+(n===1?"record":"records"):"No stored matches yet"}</small>${latest?`<small>Latest recorded action: ${esc(latest)}</small>`:""}</a>`;}).join("")}</div>`;
+    }
     const events=m.events.filter(e=>m.records[e.recordId]&&relevant(m.records[e.recordId])).slice(0,20);
     $("#monitorEvents").innerHTML=events.length?events.map(e=>`<article class="monitor-event"><time>Observed ${esc(friendlyTime(e.observedAt))} ${e.sourceDate?" · source date "+esc(e.sourceDate):""}</time><h4>${esc(e.title)}</h4><p>${esc(e.kind==="first-observed"?"First observation":e.kind==="official-action"?"Official action":"Text version")} · ${esc(e.description)}</p>${e.previous?.text?`<p>Previous recorded action: ${esc(e.previous.text)}</p>`:""}${sourceLink(e.sourceUrl)}</article>`).join(""):'<p>No source observations available yet.</p>';
     let shown=15;
@@ -170,14 +198,14 @@ function loadMonitor(){
       const category=monitorCategories.find(t=>t.toLowerCase()===term);
       const found=items.filter(r=>($("#monitorAll")?.checked||relevant(r))&&(category?r.topics.includes(category):JSON.stringify(r).toLowerCase().includes(term)));
       $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
-      $("#monitorRecords").innerHTML=found.slice(0,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis.</p></details>`).join("")||'<p>No matching records in the available snapshot. Review source coverage before inferring that no legislation exists.</p>';
+      $("#monitorRecords").innerHTML=found.slice(0,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></details>`).join("")||'<p>No matching records in the available snapshot. Review source coverage before inferring that no legislation exists.</p>';
       $("#monitorMore").hidden=shown>=found.length;
     };
     $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});
     $("#monitorAll")?.addEventListener("change",()=>{shown=15;renderMonitorRecords()});
     $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords()});
     renderMonitorRecords();
-  }).catch(()=>{if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Automated record unavailable. The independently verified GPO House text remains available above.";});
+  }).catch(()=>{if($("#trendSignals"))$("#trendSignals").textContent="Screening snapshot unavailable; review the trend explanations in Sources & scope.";if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Automated record unavailable. The independently verified GPO House text remains available above.";});
 }
 
 if($("#monitorState")||$("#candidateStatus")||$("#senateStatus")) loadMonitor();

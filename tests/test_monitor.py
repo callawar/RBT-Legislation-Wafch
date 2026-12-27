@@ -62,6 +62,29 @@ class Tests(unittest.TestCase):
         self.assertEqual(m.house_body_comparison(changed)["status"],"section-fingerprint-difference-review-required")
         self.assertEqual(m.house_body_comparison(reference+" additional substantive text")["status"],"inconclusive-trailing-text")
         self.assertTrue(m.house_body_comparison("partial text")["status"].startswith("inconclusive"))
+    def test_expanded_trend_screening_with_generic_bill_title(self):
+        cases={
+            "NIIT / investment income":"Tax on unearned income. Section 1411(a) of the Internal Revenue Code of 1986 is amended.",
+            "Social Security / payroll":"42 U.S.C. 433; contribution and benefit base; totalization agreement.",
+            "Foreign tax / pensions":"Section 402(b) of the Internal Revenue Code; foreign occupational pension.",
+            "RBT / CBT":"Foreign housing deduction; section 911 of the Internal Revenue Code.",
+            "FATCA / FBAR":"Section 6038B of the Internal Revenue Code; foreign information return penalties.",
+            "Capital gains / asset transfers":"Section 1(h) of the Internal Revenue Code; foreign currency gains.",
+            "Foreign business / investments":"Section 1298 of the Internal Revenue Code; net CFC tested income.",
+            "Households / estate and gift":"Section 2010 of the Internal Revenue Code; estate tax exemption."
+        }
+        self.assertEqual(set(cases),set(m.PATTERNS))
+        for category,context in cases.items():
+            self.assertIn(category,{x["topic"] for x in m.matches(context)})
+        for text in ("Section 1298 of title 10", "Section 988 of the farm bill", "Section 2010 of title 42", "The authorization of 8938 units", "Section 14112 of the Internal Revenue Code"):
+            self.assertFalse(m.matches(text),text)
+        client=Fake()
+        with patch.object(client,"read",return_value=("<bill><text>"+" ".join(cases.values())+"</text></bill>").encode()):
+            out=m.run(client,EMPTY,CONFIG,NOW)
+        self.assertEqual(set(out["records"]["bill/119/hr/88"]["topics"]),set(cases))
+        self.assertEqual(out["screeningVersion"],3)
+        self.assertEqual(out["records"]["bill/119/hr/88"]["screeningVersion"],3)
+
     def test_rollover(self):
         self.assertEqual(m.current_congress(NOW),119)
         self.assertEqual(m.current_congress(datetime(2027,1,2,tzinfo=timezone.utc)),119)

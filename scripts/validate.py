@@ -37,6 +37,21 @@ for item in data["impactWatch"]:
         assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and urlsplit(ref["url"]).hostname in {"www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov","www.govinfo.gov"}, ref
     assert item["category"] in {"RBT / CBT", "FATCA / FBAR", "NIIT / investment income", "Social Security / payroll", "Foreign tax / pensions"}
     assert set(item["issueIds"]) <= ids
+from monitor import PATTERNS, CODE_SECTIONS
+trend_ids = set()
+trend_categories = set()
+for item in data["legislativeTrends"]:
+    assert all(isinstance(item.get(k), str) and item[k].strip() for k in ("id","category","title","watch","cbt","rbt","financial","example"))
+    assert item["id"] not in trend_ids and all(c.islower() or c == "-" for c in item["id"])
+    trend_ids.add(item["id"])
+    assert item["category"] not in trend_categories
+    trend_categories.add(item["category"])
+    assert set(item["relatedImpactIds"]) <= watch_ids
+    assert len(item["references"]) >= 2
+    for ref in item["references"]:
+        assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and urlsplit(ref["url"]).hostname in {"www.govinfo.gov","www.irs.gov","uscode.house.gov"}
+assert trend_categories == set(PATTERNS) == set(CODE_SECTIONS)
+print(f"Validated {len(trend_ids)} comparative legislative-trend profiles and corresponding scanner categories.")
 for item in data["researchActivity"]:
     date.fromisoformat(item["date"])
     assert item.get("title") and item.get("description")

@@ -819,5 +819,236 @@
         }
       ]
     }
+  ],
+  "legislativeTrends": [
+    {
+      "id": "investment-surtaxes",
+      "category": "NIIT / investment income",
+      "title": "Investment surtaxes and Social Security financing",
+      "watch": "Rate increases, lower income thresholds, expanded investment-income definitions, new taxes on unearned income and changes to treaty or foreign-tax-credit treatment, including provisions hidden in Social Security funding packages.",
+      "cbt": "Citizens remaining on CBT retain exposure to NIIT on applicable worldwide investment income. Ordinary foreign tax credits generally do not offset NIIT; treaty-specific relief requires separate analysis.",
+      "rbt": "The introduced RBT bill would generally treat a qualifying nonresident elector as a nonresident alien for subtitle A, so the existing § 1411(e)(1) exclusion could apply. Trust exceptions, re-entry or changes to the surtax itself can change that outcome. The election would not repeal NIIT for citizens who stay on CBT.",
+      "financial": "Higher surtaxes can compound the loss of after-tax investment wealth for CBT taxpayers, even where foreign income tax is already paid.",
+      "example": "S. 5922 § 5(a), introduced Dec. 10, 2026, proposes a phased rate increase from 3.8% to 10% by 2032. On a constant $100,000 amount subject to NIIT, that is $3,800 versus $10,000 annually (+$6,200). It is a proposal, not a tax increase currently in force.",
+      "references": [
+        {
+          "label": "S. 5922, 119th Cong. §§ 2–5 (as introduced Dec. 10, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5922is/xhtml/BILLS-119s5922is.html"
+        },
+        {
+          "label": "I.R.C. § 1411",
+          "url": "https://uscode.house.gov/us/usc/119-118/t26/s1411/"
+        },
+        {
+          "label": "H.R. 11496, § 2(a), proposed § 900(a)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "niit"
+      ]
+    },
+    {
+      "id": "work-benefits",
+      "category": "Social Security / payroll",
+      "title": "Social Security, earnings and payroll taxes",
+      "watch": "Changes to the taxable wage base, employee and employer payroll rates, self-employment tax, benefit formulas, U.S. Social Security taxation and rules affecting totalization agreements.",
+      "cbt": "Employees and contractors can face higher U.S. contributions where U.S. social-insurance law applies. FEIE does not eliminate self-employment tax. Totalization agreements can allocate contributions to one system; income-tax treaties alone do not settle this question. Benefit tax changes affect current retirees.",
+      "rbt": "Proposed nonresident treatment may change self-employment tax under § 1402(b), but does not automatically end employee payroll taxes, guarantee continued benefit accrual or remove U.S.-source Social Security withholding. Country-specific treaty and totalization rules remain central.",
+      "financial": "Contribution increases reduce take-home pay; changes to benefit formulas or withholding affect retirement cash flow.",
+      "example": "S. 5922 §§ 2–4 would change contributions and benefits if enacted. A separate proposal to change taxation of Social Security benefits must be checked for citizen, resident and nonresident treatment.",
+      "references": [
+        {
+          "label": "S. 5922, §§ 2–4",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5922is/xhtml/BILLS-119s5922is.html"
+        },
+        {
+          "label": "IRS — self-employment tax abroad",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/self-employment-tax-for-businesses-abroad"
+        },
+        {
+          "label": "IRS Publication 915",
+          "url": "https://www.irs.gov/publications/p915"
+        },
+        {
+          "label": "H.R. 11496, proposed § 900(a)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "payroll",
+        "retirement-income"
+      ]
+    },
+    {
+      "id": "retirement-treaties",
+      "category": "Foreign tax / pensions",
+      "title": "Foreign pensions, treaties and double taxation",
+      "watch": "Changes to foreign tax credit eligibility and limits, treaty saving clauses, pension exclusions, deferred compensation, private or occupational plans, government pensions and foreign social insurance.",
+      "cbt": "Private and occupational pensions, government pensions and foreign social insurance can receive different treatment. Citizenship saving clauses and credit limitations can leave overlapping taxes; without an applicable treaty, domestic relief rules control.",
+      "rbt": "Under the draft, the U.S. waives treaty saving clauses for electors. That does not create a treaty for non-treaty jurisdictions, guarantee local exemptions or eliminate retained trust rules. U.S.-source retirement income may remain subject to nonresident tax and withholding.",
+      "financial": "Changes to pension taxation or creditability can reduce spendable pension income, create double taxation or trigger tax before distribution.",
+      "example": "H.R. 11373 § 2202 calls for studying non-treaty double taxation and foreign retirement plans treated as PFICs. A study is not immediate tax relief. Check operative law before assuming a new pension exemption.",
+      "references": [
+        {
+          "label": "H.R. 11373, 119th Cong. § 2202 (enrolled 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
+        },
+        {
+          "label": "IRS — foreign pension and annuity distributions",
+          "url": "https://www.irs.gov/businesses/the-taxation-of-foreign-pension-and-annuity-distributions"
+        },
+        {
+          "label": "IRS Publication 514",
+          "url": "https://www.irs.gov/publications/p514"
+        },
+        {
+          "label": "H.R. 11496, proposed § 900(a)(6)–(8)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "foreign-plans",
+        "double-tax",
+        "retirement-income"
+      ]
+    },
+    {
+      "id": "citizenship-residence",
+      "category": "RBT / CBT",
+      "title": "Worldwide income, eligibility and relief under CBT",
+      "watch": "Any successor RBT bill, individual income-tax rates and surtaxes, alternative minimum tax, FEIE or housing-exclusion changes, foreign tax credit restrictions, residency and election deadlines, departure tax, grandfathering, and revocation provisions.",
+      "cbt": "Citizens who decline or cannot make an election still report worldwide income under existing rules. Higher individual rates or new income surtaxes, a narrowed exclusion or credit can increase U.S. tax even without any change to RBT; broad relief could benefit them without an election.",
+      "rbt": "Qualified electors may gain foreign-source income relief, but assess eligibility, retained U.S.-source tax, one-off transition costs, loss of grandfathering and return to CBT. A later bill could modify the boundaries.",
+      "financial": "Compare combined U.S. and local tax, recurring preparation costs and entry or re-entry costs rather than U.S. income tax alone.",
+      "example": "Potential scenario: foreign tax credits fully offset $3,000 of ordinary U.S. tax today. A hypothetical $1,000 reduction in the usable credit leaves $1,000 extra U.S. tax, assuming the underlying liability is unchanged. RBT is a separate conditional comparison.",
+      "references": [
+        {
+          "label": "IRS — U.S. citizens and resident aliens abroad",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"
+        },
+        {
+          "label": "IRS — foreign earned income exclusion",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion"
+        },
+        {
+          "label": "H.R. 11496, proposed §§ 900–900C",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "eligibility",
+        "departure-tax",
+        "employment"
+      ]
+    },
+    {
+      "id": "banking-enforcement",
+      "category": "FATCA / FBAR",
+      "title": "Reporting, account access and enforcement",
+      "watch": "FATCA and FBAR thresholds, foreign financial institution duties, civil penalties, assessment authority, appeal periods, foreign trust or gift reporting and digital-asset reporting where it affects foreign accounts.",
+      "cbt": "CBT taxpayers generally retain applicable account, asset and information-reporting duties; penalties or compliance costs can arise despite little or no U.S. income tax. A change in enforcement procedure can affect access to independent review.",
+      "rbt": "Draft relief covers specified reports and participating financial institutions, subject to certification; retained trust and other requirements need separate review. Broader reform might help both groups if it expressly extends to non-electors.",
+      "financial": "Increased annual preparation costs, penalties and loss of affordable banking can erode household wealth; procedural protection is different from repeal of the underlying penalty.",
+      "example": "H.R. 11373 §§ 2201–2205 (enrolled) separately proposes studies, notice and appeal changes. Section 2204 expands assessment authority subject to exceptions and provides pre-assessment appeal protections. Enactment not independently verified here.",
+      "references": [
+        {
+          "label": "H.R. 11373, §§ 2201–2205 (enrolled 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
+        },
+        {
+          "label": "IRS — foreign account reporting",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"
+        },
+        {
+          "label": "H.R. 11496, §§ 2–5",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "banking",
+        "compliance"
+      ]
+    },
+    {
+      "id": "asset-transfers",
+      "category": "Capital gains / asset transfers",
+      "title": "Asset sales, capital gains and currency",
+      "watch": "Changes to capital gains rates, principal-home exclusions, basis, foreign currency gains, U.S. real-property withholding and deemed-sale or mark-to-market rules.",
+      "cbt": "Foreign property and investment gains may be taxed in both countries. U.S.-dollar basis and currency translation can produce a different taxable gain than the local calculation; credit limits and timing can prevent full offset.",
+      "rbt": "Foreign-source gain relief may apply while eligible, but proposed departure tax can accelerate gains and U.S. real property remains a separate exposure. Review asset source, basis, retained exceptions and the final effective date.",
+      "financial": "An asset sale can create a one-time cash tax or overlapping tax in two countries. Timing and liquidity matter independently of annual income tax.",
+      "example": "Illustration: on $50,000 of gain subject to a hypothetical additional 2-percentage-point tax, the added liability is $1,000 before credits. This is an analytical scenario, not a pending rate proposal.",
+      "references": [
+        {
+          "label": "IRS — filing requirements and foreign currency translation",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-residents-abroad-filing-requirements"
+        },
+        {
+          "label": "H.R. 11496, proposed § 900A",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        },
+        {
+          "label": "H.R. 11373, § 2202",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "departure-tax",
+        "us-income"
+      ]
+    },
+    {
+      "id": "foreign-investments",
+      "category": "Foreign business / investments",
+      "title": "Local investment funds, trusts and businesses",
+      "watch": "Changes to passive foreign investment company (PFIC), controlled foreign corporation (CFC), Subpart F, GILTI or successor regimes, corporate ownership thresholds and foreign trust reporting.",
+      "cbt": "Ordinary locally held funds and employer pension investments can trigger PFIC rules; qualifying foreign company ownership can trigger income inclusions and extra reporting even without cash distributions.",
+      "rbt": "RBT may change U.S.-person treatment while eligible, but the draft preserves certain trust treatment and limits re-entry relief. Check underlying entities, ownership and transition rules; neither all PFIC nor all CFC exposure necessarily disappears.",
+      "financial": "Tax on undistributed amounts and professional fees can reduce reinvestable savings or require cash from other sources.",
+      "example": "Example: a new reporting obligation costing $1,200 annually reduces investable savings by $6,000 over five years before any return on that money. The amount is illustrative.",
+      "references": [
+        {
+          "label": "IRS — Form 8621 and PFIC reporting",
+          "url": "https://www.irs.gov/forms-pubs/about-form-8621"
+        },
+        {
+          "label": "H.R. 11496, proposed §§ 900(a)(4), (7)–(9), 900A",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        },
+        {
+          "label": "H.R. 11373, § 2202",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "foreign-business",
+        "foreign-plans"
+      ]
+    },
+    {
+      "id": "households-transfers",
+      "category": "Households / estate and gift",
+      "title": "Household tax, inheritance and transfers",
+      "watch": "Changes to filing status, dependent eligibility, child credits, estate and gift tax exemptions, citizenship-based transfer taxes and cross-border spousal rules.",
+      "cbt": "Changes in family credits or estate and gift taxation can affect citizens irrespective of residence and election availability; coordinate foreign inheritance or gift tax rules.",
+      "rbt": "The proposed RBT election is principally an income-tax election. It does not generally convert a citizen into a noncitizen for estate and gift tax purposes. Proposed dependent restrictions and retained exceptions require household-level review.",
+      "financial": "Lost deductions or credits and transfer taxes can outweigh individual income-tax savings or reduce assets passing to heirs.",
+      "example": "Hypothetical: loss of a $1,500 otherwise allowable family tax credit would reduce annual household savings by $1,500. Actual eligibility depends on enacted law and family facts.",
+      "references": [
+        {
+          "label": "IRS — citizens abroad and income, estate and gift filing",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"
+        },
+        {
+          "label": "H.R. 11496, § 2(c), proposed § 152(b)(4); § 2(a), proposed § 900(a)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        }
+      ],
+      "relatedImpactIds": [
+        "household-election",
+        "estate-tax"
+      ]
+    }
   ]
 }

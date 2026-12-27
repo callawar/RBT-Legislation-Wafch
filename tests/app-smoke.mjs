@@ -67,6 +67,28 @@ $("#monitorSearch").value="";$("#monitorSearch").events.input();
 assert.match($("#monitorRecords").innerHTML,/Unrelated fixture/);
 delete globalThis.location;
 console.log("PASS: scope links preselect actual monitor category, clear filter restores all records");
+assert.equal(data.legislativeTrends.length,8);
+assert.equal(($("#legislativeTrends").innerHTML.match(/class="trend-card"/g)||[]).length,8);
+assert.equal(($("#legislativeTrends").innerHTML.match(/Remain on CBT/g)||[]).length,8);
+assert.equal(($("#legislativeTrends").innerHTML.match(/Elect RBT \(proposed\)/g)||[]).length,8);
+assert.match($("#legislativeTrends").innerHTML,/\$6,200/);
+assert.match($("#trendSignals").innerHTML,/Counts indicate review candidates/);
+for(const t of data.legislativeTrends) {
+  const url="monitor.html?topic="+encodeURIComponent(t.category)+"#tracked-records";
+  assert.ok($("#legislativeTrends").innerHTML.includes(url));
+  assert.ok($("#trendSignals").innerHTML.includes(url));
+}
+globalThis.location={search:"?topic="+encodeURIComponent("Capital gains / asset transfers")};
+monitor.records.trendfixture={identifier:"H.R. trendfixture",title:"Capital gains fixture",topics:["Capital gains / asset transfers"],latestAction:{date:"2026-12-26",text:"Fixture"},textVersions:[],unavailableText:[],sourceUrl:"https://www.congress.gov/",screeningVersion:3};
+await import(new URL("../assets/app.js?expanded-trend-test",import.meta.url).href);
+await new Promise(resolve=>setTimeout(resolve,50));
+assert.equal($("#monitorSearch").value,"Capital gains / asset transfers");
+assert.match($("#monitorRecords").innerHTML,/Capital gains fixture/);
+assert.doesNotMatch($("#monitorRecords").innerHTML,/NIIT fixture/);
+assert.match($("#trendSignals").innerHTML,/1 screened record/);
+delete globalThis.location;
+console.log("PASS: eight trend comparisons, screening links and expanded-category filter");
+
 
 const assessment=(p)=>Object.fromEntries(evaluateProfile(p).cards.map(c=>[c.id,c]));
 const malaysia=assessment(profiles.retiree);
