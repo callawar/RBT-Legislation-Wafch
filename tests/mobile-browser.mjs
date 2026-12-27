@@ -38,6 +38,7 @@ try {
  for(const width of [320,390,768,1366]){
    const context=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1});
    const page=await context.newPage();
+   let firstFooterHeight;
    for(const slug of pages) {
      await page.goto(base+'/'+slug+'.html');
      await visible(page,'.page-banner h1');
@@ -70,6 +71,18 @@ try {
        await page.locator('#impactWatch .watch-monitoring>summary').first().click();
      }
      await noOverflow(page,`${width}px ${slug}`);
+     const footer=page.locator('footer');
+     const footerBox=await footer.boundingBox();
+     const privacy=footer.locator('a[href="privacy.html"]'), top=footer.locator('a[href="#top"]');
+     assert.equal(await privacy.count(),1);
+     assert.equal(await top.count(),1);
+     const privacyBox=await privacy.boundingBox(), topBox=await top.boundingBox();
+     assert.ok(privacyBox.height>=36 && topBox.height>=36,`${width}px ${slug}: footer links too small`);
+     assert.ok(Math.abs(privacyBox.y-topBox.y)<=1,`${width}px ${slug}: footer links are not aligned`);
+     assert.ok(privacyBox.x+privacyBox.width+8<=topBox.x,`${width}px ${slug}: footer links overlap or crowd`);
+     assert.ok(footerBox.height<=(width<=720?124:70),`${width}px ${slug}: footer is unnecessarily tall (${footerBox.height}px)`);
+     if(firstFooterHeight===undefined) firstFooterHeight=footerBox.height;
+     assert.ok(Math.abs(footerBox.height-firstFooterHeight)<=1,`${width}px ${slug}: inconsistent footer height`);
      const menu=page.locator('.mobile-menu-toggle');
      const nav=page.locator('#main-navigation');
      if(width<=1000){
@@ -137,7 +150,7 @@ try {
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
    if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
-   console.log(`PASS: ${width}px — seven pages, menu, assessment steps/results, estimates, pension and Social Security cards`);
+   console.log(`PASS: ${width}px — eight pages, compact footer, menu, assessment steps/results, estimates, pension and Social Security cards`);
    await context.close();
  }
  const noJS=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
