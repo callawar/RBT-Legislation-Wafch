@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-26T10:56:10Z",
+  "lastSuccessfulCheck": "2026-12-27T08:47:03Z",
   "coverage": {
-    "from": "2026-12-20T04:09:01Z",
-    "through": "2026-12-21T06:09:01Z",
+    "from": "2026-12-21T04:09:01Z",
+    "through": "2026-12-22T18:09:01Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 60,
-      "amendmentRecordsScreened": 8,
-      "textVersionsScreened": 161,
-      "recordsWithUnavailableText": 11,
-      "recordsMatched": 26,
-      "govInfoPackages": 23
+      "billRecordsScreened": 438,
+      "amendmentRecordsScreened": 25,
+      "textVersionsScreened": 879,
+      "recordsWithUnavailableText": 41,
+      "recordsMatched": 15,
+      "govInfoPackages": 144
     },
-    "requestCount": 333,
+    "requestCount": 1826,
     "initialLookbackDays": 7,
     "catchingUp": true
   },
@@ -39,6 +39,7 @@
         "text": "Referred to the House Committee on Ways and Means."
       },
       "topics": [
+        "Capital gains / asset transfers",
         "FATCA / FBAR",
         "Foreign tax / pensions",
         "RBT / CBT"
@@ -60,17 +61,22 @@
             {
               "topic": "RBT / CBT",
               "phrase": "Residence-Based Tax",
-              "context": "118 HR 10468 IH: Residence-Based Taxation for Americans Abroad Act U.S. House of Representatives 2024-12-18 text/xml EN Pursua"
+              "context": "118 HR 10468 IH: Residence-Based Taxation for Americans Abroad Act U.S. House of Representatives 2024-12-18 text/xml EN Pursuant to Titl"
             },
             {
               "topic": "FATCA / FBAR",
               "phrase": "FATCA",
-              "context": "ll be applied without regard to the phrase a citizen or . (5) Coordination with FATCA withholding For purposes of section 1472, an electing individual with a certificate of no"
+              "context": "n 7701(a)(30)(A) shall be applied without regard to the phrase a citizen or . (5) Coordination with FATCA withholding For purposes of section 1472, an electing individual with a certificate of nonresidency"
             },
             {
               "topic": "Foreign tax / pensions",
-              "phrase": "income tax treaty",
-              "context": "United States waives the application of each saving clause in any United States income tax treaty with respect to electing individuals. For purposes of the preceding sentence, the term sa"
+              "phrase": "Treaty saving clause",
+              "context": "50) shall not be treated as applying with respect to the application of this subpart. (8) Waiver of Treaty saving clause The United States waives the application of each saving clause in any United States income tax trea"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Deemed sale",
+              "context": "eferred income of certain electing individuals (a) General rules For purposes of this subtitle— (1) Deemed sale All property of a specified electing individual shall be treated as sold on the day before the elec"
             }
           ],
           "packageId": null
@@ -100,7 +106,8 @@
           "code": "H11100"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hr/11496": {
       "id": "bill/119/hr/11496",
@@ -114,9 +121,13 @@
         "text": "Referred to the House Committee on Ways and Means."
       },
       "topics": [
+        "Capital gains / asset transfers",
         "FATCA / FBAR",
+        "Foreign business / investments",
         "Foreign tax / pensions",
-        "RBT / CBT"
+        "NIIT / investment income",
+        "RBT / CBT",
+        "Social Security / payroll"
       ],
       "metadataMatches": [
         {
@@ -127,6 +138,70 @@
       ],
       "textVersions": [
         {
+          "type": "GPO introduced House reference",
+          "date": "2026-12-16",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html",
+          "sha256": "d80521030cf24ddd1c6f3deab53e3d9155a43b86640e652cfb50680fc6b78042",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "residence-based income tax",
+              "context": "CONGRESS 2d Session H. R. 11496 To amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes. IN THE HOUSE OF REPRESENTATI"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": "n 7874 shall be applied without regard to any election under this section. “(10) C OORDINATION WITH FATCA WITHHOLDING.—For rules preventing electing individuals from being treated as specified United State"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment income",
+              "context": "vi) that limits contributions to employer contributions or amounts attributable to earned income or self-employment income, in a manner consistent with the general contribution limitations (other than the amount of such an"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "TREATY SAVING CLAUSE",
+              "context": "6039F, and 6046, and section 5314 of title 31, United States Code, shall not apply. “(6) W AIVER OF TREATY SAVING CLAUSE.—The United States waives the application of each saving clause in any United States income tax tre"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Deemed sale",
+              "context": "900A(f)(5). “SEC. 900A. Imposition of tax on deferred income of certain electing individuals . “(a) Deemed sale .—For purposes of this subtitle— “(1) I N GENERAL.—All property of a specified electing individual "
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "foreign trust",
+              "context": "ereof and by substituting ‘electing individual’ for ‘specified electing individual’) which is not a foreign trust shall be treated as received from sources within the United States and shall be subject to withhold"
+            }
+          ],
+          "packageId": "BILLS-119hr11496ih",
+          "houseBodyComparison": {
+            "status": "normalized-match",
+            "sections": [
+              {
+                "section": 1,
+                "matches": true
+              },
+              {
+                "section": 2,
+                "matches": true
+              },
+              {
+                "section": 3,
+                "matches": true
+              },
+              {
+                "section": 4,
+                "matches": true
+              },
+              {
+                "section": 5,
+                "matches": true
+              }
+            ]
+          }
+        },
+        {
           "type": "Introduced in House",
           "date": "2026-12-16",
           "url": "https://www.congress.gov/119/bills/hr11496/BILLS-119hr11496ih.xml",
@@ -135,21 +210,39 @@
             {
               "topic": "RBT / CBT",
               "phrase": "Residence-Based Tax",
-              "context": "119 HR 11496 IH: Residence-Based Taxation for Americans Abroad Act U.S. House of Representatives 2026-12-16 text/xml EN Pursua"
+              "context": "119 HR 11496 IH: Residence-Based Taxation for Americans Abroad Act U.S. House of Representatives 2026-12-16 text/xml EN Pursuant to Titl"
             },
             {
               "topic": "FATCA / FBAR",
               "phrase": "FATCA",
-              "context": "plied without regard to any election under this section. (10) Coordination with FATCA withholding For rules preventing electing individuals from being treated as specified Uni"
+              "context": "ion 7874 shall be applied without regard to any election under this section. (10) Coordination with FATCA withholding For rules preventing electing individuals from being treated as specified United States"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment income",
+              "context": "vi) that limits contributions to employer contributions or amounts attributable to earned income or self-employment income, in a manner consistent with the general contribution limitations (other than the amount of such an"
             },
             {
               "topic": "Foreign tax / pensions",
-              "phrase": "income tax treaty",
-              "context": "United States waives the application of each saving clause in any United States income tax treaty with respect to electing individuals. For purposes of the preceding sentence, the term sa"
+              "phrase": "Treaty saving clause",
+              "context": ", 6039F, and 6046, and section 5314 of title 31, United States Code, shall not apply. (6) Waiver of Treaty saving clause The United States waives the application of each saving clause in any United States income tax trea"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Deemed sale",
+              "context": " section 900A(f)(5). 900A. Imposition of tax on deferred income of certain electing individuals (a) Deemed sale For purposes of this subtitle— (1) In general All property of a specified electing individual (incl"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "foreign trust",
+              "context": " thereof and by substituting electing individual for specified electing individual ) which is not a foreign trust shall be treated as received from sources within the United States and shall be subject to withhold"
             }
           ],
           "packageId": null,
-          "matchesReviewedHouseBody": false
+          "houseBodyComparison": {
+            "status": "inconclusive-format-or-heading",
+            "sections": []
+          }
         }
       ],
       "unavailableText": [],
@@ -176,7 +269,8 @@
           "code": "H11100"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "amendment/119/samdt/7143": {
       "id": "amendment/119/samdt/7143",
@@ -189,9 +283,7 @@
         "date": "2026-12-18",
         "text": "Amendment SA 7143 agreed to in Senate by Unanimous Consent."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -199,13 +291,7 @@
           "date": "2026-12-18",
           "url": "https://www.congress.gov/119/crec/2026/12/18/172/194/modified/CREC-2026-12-18-pt1-PgS6755-3.htm",
           "sha256": "bac340095d152a944617e3c341720b5e07828505dfd45b0aad88320a6d052802",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act)''; and (iii) in each of subparagraphs (B) and (C), by striking ``individual'' and insert"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -247,7 +333,8 @@
           "code": "91000"
         }
       ],
-      "parentBill": "bill/119/s/4110"
+      "parentBill": "bill/119/s/4110",
+      "screeningVersion": 3
     },
     "bill/119/hr/11270": {
       "id": "bill/119/hr/11270",
@@ -260,10 +347,7 @@
         "date": "2026-12-18",
         "text": "Presented to President."
       },
-      "topics": [
-        "FATCA / FBAR",
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -271,18 +355,7 @@
           "date": null,
           "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270enr.xml",
           "sha256": "ab5f1a61304383ad3076d1f0dc459dc84655ae333612ddba19a975c601037a80",
-          "matches": [
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "section 1473",
-              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -290,18 +363,7 @@
           "date": null,
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
           "sha256": "c38ca1817c13767026c4e7a1cc426c4e3baf17ee54223d1da5c217eb9a4d9ab7",
-          "matches": [
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "section 1473",
-              "context": "er this subtitle; and ``(2) the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.''. (c) Study on Development of Aquaculture "
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "ASSURANCE. Section 202 of the Food for Peace Act (7 U.S.C. 1722), as amended by section 3101, is further amended-- (1) in subsection (b)-- (A) in paragraph (1), by inserting ``assist"
-            }
-          ],
+          "matches": [],
           "packageId": "BILLS-119hr11270enr"
         },
         {
@@ -309,18 +371,7 @@
           "date": "2026-12-09",
           "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270ih.xml",
           "sha256": "33e859f49c65d86d479aedadb1daf101658d70388b607ebe041afc3cb99ee893",
-          "matches": [
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "section 1473",
-              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -328,18 +379,7 @@
           "date": "2026-12-11",
           "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270eh.xml",
           "sha256": "33066b452acdd9bb99b94dd1b4f98f02cb124e4bea2275fc3d66d84b1fb8f727",
-          "matches": [
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "section 1473",
-              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -347,18 +387,7 @@
           "date": "2026-12-11",
           "url": "https://www.congress.gov/119/bills/hr11270/BILLS-119hr11270rds.xml",
           "sha256": "505608b6a1309ed18f6c01cd9bb9f83ab731ac74fea430bbc6d2ef8c9dd30fbe",
-          "matches": [
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "section 1473",
-              "context": "1E07\"><enum>(2)</enum><text>the limitation with respect to indirect costs under section 1473 shall not apply with respect to those awards.</text></paragraph></subsection><after-quote"
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "ssurance Section 202 of the Food for Peace Act ( 7 U.S.C. 1722 ), as amended by section 3101, is further amended— (1) in subsection (b)— (A) in paragraph (1), by inserting assistance"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -589,7 +618,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hr/11360": {
       "id": "bill/119/hr/11360",
@@ -602,9 +632,7 @@
         "date": "2026-12-10",
         "text": "Referred to the Committee on the Judiciary, and in addition to the Committee on Homeland Security, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -612,13 +640,7 @@
           "date": null,
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11360ih/html/BILLS-119hr11360ih.htm",
           "sha256": "10e806a1ec1f3a0c9e9790270b849c981caf8a365a847dba8a7c7497c19db81a",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "sponsible for child welfare services under subtitles B and E of title IV of the Social Security Act (42 U.S.C. 601 et seq.). (4) Cooperating entity.--The term ``cooperating entity'' means a"
-            }
-          ],
+          "matches": [],
           "packageId": "BILLS-119hr11360ih"
         },
         {
@@ -626,13 +648,7 @@
           "date": "2026-12-10",
           "url": "https://www.congress.gov/119/bills/hr11360/BILLS-119hr11360ih.xml",
           "sha256": "eda5f22b1bc92207331a91e896f9e07cc49091da080ff91177d10199aa7baef8",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "sponsible for child welfare services under subtitles B and E of title IV of the Social Security Act ( 42 U.S.C. 601 et seq. ). (4) Cooperating entity The term cooperating entity means a Fed"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -660,7 +676,8 @@
           "code": "H11100"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hr/11361": {
       "id": "bill/119/hr/11361",
@@ -701,7 +718,7 @@
             {
               "topic": "Social Security / payroll",
               "phrase": "Social Security benefits",
-              "context": "e on Ways and Means A BILL To ensure that foster children are able to use their Social Security benefits, Supplemental Security Income benefits, and other assets and benefits to address their ne"
+              "context": "rred to the Committee on Ways and Means A BILL To ensure that foster children are able to use their Social Security benefits, Supplemental Security Income benefits, and other assets and benefits to address their needs and im"
             }
           ],
           "packageId": null
@@ -731,7 +748,8 @@
           "code": "H11100"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hr/11373": {
       "id": "bill/119/hr/11373",
@@ -745,9 +763,11 @@
         "text": "Presented to President."
       },
       "topics": [
+        "Capital gains / asset transfers",
         "FATCA / FBAR",
+        "Foreign business / investments",
         "Foreign tax / pensions",
-        "Social Security / payroll"
+        "RBT / CBT"
       ],
       "metadataMatches": [],
       "textVersions": [
@@ -759,21 +779,55 @@
           "matches": [
             {
               "topic": "FATCA / FBAR",
-              "phrase": "section 6038D",
-              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and </text></subparagraph> <su"
+              "phrase": "foreign bank and financial account reporting",
+              "context": "115. Reports to Congress. Subtitle B—American Citizens Abroad Sec. 2201. Report on combined tax and foreign bank and financial account reporting. Sec. 2202. Study and reports on simplification. Sec. 2203. Extension of time for persons outside o"
             },
             {
               "topic": "Foreign tax / pensions",
-              "phrase": "double taxation",
-              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause> <clause commented=\"no\" display-inline=\"no-display-inline\" id=\""
+              "phrase": "tax treaties",
+              "context": "lay-inline\">the duty to file returns and pay taxes while living abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause> <clause commented=\"no\" display-"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency gains",
+              "context": "o\" display-inline=\"no-display-inline\" id=\"HFF5544E3333C499C9824EC0494462D68\"><enum>(iv)</enum><text>foreign currency gains;</text></clause></subparagraph> <subparagraph commented=\"no\" display-inline=\"no-display-inline\" id="
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "passive foreign investment companies",
+              "context": "FF\"><enum>(iii)</enum><text display-inline=\"yes-display-inline\">foreign retirement plans treated as passive foreign investment companies; and</text></clause> <clause commented=\"no\" display-inline=\"no-display-inline\" id=\"HFF5544E3333C499"
             }
           ],
           "packageId": null
+        },
+        {
+          "type": "GovInfo package BILLS-119hr11373enr",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "sha256": "a801a018f2c1dd69e2594f11e47cbe39d8e0d7800a2d0058116b8fd04c15bcbe",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign bank and financial account reporting",
+              "context": "15. Reports to Congress. Subtitle B--American Citizens Abroad Sec. 2201. Report on combined tax and foreign bank and financial account reporting. Sec. 2202. Study and reports on simplification. Sec. 2203. Extension of time for persons outside o"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "tax treaties",
+              "context": "ct to-- (i) the duty to file returns and pay taxes while living abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income; (ii) the filing (including through electronic m"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency gains",
+              "context": "le manner, (iii) foreign retirement plans treated as passive foreign investment companies; and (iv) foreign currency gains; (B) receiving and responding to inquiries from the Internal Revenue Service and the Financial Crim"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "passive foreign investment companies",
+              "context": "tates Code, in a timely, accurate, and affordable manner, (iii) foreign retirement plans treated as passive foreign investment companies; and (iv) foreign currency gains; (B) receiving and responding to inquiries from the Internal Reven"
+            }
+          ],
+          "packageId": "BILLS-119hr11373enr"
         },
         {
           "type": "GovInfo package BILLS-119hr11373rds",
@@ -782,19 +836,9 @@
           "sha256": "f91f7ae304f87a0b5327623726bd7650482040c998e489fc0894b5c50a21ae3e",
           "matches": [
             {
-              "topic": "FATCA / FBAR",
-              "phrase": "section 6038D",
-              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and (B) such other returns as "
-            },
-            {
               "topic": "Foreign tax / pensions",
-              "phrase": "double taxation",
-              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income; (ii) the filing (including through electronic means) of Federal tax returns an"
+              "phrase": "tax treaties",
+              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income; (ii) the filing (including through electronic m"
             }
           ],
           "packageId": "BILLS-119hr11373rds"
@@ -815,18 +859,23 @@
           "matches": [
             {
               "topic": "FATCA / FBAR",
-              "phrase": "section 6038D",
-              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and </text></subparagraph> <su"
+              "phrase": "foreign bank and financial account reporting",
+              "context": "115. Reports to Congress. Subtitle B—American Citizens Abroad Sec. 2201. Report on combined tax and foreign bank and financial account reporting. Sec. 2202. Study and reports on simplification. Sec. 2203. Extension of time for persons outside o"
             },
             {
               "topic": "Foreign tax / pensions",
-              "phrase": "double taxation",
-              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause> <clause commented=\"no\" display-inline=\"no-display-inline\" id=\""
+              "phrase": "tax treaties",
+              "context": "lay-inline\">the duty to file returns and pay taxes while living abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause> <clause commented=\"no\" display-"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency gains",
+              "context": "o\" display-inline=\"no-display-inline\" id=\"HFF5544E3333C499C9824EC0494462D68\"><enum>(iv)</enum><text>foreign currency gains;</text></clause></subparagraph> <subparagraph commented=\"no\" display-inline=\"no-display-inline\" id="
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "passive foreign investment companies",
+              "context": "FF\"><enum>(iii)</enum><text display-inline=\"yes-display-inline\">foreign retirement plans treated as passive foreign investment companies; and</text></clause> <clause commented=\"no\" display-inline=\"no-display-inline\" id=\"HFF5544E3333C499"
             }
           ],
           "packageId": null
@@ -839,18 +888,23 @@
           "matches": [
             {
               "topic": "FATCA / FBAR",
-              "phrase": "section 6038D",
-              "context": "section to the penalties imposed under section 6038(b)(2), section 6038A(d)(2), section 6038D(d)(2), and the second sentence of section 6677(a), including rules governing whether and "
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3101",
-              "context": "y an employer to report the obligations of the employer and its employees under section 3101, 3111, 3301, or 3402 of the Internal Revenue Code of 1986, and </text></subparagraph><sub"
+              "phrase": "foreign bank and financial account reporting",
+              "context": "115. Reports to Congress. Subtitle B—American Citizens Abroad Sec. 2201. Report on combined tax and foreign bank and financial account reporting. Sec. 2202. Study and reports on simplification. Sec. 2203. Extension of time for persons outside o"
             },
             {
               "topic": "Foreign tax / pensions",
-              "phrase": "double taxation",
-              "context": "iving abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause><clause commented=\"no\" display-inline=\"no-display-inline\" id=\"H"
+              "phrase": "tax treaties",
+              "context": "lay-inline\">the duty to file returns and pay taxes while living abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause><clause commented=\"no\" display-i"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency gains",
+              "context": "o\" display-inline=\"no-display-inline\" id=\"HFF5544E3333C499C9824EC0494462D68\"><enum>(iv)</enum><text>foreign currency gains;</text></clause></subparagraph><subparagraph commented=\"no\" display-inline=\"no-display-inline\" id=\""
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "passive foreign investment companies",
+              "context": "FF\"><enum>(iii)</enum><text display-inline=\"yes-display-inline\">foreign retirement plans treated as passive foreign investment companies; and</text></clause><clause commented=\"no\" display-inline=\"no-display-inline\" id=\"HFF5544E3333C499C"
             }
           ],
           "packageId": null
@@ -978,7 +1032,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hr/6644": {
       "id": "bill/119/hr/6644",
@@ -991,10 +1046,7 @@
         "date": "2026-07-11",
         "text": "Became Public Law No: 119-101."
       },
-      "topics": [
-        "Foreign tax / pensions",
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -1002,18 +1054,7 @@
           "date": null,
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644enr.xml",
           "sha256": "3b53f03a5b718f6da77a236848c83fc9b118aef9e6fb75aea86bdcb97c107a78",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
-            },
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph> <subparagraph id=\"H9AC32E88F8EE4ED"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1021,13 +1062,7 @@
           "date": "2025-12-11",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644ih.xml",
           "sha256": "959b2f382d87d0e33fa4aa3a73deb4f62bc2565437f20f28b4a7e00849fdadf3",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "t>The term <quote>Department property</quote> has the meaning given the term in section 901 of title 38, United States Code.</text></paragraph></subsection></section><section id=\"HD"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1035,13 +1070,7 @@
           "date": "2026-01-15",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644rh.xml",
           "sha256": "ddf729aa674a51dab92665d5c7cdb24b2d33f50912458f5f263c9c0fe0f0f220",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></paragraph><paragraph id=\"H0453C0191D6E495E93E141"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1049,13 +1078,7 @@
           "date": "2026-02-09",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eh.xml",
           "sha256": "1150f38dc5ebe0904919cd20360d4f9a24568bcacc6b17f28632cf22085dd97f",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "on, the term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subsection></section> <section id=\"H0DF5BA2E52E1"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1063,13 +1086,7 @@
           "date": "2026-02-24",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644pcs.xml",
           "sha256": "6ab970a416f0788a2cd97a90133e403e4ca652505a935186aafe6776b6af61b9",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "on, the term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subsection></section><section id=\"H0DF5BA2E52E14"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1077,18 +1094,7 @@
           "date": "2026-03-12",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eas.xml",
           "sha256": "34109a45336c234ce906f3c9e2fc009b7665f8bcad2c770850365943703ecf6c",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
-            },
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph></paragraph></subsection></section>"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1096,18 +1102,7 @@
           "date": "2026-05-20",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eah.xml",
           "sha256": "4855b801e2b2c022421a8638ef25c028a902bd5b31f6d6c9add7686dd5ef1528",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
-            },
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph></paragraph></subsection></section>"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1115,18 +1110,7 @@
           "date": "2026-06-22",
           "url": "https://www.congress.gov/119/bills/hr6644/BILLS-119hr6644eas2.xml",
           "sha256": "a7da124c9793add0b01cf8021fdad81ecefeec3e6e1734f3ea3cadb8953bb719",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "\"><enum>(A)</enum><text>The Medicaid program established under title XIX of the Social Security Act (<external-xref legal-doc=\"usc\" parsable-cite=\"usc/42/1396\">42 U.S.C. 1396 et seq.</exter"
-            },
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "ext>The term <term>Department property</term> has the meaning given the term in section 901 of title 38, United States Code.</text></subparagraph><subparagraph id=\"H708E5EA2EC90488A"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1134,18 +1118,7 @@
           "date": "2026-07-12",
           "url": "https://www.congress.gov/119/plaws/publ101/PLAW-119publ101.htm",
           "sha256": "032c04d06612308ca76d456654af35e8d6ec501fb4814ce241ac79041f4aa94f",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "y of the following: (A) The Medicaid program established under title XIX of the Social Security Act (42 U.S.C. 1396 et seq.). (B) The State Children's Health Insurance Program established u"
-            },
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "section 901",
-              "context": "t property.--The term ``Department property'' has the meaning given the term in section 901 of title 38, United States Code. (B) Secretary.--The term ``Secretary'' means the Secreta"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -1628,7 +1601,8 @@
           "code": "E30000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hr/8463": {
       "id": "bill/119/hr/8463",
@@ -1641,9 +1615,7 @@
         "date": "2026-12-18",
         "text": "Presented to President."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -1651,13 +1623,7 @@
           "date": null,
           "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463enr.xml",
           "sha256": "b8dbc4df3613edfda7fad1eee4f451fa4009723d856cd365a5bb354909b7fd87",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ited States Code, is amended, by striking Initiative and inserting system . (2) Social Security Act Section 205(r)(11) of the Social Security Act ( 42 U.S.C. 405(r)(11) ) is amended by stri"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1665,13 +1631,7 @@
           "date": "2026-04-23",
           "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463ih.xml",
           "sha256": "620908cd2327101534248398d0b384b6fa7a171a2f4eeda723774bbf07b47063",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ng any other provision of law, including the Internal Revenue Code of 1986, the Social Security Act, and the Personal Responsibility and Work Opportunity Reconciliation Act, the Secretary s"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1687,13 +1647,7 @@
           "date": "2026-06-08",
           "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463rh.xml",
           "sha256": "1f806bf4732bcc92d062ac2d324a6ebfd7814480671b8089a9527d9ec26730c2",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": " Treasury by the Commissioner of Social Security pursuant to section 235 of the Social Security Act. ; and (C) by adding at the end the following: (3) Publication of data assets; additional"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1709,13 +1663,7 @@
           "date": "2026-12-03",
           "url": "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463eas.xml",
           "sha256": "4c5b72d6ab6c19ba41f8838713239d0e2a4f04892d19cfa1f11f39bbcbd8f601",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ited States Code, is amended, by striking Initiative and inserting system . (2) Social Security Act Section 205(r)(11) of the Social Security Act ( 42 U.S.C. 405(r)(11) ) is amended by stri"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -1918,7 +1866,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/162": {
       "id": "bill/119/s/162",
@@ -1931,9 +1880,7 @@
         "date": "2026-12-02",
         "text": "Motion to reconsider laid on the table Agreed to without objection."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -1941,13 +1888,7 @@
           "date": null,
           "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162enr.xml",
           "sha256": "84411480654b5b21b789c4f80beb845190bba6ead8a8d5a6b92803ffab0f073a",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "HE SENATE OF THE UNITED STATES AN ACT To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. "
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1955,13 +1896,7 @@
           "date": "2025-01-21",
           "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162is.xml",
           "sha256": "4e9a5c924155c152f7455fdefece94fcf92622108e353ff40204b1abf7a93e5d",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ed to the Committee on Finance A BILL To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. "
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -1969,13 +1904,7 @@
           "date": "2026-06-11",
           "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162es.xml",
           "sha256": "909181701f25d5342fb1f100052cbe3e1c0300617a35623969b887121b4cb9a6",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "HE SENATE OF THE UNITED STATES AN ACT To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. "
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2108,7 +2037,8 @@
           "code": "H38310"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/3442": {
       "id": "bill/119/s/3442",
@@ -2121,9 +2051,7 @@
         "date": "2025-12-11",
         "text": "Read twice and referred to the Committee on Finance."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2131,13 +2059,7 @@
           "date": "2025-12-11",
           "url": "https://www.congress.gov/119/bills/s3442/BILLS-119s3442is.xml",
           "sha256": "c702e038d8dca12cb2b500ca1d88a917e950e88cbf17410c6c4c8fecf143c760",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": " twice and referred to the Committee on Finance A BILL To amend title II of the Social Security Act to eliminate the waiting periods for disability insurance benefits and Medicare coverage "
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2158,7 +2080,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/380": {
       "id": "bill/119/s/380",
@@ -2171,9 +2094,7 @@
         "date": "2026-12-18",
         "text": "Presented to President."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2189,13 +2110,7 @@
           "date": "2025-02-04",
           "url": "https://www.congress.gov/119/bills/s380/BILLS-119s380is.xml",
           "sha256": "9203da38d703ad7a7bb75d4219d53d1a165c80d3bd25f1fa3b2e59b5222e9b1e",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "spital, critical access hospital (as determined under section 1820(c)(2) of the Social Security Act), or a rural emergency hospital (as defined in section 1861(kkk)(2) of the Social Securit"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2203,13 +2118,7 @@
           "date": "2026-07-28",
           "url": "https://www.congress.gov/119/bills/s380/BILLS-119s380rs.xml",
           "sha256": "32b70ae942bc1d185e71778819379a1dbcc9da6bd251e0a06b3f473fb76cbc52",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "spital, critical access hospital (as determined under section 1820(c)(2) of the Social Security Act), or a rural emergency hospital (as defined in section 1861(kkk)(2) of the Social Securit"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2364,7 +2273,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/4110": {
       "id": "bill/119/s/4110",
@@ -2377,9 +2287,7 @@
         "date": "2026-12-21",
         "text": "Held at the desk."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2387,13 +2295,7 @@
           "date": null,
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4110es/html/BILLS-119s4110es.htm",
           "sha256": "bf01acdf895b8ab058a00adc24e46067bb10635be7f5ce260d8608f17d3ca1ac",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act)''; and (iii) in each of subparagraphs (B) and (C), by striking ``individual'' and insert"
-            }
-          ],
+          "matches": [],
           "packageId": "BILLS-119s4110es"
         },
         {
@@ -2401,13 +2303,7 @@
           "date": "2026-03-17",
           "url": "https://www.congress.gov/119/bills/s4110/BILLS-119s4110is.xml",
           "sha256": "bc82474973150f366063b55fb12799ee58138cf8f4d3ef514c3569f8b1889197",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act) ; and (iii) in each of subparagraphs (B) and (C), by striking individual and inserting q"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2415,13 +2311,7 @@
           "date": "2026-07-28",
           "url": "https://www.congress.gov/119/bills/s4110/BILLS-119s4110rs.xml",
           "sha256": "e01db85955c732bb1d1c1cfe678a98e533b6be978435bfeca06c9b4ba34315d5",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act) ; and (iii) in each of subparagraphs (B) and (C), by striking individual and inserting q"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2429,13 +2319,7 @@
           "date": "2026-12-18",
           "url": "https://www.congress.gov/119/bills/s4110/BILLS-119s4110es.xml",
           "sha256": "ad5945e915092f3055f0c0bbdc646f1b77cc380f19e95409aec267db158170be",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ion (including children enrolled in the Medicaid program under title XIX of the Social Security Act) ; and (iii) in each of subparagraphs (B) and (C), by striking individual and inserting q"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2533,7 +2417,8 @@
           "code": "H15000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/4189": {
       "id": "bill/119/s/4189",
@@ -2546,9 +2431,7 @@
         "date": "2026-08-07",
         "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 552."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2556,13 +2439,7 @@
           "date": "2026-03-25",
           "url": "https://www.congress.gov/119/bills/s4189/BILLS-119s4189is.xml",
           "sha256": "da1636e45ed8030c09fe6276276bc6f3f81f796ee4b1d2e948f4dc0aa8c3156c",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "alth center</term> has the meaning given such term in section 1905(l)(2) of the Social Security Act.</text></paragraph><paragraph commented=\"no\" display-inline=\"no-display-inline\" id=\"idced"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2570,13 +2447,7 @@
           "date": "2026-08-07",
           "url": "https://www.congress.gov/119/bills/s4189/BILLS-119s4189rs.xml",
           "sha256": "dd449eab59d13af242937543d5ef7499d2af446891a143a52a64db27aa1ba678",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "alth center</term> has the meaning given such term in section 1905(l)(2) of the Social Security Act.</text></paragraph><paragraph commented=\"no\" display-inline=\"no-display-inline\" id=\"idced"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2625,7 +2496,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/4394": {
       "id": "bill/119/s/4394",
@@ -2638,9 +2510,7 @@
         "date": "2026-12-18",
         "text": "Presented to President."
       },
-      "topics": [
-        "Foreign tax / pensions"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2648,13 +2518,7 @@
           "date": null,
           "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394enr.xml",
           "sha256": "8e8174ba81a0ba64ecdd3ed69dba39c87adb8bcb37b78b3c32b160a8ceaca4bf",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "Section 901",
-              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2662,13 +2526,7 @@
           "date": "2026-04-27",
           "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394is.xml",
           "sha256": "1aac70f783116d4b9865d85e8fb033f18a51ebb47886fbc7e62e78dc48bc2979",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "Section 901",
-              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2676,13 +2534,7 @@
           "date": "2026-05-19",
           "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394rs.xml",
           "sha256": "be12e938a02b39792f117904fa0c8fd1a617ad8cb641bad768762e67dc03df38",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "Section 901",
-              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2690,13 +2542,7 @@
           "date": "2026-06-10",
           "url": "https://www.congress.gov/119/bills/s4394/BILLS-119s4394es.xml",
           "sha256": "adcda5a484256a1e550fd3c1b710f05e1b153b5e0a82681b4904752f36e5a024",
-          "matches": [
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "Section 901",
-              "context": "ing Police Leadership Act . 2. Commander curriculum development (a) Definitions Section 901(a) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10251"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2850,7 +2696,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5037": {
       "id": "bill/119/s/5037",
@@ -2863,9 +2710,7 @@
         "date": "2026-07-21",
         "text": "Read twice and referred to the Committee on Finance."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2873,13 +2718,7 @@
           "date": "2026-07-21",
           "url": "https://www.congress.gov/119/bills/s5037/BILLS-119s5037is.xml",
           "sha256": "54d33e8423d23316e76102f236cc749a39d420f9cc94c051d2560e13e839fdc2",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "twice and referred to the Committee on Finance A BILL To amend title XIX of the Social Security Act to make all children eligible for Medicaid from birth until age 26, to require States to "
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2900,7 +2739,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5194": {
       "id": "bill/119/s/5194",
@@ -2913,9 +2753,7 @@
         "date": "2026-07-30",
         "text": "Read twice and referred to the Committee on Environment and Public Works."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2923,13 +2761,7 @@
           "date": "2026-07-30",
           "url": "https://www.congress.gov/119/bills/s5194/BILLS-119s5194is.xml",
           "sha256": "01ff6a143ef097fcbfade061b2b60468e081464a5d44296ec8f5799297a69fd3",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Section 3101",
-              "context": " security. 6504. Allocation of space. . 4. Conforming amendments (a) In general Section 3101 of title 40, United States Code, is amended by striking All public buildings and insertin"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -2950,7 +2782,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5848": {
       "id": "bill/119/s/5848",
@@ -2963,9 +2796,7 @@
         "date": "2026-12-18",
         "text": "Presented to President."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -2973,13 +2804,7 @@
           "date": null,
           "url": "https://www.congress.gov/119/bills/s5848/BILLS-119s5848enr.xml",
           "sha256": "2591d830e8c13761f6ca602d5e006520f94cf8763b1641b9bdf712ff9adfae89",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Section 1401",
-              "context": "y inserting the before certifying . (d) Definition of covered project or action Section 1401(a)(1) of the Bipartisan American Affordability and Jobs Act of 2026 is amended by inserti"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -2987,13 +2812,7 @@
           "date": "2026-12-03",
           "url": "https://www.congress.gov/119/bills/s5848/BILLS-119s5848cps.xml",
           "sha256": "66aca3b409cd692487df0ec6e27a90a49588c516cd56a8bea75d2c0b898d43a4",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Section 1401",
-              "context": "y inserting the before certifying . (d) Definition of covered project or action Section 1401(a)(1) of the Bipartisan American Affordability and Jobs Act of 2026 is amended by inserti"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -3001,13 +2820,7 @@
           "date": "2026-12-03",
           "url": "https://www.congress.gov/119/bills/s5848/BILLS-119s5848es.xml",
           "sha256": "bd4a43a2ee16f02bd9db92c7ba59ed83ef96493376114c406c8030de0f2bcc76",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Section 1401",
-              "context": "y inserting the before certifying . (d) Definition of covered project or action Section 1401(a)(1) of the Bipartisan American Affordability and Jobs Act of 2026 is amended by inserti"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -3112,7 +2925,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5922": {
       "id": "bill/119/s/5922",
@@ -3139,13 +2953,13 @@
           "matches": [
             {
               "topic": "NIIT / investment income",
-              "phrase": "Section 1411",
-              "context": " December 31, 2026. SEC. 5. TAX ON UNEARNED INCOME. (a) Increased Rate of Tax.--Section 1411(a) of the Internal Revenue Code of 1986 is amended-- (1) by striking ``3.8 percent'' each"
+              "phrase": "TAX ON UNEARNED INCOME",
+              "context": " December 31, 2026. SEC. 5. TAX ON UNEARNED INCOME. (a) Increased Rate of Tax.--Section 1411(a) of the Internal Revenue Code of 1986 is amended-- (1) "
             },
             {
               "topic": "Social Security / payroll",
-              "phrase": "Contribution and Benefit Base",
-              "context": "ABLE WAGES AND SELF-EMPLOYMENT INCOME. (a) Determination of Taxable Wages Above Contribution and Benefit Base After 2026.-- (1) In general.--Section 3121 of the Internal Revenue Code of 1986 is amend"
+              "phrase": "SELF-EMPLOYMENT INCOME",
+              "context": "ABLE WAGES AND SELF-EMPLOYMENT INCOME. (a) Determination of Taxable Wages Above Contribution and Benefit Base After 2026.-- (1) In genera"
             }
           ],
           "packageId": "BILLS-119s5922is"
@@ -3158,13 +2972,13 @@
           "matches": [
             {
               "topic": "NIIT / investment income",
-              "phrase": "Section 1411",
-              "context": "ng after December 31, 2026. 5. Tax on unearned income (a) Increased rate of tax Section 1411(a) of the Internal Revenue Code of 1986 is amended— (1) by striking 3.8 percent each plac"
+              "phrase": "Tax on unearned income",
+              "context": " amendments made by this section shall apply to taxable years beginning after December 31, 2026. 5. Tax on unearned income (a) Increased rate of tax Section 1411(a) of the Internal Revenue Code of 1986 is amended— (1) by s"
             },
             {
               "topic": "Social Security / payroll",
-              "phrase": "contribution and benefit base",
-              "context": "xable wages and self-employment income (a) Determination of taxable wages above contribution and benefit base after 2026 (1) In general Section 3121 of the Internal Revenue Code of 1986 is amended— ("
+              "phrase": "self-employment income",
+              "context": "ay be cited as the Social Security SECURED and IMPROVED Act . 2. Determination of taxable wages and self-employment income (a) Determination of taxable wages above contribution and benefit base after 2026 (1) In general Se"
             }
           ],
           "packageId": null
@@ -3187,7 +3001,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5923": {
       "id": "bill/119/s/5923",
@@ -3200,9 +3015,7 @@
         "date": "2026-12-10",
         "text": "Read twice and referred to the Committee on Finance."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -3210,13 +3023,7 @@
           "date": null,
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5923is/html/BILLS-119s5923is.htm",
           "sha256": "2da882225376ae8a25ecc59360a5367398e01d557978e9c3164b8d7bbd79600a",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "enate (IS)] <DOC> 119th CONGRESS 2d Session S. 5923 To amend title XVIII of the Social Security Act to authorize the Secretary of Health and Human Services to make adjustments to payment ra"
-            }
-          ],
+          "matches": [],
           "packageId": "BILLS-119s5923is"
         },
         {
@@ -3224,13 +3031,7 @@
           "date": "2026-12-10",
           "url": "https://www.congress.gov/119/bills/s5923/BILLS-119s5923is.xml",
           "sha256": "67905f2cda045ca62c4ec47865e1aa18653782302b2aae273f6deacec1219562",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ice and referred to the Committee on Finance A BILL To amend title XVIII of the Social Security Act to authorize the Secretary of Health and Human Services to make adjustments to payment ra"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -3251,7 +3052,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5930": {
       "id": "bill/119/s/5930",
@@ -3264,9 +3066,7 @@
         "date": "2026-12-11",
         "text": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -3274,13 +3074,7 @@
           "date": null,
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5930is/html/BILLS-119s5930is.htm",
           "sha256": "07d9ff64b973f061dd805b6e803c224ba63569c3d983479c9bcba89a8f5d354f",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ties of daily living' has the meaning that term under section 1915(k)(6) of the Social Security Act (42 U.S.C. 1396n(k)(6)). ``(2) Covered employee.--The term `covered employee' has the mea"
-            }
-          ],
+          "matches": [],
           "packageId": "BILLS-119s5930is"
         },
         {
@@ -3288,13 +3082,7 @@
           "date": "2026-12-11",
           "url": "https://www.congress.gov/119/bills/s5930/BILLS-119s5930is.xml",
           "sha256": "aaf06508c1ccf2b431d6ebdf0af8199328f4df7e8fa57918edc8cad1891e8d93",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ities of daily living has the meaning that term under section 1915(k)(6) of the Social Security Act ( 42 U.S.C. 1396n(k)(6) ). (2) Covered employee The term covered employee has the meaning"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -3315,7 +3103,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5966": {
       "id": "bill/119/s/5966",
@@ -3328,9 +3117,7 @@
         "date": "2026-12-15",
         "text": "Read twice and referred to the Committee on Finance."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -3338,13 +3125,7 @@
           "date": null,
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5966is/html/BILLS-119s5966is.htm",
           "sha256": "f383568b3708fa4a6967e48a5818ff206dbd3ad890cc059367bbd3ace5d1fdfb",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "enate (IS)] <DOC> 119th CONGRESS 2d Session S. 5966 To amend title XVIII of the Social Security Act to require the inclusion of certain information in encounter data submitted by Medicare A"
-            }
-          ],
+          "matches": [],
           "packageId": "BILLS-119s5966is"
         },
         {
@@ -3352,13 +3133,7 @@
           "date": "2026-12-15",
           "url": "https://www.congress.gov/119/bills/s5966/BILLS-119s5966is.xml",
           "sha256": "286d4009c6eb4678132771552064af9d94221bac875dc84584ce728f0a11d00a",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "ice and referred to the Committee on Finance A BILL To amend title XVIII of the Social Security Act to require the inclusion of certain information in encounter data submitted by Medicare A"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -3379,7 +3154,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/921": {
       "id": "bill/119/s/921",
@@ -3392,9 +3168,7 @@
         "date": "2026-12-18",
         "text": "Presented to President."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -3410,13 +3184,7 @@
           "date": "2025-03-10",
           "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921is.xml",
           "sha256": "53ca0a47e53f2f8a3637b1a297afe069228cd3a7a956004823484c0c47cae96b",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": " a hospital emergency department as such term is used in section 1867(a) of the Social Security Act ( 42 U.S.C. 1395dd(a) )."
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -3424,13 +3192,7 @@
           "date": "2026-01-28",
           "url": "https://www.congress.gov/119/bills/s921/BILLS-119s921rs.xml",
           "sha256": "5755b57262c4236197b3f343037fd664b3238af3b934a91cfbd9fa1f178a2f41",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": " a hospital emergency department as such term is used in section 1867(a) of the Social Security Act ( 42 U.S.C. 1395dd(a) ). 1. Short title This Act may be cited as Tyler’s Law . 2. Testing"
-            }
-          ],
+          "matches": [],
           "packageId": null
         },
         {
@@ -3614,7 +3376,8 @@
           "code": "28000"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/925": {
       "id": "bill/119/s/925",
@@ -3627,10 +3390,7 @@
         "date": "2025-03-11",
         "text": "Read twice and referred to the Committee on Finance."
       },
-      "topics": [
-        "RBT / CBT",
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
@@ -3638,18 +3398,7 @@
           "date": "2025-03-11",
           "url": "https://www.congress.gov/119/bills/s925/BILLS-119s925is.xml",
           "sha256": "ad3ac60f68af3dc0cd20f24bb77b800d624dfe4d1ebc4d589421575507b28ff5",
-          "matches": [
-            {
-              "topic": "RBT / CBT",
-              "phrase": "section 911",
-              "context": " adjusted gross income increased by any amount excluded from gross income under section 911, 931, or 933. (3) Threshold amount The term threshold amount means— (A) $150,000 in the c"
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "Social Security Act",
-              "context": "rumental activities of daily living (as defined in section 1915(k)(6)(F) of the Social Security Act ( 42 U.S.C. 1396n(k)(6)(F) )), and (B) are provided solely for use by such qualified care"
-            }
-          ],
+          "matches": [],
           "packageId": null
         }
       ],
@@ -3670,7 +3419,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/s/5999": {
       "id": "bill/119/s/5999",
@@ -3717,7 +3467,8 @@
           "code": null
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
     },
     "bill/119/hres/5": {
       "id": "bill/119/hres/5",
@@ -3744,7 +3495,7 @@
             {
               "topic": "Social Security / payroll",
               "phrase": "Old-Age, Survivors",
-              "context": " certain legislation affecting the Federal Hospital Insurance Trust Fund or the Old-Age, Survivors, and Disability Insurance Trust Fund During the One Hundred Nineteenth Congress, if an es"
+              "context": " of CBO analysis for certain legislation affecting the Federal Hospital Insurance Trust Fund or the Old-Age, Survivors, and Disability Insurance Trust Fund During the One Hundred Nineteenth Congress, if an estimate pro"
             }
           ],
           "packageId": null
@@ -3844,10 +3595,868 @@
           "code": "H38310"
         }
       ],
-      "parentBill": null
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "amendment/119/samdt/7097": {
+      "id": "amendment/119/samdt/7097",
+      "identifier": "S.Amdt. 7097 (119th Congress)",
+      "kind": "amendment",
+      "title": "To improve the bill.",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7097",
+      "introducedDate": "2026-12-15",
+      "latestAction": {
+        "date": "2026-12-17",
+        "text": "SA 7097 (the instructions of the motion to commit) fell when cloture invoked on the measure."
+      },
+      "topics": [],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Submitted",
+          "date": "2026-12-15",
+          "url": "https://www.congress.gov/119/crec/2026/12/15/172/191/modified/CREC-2026-12-15-pt1-PgS6559-4.htm",
+          "sha256": "e3bd6778415a54a1def9de86a5b328290cb490c3b6078f0e361fae2195582708",
+          "matches": [],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Amendment SA 7097 proposed by Senator Thune. To improve the bill. (consideration: CR S6539)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment proposed (on the floor): Amendment SA 7097 proposed by Senator Thune.",
+          "code": "93000"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment submitted",
+          "code": "91000"
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S6637)",
+          "code": null
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "SA 7097 (the instructions of the motion to commit) fell when cloture invoked on the measure.",
+          "code": null
+        }
+      ],
+      "parentBill": "bill/119/hr/11270",
+      "screeningVersion": 3
+    },
+    "amendment/119/samdt/7098": {
+      "id": "amendment/119/samdt/7098",
+      "identifier": "S.Amdt. 7098 (119th Congress)",
+      "kind": "amendment",
+      "title": "To improve the bill.",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7098",
+      "introducedDate": "2026-12-15",
+      "latestAction": {
+        "date": "2026-12-17",
+        "text": "SA 7098 fell when SA 7097 (the instructions of the motion to commit) fell."
+      },
+      "topics": [],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Submitted",
+          "date": "2026-12-15",
+          "url": "https://www.congress.gov/119/crec/2026/12/15/172/191/modified/CREC-2026-12-15-pt1-PgS6559-5.htm",
+          "sha256": "d2eb6a41165ed08bda2fa639ce52718ffbaeeb1b2ae15da64311ce6e000a2c9a",
+          "matches": [],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Amendment SA 7098 proposed by Senator Thune to Amendment SA 7097 (the instructions of the motion to commit). To improve the bill. (consideration: CR S6539)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment proposed (on the floor): Amendment SA 7098 proposed by Senator Thune to Amendment SA 7097 (the instructions of the motion to commit).",
+          "code": "93000"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment submitted",
+          "code": "91000"
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S6637)",
+          "code": null
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "SA 7098 fell when SA 7097 (the instructions of the motion to commit) fell.",
+          "code": null
+        }
+      ],
+      "parentBill": "bill/119/hr/11270",
+      "screeningVersion": 3
+    },
+    "amendment/119/samdt/7099": {
+      "id": "amendment/119/samdt/7099",
+      "identifier": "S.Amdt. 7099 (119th Congress)",
+      "kind": "amendment",
+      "title": "To improve the bill.",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7099",
+      "introducedDate": "2026-12-15",
+      "latestAction": {
+        "date": "2026-12-17",
+        "text": "SA 7099 fell when SA 7098 fell."
+      },
+      "topics": [],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Submitted",
+          "date": "2026-12-15",
+          "url": "https://www.congress.gov/119/crec/2026/12/15/172/191/modified/CREC-2026-12-15-pt1-PgS6559-6.htm",
+          "sha256": "2d873714219d6d5f155560464bcda20bf17fbf88f41fa2dee92aca477a0da85b",
+          "matches": [],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Amendment SA 7099 proposed by Senator Thune to Amendment SA 7098. To improve the bill. (consideration: CR S6539)",
+          "code": null
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment proposed (on the floor): Amendment SA 7099 proposed by Senator Thune to Amendment SA 7098.",
+          "code": "93000"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Senate amendment submitted",
+          "code": "91000"
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S6637)",
+          "code": null
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "type": "Floor",
+          "text": "SA 7099 fell when SA 7098 fell.",
+          "code": null
+        }
+      ],
+      "parentBill": "bill/119/hr/11270",
+      "screeningVersion": 3
+    },
+    "bill/119/hr/1091": {
+      "id": "bill/119/hr/1091",
+      "identifier": "H.R. 1091 (119th Congress)",
+      "kind": "bill",
+      "title": "Carried Interest Fairness Act of 2025",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1091",
+      "introducedDate": "2025-02-06",
+      "latestAction": {
+        "date": "2025-02-06",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "Foreign tax / pensions"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-02-06",
+          "url": "https://www.congress.gov/119/bills/hr1091/BILLS-119hr1091ih.xml",
+          "sha256": "532fc40694bdf4abc1618c47e953a2e1102880401330db4c9c912b44a82b2ff9",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "foreign income tax",
+              "context": "ed with the conduct of a trade or business in the United States, or (II) subject to a comprehensive foreign income tax (as defined in section 457A(d)(2)). (C) Investment management services The term investment manageme"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-02-06",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-02-06",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-02-06",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/11094": {
+      "id": "bill/119/hr/11094",
+      "identifier": "H.R. 11094 (119th Congress)",
+      "kind": "bill",
+      "title": "Providing Real Opportunities for Growth to Rising Entrepreneurs for Sustained Success (PROGRESS) Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11094",
+      "introducedDate": "2026-11-19",
+      "latestAction": {
+        "date": "2026-11-19",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2026-11-19",
+          "url": "https://www.congress.gov/119/bills/hr11094/BILLS-119hr11094ih.xml",
+          "sha256": "06aed832f82945a539ed145afe9fc29c8b2847d19d388b04681a3faec7977579",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "payroll tax",
+              "context": "1) (rather than the taxable year of the qualified investment). (e) Election To apply credit against payroll taxes (1) In general At the election of a qualifying business entity, section 3111(g) shall apply to th"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-11-19",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-11-19",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-11-19",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/4862": {
+      "id": "bill/119/hr/4862",
+      "identifier": "H.R. 4862 (119th Congress)",
+      "kind": "bill",
+      "title": "LOAN Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4862",
+      "introducedDate": "2025-08-01",
+      "latestAction": {
+        "date": "2025-08-01",
+        "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-08-01",
+          "url": "https://www.congress.gov/119/bills/hr4862/BILLS-119hr4862ih.xml",
+          "sha256": "25af2adce51ec9853e16e86d3692cd925af6b3eba7f7ab5f2770272f14a59933",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "Social Security benefits",
+              "context": "tance payments, and other income received by the borrower and the spouse, such as welfare benefits, Social Security benefits, Supplemental Security Income, and workers’ compensation. Spousal income is not considered if the s"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-08-01",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-08-01",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-08-01",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the Committee on Education and Workforce, and in addition to the Committee on the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/9237": {
+      "id": "bill/119/hr/9237",
+      "identifier": "H.R. 9237 (119th Congress)",
+      "kind": "bill",
+      "title": "Major Richard Star Take Care of America’s Veterans Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9237",
+      "introducedDate": "2026-06-10",
+      "latestAction": {
+        "date": "2026-12-21",
+        "text": "Presented to President."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237enr.xml",
+          "sha256": "26fcba14c7c52ffb91c29787d78a2cb7257cd59b08ba19219f6d194511e22be2",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment tax",
+              "context": "s-display-inline\">family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care;</text></subpara"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "GovInfo package BILLS-119hr9237enr",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9237enr/html/BILLS-119hr9237enr.htm",
+          "sha256": "18c799ebf3bd6acab5e1da5b44a9a66db306db0347c0fbd283093fd4418e5340",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment tax",
+              "context": "ngress that-- (A) family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care; (B) veterans sh"
+            }
+          ],
+          "packageId": "BILLS-119hr9237enr"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-06-10",
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237ih.xml",
+          "sha256": "f3dd9da4e625aa0d62db5a38ecd18931d2c81b020857cc7374fac3f6266373e2",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment tax",
+              "context": "s-display-inline\">family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care;</text></subpara"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-11-11",
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eh.htm",
+          "sha256": "c9a60712159ff2f11453e75d1c916a3ea6e7eab075ea29024543cd9f49e6d9ec",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment tax",
+              "context": "ngress that-- (A) family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care; (B) veterans sh"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Received in Senate",
+          "date": "2026-11-18",
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237rds.htm",
+          "sha256": "aa6778cf0e07602ad23ac5bd1a7c82cba39aeb7fc37da21adf48c871f03f2fda",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment tax",
+              "context": "ngress that-- (A) family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care; (B) veterans sh"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment Senate",
+          "date": "2026-12-11",
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.xml",
+          "sha256": "9e424f0ffe73173af94e0e0e3de7e4ddccab719292f6deba9fa1aff759672243",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment tax",
+              "context": "s-display-inline\">family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care;</text></subpara"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-06-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-06-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-06-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the Committee on Veterans' Affairs, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-06-23",
+          "time": "19:18:06",
+          "type": "Floor",
+          "text": "Rules Committee Resolution H. Res. 1377 Reported to House. Rule provides for consideration of H.R. 1181, H.R. 9022, H.R. 8595 and H.R. 9237. The resolution provides for consideration of H.R. 1181 and H.R. 9237 under a closed rule and H.R. 9022 and H.R. 8595 under a structured rule. The resolution provides for one hour of general debate and one motion to recommit on each bill.",
+          "code": "H1L210"
+        },
+        {
+          "date": "2026-07-13",
+          "time": "17:59:05",
+          "type": "Floor",
+          "text": "Rules Committee Resolution H. Res. 1423 Reported to House. Rule provides for consideration of H.R. 139, H.R. 8595, H.R. 9237 and H.R. 1181. The resolution provides for consideration of H.R. 139, H.R. 9237, and H.R. 1181 under a closed rule, and H.R. 8595 under a structured rule with one hour of debate and one motion to reconsider on each bill.",
+          "code": "H1L210"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "09:11:43",
+          "type": "Floor",
+          "text": "Considered under the provisions of rule H. Res. 1423. (consideration: CR H4548-4613; text: CR H4548-4613)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "09:11:48",
+          "type": "Floor",
+          "text": "Rule provides for consideration of H.R. 139, H.R. 8595, H.R. 9237 and H.R. 1181. The resolution provides for consideration of H.R. 139, H.R. 9237, and H.R. 1181 under a closed rule, and H.R. 8595 under a structured rule with one hour of debate and one motion to reconsider on each bill.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "09:12:36",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with one hour of debate on H.R. 9237.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "10:15:28",
+          "type": "Floor",
+          "text": "The previous question was ordered pursuant to the rule.",
+          "code": "H35000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "10:16:01",
+          "type": "Floor",
+          "text": "Mr. Deluzio moved to recommit to the Committee on Veterans' Affairs. (CR H4613)",
+          "code": "H36200"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "10:16:14",
+          "type": "Floor",
+          "text": "The previous question on the motion to recommit was ordered pursuant to clause 2(b) of rule XIX.",
+          "code": "H8A000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "10:16:38",
+          "type": "Floor",
+          "text": "POSTPONED PROCEEDINGS - At the conclusion of debate on H.R. 9237, the Chair put the question on motion to recommit and by voice vote, announced the noes had prevailed. Mr. Deluzio demanded the yeas and nays and the Chair postponed further proceedings until a time to be announced.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "10:51:22",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H4614-4615)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "11:16:29",
+          "type": "Floor",
+          "text": "On motion to recommit Failed by the Yeas and Nays: 210 - 211 (Roll no. 249).",
+          "code": "H36210"
+        },
+        {
+          "date": "2026-07-16",
+          "time": "11:16:45",
+          "type": "Floor",
+          "text": "POSTPONED PROCEEDINGS - Pursuant to clause 1(c) of rule XIX, the Chair announced further proceedings on H.R. 9237 is postponed.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-11-11",
+          "time": "14:44:02",
+          "type": "Floor",
+          "text": "Pursuant to clause 1(c) of rule XIX, the House resumed consideration on HR 9237.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-11-11",
+          "time": "14:44:08",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H6171)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-11-11",
+          "time": "14:46:08",
+          "type": "Floor",
+          "text": "On passage Passed by voice vote.",
+          "code": "H37100"
+        },
+        {
+          "date": "2026-11-11",
+          "time": "14:46:08",
+          "type": "Floor",
+          "text": "Passed House: On passage Passed by voice vote.",
+          "code": "8000"
+        },
+        {
+          "date": "2026-11-11",
+          "time": "14:46:12",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-11-18",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate, read twice.",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by unanimous consent. (consideration: CR S6394-6398)",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment by Voice Vote.",
+          "code": null
+        },
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Voice Vote.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-12-14",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-12-16",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- House actions: On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378). (text: CR H7438-7490)",
+          "code": "19500"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "19:54:49",
+          "type": "ResolvingDifferences",
+          "text": "Mr. Bost moved that the House suspend the rules and agree to the Senate amendment. (consideration: CR H7438-7494, H7513-7514)",
+          "code": "H40140"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "19:55:14",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on the Senate amendment to H.R. 9237.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "20:38:40",
+          "type": "ResolvingDifferences",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the chair announced that further proceedings on the motion would be postponed.",
+          "code": "H40142"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "23:25:22",
+          "type": "ResolvingDifferences",
+          "text": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378). (text: CR H7438-7490)",
+          "code": "H41610"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "23:25:24",
+          "type": "ResolvingDifferences",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H41931"
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "997a978bd453356b4708e1f9ff79ffbca0ef43a7be3558a93833dfed58fa82bf",
+      "recordId": "amendment/119/samdt/7098",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-15",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "To improve the bill.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7098",
+      "previous": null,
+      "current": {
+        "id": "amendment/119/samdt/7098"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "6a545d8166da50cb04c16efc6dbc073a33da567d8bd1085e5fb2fc61346c7f84",
+      "recordId": "bill/119/hr/1091",
+      "kind": "first-observed",
+      "sourceDate": "2025-02-06",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "Carried Interest Fairness Act of 2025",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1091",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/1091"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "6282a25d3787f7e24b77226936772c4643389a7fc83ad302a825ce75633732f7",
+      "recordId": "amendment/119/samdt/7097",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-15",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "To improve the bill.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7097",
+      "previous": null,
+      "current": {
+        "id": "amendment/119/samdt/7097"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "6201e29badaa764d95194d2b87f25be1f75beecfce736be0a2f30a89a031e61d",
+      "recordId": "bill/119/hr/11094",
+      "kind": "first-observed",
+      "sourceDate": "2026-11-19",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "Providing Real Opportunities for Growth to Rising Entrepreneurs for Sustained Success (PROGRESS) Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11094",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11094"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "3a38923f5695f9a9a9c6f00c8a75cf4ede3aec84a5b80f829d2d94246b28bd33",
+      "recordId": "bill/119/hr/4862",
+      "kind": "first-observed",
+      "sourceDate": "2025-08-01",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "LOAN Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4862",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/4862"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "2f8f94aa76836f71e2afbc7bb21d3d990ee7d98a394a1bd2736d50c6174776ee",
+      "recordId": "bill/119/hr/9237",
+      "kind": "first-observed",
+      "sourceDate": "2026-06-10",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "Major Richard Star Take Care of America’s Veterans Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9237",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/9237"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "29827ae1eaa681eed8790328b4b7132dd6503ef9b24fa117e715b707964d1c16",
+      "recordId": "bill/119/hr/11373",
+      "kind": "text-version",
+      "sourceDate": null,
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022.",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+      "previous": null,
+      "current": {
+        "sha256": "a801a018f2c1dd69e2594f11e47cbe39d8e0d7800a2d0058116b8fd04c15bcbe",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+        "type": "GovInfo package BILLS-119hr11373enr",
+        "topics": [
+          "FATCA / FBAR",
+          "Foreign tax / pensions",
+          "Capital gains / asset transfers",
+          "Foreign business / investments"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "0e304d0d8ef42812c73ab2cea480c26e8288abd78ac803e5a919f13a79b6ee03",
+      "recordId": "bill/119/hr/11496",
+      "kind": "text-version",
+      "sourceDate": "2026-12-16",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html",
+      "previous": null,
+      "current": {
+        "sha256": "d80521030cf24ddd1c6f3deab53e3d9155a43b86640e652cfb50680fc6b78042",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html",
+        "type": "GPO introduced House reference",
+        "topics": [
+          "RBT / CBT",
+          "FATCA / FBAR",
+          "Social Security / payroll",
+          "Foreign tax / pensions",
+          "Capital gains / asset transfers",
+          "Foreign business / investments"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "0d6a7aff8c9276427d47fd3435c875723f9c4700bbde5027278b77d46a1284f9",
+      "recordId": "amendment/119/samdt/7099",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-15",
+      "observedAt": "2026-12-27T08:47:03Z",
+      "title": "To improve the bill.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7099",
+      "previous": null,
+      "current": {
+        "id": "amendment/119/samdt/7099"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "55672fcf1566bf9c4baadf8fba172ff1c35b1dd9cd725189189f8f8ea218deb6",
       "recordId": "bill/119/hres/5",
@@ -4240,28 +4849,483 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-26T10:56:10Z",
+    "checkedAt": "2026-12-27T08:47:03Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-20T04:09:01Z",
-      "through": "2026-12-21T06:09:01Z",
+      "from": "2026-12-21T04:09:01Z",
+      "through": "2026-12-22T18:09:01Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 60,
-        "amendmentRecordsScreened": 8,
-        "textVersionsScreened": 161,
-        "recordsWithUnavailableText": 11,
-        "recordsMatched": 26,
-        "govInfoPackages": 23
+        "billRecordsScreened": 438,
+        "amendmentRecordsScreened": 25,
+        "textVersionsScreened": 879,
+        "recordsWithUnavailableText": 41,
+        "recordsMatched": 15,
+        "govInfoPackages": 144
       },
-      "requestCount": 333,
+      "requestCount": 1826,
       "initialLookbackDays": 7,
       "catchingUp": true
     }
-  }
+  },
+  "pendingText": {
+    "bill/119/s/5999": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/1": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/10": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/10"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/3": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/4": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/6061": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6061"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/6086": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6086"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/6087": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6087"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/s/7": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/7"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/sres/1011": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/1011"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/sres/1012": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/1012"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "amendment/119/samdt/7114": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7114"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11580": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11580"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11581": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11581"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11582": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11582"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11583": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11583"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11584": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11584"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11585": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11585"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11586": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11586"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11587": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11587"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11588": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11588"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11589": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11589"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11590": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11590"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11591": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11591"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11593": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11593"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11594": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11594"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11595": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11595"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11596": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11596"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11597": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11597"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11601": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11601"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11603": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11603"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11604": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11604"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11605": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11605"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11606": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11606"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11607": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11607"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11608": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11608"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11609": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11609"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11610": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11610"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/11611": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11611"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/1520": {
+      "unavailableText": [
+        {
+          "type": "Public Law",
+          "date": "2026-12-13",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1520"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    },
+    "bill/119/hr/185": {
+      "unavailableText": [
+        {
+          "type": "Public Law",
+          "date": "2026-12-18",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-27T08:47:03Z"
+    }
+  },
+  "retryInventoryPending": false,
+  "screeningVersion": 3
 }
