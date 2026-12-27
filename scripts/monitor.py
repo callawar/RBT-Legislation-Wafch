@@ -53,6 +53,7 @@ MAX_DOC=16*1024*1024
 TRANSIENT_HTTP={408,429,500,502,503,504,520,521,522,523,524}
 
 class MonitorError(Exception): pass
+class ScanLimit(MonitorError): pass
 class Missing(MonitorError): pass
 class SourceUnavailable(MonitorError): pass
 
@@ -71,9 +72,9 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl): return None
 
 class Client:
-    def __init__(self,key,budget):
+    def __init__(self,key,budget,deadline=None):
         if not key or not key.strip(): raise MonitorError("CONGRESS_API_KEY is missing; configure the repository Actions secret.")
-        self.key=key.strip(); self.budget=budget; self.requests=0; self.opener=build_opener(NoRedirect()); self.stage="initialization"; self.last_operation="none"
+        self.key=key.strip(); self.budget=budget; self.deadline=deadline; self.requests=0; self.opener=build_opener(NoRedirect()); self.stage="initialization"; self.last_operation="none"
     def read(self,url,params=None,api=False,allow_missing=False):
         expected=API_HOSTS if api else SOURCE_HOSTS
         base=safeurl(url,expected)
@@ -82,8 +83,9 @@ class Client:
         if params: base += "?"+urlencode(params)
         attempts=4 if api else 2
         for trial in range(attempts):
+            if self.deadline is not None and time.monotonic()>=self.deadline: raise ScanLimit("Collection time limit reached; incomplete window was not advanced.")
+            if self.requests>=self.budget: raise ScanLimit("Request budget exhausted; incomplete window was not advanced.")
             self.requests+=1
-            if self.requests>self.budget: raise MonitorError("Request budget exhausted; no scan cursor was advanced.")
             if self.requests==1 or self.requests%25==0:
                 print(f"Collection progress: {self.requests} requests; {self.stage}; {self.last_operation}.",flush=True)
             headers={"User-Agent":"RBT-Legislation-Watch/1.0 (public legislative research)","Accept":"application/json" if api else "text/html,application/xml,text/plain"}
@@ -237,15 +239,17 @@ def scan_text(client,key,gpackages):
         raw.append({"type":"GPO introduced House reference","date":"2026-12-16","formats":[{"type":"Formatted Text","url":"https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"}],"packageId":"BILLS-119hr11496ih"})
     # GovInfo's independent modified-date feed identifies text-only changes.
     for pkg in sorted(gpackages):
-        url=f"https://www.govinfo.gov/content/pkg/{pkg}/html/{pkg}.htm"
-        raw.append({"type":"GovInfo package "+pkg,"date":None,"formats":[{"type":"Formatted Text","url":url}],"packageId":pkg})
+        base=f"https://www.govinfo.gov/content/pkg/{pkg}"
+        raw.append({"type":"GovInfo package "+pkg,"date":None,"formats":[{"type":"Formatted Text","url":f"{base}/html/{pkg}.htm"},{"type":"Formatted XML","url":f"{base}/xml/{pkg}.xml"},{"type":"Formatted Text","url":f"{base}/xhtml/{pkg}.html"}],"packageId":pkg})
     for v in raw:
         formats=v.get("formats") or []; options=[]
         for f in formats:
             t=str(f.get("type","")).lower()
             try: u=safeurl(f.get("url",""),SOURCE_HOSTS)
             except (MonitorError,ValueError,TypeError): continue
-            if "pdf" not in t and not u.lower().endswith(".pdf"): options.append((0 if "xml" in t else 1,u))
+            if "pdf" not in t and not u.lower().endswith(".pdf"):
+                priority=(0 if "/html/" in u else 1 if "xml" in t else 2) if v.get("packageId") and str(v.get("type","")).startswith("GovInfo package") else (0 if "xml" in t else 1)
+                options.append((priority,u))
         label=norm(v.get("type") or "Text version"); d=str(v.get("date") or "")[:10] or None
         found=False
         for _,url in sorted(options):
@@ -270,14 +274,26 @@ def event(key,kind,source_date,title,description,url,previous,current,observed):
 def run(client,old,config,now,*,allow_partial=False):
     state=copy.deepcopy(old); records=state["records"]; events={e["id"]:e for e in state["events"]}; cc=current_congress(now)
     initial=not state.get("coverage")
+    request_start=client.requests
+    legacy="pendingText" not in state
+    pending=state.setdefault("pendingText",{})
+    # The previous schema stored gaps only for matched records. Replay its last
+    # window once to inventory unmatched gaps without skipping intervening dates.
+    replay=bool(not initial and (state.get("retryInventoryPending") or (legacy and state["coverage"]["statistics"]["recordsWithUnavailableText"])))
+    state["retryInventoryPending"]=replay
+    if legacy:
+        for key,record in records.items():
+            if record.get("unavailableText"):pending[key]={"unavailableText":record["unavailableText"],"packageIds":[],"lastAttemptAt":state.get("lastSuccessfulCheck")}
     last=parse_utc(state["coverage"]["through"]) if not initial else (parse_utc(state["lastAttempt"]["attemptedWindow"]["from"]) if state.get("lastAttempt") else now-timedelta(days=config["initialLookbackDays"]))
     start=last-timedelta(hours=config["overlapHours"]) if not initial else last
     end=min(now,last+timedelta(hours=config["maximumWindowHours"]))
+    if replay:
+        start=parse_utc(state["coverage"]["from"]);end=last
     if end<=start: raise MonitorError("Invalid scan cursor.")
     params={"fromDateTime":utc(start),"toDateTime":utc(end)}
     rows={}; packages={}; failures=[]
     def failed(exc):
-        if not allow_partial or (isinstance(exc,MonitorError) and ("API authentication" in str(exc) or "Request budget exhausted" in str(exc))):
+        if not allow_partial or isinstance(exc,ScanLimit) or (isinstance(exc,MonitorError) and "API authentication" in str(exc)):
             raise exc
         diagnostic=str(exc) if isinstance(exc,MonitorError) else f"Unexpected {type(exc).__name__}."
         msg=f"{client.stage}: {diagnostic}"
@@ -301,6 +317,11 @@ def run(client,old,config,now,*,allow_partial=False):
                 key=f"bill/{m[1]}/{m[2].lower()}/{m[3]}"; packages.setdefault(key,set()).add(pkg); rows.setdefault(key,{})
     except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
         failed(exc)
+    # Recheck unavailable official text even when the original record did not
+    # match a keyword and is no longer in the date-filtered discovery list.
+    for key,gap in pending.items():
+        rows.setdefault(key,{})
+        if gap.get("packageIds"):packages.setdefault(key,set()).update(gap["packageIds"])
     # Poll already-followed records even if absent from a changed-record list.
     for key,record in records.items():
         if int(key.split("/")[1]) in {cc,cc-1} and (record.get("topics") or key in PINS_EXTRA):rows.setdefault(key,{})
@@ -341,6 +362,10 @@ def run(client,old,config,now,*,allow_partial=False):
         stats["billRecordsScreened" if kind=="bill" else "amendmentRecordsScreened"]+=1
         stats["textVersionsScreened"]+=len(versions)
         stats["recordsWithUnavailableText"]+=bool(unavailable)
+        if unavailable:
+            pending[key]={"unavailableText":unavailable,"packageIds":sorted(packages.get(key,set())),"lastAttemptAt":utc(now)}
+        else:
+            pending.pop(key,None)
         topics=sorted(set(PINS_EXTRA.get(key,[]))|{m["topic"] for m in metadata_match}|{m["topic"] for v in versions for m in v["matches"]})
         parent=None
         if kind=="amendment" and isinstance(detail.get("amendedBill"),dict):
@@ -378,27 +403,57 @@ def run(client,old,config,now,*,allow_partial=False):
         records[key]=rec
     state["screeningVersion"]=SCREENING_VERSION
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)
-    attempted={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
+    attempted={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests-request_start,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
     state["lastAttempt"]={"checkedAt":utc(now),"status":"incomplete" if failures else "complete","errorCount":len(failures),"errors":failures[:20],"attemptedWindow":attempted}
     if not failures:
         state["coverage"]=attempted
         state["lastSuccessfulCheck"]=utc(now)
+        state["retryInventoryPending"]=False
     return state
 
-def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--data",type=Path,default=ROOT/"data/monitor.json");parser.add_argument("--config",type=Path,default=ROOT/"data/monitor-config.json");parser.add_argument("--dry-run",action="store_true");args=parser.parse_args()
-    client=None
-    try:
-        old=json.loads(args.data.read_text());config=json.loads(args.config.read_text());client=Client(os.environ.get("CONGRESS_API_KEY",""),config["requestBudget"])
-        updated=run(client,old,config,datetime.now(timezone.utc),allow_partial=True)
-        if not args.dry_run:
-            temp=args.data.with_suffix(".tmp");temp.write_text(json.dumps(updated,indent=2,ensure_ascii=False)+"\n");temp.replace(args.data)
+def collect(client,old,config,now,checkpoint,*,max_windows=8):
+    """Advance contiguous windows, saving validated progress after each window."""
+    updated=old
+    for index in range(max_windows):
+        try:
+            result=run(client,updated,config,now,allow_partial=True)
+        except ScanLimit as exc:
+            if index==0:raise
+            print("::warning::"+str(exc)+" Prior completed windows were checkpointed.",flush=True)
+            break
+        checkpoint(result)
+        updated=result
         attempt=updated["lastAttempt"]; window=attempt["attemptedWindow"]
         if attempt["status"]=="incomplete":
-            print(f"::warning::Incomplete monitoring scan: {attempt['errorCount']} source checks failed. Coverage cursor unchanged; validated observations and explicit limitations saved.")
-        else:
-            print(f"Completed scan: {window['through']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {window['statistics']['recordsWithUnavailableText']} records with unavailable text.")
-        print(f"Snapshot: {attempt['status']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {window['requestCount']} requests.",flush=True)
+            print(f"::warning::Incomplete monitoring scan: {attempt['errorCount']} source checks failed. Coverage cursor unchanged for the failed window; validated observations and explicit limitations saved.",flush=True)
+            break
+        print(f"Completed scan through {window['through']}; {window['statistics']['recordsWithUnavailableText']} records lacked text in this window; {len(updated.get('pendingText',{}))} outstanding text retries; {client.requests} cumulative requests.",flush=True)
+        if not window["catchingUp"] and not updated.get("retryInventoryPending"):break
+        if client.requests>=client.budget*0.8:
+            print("::notice::Remaining backlog deferred to next run to preserve request budget.",flush=True)
+            break
+        if client.deadline is not None and time.monotonic()>=client.deadline-240:
+            print("::notice::Remaining backlog deferred to next run to preserve checkpoint time.",flush=True)
+            break
+    return updated
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--data",type=Path,default=ROOT/"data/monitor.json")
+    parser.add_argument("--config",type=Path,default=ROOT/"data/monitor-config.json")
+    parser.add_argument("--dry-run",action="store_true")
+    parser.add_argument("--max-minutes",type=int,default=50)
+    args=parser.parse_args()
+    client=None
+    try:
+        old=json.loads(args.data.read_text());config=json.loads(args.config.read_text())
+        client=Client(os.environ.get("CONGRESS_API_KEY",""),config["requestBudget"],deadline=time.monotonic()+max(1,args.max_minutes)*60)
+        def checkpoint(state):
+            if not args.dry_run:
+                temp=args.data.with_suffix(".tmp");temp.write_text(json.dumps(state,indent=2,ensure_ascii=False)+"\n");temp.replace(args.data)
+        updated=collect(client,old,config,datetime.now(timezone.utc),checkpoint)
+        attempt=updated["lastAttempt"]
+        print(f"Snapshot: {attempt['status']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {client.requests} cumulative requests.",flush=True)
     except (MonitorError,ValueError,KeyError,TypeError,OSError) as e:
         # Never print request URLs, headers, API responses or secret values.
         # Only controlled labels and the exception class are reported, never arbitrary exception text.

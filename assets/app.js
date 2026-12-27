@@ -180,7 +180,7 @@ function loadMonitor(){
     const through=coverage?.through;
     const lag=through?Math.max(0,Math.floor((Date.now()-Date.parse(through))/3600000)):null;
     const stale=lag===null||lag>=6;
-    const pendingCount=m.pendingText?Object.keys(m.pendingText).length:null;
+    const pendingCount=m.pendingText&&!m.retryInventoryPending?Object.keys(m.pendingText).length:null;
     const coverageLabel=through?'<p><strong>Incremental screening through:</strong> '+esc(friendlyTime(through))+(lag!==null?' · '+lag+' hours behind current time':'')+'. This is the discovery window cutoff, not a guarantee that all texts were available. Later separately tracked records can appear below.</p>':'<p>Incremental screening coverage has not yet been established.</p>';
     const gaps=pendingCount===null?(stats?.recordsWithUnavailableText?'<p><strong>Text gaps:</strong> '+esc(stats.recordsWithUnavailableText)+' records lacked text in the last completed window; the full retry backlog has not yet been inventoried.</p>':''):(pendingCount?'<p><strong>Outstanding text retries:</strong> '+esc(pendingCount)+' records still lack one or more official texts. These are retried automatically; source publication and indexing delays remain possible.</p>':'<p>No pending text retries recorded. Delayed indexing and out-of-window records remain limitations.</p>');
     const attempt=m.lastAttempt;

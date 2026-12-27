@@ -161,6 +161,58 @@ class Tests(unittest.TestCase):
         self.assertEqual(recovered["lastAttempt"]["status"],"complete")
         self.assertIsNotNone(recovered["coverage"])
         self.assertEqual(recovered["coverage"]["from"],out["lastAttempt"]["attemptedWindow"]["from"])
+    def test_unmatched_missing_text_is_retried_outside_discovery_window(self):
+        client=Fake()
+        with patch.object(client,"read",side_effect=m.SourceUnavailable("unavailable")):
+            out=m.run(client,EMPTY,CONFIG,NOW)
+        key="bill/119/hr/88"
+        self.assertNotIn(key,out["records"])
+        self.assertIn(key,out["pendingText"])
+        original_list=client.list
+        def no_discovery(path,field,params=None,allow_missing=False):
+            if path=="bill/119":return []
+            return original_list(path,field,params,allow_missing)
+        with patch.object(client,"list",side_effect=no_discovery),patch.object(client,"gov_packages",return_value=[]):
+            recovered=m.run(client,out,CONFIG,NOW+timedelta(hours=6))
+        self.assertNotIn(key,recovered["pendingText"])
+        self.assertIn(key,recovered["records"])
+
+    def test_legacy_last_window_replayed_before_advancing(self):
+        client=Fake()
+        out=m.run(client,EMPTY,CONFIG,NOW)
+        out.pop("pendingText");out.pop("retryInventoryPending")
+        out["coverage"]["statistics"]["recordsWithUnavailableText"]=11
+        end=out["coverage"]["through"];start=out["coverage"]["from"]
+        replayed=m.run(client,out,CONFIG,NOW)
+        self.assertEqual(replayed["coverage"]["through"],end)
+        self.assertEqual(replayed["coverage"]["from"],start)
+        self.assertFalse(replayed["retryInventoryPending"])
+        advanced=m.run(client,replayed,CONFIG,NOW)
+        self.assertGreater(advanced["coverage"]["through"],end)
+
+    def test_collect_catches_up_and_checkpoints_each_window(self):
+        client=Fake();client.budget=3800;client.deadline=None
+        saved=[]
+        updated=m.collect(client,EMPTY,CONFIG,NOW,saved.append)
+        self.assertGreater(len(saved),1)
+        self.assertEqual(updated["coverage"]["through"],m.utc(NOW))
+        self.assertFalse(updated["coverage"]["catchingUp"])
+        for before,after in zip(saved,saved[1:]):
+            self.assertGreater(after["coverage"]["through"],before["coverage"]["through"])
+            self.assertLessEqual(after["coverage"]["from"],before["coverage"]["through"])
+
+    def test_collect_preserves_checkpoint_when_next_window_hits_limit(self):
+        client=Fake();client.budget=3800;client.deadline=None
+        original=m.run; checks=[];saved=[]
+        def interrupted(*args,**kwargs):
+            if checks:raise m.ScanLimit("test budget exhausted")
+            checks.append(True)
+            return original(*args,**kwargs)
+        with patch.object(m,"run",side_effect=interrupted):
+            updated=m.collect(client,EMPTY,CONFIG,NOW,saved.append)
+        self.assertEqual(len(saved),1)
+        self.assertEqual(updated,saved[0])
+        self.assertTrue(updated["coverage"]["catchingUp"])
     def test_missing_key(self):
         with self.assertRaisesRegex(m.MonitorError,"CONGRESS_API_KEY"):m.Client("",100)
 if __name__=="__main__":unittest.main()

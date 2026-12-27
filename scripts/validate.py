@@ -1,6 +1,7 @@
 """Validate the static site's expected data and files using Python's standard library."""
 from datetime import date
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -76,6 +77,15 @@ if monitor.get("lastAttempt"):
     datetime.fromisoformat(attempt["checkedAt"].replace("Z","+00:00"))
     assert isinstance(attempt["errors"],list) and 0<=len(attempt["errors"])<=attempt["errorCount"]
     assert (attempt["status"]=="complete")==(attempt["errorCount"]==0)
+if "pendingText" in monitor:
+    assert isinstance(monitor["pendingText"],dict)
+    for key,gap in monitor["pendingText"].items():
+        assert re.fullmatch(r"(?:bill|amendment)/\d+/(?:hr|s|hjres|sjres|hconres|sconres|hres|sres|hamdt|samdt)/\d+",key)
+        assert isinstance(gap["unavailableText"],list) and gap["unavailableText"]
+        assert isinstance(gap["packageIds"],list)
+        for entry in gap["unavailableText"]:
+            assert urlsplit(entry["sourceUrl"]).hostname in {"www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"}
+        if gap["lastAttemptAt"]:datetime.fromisoformat(gap["lastAttemptAt"].replace("Z","+00:00"))
 for key,record in monitor["records"].items():
     assert key==record["id"] and record["title"] and record["sourceUrl"].startswith("https://www.congress.gov/")
     assert all(isinstance(record[field],list) for field in ("actions","textVersions","unavailableText","topics"))

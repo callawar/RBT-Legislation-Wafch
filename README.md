@@ -42,3 +42,7 @@ Research content is informational; it is not individualized legal or tax advice.
 ### Web compliance readiness
 
 See the [public privacy and accessibility notice](privacy.html) and [technical compliance readiness and outstanding owner obligations](docs/compliance.md). Run `python3 scripts/audit_web.py` before publishing. Automated security/accessibility checks do not establish formal certification.
+
+### Monitoring coverage and recovery
+
+The scanner checkpoints each contiguous completed discovery window, using the same request budget and bounded collection time across successive windows. Failed windows do not advance coverage; the following run retries them. Records missing official text remain in a separate retry inventory even when no topic matches. On migration from the earlier snapshot format, the last completed window is replayed once to inventory its missing texts. The coverage cutoff describes discovery, not a guarantee that every official text has been published or retrieved.

@@ -30,7 +30,7 @@ jobs:
   monitor:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collect) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[scan]')))
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 65
     permissions:
       contents: write
     outputs:
@@ -39,11 +39,14 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
-      - name: Collect and validate primary-source records
+      - name: Collect contiguous source windows and checkpoint progress
+        id: collect
+        continue-on-error: true
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/monitor.py --max-minutes 50
+      - name: Validate collected data and checkpoints
         run: |
-          python3 scripts/monitor.py
           python3 scripts/validate.py
           python3 scripts/audit_web.py
           python3 -m unittest discover -s tests -p 'test_*.py'
@@ -58,10 +61,13 @@ jobs:
             git push origin HEAD:main
           fi
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Report collection failure after preserving validated checkpoints
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
 
   build:
     needs: [monitor]
-    if: always() && github.ref == 'refs/heads/main' && (needs.monitor.result == 'success' || needs.monitor.result == 'skipped')
+    if: always() && github.ref == 'refs/heads/main' && (needs.monitor.result == 'success' || needs.monitor.result == 'skipped' || needs.monitor.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -105,7 +111,7 @@ jobs:
 
   verify-publication:
     needs: [deploy]
-    if: always() && !cancelled() && needs.deploy.result == 'success'
+    if: needs.deploy.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
