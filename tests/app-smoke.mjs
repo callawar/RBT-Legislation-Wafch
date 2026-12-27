@@ -15,6 +15,12 @@ globalThis.fetch=async(url)=>({ok:true,json:async()=>String(url).endsWith("monit
 await import(new URL('../assets/app.js',import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
 const $=selector=>document.querySelector(selector);
+const htmlFile=name=>fs.readFileSync(new URL("../"+name,import.meta.url),"utf8");
+for(const name of ["index.html","monitor.html"]){assert.match(htmlFile(name),/within ten days of presentment, excluding Sundays/);assert.match(htmlFile(name),/If adjournment prevents return/);assert.doesNotMatch(htmlFile(name),/Pending bills lapse/);}
+assert.match(htmlFile("retirees.html"),/actual local tax liability can differ/);
+assert.match(htmlFile("assessment.html"),/value="head">Head of household<\/option><option value="surviving">Qualifying surviving spouse/);
+assert.match(htmlFile("assets/jurisdiction-treaties.js"),/2009 Protocol art\. VI/);
+assert.match(htmlFile("assets/jurisdiction-treaties.js"),/treaty-france-pr2-1132009\.pdf/);
 const issuePage=fs.readFileSync(new URL("../issues.html",import.meta.url),"utf8");
 assert.doesNotMatch(issuePage,/class="stats"|id="(?:issueCount|highCount|topicCount)"|View topics and sources|Open analytical questions|Priority issues/);
 assert.match(issuePage,/id="dataStatus" role="status"/);
@@ -49,7 +55,7 @@ if (!data.legislativeEvents.length) assert.match($("#legislativeEvents").innerHT
 assert.equal(($("#researchActivity").innerHTML.match(/<article /g)||[]).length,data.researchActivity.length);
 console.log('PASS: data load, counts, category filters, search, empty state, export and timeline rendering in mocked DOM');
 
-assert.match($("#monitorState").innerHTML,monitor.lastAttempt?.status==="incomplete"?/Latest source check incomplete/:monitor.coverage?/Source check completed|Source snapshot is stale|Initial coverage catching up/:/Awaiting first successful API check/);
+assert.match($("#monitorState").innerHTML,monitor.lastAttempt?.status==="incomplete"?/Latest source check incomplete/:monitor.coverage?/Screening incomplete|Screening catching up|Screening current|Source window screening current/:/Awaiting first successful API check/);
 console.log("PASS: monitoring panel loads separately");
 
 monitor.lastAttempt={status:"incomplete",checkedAt:"2026-12-26T00:00:00Z",errorCount:1,errors:["Fixture upstream error <unsafe>"]};
