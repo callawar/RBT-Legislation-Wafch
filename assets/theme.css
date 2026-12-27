@@ -1244,3 +1244,7 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
   .page-content :is(.decision-detail,.decision-legal)>summary::after { color:ButtonText; }
   .page-content :is(.assessment-summary-cell,.decision-factors>div,#impactJurisdiction .country-pair>div) { border:1px solid CanvasText; }
 }
+
+/* Both pointer scrolling and fragment/keyboard focus respect the sticky mast.
+   The document already reserves its measured height through scroll-padding. */
+.page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary { scroll-margin-top:8px; }

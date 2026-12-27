@@ -132,6 +132,8 @@ try {
     assert.equal(await page.locator('#impactSections>.assessment-disclosure[open]').count(),2);
     await page.locator('#impactDoubleTax .assessment-summary-row>summary').first().press('Space');
     assert.equal(await page.locator('#impactDoubleTax details[open]').count(),1);
+    await focusIs(page,'#impactDoubleTax .assessment-summary-row[open]>summary');
+    await visibleBelowMast(page,'#impactDoubleTax .assessment-summary-row[open]>summary');
     await page.waitForFunction(()=>!document.querySelector('#impactCollapseAll').disabled);
     await keyboardActivate(page,'#impactCollapseAll');
     await focusIs(page,'#impactSectionsTitle');

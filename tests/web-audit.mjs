@@ -122,6 +122,12 @@ try{
   await page.locator('#impactOverview .assessment-summary-row>summary').first().click();
   await page.locator('#compare-details>summary').click();
   await page.locator('#impactResults .impact-result-group>summary').first().click();
+  // Audit intrinsic target sizes from a predictable viewport rather than a
+  // transient scroll position where the sticky mast can intersect a summary.
+  // The interaction suite separately checks actual focused destinations.
+  const summarySizes=await page.locator('#impactSections :is(.assessment-disclosure,.assessment-inner-disclosure)>summary').evaluateAll(els=>els.map(el=>el.getBoundingClientRect()).filter(r=>r.height>0&&r.width>0).map(r=>({height:r.height,width:r.width})));
+  assert.ok(summarySizes.every(r=>r.height>=44&&r.width>=44),'Assessment disclosures must expose full-sized touch targets');
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   await audit(page,`assessment expanded comparisons ${width}px`);
   await page.locator('#impactCollapseAll').click();
   assert.equal(await page.locator('#impactSections details[open]').count(),0);
