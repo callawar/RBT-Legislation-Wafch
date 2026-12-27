@@ -864,3 +864,8 @@ main { padding-bottom:var(--page-gap); }
   .page-content :is(.filter[aria-pressed="true"],.assessment-steps button[aria-current="step"]),
   .mobile-menu-toggle[aria-expanded="true"] { background:Highlight; color:HighlightText; border-color:Highlight; }
 }
+
+/* Secondary step labels must remain legible on the new pale control surface. */
+.page-content .assessment-steps button:not([aria-current="step"]) small {
+  color:#405269; opacity:1;
+}
