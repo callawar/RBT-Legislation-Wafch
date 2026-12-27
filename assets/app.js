@@ -45,7 +45,8 @@ function focusRenderedFragment(element){
     target.focus?.({preventScroll:true});
     const mast=document.querySelector("header");
     if(typeof window!=="undefined"&&element.getBoundingClientRect&&mast?.getBoundingClientRect){
-      const top=window.scrollY+element.getBoundingClientRect().top-mast.getBoundingClientRect().height-10;
+      const sticky=["sticky","fixed"].includes(getComputedStyle(mast).position);
+      const top=window.scrollY+element.getBoundingClientRect().top-(sticky?mast.getBoundingClientRect().height:0)-10;
       window.scrollTo({top:Math.max(0,top),behavior:"auto"});
     }else element.scrollIntoView?.({block:"start"});
   };

@@ -75,3 +75,26 @@ jobs:
           else
             node tests/interaction-browser.mjs ${{ matrix.engine }}
           fi
+
+  readability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Verify readability and reflow
+        env:
+          READABILITY_VISUAL: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+        run: |
+          if command -v google-chrome >/dev/null; then
+            CHROMIUM_CHANNEL=chrome node tests/readability-browser.mjs
+          else
+            npx playwright install --with-deps chromium
+            node tests/readability-browser.mjs
+          fi

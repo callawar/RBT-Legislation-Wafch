@@ -19,21 +19,21 @@
   --amber-light: #fcf3e2;
   --serif: Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --type-page: clamp(30px, 3.2vw, 40px);
-  --type-section: clamp(25px, 2.5vw, 30px);
-  --type-card: 23px;
-  --type-subhead: 16px;
-  --type-body: 15px;
-  --type-control: 14px;
-  --type-note: 13px;
-  --type-label: 12px;
+  --type-page: clamp(1.875rem, 3.2vw, 2.5rem);
+  --type-section: clamp(1.5625rem, 2.5vw, 1.875rem);
+  --type-card: 1.4375rem;
+  --type-subhead: 1rem;
+  --type-body: 0.9375rem;
+  --type-control: 0.875rem;
+  --type-note: 0.8125rem;
+  --type-label: 0.75rem;
   --type-leading: 1.6;
   --focus-ring: #a12b3d;
 }
 body { font: var(--type-body)/var(--type-leading) var(--sans); color: var(--ink); }
 button, input, select, textarea { font-family: var(--sans); }
-.brand strong { font: 750 19px/1.15 var(--sans); letter-spacing: -.5px; }
-.brand small { font-size: 11px; color: var(--muted); letter-spacing: .07em; }
+.brand strong { font: 750 1.1875rem/1.15 var(--sans); letter-spacing: -.5px; }
+.brand small { font-size: 0.6875rem; color: var(--muted); letter-spacing: .07em; }
 .mast nav a { font: 650 var(--type-control)/1.35 var(--sans); color: var(--civic-navy); }
 .mast nav a:hover, .mast nav a[aria-current=page] { color: var(--civic-red); }
 .page-banner h1 { font: 400 var(--type-page)/1.15 var(--serif); color: #fff; letter-spacing: -.6px; }
@@ -175,16 +175,16 @@ button, input, select, textarea { font-family: var(--sans); }
 }
 .foot { font-size: var(--type-note); line-height: 1.5; color: var(--muted); }
 .foot strong { font-size: var(--type-control); color: var(--civic-navy); }
-@media (max-width: 780px) {
-  :root { --type-card: 22px; }
-  .brand strong { font-size: 17px; }
-  .mast nav a { font-size: 13px; }
+@media (max-width: 48.75em) {
+  :root { --type-card: 1.375rem; }
+  .brand strong { font-size: 1.0625rem; }
+  .mast nav a { font-size: 0.8125rem; }
 }
-@media (max-width: 580px) {
-  :root { --type-page: 30px; --type-section: 25px; --type-card: 21px; }
-  .page-content .assessment-steps button { font-size: 13px; }
-  .page-content .assessment-steps button small { font-size: 12px; }
-  .page-content .jurisdiction-table tbody th:first-child { font-size: 18px; }
+@media (max-width: 36.25em) {
+  :root { --type-page: 1.875rem; --type-section: 1.5625rem; --type-card: 1.3125rem; }
+  .page-content .assessment-steps button { font-size: 0.8125rem; }
+  .page-content .assessment-steps button small { font-size: 0.75rem; }
+  .page-content .jurisdiction-table tbody th:first-child { font-size: 1.125rem; }
   .page-content .jurisdiction-table td[data-label]::before { font-size: var(--type-label); }
 }
 
@@ -202,7 +202,7 @@ button, input, select, textarea { font-family: var(--sans); }
 .page-content .impact-tag { color: var(--amber); }
 .page-content .impact-result.relief .impact-tag { color: var(--green-dark); }
 .page-content .impact-result.risk .impact-tag { color: var(--red); }
-@media (min-width: 721px) and (max-width: 1000px) {
+@media (min-width: 45.0625em) and (max-width: 62.5em) {
   .mast { flex-wrap: wrap; gap: 8px; padding-block: 12px; }
   .mast nav { width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; white-space: nowrap; }
   section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section,
@@ -215,7 +215,7 @@ button, input, select, textarea { font-family: var(--sans); }
 .mobile-menu-toggle {
   align-items:center; justify-content:center; gap:8px; min-height:44px;
   padding:9px 12px; border:1px solid #b8c8da; border-radius:6px;
-  background:#f3f6fa; color:var(--civic-navy); font:700 14px/1.3 var(--sans);
+  background:#f3f6fa; color:var(--civic-navy); font:700 0.875rem/1.3 var(--sans);
 }
 .mobile-menu-toggle[aria-expanded="true"] { background:var(--civic-navy); color:#fff; border-color:var(--civic-navy); }
 .menu-icon { display:grid; gap:4px; width:17px; flex:none; }
@@ -235,25 +235,25 @@ button, input, select, textarea { font-family: var(--sans); }
 .page-content .assessment-followup input[type="number"] {
   width:100%; max-width:420px; min-height:46px; padding:10px 12px;
   border:1px solid #afbdcd; border-radius:6px; background:white; color:var(--ink);
-  font:400 16px/1.4 var(--sans); margin-bottom:12px;
+  font:400 1rem/1.4 var(--sans); margin-bottom:12px;
 }
 .page-content .assessment-followup select { width:100%; min-width:0; }
 .page-content .assessment-form fieldset { max-width:100%; }
 #bill-records { scroll-margin-top:105px; }
-@media (max-width:1000px) {
+@media (max-width:62.5em) {
   .mast { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
     justify-content:space-between; gap:10px 12px; min-height:66px; padding-top:10px; padding-bottom:10px; }
   .mast .brand { min-width:0; white-space:normal; gap:11px; }
   .brandmark { flex:none; width:36px; height:36px; }
-  .brand strong { font-size:17px; }
-  .brand small { font-size:10px; }
+  .brand strong { font-size:1.0625rem; }
+  .brand small { font-size:0.625rem; }
   .mobile-menu-toggle { display:inline-flex; justify-self:end; }
   .mast nav { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
     width:100%; max-height:60vh; min-width:0; gap:6px; overflow-y:auto;
     overflow-x:hidden; white-space:normal; padding:7px 0 2px; border-top:1px solid var(--line); }
   .mast nav a { display:flex; align-items:center; min-height:44px; min-width:0;
     padding:10px 11px; color:var(--civic-navy); background:#f5f7fa;
-    border:1px solid #dce1e7; border-radius:5px; font-size:14px; line-height:1.3; }
+    border:1px solid #dce1e7; border-radius:5px; font-size:0.875rem; line-height:1.3; }
   .mast nav a:hover, .mast nav a[aria-current=page] { background:#faeff0; border-color:#d7a7b0; color:var(--civic-red); }
   .mast nav a[aria-current=page] { box-shadow:inset 3px 0 var(--civic-red); }
   .page-banner>.wrap { min-height:0; padding-block:21px; }
@@ -269,7 +269,7 @@ button, input, select, textarea { font-family: var(--sans); }
   .page-content :is(.assessment-form input:not([type="checkbox"]):not([type="radio"]),
     .assessment-form select,.jurisdiction-filters input,.jurisdiction-filters select,
     .estimate-body input,.monitor-search input:not([type="checkbox"]),.search input) {
-    max-width:100%; min-height:46px; font-size:16px; }
+    max-width:100%; min-height:46px; font-size:1rem; }
   .page-content .assessment-choice-group label { min-height:44px; align-items:flex-start; }
   .page-content .assessment-choice-group input { width:20px; height:20px; }
   .page-content .assessment-output .impact-result-group>summary,
@@ -280,7 +280,7 @@ button, input, select, textarea { font-family: var(--sans); }
 }
 /* At tablet widths use labeled jurisdiction cards instead of a 960px minimum
    table; paired tax regimes remain side-by-side while there is space to read. */
-@media (max-width:980px) {
+@media (max-width:61.25em) {
   .page-content .jurisdiction-table-wrap { overflow-x:visible; }
   .page-content .jurisdiction-table,
   .page-content .jurisdiction-table tbody { display:block; width:100%; min-width:0; }
@@ -291,9 +291,9 @@ button, input, select, textarea { font-family: var(--sans); }
   .page-content .jurisdiction-table tbody tr>* { display:block; width:auto!important;
     min-width:0; padding:12px; border:0; border-radius:6px; background:#f5f7fa; }
   .page-content .jurisdiction-table tbody th:first-child { grid-column:1/-1; padding:8px 10px;
-    font-size:18px; background:#edf2f8; color:var(--civic-navy); }
+    font-size:1.125rem; background:#edf2f8; color:var(--civic-navy); }
   .page-content .jurisdiction-table td[data-label]::before { display:block; content:attr(data-label);
-    font:750 13px/1.4 var(--sans); color:var(--civic-navy); margin:0 0 8px; }
+    font:750 0.8125rem/1.4 var(--sans); color:var(--civic-navy); margin:0 0 8px; }
   .page-content .jurisdiction-table td:nth-child(2),
   .page-content .jurisdiction-table td[data-label="Social Security agreement"],
   .page-content .jurisdiction-table td[colspan] { grid-column:1/-1; }
@@ -305,10 +305,10 @@ button, input, select, textarea { font-family: var(--sans); }
   .page-content .jurisdiction-table td[data-label="U.S. private pension — proposed RBT"]::before { color:var(--green-dark); }
   .page-content .jurisdiction-table .pension-group-start:not(:first-child) { border-top:2px solid #afbdcd; }
   .page-content .jurisdiction-table .pension-group-start:not(:first-child)>* { border-top:0; }
-  .page-content .jurisdiction-table .pension-kind { font-size:14px; margin-top:6px; }
+  .page-content .jurisdiction-table .pension-kind { font-size:0.875rem; margin-top:6px; }
   .page-content .pension-source-list summary { padding-block:9px; }
 }
-@media (max-width:720px) {
+@media (max-width:45em) {
   .wrap { padding-inline:16px; }
   .mast nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .page-content :is(.home-grid,.leg-subject-grid,.overview-grid,.topics,.monitor-grid,
@@ -317,7 +317,7 @@ button, input, select, textarea { font-family: var(--sans); }
     .assessment-selection-summary dl,.country-pair,.assessment-summary-pair,.impact-comparison) {
     grid-template-columns:minmax(0,1fr); }
   .page-content .assessment-summary-head { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-  .page-content .mobile-regime { display:block; color:var(--civic-navy); font-size:14px; margin-bottom:7px; }
+  .page-content .mobile-regime { display:block; color:var(--civic-navy); font-size:0.875rem; margin-bottom:7px; }
   .page-content .assessment-summary-cell.rbt .mobile-regime { color:var(--green-dark); }
   .page-content .assessment-summary-cell.rbt,
   .page-content .country-pair>div+div,
@@ -365,7 +365,7 @@ button, input, select, textarea { font-family: var(--sans); }
 }
 /* Small phones: reveal each regime and estimate in its own labeled block.
    This avoids sideways scrolling and preserves all values and qualifications. */
-@media (max-width:600px) {
+@media (max-width:37.5em) {
   .page-content .jurisdiction-table tbody tr { grid-template-columns:minmax(0,1fr); }
   .page-content .jurisdiction-table tbody tr>* { grid-column:1/-1; }
   .page-content .jurisdiction-table td[data-label]::before { border-bottom:1px solid #cbd8e5; padding-bottom:6px; }
@@ -377,20 +377,20 @@ button, input, select, textarea { font-family: var(--sans); }
   .page-content .estimate-table tbody th { display:block; grid-column:1/-1; width:auto!important; min-width:0; background:#edf2f8; padding:10px; border:0; }
   .page-content .estimate-table tbody td { display:block; min-width:0; padding:10px; text-align:left; border:0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
   .page-content .estimate-table tbody td:nth-child(odd) { border-left:1px solid var(--line); background:#f1f6f3; }
-  .page-content .estimate-table tbody td[data-label]::before { display:block; content:attr(data-label); font:700 12px/1.35 var(--sans); color:var(--civic-navy); margin-bottom:4px; }
+  .page-content .estimate-table tbody td[data-label]::before { display:block; content:attr(data-label); font:700 0.75rem/1.35 var(--sans); color:var(--civic-navy); margin-bottom:4px; }
   .page-content .niit-table tbody td:nth-child(odd) { background:#f5f7fa; }
   .page-content .estimate-table tbody tr:last-child { border-bottom:0; }
 }
-@media (max-width:380px) {
+@media (max-width:23.75em) {
   .wrap { padding-inline:12px; }
   .mast { column-gap:8px; }
   .mast .brand { gap:9px; }
   .brandmark { width:30px; height:30px; }
-  .brand strong { font-size:16px; }
-  .brand small { font-size:9px; }
+  .brand strong { font-size:1rem; }
+  .brand small { font-size:0.5625rem; }
   .mobile-menu-toggle { padding:9px; gap:6px; }
   .page-content .assessment-steps button { padding:8px; gap:6px; }
-  .page-content .assessment-steps button small { font-size:11px; }
+  .page-content .assessment-steps button small { font-size:0.6875rem; }
   .page-content .assessment-results-nav { grid-template-columns:minmax(0,1fr); }
   .page-content .watch-jump { grid-template-columns:minmax(0,1fr); }
   .page-content .impact-form.assessment-form { padding-inline:12px; }
@@ -402,9 +402,9 @@ button, input, select, textarea { font-family: var(--sans); }
 .page-content .trend-card { border:1px solid var(--line); border-radius:9px; background:var(--white); overflow:hidden; min-width:0; }
 .page-content .trend-card>summary { cursor:pointer; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; list-style:none; color:var(--civic-navy); }
 .page-content .trend-card>summary::-webkit-details-marker { display:none; }
-.page-content .trend-card>summary::after { content:"+"; font-size:24px; font-weight:600; flex-shrink:0; color:var(--civic-link); }
+.page-content .trend-card>summary::after { content:"+"; font-size:1.5rem; font-weight:600; flex-shrink:0; color:var(--civic-link); }
 .page-content .trend-card[open]>summary::after { content:"−"; }
-.page-content .trend-card>summary h3 { font:700 18px/1.35 var(--sans); margin:0 0 4px; }
+.page-content .trend-card>summary h3 { font:700 1.125rem/1.35 var(--sans); margin:0 0 4px; }
 .page-content .trend-card>summary p { font:400 var(--type-body)/1.5 var(--sans); color:var(--muted); margin:0; }
 .page-content .trend-card[open]>summary { background:#f5f7fa; border-bottom:1px solid var(--line); }
 .page-content .trend-content { padding:14px 16px; display:grid; gap:11px; }
@@ -421,7 +421,7 @@ button, input, select, textarea { font-family: var(--sans); }
 .page-content .trend-signals a span { text-decoration:underline; text-underline-offset:3px; }
 .page-content .trend-signals a small { color:var(--muted); font-weight:400; }
 .page-content .trend-signals a:hover { border-color:var(--civic-link); }
-@media(max-width:720px) {
+@media(max-width:45em) {
   .page-content .trend-pair,.page-content .trend-signals { grid-template-columns:minmax(0,1fr); }
   .page-content .trend-card>summary,.page-content .trend-content { padding:12px; }
 }
@@ -432,21 +432,21 @@ button, input, select, textarea { font-family: var(--sans); }
 .foot > div:first-child { min-width:0; }
 .footer-actions { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px 16px; min-width:0; }
 .foot .footer-actions a { display:inline-flex; align-items:center; color:var(--civic-link); text-decoration:underline; text-underline-offset:3px; padding-block:5px; min-height:36px; max-width:100%; }
-@media(max-width:720px) {
+@media(max-width:45em) {
   .foot { flex-direction:column; align-items:flex-start; padding-block:9px; gap:2px; }
   .footer-actions { width:100%; gap:4px 16px; }
 }
 .privacy-content { max-width:1000px; }
 .privacy-panel { margin-block:0 18px; }
 .privacy-panel h2 { font:700 var(--type-section)/1.3 var(--serif); color:var(--civic-navy); margin:0 0 9px; }
-.privacy-panel h3 { font:700 18px/1.4 var(--sans); color:var(--civic-navy); margin:18px 0 6px; }
+.privacy-panel h3 { font:700 1.125rem/1.4 var(--sans); color:var(--civic-navy); margin:18px 0 6px; }
 .privacy-panel p { margin:0 0 10px; overflow-wrap:anywhere; }
 .privacy-panel a,.assessment-privacy a { color:var(--civic-link); text-decoration:underline; text-underline-offset:3px; }
 .assessment-output-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; }
 .skip-link { z-index:9999; min-height:44px; padding:12px 16px; }
 html { scroll-padding-top:100px; }
-@media(max-width:720px) { .assessment-output-actions { align-items:stretch; flex-direction:column; width:100%; } html { scroll-padding-top:85px; } }
+@media(max-width:45em) { .assessment-output-actions { align-items:stretch; flex-direction:column; width:100%; } html { scroll-padding-top:85px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
 /* Summary headers use dark backgrounds in both comparison columns. */
 .page-content .assessment-summary-grid .assessment-summary-head > span > small,
@@ -459,37 +459,37 @@ html { scroll-padding-top:100px; }
 header > .mast { min-height:56px; padding-block:5px; gap:16px; }
 .mast .brand { gap:10px; min-width:0; }
 .mast .brandmark { flex:none; width:34px; height:34px; }
-.mast .brand strong { font-size:17px; line-height:1.15; }
-.mast .brand small { font-size:10px; line-height:1.2; margin-top:2px; }
+.mast .brand strong { font-size:1.0625rem; line-height:1.15; }
+.mast .brand small { font-size:0.625rem; line-height:1.2; margin-top:2px; }
 .mast #main-navigation { gap:14px; }
 .mast #main-navigation a { display:flex; align-items:center; min-height:44px; padding-block:6px; }
 .page-banner>.wrap, .page-index .page-banner>.wrap {
   min-height:0; padding-block:14px; gap:0;
 }
-.page-banner h1 { font-size:clamp(26px,2.8vw,34px); line-height:1.15; margin:0 0 4px; }
-.page-banner p { font-size:14px; line-height:1.5; }
+.page-banner h1 { font-size:clamp(1.625rem,2.8vw,2.125rem); line-height:1.15; margin:0 0 4px; }
+.page-banner p { font-size:0.875rem; line-height:1.5; }
 html { scroll-padding-top:72px; }
 section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section,
 .assessment-questionnaire, .assessment-output, .impact-result-group, .retiree-directory,
 .watch-topic-panel, .page-sources #sources, #bill-records { scroll-margin-top:10px; }
-@media (min-width:1001px) and (max-width:1150px) {
+@media (min-width:62.5625em) and (max-width:71.875em) {
   .mast #main-navigation { gap:11px; }
-  .mast #main-navigation a { font-size:13px; }
+  .mast #main-navigation a { font-size:0.8125rem; }
 }
-@media (max-width:1000px) {
+@media (max-width:62.5em) {
   header > .mast { min-height:56px; padding-block:5px; gap:4px 10px; }
   .mobile-menu-toggle { min-height:44px; padding:7px 10px; }
   .mast #main-navigation { gap:5px; padding:5px 2px 3px; max-height:min(60vh,12rem); }
-  .mast #main-navigation a { padding:7px 9px; min-height:44px; font-size:13px; }
+  .mast #main-navigation a { padding:7px 9px; min-height:44px; font-size:0.8125rem; }
   .mast #main-navigation a:focus-visible { outline-offset:-3px; }
   .page-banner>.wrap, .page-index .page-banner>.wrap { padding-block:12px; }
   html { scroll-padding-top:76px; }
 }
-@media (max-width:380px) {
+@media (max-width:23.75em) {
   header > .mast { column-gap:8px; }
   .mast .brand { gap:8px; }
   .mast .brandmark { width:30px; height:30px; }
-  .mast .brand strong { font-size:16px; }
+  .mast .brand strong { font-size:1rem; }
   .mobile-menu-toggle { padding-inline:8px; gap:6px; }
 }
 
@@ -506,7 +506,7 @@ section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section
   --table-cell-padding:10px;
   --paragraph-gap:6px;
 }
-@media(max-width:780px) {
+@media(max-width:48.75em) {
   :root {
     --page-gap:12px;
     --panel-padding:12px;
@@ -643,13 +643,13 @@ main { padding-bottom:var(--page-gap); }
 .page-content .privacy-panel h2 { margin-bottom:var(--heading-gap); }
 .page-content .privacy-panel h3 { margin:var(--card-gap) 0 var(--paragraph-gap); }
 .page-content .privacy-panel p { margin:0 0 var(--paragraph-gap); }
-@media (max-width:980px) {
+@media (max-width:61.25em) {
   .page-content .jurisdiction-table tbody tr { padding:var(--table-cell-padding); gap:var(--card-gap); }
   .page-content .jurisdiction-table tbody tr>*,
   .page-content .jurisdiction-table tbody th:first-child { padding:var(--table-cell-padding); }
   .page-content .jurisdiction-table td[data-label]::before { margin-bottom:var(--paragraph-gap); padding-bottom:4px; }
 }
-@media (max-width:1000px) {
+@media (max-width:62.5em) {
   /* Retain generous touch targets after reducing purely decorative spacing. */
   .page-content :is(.issue summary,.trend-card>summary,.pension-source-list summary,
     .assessment-form select,.retiree-view button,.assessment-steps button,
@@ -657,7 +657,7 @@ main { padding-bottom:var(--page-gap); }
     .impact-result-group>summary,.assessment-help-details summary,
     .official-history>summary,.watch-provision summary) { min-height:44px; }
 }
-@media (max-width:720px) {
+@media (max-width:45em) {
   .page-content .assessment-steps button { min-height:54px; }
   .page-content .assessment-form-actions,.page-content .assessment-right-actions { gap:var(--card-gap); }
   .page-content .mobile-regime { margin-bottom:var(--paragraph-gap); }
@@ -669,7 +669,7 @@ main { padding-bottom:var(--page-gap); }
 .page-content .text-review-details { margin-top:var(--heading-gap); }
 .page-content :is(.data-state,.scope-note) { margin-bottom:var(--heading-gap); }
 .page-content .source-links a { padding-block:var(--paragraph-gap); }
-@media(max-width:1000px) {
+@media(max-width:62.5em) {
   .page-content .source-links a { min-height:44px; }
 }
 
@@ -849,12 +849,12 @@ main { padding-bottom:var(--page-gap); }
   border-color:var(--control-border); background:var(--control-surface); color:var(--control-text);
 }
 .mobile-menu-toggle[aria-expanded="true"] { background:var(--control-selected); border-color:var(--control-selected); color:#fff; }
-@media(max-width:1000px) {
+@media(max-width:62.5em) {
   .page-content :is(select,input[type="search"],input[type="number"],input[type="text"],input:not([type]),textarea),
-  .page-content .assessment-followup input[type="number"] { font-size:16px; }
+  .page-content .assessment-followup input[type="number"] { font-size:1rem; }
   .page-content .assessment-steps button[data-assessment-step] { min-height:54px; }
 }
-@media(max-width:380px) {
+@media(max-width:23.75em) {
   .page-content :is(button,.assessment-button,.assessment-topic-link,.assessment-return,
     .watch-jump a,.watch-impact-links a,.page-toolbar a,.page-actions .action-link) {
     padding-inline:9px;
@@ -884,10 +884,10 @@ main { padding-bottom:var(--page-gap); }
 .page-content .jurisdiction-bottom>div { justify-content:flex-end; }
 .page-content .leg-subject .subject-link { min-height:44px; display:flex; align-items:center; }
 .page-content :is(.assessment-help-details,.assessment-scope,.pension-source-list,.country-source-list,.watch-provision,.watch-screening,.text-review-details)>summary { align-content:center; }
-@media (min-width:1001px) {
+@media (min-width:62.5625em) {
   .page-content :is(.assessment-help-details,.assessment-scope,.pension-source-list,.country-source-list,.watch-provision,.watch-screening,.text-review-details,.jurisdiction-prologue)>summary { min-height:32px; }
 }
-@media (max-width:600px) {
+@media (max-width:37.5em) {
   .page-content .jurisdiction-bottom>div { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .page-content .jurisdiction-bottom a { grid-column:1/-1; }
 }
@@ -899,12 +899,12 @@ main { padding-bottom:var(--page-gap); }
 .page-content .jurisdiction-table td:is([data-label="Elect RBT (proposed)"],[data-label="U.S. Social Security — proposed RBT"],[data-label="U.S. private pension — proposed RBT"]) {
   background:#eaf4ee;
 }
-@media(max-width:980px) {
+@media(max-width:61.25em) {
   .page-content .jurisdiction-table tbody tr:hover td { background:#f5f7fa; }
   .page-content .jurisdiction-table tbody tr td:is([data-label="Remain on CBT"],[data-label="U.S. Social Security — CBT"]) { background:#f1f5fa; border-left:3px solid var(--civic-navy); }
   .page-content .jurisdiction-table tbody tr td:is([data-label="Elect RBT (proposed)"],[data-label="U.S. Social Security — proposed RBT"],[data-label="U.S. private pension — proposed RBT"]) { background:#eaf4ee; border-left:3px solid var(--green); }
 }
-@media(max-width:600px) {
+@media(max-width:37.5em) {
   .page-content .page-toolbar[role="group"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
   .page-monitor .page-content .page-toolbar a[download] { grid-column:1/-1; }
   .page-issues .page-content .filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
@@ -940,3 +940,51 @@ main { padding-bottom:var(--page-gap); }
   .mobile-menu-toggle[aria-expanded="true"] .menu-icon i { background:HighlightText; }
   .assessment-step-heading:focus-visible { outline-color:Highlight; }
 }
+
+
+/* Readability at magnification and with user-selected font/spacing settings.
+   Relative type and width breakpoints above track the browser's default font size.
+   Preserve the compact normal header, but let it leave the viewport when space is scarce. */
+.mast .brand { white-space:normal; min-width:0; max-width:100%; }
+.mast .brand>span:last-child { min-width:0; overflow-wrap:anywhere; }
+.mast .brandmark { font-size:23px; /* decorative mark, not readable content */ }
+.mast #main-navigation a { white-space:normal; overflow-wrap:anywhere; }
+.mast #main-navigation { min-width:0; }
+.mobile-menu-toggle { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+.foot>*, .footer-actions { min-width:0; max-width:100%; }
+.foot a, .foot strong { white-space:normal; overflow-wrap:anywhere; }
+.page-content :is(h1,h2,h3,h4,h5,h6,p,li,dd,dt,label,summary,button,a,legend,th,td) {
+  overflow-wrap:anywhere;
+}
+.page-content :is(.brief strong,.method button,.impact-output-header>span,.retiree-jump,.jurisdiction-total) {
+  white-space:normal;
+}
+.page-banner :is(h1,p) { overflow-wrap:anywhere; min-width:0; }
+.page-content :is(button,.action-link,.assessment-button,.assessment-topic-link,.assessment-return,.retiree-jump) {
+  min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere;
+}
+.assessment-steps .step-number {
+  min-width:1.5em; min-height:1.5em; width:auto; height:auto; flex:none; aspect-ratio:1;
+}
+.page-content :is(.assessment-form-actions,.assessment-left-actions,.assessment-right-actions,
+  .assessment-end-actions,.jurisdiction-controls,.jurisdiction-bottom) { min-width:0; flex-wrap:wrap; }
+@media(max-width:37.5em) {
+  .page-content :is(.assessment-steps,.page-toolbar[role="group"],.jurisdiction-bottom>div),
+  .page-issues .page-content .filters {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
+  }
+}
+/* If the header consumes a large share of available height, avoid obscuring
+   body content or trapping a keyboard user below the masthead. */
+@media(max-height:480px) {
+  header { position:relative; top:auto; }
+  html { scroll-padding-top:12px; }
+  .mast #main-navigation { max-height:none; overflow:visible; }
+  .page-content [id] { scroll-margin-top:6px; }
+}
+html.mast-tall { scroll-padding-top:12px; }
+html.mast-tall header { position:relative; top:auto; }
+html.mast-tall .page-content [id] { scroll-margin-top:6px; }
+html.mast-tall .mast #main-navigation { max-height:none; overflow:visible; }
+
+.assessment-step-heading, #impactResultsTitle { scroll-margin-top:8px; }
