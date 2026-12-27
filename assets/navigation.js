@@ -41,7 +41,7 @@
     let id;
     try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
     if(!id)return;
-    if(id==="top"){document.querySelector(".brand")?.focus({preventScroll:true});return;}
+    if(id==="top"){window.scrollTo({top:0,behavior:"auto"});document.querySelector(".brand")?.focus({preventScroll:true});return;}
     const target=document.getElementById(id);
     if(!target||target.closest("[hidden]"))return;
     for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.matches("details:not([open])"))parent.open=true;
@@ -54,7 +54,16 @@
   window.addEventListener("hashchange",focusFragment);
   document.addEventListener("click",event=>{
     const link=event.target.closest?.('a[href^="#"]');
-    if(link&&link.hash===location.hash&&!event.defaultPrevented&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)requestAnimationFrame(focusFragment);
+    if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target==="_blank"||link.hasAttribute("download"))return;
+    let id;
+    try{id=decodeURIComponent(link.hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);
+    if(!target||target.closest("[hidden]"))return;
+    // Native anchor scroll and delayed hashchange focus differ between engines.
+    // Preserve the URL/history entry while making the focus transfer synchronous.
+    event.preventDefault();
+    if(location.hash!==link.hash)history.pushState(null,"",link.hash);
+    focusFragment();
   });
   if(location.hash)requestAnimationFrame(focusFragment);
 })();

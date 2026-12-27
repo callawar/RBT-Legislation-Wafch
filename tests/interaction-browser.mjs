@@ -31,7 +31,8 @@ async function ready(page,slug,hash=''){
   if(dynamic[slug])await visible(page,dynamic[slug]);
 }
 async function focusIs(page,selector) {
-  await page.waitForFunction(sel=>document.activeElement.matches(sel),selector,{timeout:5000});
+  try{await page.waitForFunction(sel=>document.activeElement.matches(sel),selector,{timeout:5000});}
+  catch(error){throw new Error("Focus failed on "+page.url()+" ("+page.viewportSize().width+"px): expected "+selector+"; active="+await page.evaluate(()=>document.activeElement?.outerHTML?.slice(0,250)),{cause:error});}
 }
 async function keyboardActivate(page,selector) {
   await page.locator(selector).first().focus();
