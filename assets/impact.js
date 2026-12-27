@@ -160,17 +160,17 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
   if(view==="pension")return rows.map(j=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[j.country]?.[k]?.status||"unknown")===localFilter).map((k,i)=>{
     const p=foreignPensionComparison(j.country,k), local=p.local;
     const sourceList=p.sources.length?'<details class="pension-source-list"><summary>Local and treaty sources ('+p.sources.length+')</summary><ul>'+p.sources.map(([label,url])=>'<li><a class="pension-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a></li>').join("")+'</ul></details>':"";
-    return '<tr class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th scope="row">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small><span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
-      '<td data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
-      '<td data-label="Remain on CBT"><strong>Worldwide tax, subject to treaty and statutory relief</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
-      '<td data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk)+'</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver to the specified extent.</p>':'')+'<p><b>Residual exposure:</b> '+esc(p.residual)+'</p></td></tr>';
+    return '<tr role="row" class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th scope="row" role="rowheader">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small><span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
+      '<td role="cell" data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
+      '<td role="cell" data-label="Remain on CBT"><strong>Worldwide tax, subject to treaty and statutory relief</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
+      '<td role="cell" data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk)+'</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver to the specified extent.</p>':'')+'<p><b>Residual exposure:</b> '+esc(p.residual)+'</p></td></tr>';
   }).join("")).join("");
-  return rows.map(j=>'<tr><th scope="row">'+esc(j.country)+'</th>'+
-    '<td data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
-    '<td data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
-    '<td data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
-    '<td data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
-    '<td data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>').join("");
+  return rows.map(j=>'<tr role="row"><th scope="row" role="rowheader">'+esc(j.country)+'</th>'+
+    '<td role="cell" data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
+    '<td role="cell" data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
+    '<td role="cell" data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
+    '<td role="cell" data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
+    '<td role="cell" data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>').join("");
 }
 export function mountRetireeDirectory(doc){
   const dir=doc.querySelector("#retirees");
@@ -601,7 +601,7 @@ export function renderCostEstimate(c,blocked=false){
   if(!c.complete)return '<p class="assessment-incomplete">Enter all five estimates, including an explicit 0 if appropriate. Unknown costs cannot be assumed to be zero.</p>';
   const rows=[["Annual combined household taxes",c.cbtTax,c.rbtTax],["Annual filing/compliance costs",c.cbtFees,c.rbtFees],["Annual total",c.cbtAnnual,c.rbtAnnual],["One-time election costs",0,c.once],["First full year incl. election costs",c.cbtFirst,c.rbtFirst],["Five-year total",c.cbtFive,c.rbtFive]];
   return '<div class="estimate-outcome"><h4>'+esc(advantageText(c.five,"over five years"))+'</h4><p>'+esc(advantageText(c.first,"in the first full election year"))+'. '+esc(advantageText(c.annual,"per recurring year"))+'.</p>'+(blocked?'<p><strong>Hypothetical only:</strong> eligibility is blocked or incomplete; the arithmetic does not establish availability.</p>':'')+
-    '<table class="estimate-table"><thead><tr><th scope="col">Estimated cost</th><th scope="col">CBT</th><th scope="col">RBT</th></tr></thead><tbody>'+rows.map(([n,a,b],i)=>'<tr'+(i===2||i===4||i===5?' class="estimate-total"':'')+'><th scope="row">'+esc(n)+'</th><td>'+dollars(a)+'</td><td>'+dollars(b)+'</td></tr>').join("")+'</tbody></table>'+
+    '<table class="estimate-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Estimated cost</th><th scope="col" role="columnheader">CBT</th><th scope="col" role="columnheader">RBT</th></tr></thead><tbody role="rowgroup">'+rows.map(([n,a,b],i)=>'<tr role="row"'+(i===2||i===4||i===5?' class="estimate-total"':'')+'><th scope="row" role="rowheader">'+esc(n)+'</th><td role="cell" data-label="CBT">'+dollars(a)+'</td><td role="cell" data-label="RBT">'+dollars(b)+'</td></tr>').join("")+'</tbody></table>'+
     '<p class="estimate-break-even"><strong>Break-even:</strong> '+(c.breakEven===null?(c.once===0&&c.annual===0?"Both options have equal estimated costs.":"No recovery of additional election costs from annual savings under these estimates."):(c.breakEven===0?"Immediate if all other assumptions hold.":c.breakEven<0.01?"Less than 0.01 years of recurring savings.":c.breakEven.toLocaleString("en-US",{maximumFractionDigits:2})+" years of recurring savings to offset the one-time election costs."))+'</p>'+
     (c.once<25000?'<p class="assessment-incomplete">One-time costs are below the introduced bill’s $250 certificate issuance fee. If a certificate is issued and no exception applies, review that estimate.</p>':'')+'</div>';
 }
@@ -624,7 +624,7 @@ export function niitScenario(base){
 }
 function renderNiitScenario(base){
  const rows=niitScenario(base);
- return rows?'<table class="estimate-table"><thead><tr><th>Tax year</th><th>Proposed rate</th><th>Current law</th><th>If S. 5922 enacted</th><th>Increase</th></tr></thead><tbody>'+rows.map(r=>'<tr><th>'+r.year+(r.year===2032?'+':'')+'</th><td>'+r.rate.toFixed(2)+'%</td><td>'+dollars(r.current)+'</td><td>'+dollars(r.proposed)+'</td><td>'+dollars(r.increase)+'</td></tr>').join("")+'</tbody></table>':'<p>Enter a nonnegative taxable base.</p>';
+ return rows?'<table class="estimate-table niit-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Tax year</th><th scope="col" role="columnheader">Proposed rate</th><th scope="col" role="columnheader">Current law</th><th scope="col" role="columnheader">If S. 5922 enacted</th><th scope="col" role="columnheader">Increase</th></tr></thead><tbody role="rowgroup">'+rows.map(r=>'<tr role="row"><th scope="row" role="rowheader">'+r.year+(r.year===2032?'+':'')+'</th><td role="cell" data-label="Proposed rate">'+r.rate.toFixed(2)+'%</td><td role="cell" data-label="Current law">'+dollars(r.current)+'</td><td role="cell" data-label="If S. 5922 enacted">'+dollars(r.proposed)+'</td><td role="cell" data-label="Increase">'+dollars(r.increase)+'</td></tr>').join("")+'</tbody></table>':'<p>Enter a nonnegative taxable base.</p>';
 }
 export function mountImpact(doc=document){
   const form=doc.querySelector("#impactForm");
@@ -719,3 +719,4 @@ export function mountImpact(doc=document){
   showStep(0);
 }
 if(typeof document!=="undefined"){if(document.querySelector("#impactForm"))mountImpact();if(document.querySelector("#retirees"))mountRetireeDirectory(document);}
+

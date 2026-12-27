@@ -205,14 +205,18 @@ console.log("PASS: separate navigation pages, foreign pension comparisons and so
 const homePage = fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const legislationPage = fs.readFileSync(new URL("../legislation.html",import.meta.url),"utf8");
 const monitorPage = fs.readFileSync(new URL("../monitor.html",import.meta.url),"utf8");
-assert.match(homePage,/id="featured-legislation"/);
-assert.match(homePage,/id="senateStatus"/);
+assert.doesNotMatch(homePage,/id="featured-legislation"|class="proposal-card home-feature"/);
+assert.doesNotMatch(homePage,/id="senateStatus"/);
+assert.match(legislationPage,/id="bill-records"/);
+assert.match(legislationPage,/house-bill\/11496/);
+assert.match(legislationPage,/senate-bill\/5999/);
+assert.doesNotMatch(legislationPage,/index\.html#featured-legislation/);
 assert.equal((homePage.match(/class="home-tile"/g)||[]).length,6);
 assert.doesNotMatch(legislationPage,/id="(?:bill-id|senateStatus|candidateStatus|featured-legislation|legislativeEvents)"/);
 assert.equal((legislationPage.match(/class="leg-subject"/g)||[]).length,6);
 assert.match(legislationPage,/House–Senate sponsor-copy comparison/);
 assert.match(monitorPage,/id="legislativeEvents"/);
-console.log("PASS: homepage bill summary is unique, legislation subject explanations and text comparison, and reviewed actions on the monitor");
+console.log("PASS: concise homepage, legislation subject explanations and bill records, and reviewed actions on the monitor");
 
 
 // Guided assessment steps, exact country picker, preserved selections and organized results.
@@ -467,3 +471,16 @@ for (const file of ['index','legislation','assessment','retirees','issues','moni
  assert.ok(html.indexOf('assets/theme.css') > html.indexOf('assets/impact.css'));
 }
 console.log("PASS: shared typography and color system on all seven destinations");
+
+
+// Navigation remains accessible on every destination; compact cards retain labels.
+for (const file of ['index','legislation','assessment','retirees','issues','monitor','sources']) {
+ const html=fs.readFileSync(new URL('../'+file+'.html',import.meta.url),'utf8');
+ assert.match(html,/class="mobile-menu-toggle" aria-expanded="false" aria-controls="main-navigation" hidden/);
+ assert.match(html,/<nav id="main-navigation" aria-label="Main navigation">/);
+ assert.match(html,/assets\/navigation\.js\?v=/);
+ assert.match(html,/name="viewport" content="width=device-width, initial-scale=1"/);
+}
+assert.match(renderCostEstimate(compareEstimatedCosts({cbtTax:100,cbtFees:0,rbtTax:50,rbtFees:0,once:250})),/data-label="CBT"[\s\S]*data-label="RBT"/);
+assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/data-label="Remain on CBT"[\s\S]*data-label="Elect RBT \(proposed\)"/);
+console.log("PASS: mobile navigation markup, responsive comparison labels, and homepage bill-link relocation");

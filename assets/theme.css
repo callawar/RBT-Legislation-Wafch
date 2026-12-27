@@ -208,3 +208,190 @@ button, input, select, textarea { font-family: var(--sans); }
   section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section,
   .assessment-questionnaire, .assessment-output, .impact-result-group, .retiree-directory { scroll-margin-top: 145px; }
 }
+
+
+/* Responsive navigation and comparisons: a compact, accessible menu replaces
+   the scrolling menu on phones/tablets. No JavaScript means links stay visible. */
+.mobile-menu-toggle {
+  align-items:center; justify-content:center; gap:8px; min-height:44px;
+  padding:9px 12px; border:1px solid #b8c8da; border-radius:6px;
+  background:#f3f6fa; color:var(--civic-navy); font:700 14px/1.3 var(--sans);
+}
+.mobile-menu-toggle[aria-expanded="true"] { background:var(--civic-navy); color:#fff; border-color:var(--civic-navy); }
+.menu-icon { display:grid; gap:4px; width:17px; flex:none; }
+.menu-icon i { height:2px; background:currentColor; border-radius:2px; }
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform:translateY(6px) rotate(45deg); }
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2) { opacity:0; }
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform:translateY(-6px) rotate(-45deg); }
+.page-content :is(.assessment-fields>div, .assessment-choice-group, .assessment-result-section,
+  .assessment-results-nav, .assessment-summary-cell, .country-pair>div, .country-pension,
+  .impact-column, .impact-row-heading, .watch-impact-body>div, .watch-rec-detail>div,
+  .estimate-column, .decision-factors>div, .monitor-grid>.panel, .home-tile,
+  .leg-subject, .stat, .jurisdiction-table td, .jurisdiction-table th) { min-width:0; }
+.page-content :is(.jurisdiction-table, .estimate-table, .assessment-selection-summary,
+  .impact-references, .monitor-record, .watch-provision, .watch-rec-citation, .details,
+  .country-source-list, .jurisdiction-notes, .source-links, .assessment-source-note) { overflow-wrap:anywhere; }
+.page-content .assessment-followup label:not(:first-child) { margin-top:14px; }
+.page-content .assessment-followup input[type="number"] {
+  width:100%; max-width:420px; min-height:46px; padding:10px 12px;
+  border:1px solid #afbdcd; border-radius:6px; background:white; color:var(--ink);
+  font:400 16px/1.4 var(--sans); margin-bottom:12px;
+}
+.page-content .assessment-followup select { width:100%; min-width:0; }
+.page-content .assessment-form fieldset { max-width:100%; }
+#bill-records { scroll-margin-top:105px; }
+@media (max-width:1000px) {
+  .mast { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+    justify-content:space-between; gap:10px 12px; min-height:66px; padding-top:10px; padding-bottom:10px; }
+  .mast .brand { min-width:0; white-space:normal; gap:11px; }
+  .brandmark { flex:none; width:36px; height:36px; }
+  .brand strong { font-size:17px; }
+  .brand small { font-size:10px; }
+  .mobile-menu-toggle { display:inline-flex; justify-self:end; }
+  .mast nav { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%; max-height:60vh; min-width:0; gap:6px; overflow-y:auto;
+    overflow-x:hidden; white-space:normal; padding:7px 0 2px; border-top:1px solid var(--line); }
+  .mast nav a { display:flex; align-items:center; min-height:44px; min-width:0;
+    padding:10px 11px; color:var(--civic-navy); background:#f5f7fa;
+    border:1px solid #dce1e7; border-radius:5px; font-size:14px; line-height:1.3; }
+  .mast nav a:hover, .mast nav a[aria-current=page] { background:#faeff0; border-color:#d7a7b0; color:var(--civic-red); }
+  .mast nav a[aria-current=page] { box-shadow:inset 3px 0 var(--civic-red); }
+  .page-banner>.wrap { min-height:0; padding-block:21px; }
+  .page-index .page-banner>.wrap { padding-block:21px; }
+  html { scroll-padding-top:85px; }
+  section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section,
+  .assessment-questionnaire, .assessment-output, .impact-result-group, .retiree-directory,
+  .watch-topic-panel, .page-sources #sources, #bill-records { scroll-margin-top:15px; }
+  .page-content .page-toolbar { justify-content:flex-start; }
+  .page-content :is(.page-toolbar a,.page-actions .action-link,.filter,.assessment-button,
+    .assessment-reset,.assessment-topic-link,.watch-jump a,.watch-impact-links .watch-records,
+    .watch-impact-links .watch-issue,.method button) { min-height:44px; }
+  .page-content :is(.assessment-form input:not([type="checkbox"]):not([type="radio"]),
+    .assessment-form select,.jurisdiction-filters input,.jurisdiction-filters select,
+    .estimate-body input,.monitor-search input:not([type="checkbox"]),.search input) {
+    max-width:100%; min-height:46px; font-size:16px; }
+  .page-content .assessment-choice-group label { min-height:44px; align-items:flex-start; }
+  .page-content .assessment-choice-group input { width:20px; height:20px; }
+  .page-content .assessment-output .impact-result-group>summary,
+  .page-content .assessment-selection-summary summary,
+  .page-content .assessment-estimate-panel>summary,
+  .page-content .watch-rec>summary,
+  .page-content .official-history>summary { min-height:44px; }
+}
+/* At tablet widths use labeled jurisdiction cards instead of a 960px minimum
+   table; paired tax regimes remain side-by-side while there is space to read. */
+@media (max-width:980px) {
+  .page-content .jurisdiction-table-wrap { overflow-x:visible; }
+  .page-content .jurisdiction-table,
+  .page-content .jurisdiction-table tbody { display:block; width:100%; min-width:0; }
+  .page-content .jurisdiction-table thead { position:absolute; width:1px; height:1px;
+    padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  .page-content .jurisdiction-table tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px; width:100%; min-width:0; padding:12px; border-bottom:1px solid var(--line); }
+  .page-content .jurisdiction-table tbody tr>* { display:block; width:auto!important;
+    min-width:0; padding:12px; border:0; border-radius:6px; background:#f5f7fa; }
+  .page-content .jurisdiction-table tbody th:first-child { grid-column:1/-1; padding:8px 10px;
+    font-size:18px; background:#edf2f8; color:var(--civic-navy); }
+  .page-content .jurisdiction-table td[data-label]::before { display:block; content:attr(data-label);
+    font:750 13px/1.4 var(--sans); color:var(--civic-navy); margin:0 0 8px; }
+  .page-content .jurisdiction-table td:nth-child(2),
+  .page-content .jurisdiction-table td[data-label="Social Security agreement"],
+  .page-content .jurisdiction-table td[colspan] { grid-column:1/-1; }
+  .page-content .jurisdiction-table td[data-label="Elect RBT (proposed)"],
+  .page-content .jurisdiction-table td[data-label="U.S. Social Security — proposed RBT"],
+  .page-content .jurisdiction-table td[data-label="U.S. private pension — proposed RBT"] { background:#edf5f1; }
+  .page-content .jurisdiction-table td[data-label="Elect RBT (proposed)"]::before,
+  .page-content .jurisdiction-table td[data-label="U.S. Social Security — proposed RBT"]::before,
+  .page-content .jurisdiction-table td[data-label="U.S. private pension — proposed RBT"]::before { color:var(--green-dark); }
+  .page-content .jurisdiction-table .pension-group-start:not(:first-child) { border-top:2px solid #afbdcd; }
+  .page-content .jurisdiction-table .pension-group-start:not(:first-child)>* { border-top:0; }
+  .page-content .jurisdiction-table .pension-kind { font-size:14px; margin-top:6px; }
+  .page-content .pension-source-list summary { padding-block:9px; }
+}
+@media (max-width:720px) {
+  .wrap { padding-inline:16px; }
+  .mast nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page-content :is(.home-grid,.leg-subject-grid,.overview-grid,.topics,.monitor-grid,
+    .watch-impact-body,.watch-rec-detail,.assessment-fields,.assessment-choice-grid,
+    .assessment-route-grid,.decision-factors,.estimate-grid,.impact-reference-grid,
+    .assessment-selection-summary dl,.country-pair,.assessment-summary-pair,.impact-comparison) {
+    grid-template-columns:minmax(0,1fr); }
+  .page-content .assessment-summary-head { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+  .page-content .mobile-regime { display:block; color:var(--civic-navy); font-size:14px; margin-bottom:7px; }
+  .page-content .assessment-summary-cell.rbt .mobile-regime { color:var(--green-dark); }
+  .page-content .assessment-summary-cell.rbt,
+  .page-content .country-pair>div+div,
+  .page-content .decision-factors>div+div,
+  .page-content .watch-rec-adverse { border-left:none; border-top:1px solid var(--line); }
+  .page-content .impact-cbt { border-right:0; border-bottom:1px solid var(--line); }
+  .page-content .impact-row-heading { flex-direction:column; gap:6px; align-items:flex-start; }
+  .page-content .impact-row-heading .impact-tag { max-width:100%; text-align:left; }
+  .page-content .assessment-steps { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .page-content .assessment-steps button { min-height:60px; padding:9px; gap:8px; text-align:left; }
+  .page-content .assessment-steps button span { min-width:0; }
+  .page-content .assessment-steps .step-number { flex:none; }
+  .page-content .assessment-steps button small { overflow-wrap:anywhere; }
+  .page-content .assessment-form-actions { display:flex; flex-direction:column-reverse; align-items:stretch; gap:12px; }
+  .page-content .assessment-right-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+  .page-content .assessment-right-actions .primary { grid-row:1; }
+  .page-content .assessment-left-actions { display:flex; justify-content:space-between; gap:8px; }
+  .page-content .assessment-left-actions button { flex:1; }
+  .page-content .assessment-output .impact-output-header { flex-direction:column; align-items:flex-start; }
+  .page-content .assessment-results-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .page-content .assessment-topic-link { display:flex; align-items:center; padding:9px 10px; }
+  .page-content .assessment-results-nav a, .page-content .assessment-button { overflow-wrap:anywhere; }
+  .page-content .assessment-followup { padding:14px; }
+  .page-content .assessment-privacy { text-align:left; }
+  .page-content .estimate-body { padding:14px; }
+  .page-content .estimate-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .page-content .assessment-end-actions { align-items:stretch; flex-direction:column; }
+  .page-content .decision-footer { align-items:stretch; flex-direction:column; }
+  .page-content .decision-footer .assessment-button { text-align:center; }
+  .page-content .retiree-view { display:grid; grid-template-columns:minmax(0,1fr); }
+  .page-content .retiree-view button { width:100%; text-align:center; }
+  .page-content .jurisdiction-filters { grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; }
+  .page-content .jurisdiction-filters label { grid-column:1/-1; }
+  .page-content .jurisdiction-footer { flex-direction:column; align-items:stretch; }
+  .page-content .jurisdiction-footer>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .page-content .page-toolbar, .page-content .page-actions { gap:8px; }
+  .page-content :is(.page-toolbar a,.page-actions .action-link) { flex:1 1 150px; text-align:center; white-space:normal; }
+  .page-content .search { min-width:0; width:100%; }
+  .page-content .issue summary { grid-template-columns:minmax(0,1fr) 20px; gap:8px; }
+  .page-content .watch-jump { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page-content .watch-jump a { justify-content:space-between; overflow-wrap:anywhere; }
+  .page-content .stat { padding:14px; }
+  .page-content .foot { overflow-wrap:anywhere; }
+  .foot { align-items:flex-start; flex-direction:column; gap:14px; }
+}
+/* Small phones: reveal each regime and estimate in its own labeled block.
+   This avoids sideways scrolling and preserves all values and qualifications. */
+@media (max-width:600px) {
+  .page-content .jurisdiction-table tbody tr { grid-template-columns:minmax(0,1fr); }
+  .page-content .jurisdiction-table tbody tr>* { grid-column:1/-1; }
+  .page-content .jurisdiction-table td[data-label]::before { border-bottom:1px solid #cbd8e5; padding-bottom:6px; }
+  .page-content .jurisdiction-table td[data-label="Elect RBT (proposed)"]::before,
+  .page-content .jurisdiction-table td[data-label="U.S. Social Security — proposed RBT"]::before { border-color:#c8ddd1; }
+  .page-content .estimate-table, .page-content .estimate-table tbody { display:block; width:100%; min-width:0; }
+  .page-content .estimate-table thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; clip:rect(0,0,0,0); overflow:hidden; white-space:nowrap; }
+  .page-content .estimate-table tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-bottom:1px solid var(--line); }
+  .page-content .estimate-table tbody th { display:block; grid-column:1/-1; width:auto!important; min-width:0; background:#edf2f8; padding:10px; border:0; }
+  .page-content .estimate-table tbody td { display:block; min-width:0; padding:10px; text-align:left; border:0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  .page-content .estimate-table tbody td:nth-child(odd) { border-left:1px solid var(--line); background:#f1f6f3; }
+  .page-content .estimate-table tbody td[data-label]::before { display:block; content:attr(data-label); font:700 12px/1.35 var(--sans); color:var(--civic-navy); margin-bottom:4px; }
+  .page-content .niit-table tbody td:nth-child(odd) { background:#f5f7fa; }
+  .page-content .estimate-table tbody tr:last-child { border-bottom:0; }
+}
+@media (max-width:380px) {
+  .wrap { padding-inline:12px; }
+  .mast { column-gap:8px; }
+  .mast .brand { gap:9px; }
+  .brandmark { width:30px; height:30px; }
+  .brand strong { font-size:16px; }
+  .brand small { font-size:9px; }
+  .mobile-menu-toggle { padding:9px; gap:6px; }
+  .page-content .assessment-steps button { padding:8px; gap:6px; }
+  .page-content .assessment-steps button small { font-size:11px; }
+  .page-content .assessment-results-nav { grid-template-columns:minmax(0,1fr); }
+  .page-content .watch-jump { grid-template-columns:minmax(0,1fr); }
+  .page-content .impact-form.assessment-form { padding-inline:12px; }
+}

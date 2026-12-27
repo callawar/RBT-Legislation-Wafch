@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
-for path in ("index.html", "legislation.html", "assessment.html", "retirees.html", "issues.html", "monitor.html", "sources.html", "assets/styles.css", "assets/impact.css", "assets/theme.css", "assets/app.js", "assets/impact.js", "assets/pension-types.js", "assets/jurisdiction-treaties.js", "data/research.json", "README.md", ".nojekyll"):
+for path in ("index.html", "legislation.html", "assessment.html", "retirees.html", "issues.html", "monitor.html", "sources.html", "assets/styles.css", "assets/impact.css", "assets/theme.css", "assets/navigation.js", "assets/app.js", "assets/impact.js", "assets/pension-types.js", "assets/jurisdiction-treaties.js", "data/research.json", "README.md", ".nojekyll"):
     assert (root / path).is_file(), f"Missing {path}"
 data = json.loads((root / "data/research.json").read_text(encoding="utf-8"))
 assert data["schemaVersion"] == 1
@@ -77,3 +77,4 @@ for item in monitor["events"]:
     datetime.fromisoformat(item["observedAt"].replace("Z","+00:00"))
     eventids.add(item["id"])
 print(f"Validated monitoring snapshot: {len(monitor['records'])} official records, {len(eventids)} unique source observations.")
+

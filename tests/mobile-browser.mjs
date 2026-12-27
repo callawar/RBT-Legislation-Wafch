@@ -1,0 +1,127 @@
+// Real Chromium viewport checks. Run with: npm install --no-save playwright
+// Then: npx playwright install chromium && node tests/mobile-browser.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { resolve, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root=fileURLToPath(new URL('..',import.meta.url));
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+const server=createServer(async(req,res)=>{
+  try {
+    const url=new URL(req.url,'http://localhost');
+    const path=resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
+    if(!path.startsWith(root)) {res.writeHead(403);res.end();return;}
+    const buffer=await fs.readFile(path);
+    res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'});res.end(buffer);
+  } catch {res.writeHead(404);res.end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']});
+const pages=['index','legislation','assessment','retirees','issues','monitor','sources'];
+async function noOverflow(page, label) {
+ const bounds=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+ assert.ok(bounds.doc<=bounds.viewport+1,`${label}: horizontal page overflow ${bounds.doc} > ${bounds.viewport}`);
+}
+async function visible(page,selector) {
+ await page.locator(selector).first().waitFor({state:'visible'});
+}
+async function rowsReady(page) {await visible(page,'#jurisdictionRows tr');}
+async function labels(page,selector,expected) {
+ const values=await page.locator(selector).evaluateAll(els=>els.map(el=>getComputedStyle(el,'::before').content));
+ assert.ok(values.some(x=>x.includes(expected)),`Missing responsive label: ${expected}`);
+}
+try {
+ for(const width of [320,390,768,1366]){
+   const context=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1});
+   const page=await context.newPage();
+   for(const slug of pages) {
+     await page.goto(base+'/'+slug+'.html');
+     await visible(page,'.page-banner h1');
+     if(slug==='retirees') await rowsReady(page);
+     if(slug==='issues') await visible(page,'#issuesList .issue');
+     if(slug==='sources') await visible(page,'#impactWatch .watch-impact');
+     await noOverflow(page,`${width}px ${slug}`);
+     const menu=page.locator('.mobile-menu-toggle');
+     const nav=page.locator('#main-navigation');
+     if(width<=1000){
+       assert.equal(await menu.isVisible(),true);
+       assert.equal(await nav.isVisible(),false);
+       assert.ok((await menu.boundingBox()).height>=44);
+       await menu.click();
+       assert.equal(await menu.getAttribute('aria-expanded'),'true');
+       for(const link of await nav.locator('a').all()) assert.equal(await link.isVisible(),true);
+       await noOverflow(page,`${width}px open menu ${slug}`);
+       await page.keyboard.press('Escape');
+       assert.equal(await nav.isVisible(),false);
+       assert.equal(await menu.getAttribute('aria-expanded'),'false');
+     } else {
+       assert.equal(await menu.isVisible(),false);
+       assert.equal(await nav.isVisible(),true);
+     }
+   }
+   await page.goto(base+'/index.html');
+   assert.equal(await page.locator('#featured-legislation').count(),0);
+   assert.equal(await page.locator('.home-tile').count(),6);
+   if(width<=1000) await page.locator('.mobile-menu-toggle').click();
+   await page.locator('#main-navigation a[href="assessment.html"]').click();
+   await visible(page,'#impactCountry');
+   await page.locator('#impactCountry').selectOption('Malaysia');
+   await page.locator('#impactResidence').selectOption('yes');
+   await page.locator('#impactDays').selectOption('low');
+   await page.locator('#impactEmployment').selectOption('none');
+   await page.locator('#impactNext').click();
+   await visible(page,'input[name="income"][value="foreign-pension"]');
+   await page.locator('input[name="income"][value="foreign-pension"]').check();
+   await page.locator('input[name="income"][value="social-security"]').check();
+   await noOverflow(page,`${width}px income step`);
+   await page.locator('#impactCompareNow').click();
+   await visible(page,'#impactComparison');
+   await visible(page,'#impactJurisdiction .jurisdiction-summary');
+   await noOverflow(page,`${width}px assessment results`);
+   if(width<=720) {
+     assert.equal(await page.locator('.assessment-summary-pair').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
+     assert.equal(await page.locator('.mobile-regime').first().isVisible(),true);
+   }
+   await page.locator('#impactEstimatePanel > summary').click();
+   for(const [id,value] of Object.entries({estimateCbtTax:'2000',estimateCbtFees:'800',estimateRbtTax:'1000',estimateRbtFees:'200',estimateOnce:'3000'})) await page.locator('#'+id).fill(value);
+   await page.locator('#estimateCalculate').click();
+   await visible(page,'#impactEstimateResult .estimate-table');
+   assert.match(await page.locator('#impactEstimateResult').innerText(),/RBT costs \$5,000.00 less/);
+   await noOverflow(page,`${width}px financial and NIIT estimates`);
+   if(width<=600){
+     await labels(page,'#impactEstimateResult td','CBT');
+     await labels(page,'#niitScenarioResult td','Proposed rate');
+   }
+   await page.goto(base+'/retirees.html');
+   await rowsReady(page);
+   await page.locator('#jurisdictionCountry').selectOption('Malaysia');
+   await rowsReady(page);
+   assert.match(await page.locator('#jurisdictionRows').innerText(),/Malaysia/);
+   assert.equal(await page.locator('#jurisdictionRows tr').count(),3);
+   await noOverflow(page,`${width}px local pensions`);
+   if(width<=980){
+     await labels(page,'#jurisdictionRows td','Remain on CBT');
+     await labels(page,'#jurisdictionRows td','Elect RBT (proposed)');
+   }
+   if(width<=600) assert.equal(await page.locator('#jurisdictionRows tr').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
+   await page.locator('[data-retirement-view="social"]').click();
+   await rowsReady(page);
+   await noOverflow(page,`${width}px Social Security`);
+   if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
+   console.log(`PASS: ${width}px — seven pages, menu, assessment steps/results, estimates, pension and Social Security cards`);
+   await context.close();
+ }
+ const noJS=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
+ const fallback=await noJS.newPage();
+ await fallback.goto(base+'/index.html');
+ assert.equal(await fallback.locator('#main-navigation').isVisible(),true);
+ await noJS.close();
+ console.log('PASS: navigation remains available without JavaScript');
+} finally {
+ await browser.close();
+ await new Promise(resolve=>server.close(resolve));
+}
