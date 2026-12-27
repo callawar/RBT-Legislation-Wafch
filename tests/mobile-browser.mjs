@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml'};
 const server=createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,'http://localhost');
@@ -21,7 +21,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']});
-const pages=['index','legislation','assessment','retirees','issues','monitor','sources'];
+const pages=['index','legislation','assessment','retirees','issues','monitor','sources','privacy'];
 async function noOverflow(page, label) {
  const bounds=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
  assert.ok(bounds.doc<=bounds.viewport+1,`${label}: horizontal page overflow ${bounds.doc} > ${bounds.viewport}`);

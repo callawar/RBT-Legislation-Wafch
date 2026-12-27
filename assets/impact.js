@@ -696,6 +696,13 @@ export function mountImpact(doc=document){
     doc.querySelector("#impactSelectionSummary").innerHTML=summary();
   };
   const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax","foreignTax","niitPaid","transitionTax","filingStatus","family","spouse","investmentOrigin"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";form.elements.pensionOrigin.value=p.pensionOrigin||"unknown";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});conditionals();};
+  const clearAll=()=>{
+    form.reset();decision=null;resetEstimates();
+    scenarioBase.value="100000";drawScenario();
+    for(const id of ["impactOverview","impactDoubleTax","impactJurisdiction","impactResults","impactSelectionSummary","impactDecision"])doc.querySelector("#"+id).innerHTML="";
+    for(const id of ["impactSummary","impactRbtCondition","impactCount"])doc.querySelector("#"+id).textContent="";
+    comparison.hidden=true;questionnaire.hidden=false;showStep(0,true);
+  };
   const edit=()=>{comparison.hidden=true;questionnaire.hidden=false;showStep(activeStep,true);};
   const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;doc.querySelector("#impactResultsTitle").focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
   const calcEstimate=()=>{if(!decision)return;const c=compareEstimatedCosts(Object.fromEntries(Object.keys(estimateFields).map(n=>[n,estimateInput(n).value])));doc.querySelector("#impactEstimateResult").innerHTML=renderCostEstimate(c,decision.code==="blocked"||decision.code==="unknown");doc.querySelector("#impactDecision").innerHTML=renderDecision(decision,c);};
@@ -712,11 +719,17 @@ export function mountImpact(doc=document){
   back.addEventListener("click",()=>showStep(activeStep-1,true));
   doc.querySelector("#impactEdit").addEventListener("click",edit);
   doc.querySelector("#impactEditBottom").addEventListener("click",edit);
-  doc.querySelector("#impactReset").addEventListener("click",()=>{form.reset();showStep(0,true);});
+  doc.querySelector("#impactReset").addEventListener("click",clearAll);
+  doc.querySelector("#impactClearResults")?.addEventListener("click",clearAll);
   const params=new URLSearchParams(doc.defaultView?.location.search||"");
   const preset=retireeScenario(params.get("retiree"));
   if(preset){if(params.get("focus")==="pension"){preset.income=["foreign-pension"];preset.pensionOrigin="local";preset.pensionType=pensionKeys.includes(params.get("pensionType"))?params.get("pensionType"):"all";}set(preset)}
   showStep(0);
+  // Only enable assessment controls once the local submit guard and all listeners are installed.
+  panels.forEach(panel=>{panel.disabled=false;});
+  for(const control of [next,back,quick,final,doc.querySelector("#impactReset")])control.disabled=false;
+  // Old shared URLs may contain a country preset. Remove it locally after reading; new user inputs never enter URLs.
+  if(preset&&doc.defaultView?.history?.replaceState&&doc.defaultView?.location?.pathname)doc.defaultView.history.replaceState(null,"",doc.defaultView.location.pathname+doc.defaultView.location.hash);
 }
 if(typeof document!=="undefined"){if(document.querySelector("#impactForm"))mountImpact();if(document.querySelector("#retirees"))mountRetireeDirectory(document);}
 
