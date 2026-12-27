@@ -275,7 +275,11 @@ assert.doesNotMatch(assessmentPage,/Try an example:|data-impact-profile=/);
 assert.equal((assessmentPage.match(/data-assessment-panel="/g)||[]).length,4);
 assert.match(retireePage,/<select id="jurisdictionCountry">/);
 assert.doesNotMatch(retireePage,/Open assessment|<strong>Assess<\/strong>/);
-for (const anchor of ["decision","estimates","overview","double-tax","details"]) {assert.match(assessmentPage,new RegExp('href="#compare-'+anchor+'"'));assert.match(assessmentPage,new RegExp('id="compare-'+anchor+'"'));}
+for (const anchor of ["estimates","overview","double-tax","details","jurisdiction","niit"]) {
+ assert.match(assessmentPage,new RegExp('<details class="trend-card assessment-result-section assessment-disclosure" id="compare-'+anchor+'">'));
+}
+assert.match(assessmentPage,/id="impactCollapseAll"/);
+assert.doesNotMatch(assessmentPage,/class="assessment-results-nav"/);
 assert.deepEqual(matchRetireeJurisdictions({country:"Malaysia"}).map(j=>j.country),["Malaysia"]);
 assert.equal(matchRetireeJurisdictions({country:"Mal"}).length,0);
 for(const profile of Object.values(profiles)){
@@ -316,7 +320,7 @@ assert.equal(ap("#impactQuestionnaire").hidden,true);
 assert.equal(ap("#impactComparison").hidden,false);
 assert.match(ap("#impactResults").innerHTML,/Government \/ public foreign pension/);
 assert.match(ap("#impactResults").innerHTML,/Overseas main home/);
-assert.match(ap("#impactResults").innerHTML,/<details class="impact-result-group"[^>]*><summary>/);
+assert.match(ap("#impactResults").innerHTML,/<details class="impact-result-group trend-card assessment-inner-disclosure"[^>]*><summary>/);
 assert.match(ap("#impactResults").innerHTML,/Transition and filing/);
 assert.match(ap("#impactOverview").innerHTML,/Advantages/);
 assert.match(ap("#impactDecision").innerHTML,/More information needed/);
@@ -385,8 +389,8 @@ const blockedProfile={...profiles.retiree,residence:"no"};
 const blockedResult=evaluateProfile(blockedProfile);
 assert.ok(blockedResult.blocked);
 assert.match(summarizeProfile(blockedProfile,blockedResult).note,/hypothetical/);
-assert.match(renderOverview(summarizeProfile(blockedProfile,blockedResult),true),/Hypothetical/);
-assert.match(renderDoubleTax(summarizeProfile(blockedProfile,blockedResult),true),/Hypothetical/);
+assert.match(renderOverview(summarizeProfile(blockedProfile,blockedResult),true),/hypothetical/i);
+assert.match(renderDoubleTax(summarizeProfile(blockedProfile,blockedResult),true),/hypothetical/i);
 console.log("PASS: conditional advantages, disadvantages, double-taxation risks, pension types, NIIT, Social Security and incomplete or blocked assessments");
 
 // Directional advantage: do not treat every favorable rule as equally valuable.
@@ -472,6 +476,11 @@ assert.match(ctxMY,/No comprehensive individual income-tax treaty listed/);
 assert.match(ctxMY,/\$255 per \$1,000/);assert.match(ctxMY,/\$300 per \$1,000/);assert.match(ctxMY,/Government \/ public/);assert.match(ctxMY,/HASiL/);
 const ctxBR=renderJurisdictionContext({country:'Brazil',income:['foreign-pension'],pensionOrigin:'third'});
 assert.match(ctxBR,/Carnê-leão/);assert.match(ctxBR,/not a determination of your pension tax/);
+assert.match(ctxMY,/class="jurisdiction-table pension-view"/);
+assert.match(ctxMY,/Government \/ public/);
+assert.doesNotMatch(ctxMY,/pension-row-Malaysia-private|pension-row-Malaysia-occupational/);
+assert.doesNotMatch(ctxBR,/class="jurisdiction-table pension-view"/);
+assert.doesNotMatch(renderJurisdictionContext({country:"Malaysia",income:["foreign-pension"],pensionOrigin:"unknown"}),/class="jurisdiction-table pension-view"/);
 assert.equal(treatyDetail('Chile','treaty').pensionRate,15);
 assert.match(treatyDetail('Chile','treaty').note,/18\(3\)/);
 assert.equal(treatyDetail('Russia','partial').pensionRate,null);

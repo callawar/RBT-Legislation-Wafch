@@ -131,9 +131,17 @@ try{
     await keyboardActivate(page,'#impactNext');
     await focusVisible(page,'fieldset[data-assessment-panel="1"] .assessment-step-heading',scenario.name+'/assessment-step');
     await page.locator('input[name="income"][value="foreign-pension"]').check();
+    await page.locator("#impactPensionOrigin").selectOption("local");
     await keyboardActivate(page,'#impactCompareNow');
     await focusVisible(page,'#impactResultsTitle',scenario.name+'/assessment-results');
     await check(page,scenario.name+'/assessment-results');
+    await keyboardActivate(page,'#compare-jurisdiction>summary');
+    await keyboardActivate(page,'#impactJurisdiction details.country-pension>summary');
+    await check(page,scenario.name+'/assessment-pension-comparison');
+    await keyboardActivate(page,'#compare-double-tax>summary');
+    await keyboardActivate(page,'#impactDoubleTax .assessment-summary-row>summary');
+    await check(page,scenario.name+'/assessment-double-tax');
+
     if(scenario.name==='spacing-mobile')await snapshot(page,scenario.name+'-assessment');
     await ready('retirees');
     await page.locator('#jurisdictionCountry').selectOption('Malaysia');

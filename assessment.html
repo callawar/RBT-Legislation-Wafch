@@ -104,33 +104,32 @@
   <section id="compare-decision" class="assessment-result-section" aria-labelledby="decision-title">
     <h3 id="decision-title" class="decision-section-title">Which option appears more advantageous?</h3>
     <div id="impactDecision" aria-live="polite"></div>
-    <p class="impact-condition decision-condition" id="impactRbtCondition" role="status"></p><p class="assessment-source-note">Legal basis: H.R. 11496 § 2(a), proposed I.R.C. §§ 900–900B; <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit">foreign tax credits</a>; <a href="https://www.irs.gov/publications/p915">Social Security (IRS Pub. 915)</a>; <a href="https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax">NIIT rules</a> (I.R.C. § 1411). See detailed comparison for the applicable statutory and treaty references.</p>
+    <p class="impact-condition decision-condition" id="impactRbtCondition" role="status"></p><details class="decision-legal"><summary>Legal basis and sources</summary><p class="assessment-source-note">Legal basis: H.R. 11496 § 2(a), proposed I.R.C. §§ 900–900B; <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit">foreign tax credits</a>; <a href="https://www.irs.gov/publications/p915">Social Security (IRS Pub. 915)</a>; <a href="https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax">NIIT rules</a> (I.R.C. § 1411). See detailed comparison for the applicable statutory and treaty references.</p></details>
   </section>
-  <details class="assessment-selection-summary"><summary>Your selected circumstances</summary><dl id="impactSelectionSummary"></dl></details>
-  <nav class="assessment-results-nav" aria-label="Results navigation">
-    <a class="assessment-topic-link" href="#compare-decision">Overall assessment</a>
-    <a class="assessment-topic-link jurisdiction-tab" href="#compare-jurisdiction">Jurisdiction &amp; treaties</a>
-    <a class="assessment-topic-link" href="#compare-niit">NIIT proposal</a><a class="assessment-topic-link" href="#compare-estimates">Financial estimates</a>
-    <a class="assessment-topic-link" href="#compare-overview">Summary</a>
-    <a class="assessment-topic-link" href="#compare-double-tax">Double taxation</a>
-    <a class="assessment-topic-link" href="#compare-details">Detailed comparison</a>
-  </nav>
-  <section class="assessment-result-section" id="compare-jurisdiction" aria-labelledby="jurisdiction-title">
-    <h3 id="jurisdiction-title">Your jurisdiction: treaty and local tax consequences</h3>
-    <div id="impactJurisdiction"></div>
-  </section>
-  <section class="assessment-result-section" id="compare-niit" aria-labelledby="niit-scenario-title">
-    <h3 id="niit-scenario-title">Pending NIIT legislation: separate scenario</h3>
-    <p>S. 5922 § 5(a), as introduced, would increase the rate under I.R.C. § 1411 from 3.8% to 10% by 2032. It is not current law. The calculation assumes a constant, already determined NIIT taxable base (the lesser of net investment income and excess MAGI); it is not your asset value or total income.</p>
+  <div id="impactSections" class="assessment-disclosure-list" role="group" aria-label="Assessment comparisons">
+    <div class="assessment-disclosure-controls"><p id="impactSectionsTitle" tabindex="-1">Open a comparison for more detail.</p><button type="button" id="impactCollapseAll" class="filter" disabled>Collapse all</button></div>
+    <details class="trend-card assessment-disclosure assessment-selection-summary"><summary><span>Your selected circumstances</span></summary><div class="assessment-disclosure-body"><dl id="impactSelectionSummary"></dl></div></details>
+    <details class="trend-card assessment-result-section assessment-disclosure" id="compare-jurisdiction"><summary id="jurisdiction-title"><span>Jurisdiction &amp; treaties</span><small id="impactJurisdictionLabel"></small></summary><div class="assessment-disclosure-body">
+      <div id="impactJurisdiction"></div>
+    </div></details>
+    <details class="trend-card assessment-result-section assessment-disclosure" id="compare-overview"><summary id="overview-title"><span>Advantages, disadvantages and risks</span></summary><div class="assessment-disclosure-body">
+      <p class="assessment-result-intro">Key trade-offs for the circumstances you selected. Neither option guarantees lower overall tax.</p>
+    <div id="impactOverview"></div>
+    </div></details>
+    <details class="trend-card assessment-result-section assessment-disclosure" id="compare-double-tax"><summary id="double-tax-title"><span>Potential for double taxation</span></summary><div class="assessment-disclosure-body">
+      <p class="assessment-result-intro">Double taxation means that two jurisdictions tax the same income or gain. Liability in both countries does not necessarily mean paying tax twice after eligible credits or exemptions. Local tax rules remain in force under either option.</p>
+    <div id="impactDoubleTax"></div>
+    <p class="assessment-source-note">Basis: <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit">IRS foreign tax credit rules</a>; I.R.C. §§ 86, 871–872, 901, 904, 911, 1411; H.R. 11496 § 2(a), proposed I.R.C. §§ 900–900A. Open the corresponding detailed topic for legal citations and jurisdiction-specific sources.</p>
+    <a class="assessment-return" href="#compare-overview">↑ Back to summary</a>
+    </div></details>
+    <details class="trend-card assessment-result-section assessment-disclosure" id="compare-niit"><summary id="niit-scenario-title"><span>Pending NIIT legislation</span></summary><div class="assessment-disclosure-body">
+      <p>S. 5922 § 5(a), as introduced, would increase the rate under I.R.C. § 1411 from 3.8% to 10% by 2032. It is not current law. The calculation assumes a constant, already determined NIIT taxable base (the lesser of net investment income and excess MAGI); it is not your asset value or total income.</p>
     <div class="assessment-followup"><label for="niitScenarioBase">Illustrative annual NIIT taxable base ($)</label><input aria-describedby="niitScenarioBaseError" id="niitScenarioBase" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" value="100000"><p class="field-error" id="niitScenarioBaseError" hidden></p><div id="niitScenarioResult" aria-live="polite"></div></div>
     <p class="impact-help">Ordinary RBT nonresident status, if enacted separately and effective, generally excludes an individual from NIIT under § 1411(e)(1); retained U.S.-person interests, trust taxation and other exceptions need review. If S. 5922 alone becomes law, CBT taxpayers subject to NIIT would face the increased rates. Check both bills' current status. <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5922is/xhtml/BILLS-119s5922is.html">Official S. 5922 § 5</a>.</p>
-  </section>
-  <section class="assessment-result-section" id="compare-estimates" aria-labelledby="estimates-title">
-    <h3 id="estimates-title">Compare estimated financial costs</h3>
-    <p class="assessment-result-intro">Optional: enter your own annual tax and filing-cost estimates in U.S. dollars. Compare the first full election year and five years, including one-time election costs. Use the same legal scenario, income and assumptions for both options; the separate NIIT proposal below does not automatically change these inputs. The figures are calculated only from your estimates; the website does not calculate your underlying tax liability.</p>
-    <details id="impactEstimatePanel" class="assessment-estimate-panel">
-      <summary>Enter financial estimates</summary>
-      <div class="estimate-body">
+    </div></details>
+    <details class="trend-card assessment-result-section assessment-disclosure" id="compare-estimates"><summary id="estimates-title"><span>Financial estimates</span></summary><div class="assessment-disclosure-body">
+      <p class="assessment-result-intro">Optional: enter your own annual tax and filing-cost estimates in U.S. dollars. Compare the first full election year and five years, including one-time election costs. Use the same legal scenario, income and assumptions for both options; the separate NIIT proposal does not automatically change these inputs. The figures are calculated only from your estimates; the website does not calculate your underlying tax liability.</p>
+    <div id="impactEstimatePanel" class="estimate-body">
         <p class="impact-help">Include combined household income taxes after credits and exemptions in all relevant countries, including NIIT, applicable withholding after refunds, and applicable employee or self-employment taxes. Include changes in credits and deductions. Include annual preparation, reporting and related professional fees separately. Enter 0 only if you expect no cost; leave unknown amounts blank.</p>
         <div class="estimate-grid">
           <div class="estimate-column"><h4 id="estimateCbtHeading">Remain on CBT</h4>
@@ -148,26 +147,13 @@
         <div id="impactEstimateResult" aria-live="polite"></div>
         <p class="assessment-source-note">Illustration assumes flat annual costs, no inflation or discounting, and one initial election; future changes, early-termination recapture, payroll tax and later certificate fees require separate estimates. Numbers remain in this page and are not submitted. Revising the assessment clears these estimates.</p>
       </div>
-    </details>
-  </section>
-  <section class="assessment-result-section" id="compare-overview" aria-labelledby="overview-title">
-    <h3 id="overview-title">Advantages, disadvantages and risks</h3>
-    <p class="assessment-result-intro">Key trade-offs for the circumstances you selected. Neither option guarantees lower overall tax.</p>
-    <div id="impactOverview"></div>
-  </section>
-  <section class="assessment-result-section" id="compare-double-tax" aria-labelledby="double-tax-title">
-    <h3 id="double-tax-title">Potential for double taxation</h3>
-    <p class="assessment-result-intro">Double taxation means that two jurisdictions tax the same income or gain. Liability in both countries does not necessarily mean paying tax twice after eligible credits or exemptions. Local tax rules remain in force under either option.</p>
-    <div id="impactDoubleTax"></div>
-    <p class="assessment-source-note">Basis: <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit">IRS foreign tax credit rules</a>; I.R.C. §§ 86, 871–872, 901, 904, 911, 1411; H.R. 11496 § 2(a), proposed I.R.C. §§ 900–900A. Open the corresponding detailed topic for legal citations and jurisdiction-specific sources.</p>
-    <a class="assessment-return" href="#compare-overview">↑ Back to summary</a>
-  </section>
-  <section class="assessment-result-section" id="compare-details" aria-labelledby="details-title">
-    <h3 id="details-title">Detailed comparison</h3>
-    <p class="assessment-result-intro" id="impactCount"></p>
+    </div></details>
+    <details class="trend-card assessment-result-section assessment-disclosure" id="compare-details"><summary id="details-title"><span>Detailed comparison</span><small id="impactTopicTotal"></small></summary><div class="assessment-disclosure-body">
+      <p class="assessment-result-intro" id="impactCount"></p>
     <div id="impactResults" class="impact-results"></div>
     <div class="assessment-end-actions"><a class="assessment-return" href="#compare-overview">↑ Back to summary</a><button class="assessment-button secondary" type="button" id="impactEditBottom">← Edit circumstances</button></div>
-  </section>
+    </div></details>
+  </div>
   <p class="impact-end">Assessments concern U.S. federal income taxation and the cited proposal. Foreign and state laws, estate and gift tax, payroll taxes, treaty protocols, and individual circumstances require separate review. Consult a qualified cross-border tax professional before making decisions.</p>
 </section>
 <noscript><p>The assessment is disabled until JavaScript is available, so answers cannot be submitted. Read the <a href="issues.html">issue tracker</a> and official treaty sources for further information.</p></noscript>

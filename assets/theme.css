@@ -1110,3 +1110,137 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 @media(forced-colors:active) {
   .page-content .jurisdiction-basis-pair>div { border:1px solid CanvasText; }
 }
+
+/* Assessment comparisons now use the same disclosure vocabulary as the retirement
+   directory. The result stays visible; secondary details open independently. */
+.page-content #impactSections { display:grid; min-width:0; gap:6px; }
+.page-content .assessment-disclosure-controls {
+  display:flex; align-items:center; justify-content:space-between; gap:var(--card-gap);
+  padding:0 0 4px;
+}
+.page-content .assessment-disclosure-controls p { margin:0; color:var(--muted); font-size:var(--type-control); }
+.page-content #impactSectionsTitle { scroll-margin-top:10px; }
+.page-content .assessment-disclosure-controls button { flex-shrink:0; }
+.page-content .assessment-disclosure-list>.assessment-disclosure {
+  margin:0; padding:0; min-width:0; border-radius:var(--panel-radius);
+}
+.page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:48px; padding:8px 12px; gap:10px;
+  font:750 var(--type-subhead)/1.35 var(--sans); color:var(--civic-navy);
+}
+.page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary>span {
+  flex:1; min-width:0; overflow-wrap:anywhere;
+}
+.page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary>small {
+  color:var(--muted); font:650 var(--type-label)/1.4 var(--sans); text-align:right;
+  max-width:45%; overflow-wrap:anywhere;
+}
+.page-content :is(.assessment-disclosure,.assessment-inner-disclosure)[open]>summary { background:#edf2f8; }
+.page-content .impact-result-group>summary::before { content:none; }
+.page-content .assessment-disclosure-body,.page-content .assessment-inner-body {
+  padding:var(--table-cell-padding); min-width:0; display:grid; gap:var(--paragraph-gap);
+}
+.page-content :is(.assessment-disclosure-body,.assessment-inner-body)>p { margin:0; }
+.page-content .assessment-disclosure-body .assessment-source-note { margin:var(--paragraph-gap) 0; }
+.page-content .assessment-disclosure-body .assessment-return { justify-self:start; }
+.page-content .assessment-selection-summary .assessment-disclosure-body dl {
+  border:0; padding:0; margin:0;
+}
+.page-content #impactEstimatePanel { min-width:0; padding:0; }
+.page-content #impactEstimatePanel>.impact-help:first-child { margin:0 0 var(--paragraph-gap); }
+.page-content #compare-niit .assessment-followup { margin:0; padding:var(--table-cell-padding); }
+.page-content #compare-jurisdiction>.assessment-disclosure-body { padding:0; }
+.page-content #compare-jurisdiction .jurisdiction-summary { border:0; border-radius:0; }
+.page-content #impactJurisdiction :is(.country-head,.country-brief,.country-pension,.country-financial,.country-source-list) {
+  padding:var(--table-cell-padding);
+}
+.page-content #impactJurisdiction .country-head h4 { font:750 var(--type-subhead)/1.4 var(--sans); }
+.page-content #impactJurisdiction .country-brief p { margin:0 0 var(--paragraph-gap); }
+.page-content #impactJurisdiction .country-brief p:last-child { margin-bottom:0; }
+.page-content #impactJurisdiction .country-pair {
+  border:0; padding:0 var(--table-cell-padding) var(--table-cell-padding); gap:var(--paragraph-gap);
+}
+.page-content #impactJurisdiction .country-pair>div,
+.page-content .assessment-summary-pair>div,
+.page-content .decision-factors>div {
+  min-width:0; padding:var(--table-cell-padding); border:0; border-left:3px solid var(--civic-navy);
+  border-radius:6px; background:#f1f5fa;
+}
+.page-content #impactJurisdiction .country-pair>div+div,
+.page-content .assessment-summary-pair>.rbt,
+.page-content .decision-factors>div+div {
+  border-left-color:var(--green); background:#eaf4ee; border-top:0;
+}
+.page-content #impactJurisdiction :is(.country-pair,.country-pension,.country-financial) h5 {
+  margin:0 0 4px;
+}
+.page-content #impactJurisdiction .country-pair p { margin:0; }
+.page-content #impactJurisdiction .assessment-inner-disclosure {
+  margin:0 var(--table-cell-padding) 6px; padding:0;
+}
+.page-content #impactJurisdiction .assessment-pension-table { border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.page-content #impactJurisdiction .country-pension .pension-row { padding:6px 0; }
+.page-content #impactJurisdiction .country-financial ul { margin:0; }
+.page-content #impactJurisdiction .country-financial li+li { margin-top:var(--paragraph-gap); }
+.page-content .assessment-summary-grid,.page-content .assessment-double-grid {
+  display:grid; gap:6px; border:0; background:transparent; overflow:visible;
+}
+.page-content .assessment-summary-pair {
+  padding:var(--table-cell-padding); gap:var(--paragraph-gap);
+}
+.page-content .assessment-summary-pair .mobile-regime {
+  display:block; color:var(--civic-navy); font:750 var(--type-control)/1.4 var(--sans); margin-bottom:4px;
+}
+.page-content .assessment-summary-pair .rbt .mobile-regime { color:var(--green-dark); }
+.page-content .assessment-summary-cell li+li,
+.page-content .decision-card li+li { margin-top:var(--paragraph-gap); }
+.page-content .assessment-summary-cell p { margin:0; }
+.page-content :is(.decision-detail,.decision-legal) { padding:0; }
+.page-content .decision-legal { margin-top:var(--paragraph-gap); border:1px solid var(--line); border-radius:6px; background:white; }
+.page-content :is(.decision-detail,.decision-legal)>summary {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  min-height:44px; padding:8px 12px; list-style:none; color:var(--civic-navy);
+  font:750 var(--type-control)/1.4 var(--sans);
+}
+.page-content :is(.decision-detail,.decision-legal)>summary::-webkit-details-marker { display:none; }
+.page-content :is(.decision-detail,.decision-legal)>summary::after {
+  content:"+"; color:var(--civic-link); font-size:1.5rem; font-weight:600; flex-shrink:0;
+}
+.page-content :is(.decision-detail,.decision-legal)[open]>summary::after { content:"−"; }
+.page-content :is(.decision-detail,.decision-legal)[open]>summary { background:#edf2f8; }
+.page-content .decision-detail>ul { margin:0; padding:var(--table-cell-padding) var(--panel-padding) var(--table-cell-padding) 28px; }
+.page-content .decision-legal>.assessment-source-note { margin:0; padding:var(--table-cell-padding); }
+.page-content .decision-factor-detail .decision-factors { padding:var(--table-cell-padding); gap:var(--paragraph-gap); border:0; }
+.page-content .decision-factors h5 { margin-bottom:4px; color:var(--civic-navy); }
+.page-content .decision-factors>div+div h5 { color:var(--green-dark); }
+.page-content .assessment-output .impact-group-cards { padding:var(--table-cell-padding); gap:6px; }
+.page-content .assessment-output .impact-row-heading,.page-content .assessment-output .impact-column {
+  padding:var(--table-cell-padding);
+}
+.page-content .assessment-output .impact-column h5 { margin-bottom:4px; }
+.page-content .assessment-output .impact-result p.impact-check { padding:var(--table-cell-padding); }
+.page-content .assessment-output .impact-cbt { background:#f1f5fa; }
+.page-content .assessment-output .impact-rbt { background:#eaf4ee; }
+@media(max-width:37.5em) {
+  .page-content .assessment-disclosure-list { gap:5px; }
+  .page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary {
+    flex-wrap:wrap; gap:4px 8px; padding:8px 10px;
+  }
+  .page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary>span {
+    flex-basis:calc(100% - 36px); order:0;
+  }
+  .page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary::after { order:1; }
+  .page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary>small {
+    order:2; max-width:none; flex:1 1 100%; text-align:left;
+  }
+  .page-content :is(.assessment-disclosure-body,.assessment-inner-body,.assessment-summary-pair) { padding:6px; }
+  .page-content #impactJurisdiction .assessment-inner-disclosure { margin-inline:6px; }
+  .page-content #impactJurisdiction .assessment-pension-table { margin-inline:-2px; }
+  .page-content #impactJurisdiction .country-pair { padding:0 6px 6px; }
+  .page-content .assessment-output .impact-group-cards { padding:6px; }
+}
+@media(forced-colors:active) {
+  .page-content :is(.decision-detail,.decision-legal)>summary::after { color:ButtonText; }
+  .page-content :is(.assessment-summary-cell,.decision-factors>div,#impactJurisdiction .country-pair>div) { border:1px solid CanvasText; }
+}

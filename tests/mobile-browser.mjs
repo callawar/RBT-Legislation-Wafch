@@ -196,18 +196,34 @@ try {
    await page.locator('#impactNext').click();
    await visible(page,'input[name="income"][value="foreign-pension"]');
    await page.locator('input[name="income"][value="foreign-pension"]').check();
+   await page.locator("#impactPensionOrigin").selectOption("local");
    await page.locator('input[name="income"][value="social-security"]').check();
    await noOverflow(page,`${width}px income step`);
    await page.locator('#impactCompareNow').click();
    await visible(page,'#impactComparison');
+   assert.equal(await page.locator('#impactSections>.assessment-disclosure').count(),7);
+   assert.equal(await page.locator('#impactSections>.assessment-disclosure[open]').count(),0);
+   assert.ok(await page.locator('#impactDecision .decision-head').isVisible());
+   assert.ok(await page.locator('#impactCollapseAll').isDisabled());
+   await page.locator('#compare-jurisdiction>summary').click();
    await visible(page,'#impactJurisdiction .jurisdiction-summary');
+   await page.locator('#impactJurisdiction details.country-pension>summary').click();
+   assert.equal(await page.locator('#impactJurisdiction table.pension-view tbody tr').count(),3);
+   assert.ok(await page.locator('#impactJurisdiction table.pension-view').isVisible());
+   await noOverflow(page,`${width}px shared assessment pension comparison`);
+   await page.locator('#compare-overview>summary').click();
+   await page.locator('#impactOverview .assessment-summary-row>summary').first().click();
+   assert.equal(await page.locator('#impactSections>.assessment-disclosure[open]').count(),2);
    await noOverflow(page,`${width}px assessment results`);
    if(width===390) { await page.locator('#impactComparison').scrollIntoViewIfNeeded(); await visualShot(page,'assessment-results-390'); }
    if(width<=720) {
      assert.equal(await page.locator('.assessment-summary-pair').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
      assert.equal(await page.locator('.mobile-regime').first().isVisible(),true);
    }
-   await page.locator('#impactEstimatePanel > summary').click();
+   await page.locator('#impactCollapseAll').click();
+   assert.equal(await page.locator('#impactSections details[open]').count(),0);
+   await page.locator('#compare-estimates>summary').click();
+   await page.locator('#compare-niit>summary').click();
    for(const [id,value] of Object.entries({estimateCbtTax:'2000',estimateCbtFees:'800',estimateRbtTax:'1000',estimateRbtFees:'200',estimateOnce:'3000'})) await page.locator('#'+id).fill(value);
    await page.locator('#estimateCalculate').click();
    await visible(page,'#impactEstimateResult .estimate-table');

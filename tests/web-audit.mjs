@@ -107,11 +107,26 @@ try{
   await page.locator('#impactEmployment').selectOption('none');
   await page.locator('#impactNext').click();
   await page.locator('input[name=income][value="foreign-pension"]').check();
+  await page.locator("#impactPensionOrigin").selectOption("local");
   await page.locator('input[name=income][value="social-security"]').check();
   await audit(page,`assessment income step ${width}px`);
   await page.locator('#impactCompareNow').click();
   await page.locator('#impactComparison').waitFor({state:'visible'});
-  await page.locator('#impactEstimatePanel > summary').click();
+  await audit(page,`assessment collapsed comparisons ${width}px`);
+  await page.locator('#compare-jurisdiction>summary').click();
+  await page.locator('#impactJurisdiction details.country-pension>summary').click();
+  assert.ok(await page.locator('#impactJurisdiction table.pension-view td[headers]').evaluateAll(els=>els.every(td=>td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th')&&td.closest('table').contains(document.getElementById(id))))));
+  await page.locator('#compare-double-tax>summary').click();
+  await page.locator('#impactDoubleTax .assessment-summary-row>summary').first().click();
+  await page.locator('#compare-overview>summary').click();
+  await page.locator('#impactOverview .assessment-summary-row>summary').first().click();
+  await page.locator('#compare-details>summary').click();
+  await page.locator('#impactResults .impact-result-group>summary').first().click();
+  await audit(page,`assessment expanded comparisons ${width}px`);
+  await page.locator('#impactCollapseAll').click();
+  assert.equal(await page.locator('#impactSections details[open]').count(),0);
+  await page.locator('#compare-estimates>summary').click();
+  await page.locator('#compare-niit>summary').click();
   // Manual error review: negative/blank values identify their fields, retain
   // context in the accessible name, and move focus to the first invalid entry.
   await page.locator('#estimateCbtTax').fill('-100');
