@@ -36,7 +36,7 @@ async function noOverflow(page, label) {
 async function visible(page,selector) {
  await page.locator(selector).first().waitFor({state:'visible'});
 }
-async function rowsReady(page) {await visible(page,'#jurisdictionRows tr');}
+async function rowsReady(page) {await visible(page,'#jurisdictionRows .jurisdiction-country>summary');}
 async function labels(page,selector,expected) {
  const values=await page.locator(selector).evaluateAll(els=>els.map(el=>getComputedStyle(el,'::before').content));
  assert.ok(values.some(x=>x.includes(expected)),`Missing responsive label: ${expected}`);
@@ -116,9 +116,13 @@ try {
      const cardSpacing=await compactCard.evaluate(el=>{const s=getComputedStyle(el);return [parseFloat(s.paddingTop),parseFloat(s.paddingLeft)];});
      assert.deepEqual(cardSpacing,[expectedSpacing,expectedSpacing],`${width}px ${slug}: inconsistent card padding`);
      if(slug==='retirees'){
-       const cell=page.locator('#jurisdictionRows tr td').first();
+       assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country').count(),15);
+       assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+       await page.locator('#jurisdictionRows .jurisdiction-country>summary').first().click();
+       const cell=page.locator('#jurisdictionRows tbody tr td').first();
        const cellPadding=await cell.evaluate(el=>parseFloat(getComputedStyle(el).paddingTop));
        assert.equal(cellPadding,width<=780?8:10,`${width}px retirement table: inconsistent cell spacing`);
+       await page.locator('#jurisdictionRows .jurisdiction-country>summary').first().click();
      }
 
      const footer=page.locator('footer');
@@ -217,29 +221,45 @@ try {
    await rowsReady(page);
    assert.ok(await page.locator('#jurisdictionCount').evaluate(el=>el.compareDocumentPosition(document.querySelector('.jurisdiction-table-wrap'))&Node.DOCUMENT_POSITION_FOLLOWING));
    await page.locator('#jurisdictionNext').click();
-   assert.match(await page.locator('#jurisdictionCount').innerText(),/6–10/);
+   assert.match(await page.locator('#jurisdictionCount').innerText(),/16–30/);
    await page.locator('#jurisdictionPrevBottom').click();
-   assert.match(await page.locator('#jurisdictionCount').innerText(),/1–5/);
+   assert.match(await page.locator('#jurisdictionCount').innerText(),/1–15/);
    assert.equal(await page.locator('#jurisdictionPrevBottom').isDisabled(),true);
+   await page.locator('#jurisdictionRows .jurisdiction-country>summary').nth(0).click();
+   await page.locator('#jurisdictionRows .jurisdiction-country>summary').nth(1).click();
+   assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),2);
+   await page.locator('#jurisdictionCollapseAll').click();
+   assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+   if(width===390){
+      await page.locator('#jurisdictionShowAll').click();
+      assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country').count(),127);
+      assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+      await page.locator('#jurisdictionShowAll').click();
+      assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country').count(),15);
+   }
    await page.locator('#pensionNotes > summary').click();
    assert.equal(await page.locator('#pensionNotes').getAttribute('open'),'');
    await page.locator('#pensionNotes > summary').click();
    await page.locator('#jurisdictionCountry').selectOption('Malaysia');
    await rowsReady(page);
    assert.match(await page.locator('#jurisdictionRows').innerText(),/Malaysia/);
-   assert.equal(await page.locator('#jurisdictionRows tr').count(),3);
+   assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open][data-country="Malaysia"]').count(),1);
+   await page.locator('#jurisdictionRows .jurisdiction-country>summary').click();
+   assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+   await page.locator('#jurisdictionRows .jurisdiction-country>summary').click();
+   assert.equal(await page.locator('#jurisdictionRows tbody tr').count(),3);
    await noOverflow(page,`${width}px local pensions`);
    assert.ok(await page.locator('#jurisdictionRows td[headers]').evaluateAll(cells=>cells.every(cell=>cell.getAttribute('headers').split(' ').every(id=>document.getElementById(id)))), 'Pension cell header associations');
-   const row=page.locator('#jurisdictionRows tr').first();
+   const row=page.locator('#jurisdictionRows tbody tr').first();
    const backgrounds=await row.locator('td').evaluateAll(cells=>cells.map(c=>getComputedStyle(c).backgroundColor));
    assert.notEqual(backgrounds[1],backgrounds[2],'CBT and RBT require distinct backgrounds');
    assert.equal(await page.locator('#jurisdictionShowAll').isDisabled(),true);
-   if(width===390) { await page.locator('#jurisdictionRows tr').first().scrollIntoViewIfNeeded(); await visualShot(page,'pension-result-390'); }
+   if(width===390) { await page.locator('#jurisdictionRows tbody tr').first().scrollIntoViewIfNeeded(); await visualShot(page,'pension-result-390'); }
    if(width<=980){
      await labels(page,'#jurisdictionRows td','Remain on CBT');
      await labels(page,'#jurisdictionRows td','Elect RBT (proposed)');
    }
-   if(width<=600) assert.equal(await page.locator('#jurisdictionRows tr').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
+   if(width<=600) assert.equal(await page.locator('#jurisdictionRows tbody tr').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
    await page.locator('[data-retirement-view="social"]').click();
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);

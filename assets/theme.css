@@ -1005,3 +1005,31 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 .assessment-intro+.assessment-privacy { text-align:left; margin:0 0 10px; }
 .page-content .official-history .event-title { font:700 var(--type-control)/1.4 var(--sans); margin:3px 0 0; }
 @media(forced-colors:active) { .page-content input[aria-invalid="true"] { border:2px solid Mark; } .page-content .field-error{color:CanvasText;} }
+
+/* Retirees: the same native plus/minus disclosure pattern as legislative trends.
+   A country may open independently, revealing the original accessible CBT/RBT table. */
+.page-content .jurisdiction-list { display:grid; gap:6px; padding:var(--card-gap); min-width:0; background:#f6f7fa; }
+.page-content .jurisdiction-country { min-width:0; border-radius:var(--panel-radius); }
+.page-content .jurisdiction-country>summary { padding:8px 12px; min-height:48px; gap:10px; }
+.page-content .jurisdiction-country-title { flex:1; min-width:0; font:750 var(--type-subhead)/1.35 var(--sans); overflow-wrap:anywhere; }
+.page-content .jurisdiction-country-treaty { min-width:0; max-width:54%; text-align:right; }
+.page-content .jurisdiction-country-treaty .jurisdiction-status { white-space:normal; overflow-wrap:anywhere; font-size:var(--type-label); }
+.page-content .jurisdiction-country>summary:hover { background:#eef3f8; }
+.page-content .jurisdiction-country[open]>summary { background:#edf2f8; }
+.page-content .jurisdiction-country .jurisdiction-table-wrap { background:white; }
+.page-content .jurisdiction-country .jurisdiction-table { margin:0; border:0; }
+.page-content .jurisdiction-country .jurisdiction-table tbody tr:last-child>* { border-bottom:0; }
+.page-content .jurisdiction-list>.jurisdiction-empty { margin:0; padding:14px; }
+@media(max-width:37.5em) {
+  .page-content .jurisdiction-list { gap:5px; padding:6px; }
+  .page-content .jurisdiction-country>summary { flex-wrap:wrap; gap:4px 8px; padding:8px 10px; }
+  .page-content .jurisdiction-country-title { flex-basis:calc(100% - 36px); order:0; }
+  .page-content .jurisdiction-country>summary::after { order:1; }
+  .page-content .jurisdiction-country-treaty { order:2; flex:1 1 100%; max-width:none; text-align:left; }
+  .page-content .jurisdiction-controls>div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page-content #jurisdictionCollapseAll { grid-column:1/-1; grid-row:3; }
+}
+@media(forced-colors:active) {
+  .page-content .jurisdiction-country>summary::after { color:ButtonText; }
+  .page-content .jurisdiction-country[open]>summary { border-bottom:1px solid CanvasText; }
+}

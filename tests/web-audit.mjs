@@ -37,7 +37,7 @@ async function audit(page,label){
  for (const item of result.incomplete) console.log('AXE MANUAL REVIEW',label,item.id,JSON.stringify(item.nodes.slice(0,3).map(node=>node.target)));
 }
 async function ready(page,slug){
- const selectors={assessment:'#impactForm fieldset:not([disabled]) #impactCountry',retirees:'#jurisdictionRows tr',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
+ const selectors={assessment:'#impactForm fieldset:not([disabled]) #impactCountry',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
  if(selectors[slug])await page.locator(selectors[slug]).first().waitFor({state:'visible'});
 }
 try{
@@ -68,8 +68,19 @@ try{
    });
    assert.ok(contrast.title>=4.5&&contrast.body>=4.5,'Banner contrast below AA: '+JSON.stringify(contrast));
    if(slug==='retirees'){
-     const relations=await page.locator('#jurisdictionRows td[headers]').evaluateAll(els=>els.every(td=>td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th'))));
-     assert.ok(relations,'Every retirement data cell must reference valid header cells');
+     assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country').count(),15);
+     assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+     await page.locator('#jurisdictionRows .jurisdiction-country>summary').nth(0).press('Enter');
+     await page.locator('#jurisdictionRows .jurisdiction-country>summary').nth(1).press('Enter');
+     assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),2);
+     const relations=await page.locator('#jurisdictionRows td[headers]').evaluateAll(els=>els.every(td=>td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th')&&td.closest('table').contains(document.getElementById(id)))));
+     assert.ok(relations,'Every retirement data cell must reference valid header cells in the same table');
+     const ids=await page.locator('#jurisdictionRows [id]').evaluateAll(els=>els.map(el=>el.id));
+     assert.equal(new Set(ids).size,ids.length,'Unique country-table header IDs');
+     await page.evaluate(()=>scrollTo(0,0));
+     await audit(page,'retirees expanded '+width+'px');
+     await page.locator('#jurisdictionCollapseAll').click();
+     assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
    }
 
    assert.equal(await page.locator('meta[name=referrer]').getAttribute('content'),'no-referrer');
@@ -113,7 +124,7 @@ try{
   await page.locator('#estimateCalculate').click();
   assert.equal(await page.locator('#estimateCbtTax').getAttribute('aria-invalid'),null);
   assert.equal(await page.locator('#estimateCbtTaxError').isVisible(),false);
-  assert.ok(await page.locator('.estimate-table td').evaluateAll(els=>els.every(td=>td.getAttribute('headers')?.split(' ').length===2&&td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th')))));
+  assert.ok(await page.locator('.estimate-table td').evaluateAll(els=>els.every(td=>td.getAttribute('headers')?.split(' ').length===2&&td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th')&&td.closest('table').contains(document.getElementById(id))))));
   assert.ok(await page.locator('.estimate-table caption').count()>=2);
   console.log('PASS: '+width+'px field-specific error feedback, focus and financial table header relationships.');
 

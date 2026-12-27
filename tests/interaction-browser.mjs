@@ -23,7 +23,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await browserType.launch(engine==='chromium'?{...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']}:{});
 const pages=['index','legislation','assessment','retirees','issues','monitor','sources','privacy'];
-const dynamic={assessment:'#impactCountry',retirees:'#jurisdictionRows tr',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
+const dynamic={assessment:'#impactCountry',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
 const visible=(page,selector)=>page.locator(selector).first().waitFor({state:'visible'});
 async function ready(page,slug,hash=''){
   await page.goto(base+'/'+slug+'.html'+hash);
@@ -126,17 +126,26 @@ try {
     assert.equal(await page.locator('#impactCountry').inputValue(),'unknown');
 
     await ready(page,'retirees');
+    assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+    await keyboardActivate(page,'#jurisdictionRows .jurisdiction-country>summary');
+    await page.locator('#jurisdictionRows .jurisdiction-country>summary').nth(1).press('Space');
+    assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),2);
+    await page.waitForFunction(()=>!document.querySelector('#jurisdictionCollapseAll').disabled);
+    await keyboardActivate(page,'#jurisdictionCollapseAll');
+    await focusIs(page,'#jurisdictionCount');
+    assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
     await keyboardActivate(page,'#jurisdictionNext');
     await keyboardActivate(page,'#jurisdictionPrev');
     await focusIs(page,'#jurisdictionCount');
     await page.locator('#jurisdictionCountry').selectOption('Malaysia');
-    assert.equal(await page.locator('#jurisdictionRows tr').count(),3);
+    assert.equal(await page.locator('#jurisdictionRows tbody tr').count(),3);
+    assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open][data-country="Malaysia"]').count(),1);
     await keyboardActivate(page,'#jurisdictionRows .pension-source-list summary');
     assert.equal(await page.locator('#jurisdictionRows .pension-source-list').first().getAttribute('open'),'');
     await noOverflow(page,engine+' pension details');
     if(width===390)await snapshot(page,engine+'-pension-mobile');
     await keyboardActivate(page,'[data-retirement-view="social"]');
-    assert.equal(await page.locator('#jurisdictionRows tr').count(),1);
+    assert.equal(await page.locator('#jurisdictionRows tbody tr').count(),1);
     assert.ok(await page.locator('#jurisdictionRows td[headers]').evaluateAll(els=>els.every(el=>el.getAttribute('headers').split(' ').every(id=>document.getElementById(id)))));
 
     // Dynamically rendered bookmarks work even on a direct visit.

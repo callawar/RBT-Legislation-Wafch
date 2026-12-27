@@ -22,7 +22,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']});
 const pages=['index','legislation','assessment','retirees','issues','monitor','sources','privacy'];
-const dynamic={assessment:'#impactCountry',retirees:'#jurisdictionRows tr',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
+const dynamic={assessment:'#impactCountry',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
 const scenarios=[
   {name:'reflow-400',width:320,height:256},
   {name:'reflow-200',width:640,height:512},
@@ -137,7 +137,8 @@ try{
     if(scenario.name==='spacing-mobile')await snapshot(page,scenario.name+'-assessment');
     await ready('retirees');
     await page.locator('#jurisdictionCountry').selectOption('Malaysia');
-    assert.equal(await page.locator('#jurisdictionRows tr').count(),3);
+    assert.equal(await page.locator('#jurisdictionRows tbody tr').count(),3);
+    assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open][data-country="Malaysia"]').count(),1);
     await keyboardActivate(page,'#jurisdictionRows .pension-source-list summary');
     await check(page,scenario.name+'/pension-details');
     if(scenario.name==='reflow-400'||scenario.name==='large-type-mobile')await snapshot(page,scenario.name+'-pensions');
