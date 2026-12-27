@@ -23,6 +23,10 @@ for(const topic of ["RBT / CBT","FATCA / FBAR","NIIT / investment income","Socia
 assert.match($("#topics").innerHTML,/ustaxcourt.gov\/find-an-opinion/);
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
 assert.doesNotMatch($("#issuesList").innerHTML,/<dt>Revision<\/dt>/);
+assert.equal(($("#issuesList").innerHTML.match(/<details class="trend-card issue"/g)||[]).length,data.issues.length);
+assert.equal(($("#issuesList").innerHTML.match(/<p class="issue-overview">/g)||[]).length,data.issues.length);
+for(const summary of $("#issuesList").innerHTML.matchAll(/<summary>([\s\S]*?)<\/summary>/g))assert.doesNotMatch(summary[1],/<p\b|class="arrow"/);
+
 impactPreset.click();
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
 assert.equal(impactPreset.events.click,undefined);

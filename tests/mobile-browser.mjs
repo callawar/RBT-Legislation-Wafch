@@ -114,7 +114,28 @@ try {
      const compactCard=page.locator(cardSelectors[slug]).first();
      await compactCard.waitFor({state:'visible'});
      const cardSpacing=await compactCard.evaluate(el=>{const s=getComputedStyle(el);return [parseFloat(s.paddingTop),parseFloat(s.paddingLeft)];});
-     assert.deepEqual(cardSpacing,[expectedSpacing,expectedSpacing],`${width}px ${slug}: inconsistent card padding`);
+     assert.deepEqual(cardSpacing,slug==='issues'?[8,width<=600?10:12]:[expectedSpacing,expectedSpacing],`${width}px ${slug}: inconsistent card padding`);
+     if(slug==='issues'){
+       const cards=page.locator('#issuesList .issue');
+       const first=cards.first(), second=cards.nth(1), summary=first.locator('summary');
+       assert.equal(await cards.count(),14);
+       assert.equal(await page.locator('#issuesList .issue[open]').count(),0);
+       assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"+"');
+       assert.ok((await summary.boundingBox()).height>=48);
+       assert.equal(await first.locator('.issue-overview').isVisible(),false);
+       await summary.click();
+       assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"−"');
+       assert.equal(await first.locator('.issue-overview').isVisible(),true);
+       assert.equal(await first.locator('dt').count(),3);
+       await second.locator('summary').press('Space');
+       assert.equal(await page.locator('#issuesList .issue[open]').count(),2);
+       await noOverflow(page,`${width}px expanded issue cards`);
+       assert.equal(await first.locator('.details dl').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=600?1:2);
+       if(width===390) await visualShot(page,'issue-tracker-expanded-390');
+       await second.locator('summary').click();
+       await summary.click();
+       assert.equal(await page.locator('#issuesList .issue[open]').count(),0);
+     }
      if(slug==='retirees'){
        assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country').count(),15);
        assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);

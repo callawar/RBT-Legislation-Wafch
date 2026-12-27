@@ -1248,3 +1248,54 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 /* Both pointer scrolling and fragment/keyboard focus respect the sticky mast.
    The document already reserves its measured height through scroll-padding. */
 .page-content :is(.assessment-disclosure,.assessment-inner-disclosure)>summary { scroll-margin-top:8px; }
+
+/* Issue tracker: the same compact native disclosure cards as Retirees and
+   Your Situation. Keep the status visible; reserve the full text for expansion. */
+.page-content .issue-list { gap:6px; min-width:0; }
+.page-content .issue { margin:0; min-width:0; border-radius:var(--panel-radius); }
+.page-content .issue>summary {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:48px; padding:8px 12px; gap:10px; scroll-margin-top:8px;
+}
+.page-content .issue>summary h3 {
+  flex:1; min-width:0; margin:0; overflow-wrap:anywhere;
+  font:750 var(--type-subhead)/1.35 var(--sans); color:var(--civic-navy);
+}
+.page-content .issue>summary .issue-top {
+  min-width:0; max-width:50%; gap:4px 8px; justify-content:flex-end;
+}
+.page-content .issue>summary .category { color:var(--muted); overflow-wrap:anywhere; }
+.page-content .issue[open]>summary { background:#edf2f8; }
+.page-content .issue .details {
+  display:grid; gap:var(--paragraph-gap); min-width:0;
+  padding:var(--table-cell-padding); border-top:0; background:var(--white);
+}
+.page-content .issue .issue-overview {
+  margin:0; line-height:1.5; color:var(--ink); overflow-wrap:anywhere;
+}
+.page-content .issue .details dl {
+  grid-template-columns:minmax(0,7rem) minmax(0,1fr);
+  gap:var(--paragraph-gap) var(--card-gap); margin:0;
+}
+.page-content .issue .details dt {
+  font:750 var(--type-control)/1.5 var(--sans); color:var(--civic-navy);
+}
+.page-content .issue .details dd {
+  margin:0; line-height:1.5; overflow-wrap:anywhere; min-width:0;
+}
+@media(max-width:37.5em) {
+  .page-content .issue-list { gap:5px; }
+  .page-content .issue>summary { flex-wrap:wrap; padding:8px 10px; gap:4px 8px; }
+  .page-content .issue>summary h3 { order:0; flex-basis:calc(100% - 36px); }
+  .page-content .issue>summary::after { order:1; }
+  .page-content .issue>summary .issue-top {
+    order:2; flex:1 1 100%; max-width:none; justify-content:flex-start;
+  }
+  .page-content .issue .details { padding:8px 10px; }
+  .page-content .issue .details dl { grid-template-columns:minmax(0,1fr); gap:2px; }
+  .page-content .issue .details dd:not(:last-child) { margin-bottom:var(--paragraph-gap); }
+}
+@media(forced-colors:active) {
+  .page-content .issue>summary::after { color:ButtonText; }
+  .page-content .issue[open]>summary { border-bottom:1px solid CanvasText; }
+}
