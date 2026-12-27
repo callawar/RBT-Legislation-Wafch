@@ -158,19 +158,19 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
   const status=(a)=>'<span class="jurisdiction-status '+esc(a[2]||a[1])+'">'+esc(a[0])+'</span>'+(a.length===3?'<small>'+esc(a[1])+'</small>':'');
   const categories={taxable:["Generally taxable","neutral"],mixed:["Plan / exemption dependent","review"],relief:["Qualifying exemption","good"],exempt:["No general local PIT","good"],unknown:["Local rule not verified","review"]};
   if(view==="pension")return rows.map(j=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[j.country]?.[k]?.status||"unknown")===localFilter).map((k,i)=>{
-    const p=foreignPensionComparison(j.country,k), local=p.local;
+    const p=foreignPensionComparison(j.country,k), local=p.local, rowId="pension-row-"+encodeURIComponent(j.country)+"-"+k;
     const sourceList=p.sources.length?'<details class="pension-source-list"><summary>Local and treaty sources ('+p.sources.length+')</summary><ul>'+p.sources.map(([label,url])=>'<li><a class="pension-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a></li>').join("")+'</ul></details>':"";
-    return '<tr role="row" class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th scope="row" role="rowheader">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small><span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
-      '<td role="cell" data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
-      '<td role="cell" data-label="Remain on CBT"><strong>Worldwide tax, subject to treaty and statutory relief</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
-      '<td role="cell" data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk)+'</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver to the specified extent.</p>':'')+'<p><b>Residual exposure:</b> '+esc(p.residual)+'</p></td></tr>';
+    return '<tr role="row" class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th id="'+esc(rowId)+'" scope="row" role="rowheader">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small><span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
+      '<td role="cell" headers="pension-local '+esc(rowId)+'" data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
+      '<td role="cell" headers="pension-cbt '+esc(rowId)+'" data-label="Remain on CBT"><strong>Worldwide tax, subject to treaty and statutory relief</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
+      '<td role="cell" headers="pension-rbt '+esc(rowId)+'" data-label="Elect RBT (proposed)"><strong>Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI</strong><p>'+esc(p.rbtRisk)+'</p>'+(j.treaty==="treaty"?'<p>Proposed saving-clause waiver to the specified extent.</p>':'')+'<p><b>Residual exposure:</b> '+esc(p.residual)+'</p></td></tr>';
   }).join("")).join("");
-  return rows.map(j=>'<tr role="row"><th scope="row" role="rowheader">'+esc(j.country)+'</th>'+
-    '<td role="cell" data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
-    '<td role="cell" data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
-    '<td role="cell" data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
-    '<td role="cell" data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
-    '<td role="cell" data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>').join("");
+  return rows.map(j=>{const rowId='social-row-'+encodeURIComponent(j.country);return '<tr role="row"><th id="'+esc(rowId)+'" scope="row" role="rowheader">'+esc(j.country)+'</th>'+
+    '<td role="cell" headers="social-treaty '+esc(rowId)+'" data-label="Income-tax treaty">'+status(treatyLabel(j))+'</td>'+
+    '<td role="cell" headers="social-cbt '+esc(rowId)+'" data-label="U.S. Social Security — CBT">'+status(cbtCell[j.cbt])+'</td>'+
+    '<td role="cell" headers="social-rbt '+esc(rowId)+'" data-label="U.S. Social Security — proposed RBT">'+status(rbtCell[j.rbt])+'</td>'+
+    '<td role="cell" headers="social-pension '+esc(rowId)+'" data-label="U.S. private pension — proposed RBT">'+esc(pensionLabel(j))+'</td>'+
+    '<td role="cell" headers="social-agreement '+esc(rowId)+'" data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>';}).join("");
 }
 export function mountRetireeDirectory(doc){
   const dir=doc.querySelector("#retirees");

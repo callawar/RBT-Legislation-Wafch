@@ -78,6 +78,11 @@ try {
        await page.locator('#impactWatch .watch-monitoring>summary').first().click();
      }
      await noOverflow(page,`${width}px ${slug}`);
+     if(width<=600 && ['sources','monitor'].includes(slug)){
+       const links=page.locator('.page-toolbar a');
+       const a=await links.nth(0).boundingBox(),b=await links.nth(1).boundingBox();
+       assert.ok(Math.abs(a.y-b.y)<=1&&Math.abs(a.height-b.height)<=1,`${width}px ${slug}: uneven toolbar actions`);
+     }
      if(width===390) { await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'})); await visualShot(page,slug+'-390'); }
      assert.equal(await page.locator('.brand').getAttribute('aria-label'),'RBT Legislation Watch — Home');
      await page.mouse.move(0,0);
@@ -224,6 +229,10 @@ try {
    assert.match(await page.locator('#jurisdictionRows').innerText(),/Malaysia/);
    assert.equal(await page.locator('#jurisdictionRows tr').count(),3);
    await noOverflow(page,`${width}px local pensions`);
+   assert.ok(await page.locator('#jurisdictionRows td[headers]').evaluateAll(cells=>cells.every(cell=>cell.getAttribute('headers').split(' ').every(id=>document.getElementById(id)))), 'Pension cell header associations');
+   const row=page.locator('#jurisdictionRows tr').first();
+   const backgrounds=await row.locator('td').evaluateAll(cells=>cells.map(c=>getComputedStyle(c).backgroundColor));
+   assert.notEqual(backgrounds[1],backgrounds[2],'CBT and RBT require distinct backgrounds');
    assert.equal(await page.locator('#jurisdictionShowAll').isDisabled(),true);
    if(width===390) { await page.locator('#jurisdictionRows tr').first().scrollIntoViewIfNeeded(); await visualShot(page,'pension-result-390'); }
    if(width<=980){
@@ -234,6 +243,7 @@ try {
    await page.locator('[data-retirement-view="social"]').click();
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
+   assert.ok(await page.locator('#jurisdictionRows td[headers]').evaluateAll(cells=>cells.every(cell=>cell.getAttribute('headers').split(' ').every(id=>document.getElementById(id)))), 'Social Security cell header associations');
    if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
    console.log(`PASS: ${width}px — eight pages, compact masthead, banner, footer, cards, tables, controls and section spacing, menu, assessment steps/results, estimates, pension and Social Security cards`);
    await context.close();

@@ -891,3 +891,25 @@ main { padding-bottom:var(--page-gap); }
   .page-content .jurisdiction-bottom>div { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .page-content .jurisdiction-bottom a { grid-column:1/-1; }
 }
+
+/* Mobile screenshot review: equal action rows, clearer tax regimes and fewer pre-form pixels. */
+.page-content .jurisdiction-table td:is([data-label="Remain on CBT"],[data-label="U.S. Social Security — CBT"]) {
+  background:#f1f5fa; 
+}
+.page-content .jurisdiction-table td:is([data-label="Elect RBT (proposed)"],[data-label="U.S. Social Security — proposed RBT"],[data-label="U.S. private pension — proposed RBT"]) {
+  background:#eaf4ee;
+}
+@media(max-width:980px) {
+  .page-content .jurisdiction-table tbody tr:hover td { background:#f5f7fa; }
+  .page-content .jurisdiction-table tbody tr td:is([data-label="Remain on CBT"],[data-label="U.S. Social Security — CBT"]) { background:#f1f5fa; border-left:3px solid var(--civic-navy); }
+  .page-content .jurisdiction-table tbody tr td:is([data-label="Elect RBT (proposed)"],[data-label="U.S. Social Security — proposed RBT"],[data-label="U.S. private pension — proposed RBT"]) { background:#eaf4ee; border-left:3px solid var(--green); }
+}
+@media(max-width:600px) {
+  .page-content .page-toolbar[role="group"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  .page-monitor .page-content .page-toolbar a[download] { grid-column:1/-1; }
+  .page-issues .page-content .filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  .page-issues .page-content .filters .search { grid-column:1/-1; }
+  .page-content .assessment-steps button[data-assessment-step] small { display:none; }
+  .page-content .assessment-steps button[data-assessment-step] { min-height:44px; }
+  .page-content .assessment-scope>summary { padding-block:5px; }
+}
