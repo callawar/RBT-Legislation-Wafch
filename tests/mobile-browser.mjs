@@ -22,6 +22,13 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']});
 const pages=['index','legislation','assessment','retirees','issues','monitor','sources','privacy'];
+// Optional snapshots for a visual design review. Split the encoded JPEG into bounded log lines.
+async function visualShot(page, name) {
+  if(process.env.VISUAL_AUDIT!=='1') return;
+  const encoded=(await page.screenshot({type:'jpeg',quality:33,animations:'disabled'})).toString('base64');
+  const chunks=encoded.match(/.{1,8000}/g);
+  for(let i=0;i<chunks.length;i++) console.log('VISUAL_SHOT|'+name+'|'+(i+1)+'|'+chunks.length+'|'+chunks[i]);
+}
 async function noOverflow(page, label) {
  const bounds=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
  assert.ok(bounds.doc<=bounds.viewport+1,`${label}: horizontal page overflow ${bounds.doc} > ${bounds.viewport}`);
@@ -71,6 +78,8 @@ try {
        await page.locator('#impactWatch .watch-monitoring>summary').first().click();
      }
      await noOverflow(page,`${width}px ${slug}`);
+     if(width===390) { await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'})); await visualShot(page,slug+'-390'); }
+     assert.equal(await page.locator('.brand').getAttribute('aria-label'),'RBT Legislation Watch — Home');
      await page.mouse.move(0,0);
      for(const button of await page.locator('main button').all()) {
        if(!await button.isVisible()) continue;
@@ -140,7 +149,9 @@ try {
        }
        assert.ok((await mast.boundingBox()).height<=270,`${width}px ${slug}: expanded navigation unnecessarily tall`);
        await noOverflow(page,`${width}px open menu ${slug}`);
+       if(slug==='index'&&width===390) await visualShot(page,'open-menu-390');
        await page.keyboard.press('Escape');
+       assert.equal(await menu.evaluate(el=>el===document.activeElement),true);
        assert.equal(await nav.isVisible(),false);
        assert.equal(await menu.getAttribute('aria-expanded'),'false');
      } else {
@@ -150,6 +161,20 @@ try {
      }
    }
    await page.goto(base+'/index.html');
+   // Follow every primary destination and verify the current-page indicator.
+   for (const slug of pages.filter(x=>!['index','privacy'].includes(x))) {
+     if(width<=1000) await page.locator('.mobile-menu-toggle').click();
+     await page.locator('#main-navigation a[href="'+slug+'.html"]').click();
+     await visible(page,'.page-banner h1');
+     assert.ok(page.url().endsWith('/'+slug+'.html'));
+     assert.equal(await page.locator('#main-navigation a[aria-current="page"]').getAttribute('href'),slug+'.html');
+   }
+   await page.locator('.brand').click();
+   assert.ok(page.url().endsWith('/index.html'));
+   await page.locator('footer a[href="privacy.html"]').click();
+   assert.ok(page.url().endsWith('/privacy.html'));
+   assert.equal(await page.locator('footer a[href="privacy.html"]').getAttribute('aria-current'),'page');
+   await page.locator('.brand').click();
    assert.equal(await page.locator('#featured-legislation').count(),0);
    assert.equal(await page.locator('.home-tile').count(),6);
    if(width<=1000) await page.locator('.mobile-menu-toggle').click();
@@ -168,6 +193,7 @@ try {
    await visible(page,'#impactComparison');
    await visible(page,'#impactJurisdiction .jurisdiction-summary');
    await noOverflow(page,`${width}px assessment results`);
+   if(width===390) { await page.locator('#impactComparison').scrollIntoViewIfNeeded(); await visualShot(page,'assessment-results-390'); }
    if(width<=720) {
      assert.equal(await page.locator('.assessment-summary-pair').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
      assert.equal(await page.locator('.mobile-regime').first().isVisible(),true);
@@ -184,11 +210,22 @@ try {
    }
    await page.goto(base+'/retirees.html');
    await rowsReady(page);
+   assert.ok(await page.locator('#jurisdictionCount').evaluate(el=>el.compareDocumentPosition(document.querySelector('.jurisdiction-table-wrap'))&Node.DOCUMENT_POSITION_FOLLOWING));
+   await page.locator('#jurisdictionNext').click();
+   assert.match(await page.locator('#jurisdictionCount').innerText(),/6–10/);
+   await page.locator('#jurisdictionPrevBottom').click();
+   assert.match(await page.locator('#jurisdictionCount').innerText(),/1–5/);
+   assert.equal(await page.locator('#jurisdictionPrevBottom').isDisabled(),true);
+   await page.locator('#pensionNotes > summary').click();
+   assert.equal(await page.locator('#pensionNotes').getAttribute('open'),'');
+   await page.locator('#pensionNotes > summary').click();
    await page.locator('#jurisdictionCountry').selectOption('Malaysia');
    await rowsReady(page);
    assert.match(await page.locator('#jurisdictionRows').innerText(),/Malaysia/);
    assert.equal(await page.locator('#jurisdictionRows tr').count(),3);
    await noOverflow(page,`${width}px local pensions`);
+   assert.equal(await page.locator('#jurisdictionShowAll').isDisabled(),true);
+   if(width===390) { await page.locator('#jurisdictionRows tr').first().scrollIntoViewIfNeeded(); await visualShot(page,'pension-result-390'); }
    if(width<=980){
      await labels(page,'#jurisdictionRows td','Remain on CBT');
      await labels(page,'#jurisdictionRows td','Elect RBT (proposed)');

@@ -177,7 +177,7 @@ export function mountRetireeDirectory(doc){
   if(!dir)return;
   const country=dir.querySelector("#jurisdictionCountry"), treaty=dir.querySelector("#jurisdictionTreaty"), ss=dir.querySelector("#jurisdictionSS"), cbt=dir.querySelector("#jurisdictionCBT"), body=dir.querySelector("#jurisdictionRows"), count=dir.querySelector("#jurisdictionCount");
   for(const name of countries){const option=doc.createElement("option");option.value=name;option.textContent=name;country.append(option);}
-  const prev=dir.querySelector("#jurisdictionPrev"),next=dir.querySelector("#jurisdictionNext");
+  const prev=dir.querySelector("#jurisdictionPrev"),next=dir.querySelector("#jurisdictionNext"),prevBottom=dir.querySelector("#jurisdictionPrevBottom"),nextBottom=dir.querySelector("#jurisdictionNextBottom");
   let page=0,showAll=false,view="pension"; const local=dir.querySelector("#jurisdictionLocal"), type=dir.querySelector("#jurisdictionPensionType"); const all=dir.querySelector("#jurisdictionShowAll");
   const draw=()=>{
     const isPension=view==="pension", size=isPension&&type.value==="all"?5:10;
@@ -194,7 +194,7 @@ export function mountRetireeDirectory(doc){
     page=Math.min(page,last);
     body.innerHTML=rows.length?renderJurisdictionRows(showAll?rows:rows.slice(page*size,(page+1)*size),view,type.value,isPension?local.value:"all"):'<tr><td colspan="'+(isPension?4:6)+'" class="jurisdiction-empty">No jurisdictions match. Change the country or clear the filters.</td></tr>';
     count.textContent=rows.length?(rows.length===1?"Showing "+rows[0].country:showAll?'Showing all '+rows.length+' matching jurisdictions':'Showing '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' of '+rows.length+' jurisdictions'):'0 matching jurisdictions';
-    prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;all.textContent=showAll?"Paginate":"Show all";all.setAttribute("aria-pressed",String(showAll));
+    prev.disabled=showAll||page===0;next.disabled=showAll||page>=last;prevBottom.disabled=prev.disabled;nextBottom.disabled=next.disabled;all.disabled=rows.length<=size;all.textContent=showAll?"Show pages":"Show all";all.setAttribute("aria-pressed",String(showAll));
     (doc.querySelector("#jurisdictionTotal")||dir.querySelector("#jurisdictionTotal")).textContent=countries.length+" jurisdictions · "+Object.keys(pensionTypes).length*3+" pension-type comparisons";
     const unresolved=Object.values(pensionTypes).flatMap(j=>pensionKeys.map(k=>j[k])).filter(x=>x.status==="unknown").length;
     dir.querySelector("#jurisdictionEvidence").textContent=unresolved+" of "+Object.keys(pensionTypes).length*3+" type-level local payout rules remain unresolved; use the Local rule not verified filter to find them.";
@@ -202,6 +202,9 @@ export function mountRetireeDirectory(doc){
   for(const x of [country,treaty,ss,cbt,local,type])x.addEventListener("change",()=>{page=0;showAll=false;draw()});
   prev.addEventListener("click",()=>{page=Math.max(0,page-1);draw()});
   next.addEventListener("click",()=>{page++;draw()});
+  const advanceBottom=(delta)=>{page=Math.max(0,page+delta);draw();count.focus({preventScroll:true});count.scrollIntoView({block:"start"});};
+  prevBottom.addEventListener("click",()=>advanceBottom(-1));
+  nextBottom.addEventListener("click",()=>advanceBottom(1));
   all.addEventListener("click",()=>{showAll=!showAll;page=0;draw()});
   dir.querySelector("#jurisdictionReset").addEventListener("click",()=>{country.value="all";treaty.value="all";ss.value="all";cbt.value="all";local.value="all";type.value="all";page=0;showAll=false;draw()});
   dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.retirementView;page=0;showAll=false;draw()}));

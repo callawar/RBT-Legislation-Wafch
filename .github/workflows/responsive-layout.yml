@@ -33,6 +33,8 @@ jobs:
       - name: Install browser test dependencies
         run: npm install --no-save --package-lock=false playwright@1.55.0 axe-core@4.10.3
       - name: Verify mobile and desktop layouts
+        env:
+          VISUAL_AUDIT: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: |
           if command -v google-chrome >/dev/null; then
             CHROMIUM_CHANNEL=chrome node tests/web-audit.mjs

@@ -869,3 +869,25 @@ main { padding-bottom:var(--page-gap); }
 .page-content .assessment-steps button:not([aria-current="step"]) small {
   color:#405269; opacity:1;
 }
+
+/* Visual audit: align main content to the site grid and keep useful controls near results. */
+.page-assessment .page-content>.impact-section { max-width:none; width:100%; margin-inline:0; }
+.page-content .assessment-followup>h3 { margin:0 0 var(--heading-gap); }
+.page-content .retiree-directory .section-title .jurisdiction-total {
+  color:var(--muted); font:650 var(--type-control)/1.45 var(--sans); white-space:normal; margin:4px 0 0;
+}
+.page-content .jurisdiction-prologue>summary { align-content:center; font-weight:700; color:var(--civic-link); }
+.page-content .jurisdiction-prologue p { margin:var(--paragraph-gap) 0 0; }
+.page-content .jurisdiction-controls { border-block:1px solid var(--line); }
+.page-content #jurisdictionCount { scroll-margin-top:10px; }
+.page-content .jurisdiction-bottom { justify-content:flex-end; border-top:1px solid var(--line); }
+.page-content .jurisdiction-bottom>div { justify-content:flex-end; }
+.page-content .leg-subject .subject-link { min-height:44px; display:flex; align-items:center; }
+.page-content :is(.assessment-help-details,.assessment-scope,.pension-source-list,.country-source-list,.watch-provision,.watch-screening,.text-review-details)>summary { align-content:center; }
+@media (min-width:1001px) {
+  .page-content :is(.assessment-help-details,.assessment-scope,.pension-source-list,.country-source-list,.watch-provision,.watch-screening,.text-review-details,.jurisdiction-prologue)>summary { min-height:32px; }
+}
+@media (max-width:600px) {
+  .page-content .jurisdiction-bottom>div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page-content .jurisdiction-bottom a { grid-column:1/-1; }
+}
