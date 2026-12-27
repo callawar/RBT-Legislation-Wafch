@@ -59,15 +59,15 @@ function focusRenderedFragment(element){
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(move);else move();
 }
 function renderTrends(entries) {
-  $("#legislativeTrends").innerHTML=entries.map((t,i)=>`<details class="trend-card" id="trend-${esc(t.id)}"${i===0?' open':''}>
-    <summary><div><h3>${esc(t.title)}</h3><p>${esc(t.financial)}</p></div></summary>
-    <div class="trend-content"><p class="trend-watch"><strong>What the monitor screens:</strong> ${esc(t.watch)}</p>
+  $("#legislativeTrends").innerHTML=entries.map(t=>`<details class="trend-card compact-disclosure" id="trend-${esc(t.id)}">
+    <summary><h3 class="compact-disclosure-label">${esc(t.title)}</h3></summary>
+    <div class="trend-content compact-disclosure-body"><p class="trend-financial">${esc(t.financial)}</p><p class="trend-watch"><strong>What the monitor screens:</strong> ${esc(t.watch)}</p>
       <div class="trend-pair"><div class="trend-cbt"><h4>Remain on CBT</h4><p>${esc(t.cbt)}</p></div><div class="trend-rbt"><h4>Elect RBT (proposed)</h4><p>${esc(t.rbt)}</p></div></div>
       <p class="trend-example"><strong>Example or legislative signal:</strong> ${esc(t.example)}</p>
-      <details class="watch-provision"><summary>Primary sources and related analysis</summary>
+      <details class="watch-provision compact-disclosure"><summary><span class="compact-disclosure-label">Primary sources and related analysis</span></summary><div class="compact-disclosure-body">
         <ul>${t.references.map(r=>`<li>${researchSourceLink(r.label,r.url)}</li>`).join("")}</ul>
         <ul>${t.relatedImpactIds.map(id=>`<li><a href="#watch-${esc(id)}">${esc(data.impactWatch.find(x=>x.id===id)?.title||id)} ↓</a></li>`).join("")}</ul>
-      </details>
+      </div></details>
       <p class="trend-links"><a href="${esc(monitorTopicUrl(t.category))}">View screened legislative records →</a></p>
     </div></details>`).join("");
   const hash=globalThis.location?.hash?.slice(1);
@@ -102,14 +102,14 @@ function renderImpactWatch(entries) {
           <div class="watch-consequence"><h4>Practical consequence</h4><p>${esc(w.consequence)}</p></div>
         </aside>
       </div>
-      <details class="watch-provision watch-monitoring"><summary>What to monitor in future legislation</summary>
+      <details class="watch-provision watch-monitoring compact-disclosure"><summary><span class="compact-disclosure-label">What to monitor in future legislation</span></summary><div class="compact-disclosure-body">
         <ul>${w.watch.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>
-      </details>
-      <details class="watch-provision"><summary>Statutory references and related analysis</summary>
+      </div></details>
+      <details class="watch-provision compact-disclosure"><summary><span class="compact-disclosure-label">Statutory references and related analysis</span></summary><div class="compact-disclosure-body">
         <p>${esc(w.current)}</p>
         ${w.references.length?`<ul class="scope-issue-links">${w.references.map(r=>`<li>${researchSourceLink(r.label,r.url)}</li>`).join("")}</ul>`:""}
         ${w.issueIds.length?`<ul class="scope-issue-links">${w.issueIds.map(id=>`<li><a href="issues.html#${esc(id)}">${esc(data.issues.find(x=>x.id===id)?.title||id)}</a></li>`).join("")}</ul>`:""}
-      </details>
+      </div></details>
       <div class="watch-impact-links">
         <a class="watch-records" href="${esc(monitorTopicUrl(w.category))}">View related legislative records →</a>
         ${w.category==="Foreign tax / pensions"?'<a class="watch-issue" href="retirees.html">Compare jurisdictions →</a>':""}
@@ -182,7 +182,7 @@ function loadMonitor(){
     const lag=through?Math.max(0,Math.floor((Date.now()-Date.parse(through))/3600000)):null;
     const coverageLabel=through?'<p><strong>Incremental coverage through:</strong> '+esc(friendlyTime(through))+(lag!==null?' · '+lag+' hours behind current time':'')+'. Unavailable texts, delayed indexing and out-of-window records remain limitations.</p>':'<p>Incremental coverage has not yet been established.</p>';
     const attempt=m.lastAttempt;
-    if($("#monitorState")) $("#monitorState").innerHTML=attempt?.status==="incomplete"?`<div class="monitor-state pending"><strong>Latest source check incomplete</strong><p>Attempted: ${esc(friendlyTime(attempt.checkedAt))} · ${esc(attempt.errorCount)} source checks failed. Independently verified observations are shown below; complete coverage has not been established.</p><p>Last complete check: ${esc(friendlyTime(m.lastSuccessfulCheck))}. Coverage cursor unchanged.</p>${coverageLabel}<details><summary>Source coverage limitations</summary><ul>${(attempt.errors||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></details></div>`:coverage?`<div class="monitor-state ${coverage.catchingUp||stale?"pending":""}"><strong>${stale?"Source snapshot is stale":coverage.catchingUp?"Initial coverage catching up":"Source check completed"}</strong>${coverageLabel}<p>Last successful check: ${esc(friendlyTime(m.lastSuccessfulCheck))}</p><p>Incremental window: ${esc(friendlyTime(coverage.from))} – ${esc(friendlyTime(coverage.through))}</p><p>${esc(stats.billRecordsScreened)} bill records and ${esc(stats.amendmentRecordsScreened)} amendment records screened · ${esc(stats.textVersionsScreened)} text versions checked · ${esc(stats.recordsWithUnavailableText)} records had unavailable text.</p></div>`:
+    if($("#monitorState")) $("#monitorState").innerHTML=attempt?.status==="incomplete"?`<div class="monitor-state pending"><strong>Latest source check incomplete</strong><p>Attempted: ${esc(friendlyTime(attempt.checkedAt))} · ${esc(attempt.errorCount)} source checks failed. Independently verified observations are shown below; complete coverage has not been established.</p><p>Last complete check: ${esc(friendlyTime(m.lastSuccessfulCheck))}. Coverage cursor unchanged.</p>${coverageLabel}<details class="compact-disclosure"><summary><span class="compact-disclosure-label">Source coverage limitations</span></summary><div class="compact-disclosure-body"><ul>${(attempt.errors||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div></details></div>`:coverage?`<div class="monitor-state ${coverage.catchingUp||stale?"pending":""}"><strong>${stale?"Source snapshot is stale":coverage.catchingUp?"Initial coverage catching up":"Source check completed"}</strong>${coverageLabel}<p>Last successful check: ${esc(friendlyTime(m.lastSuccessfulCheck))}</p><p>Incremental window: ${esc(friendlyTime(coverage.from))} – ${esc(friendlyTime(coverage.through))}</p><p>${esc(stats.billRecordsScreened)} bill records and ${esc(stats.amendmentRecordsScreened)} amendment records screened · ${esc(stats.textVersionsScreened)} text versions checked · ${esc(stats.recordsWithUnavailableText)} records had unavailable text.</p></div>`:
     '<div class="monitor-state pending"><strong>Awaiting first successful API check</strong><p>The website is live. No automated source observations have been verified yet.</p></div>';
     const house=m.records["bill/119/hr/11496"], senate=m.records["bill/119/s/5999"];
     const officialStatus=r=>r?'<strong>'+esc(r.identifier)+'</strong> · '+esc(r.latestAction?.date||"Date unavailable")+' · '+esc(r.latestAction?.text||"Action unavailable")+' · '+sourceLink(r.sourceUrl,"Congress.gov record ↗")+' · '+r.textVersions.length+' official text version(s) screened.':"";
@@ -220,7 +220,7 @@ function loadMonitor(){
       $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
       const records=$("#monitorRecords");
       const offset=append?records.querySelectorAll(".monitor-record").length:0;
-      const markup=found.slice(offset,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></details>`).join("");
+      const markup=found.slice(offset,shown).map(r=>`<details class="monitor-record compact-disclosure"><summary><span class="compact-disclosure-label">${esc(r.identifier)} · ${esc(r.title)}</span></summary><div class="compact-disclosure-body"><p class="monitor-record-topics">${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></div></details>`).join("");
       if(append&&markup){
         records.insertAdjacentHTML("beforeend",markup);
         const added=records.querySelectorAll(".monitor-record>summary")[offset];

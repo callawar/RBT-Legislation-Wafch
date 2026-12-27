@@ -37,6 +37,15 @@ async function visible(page,selector) {
  await page.locator(selector).first().waitFor({state:'visible'});
 }
 async function rowsReady(page) {await visible(page,'#jurisdictionRows .jurisdiction-country>summary');}
+async function compactDisclosure(card,width,opened=false){
+ const summary=card.locator(':scope > summary');
+ const result=await summary.evaluate(el=>{const style=getComputedStyle(el);return {padding:[parseFloat(style.paddingTop),parseFloat(style.paddingLeft)],height:el.getBoundingClientRect().height,marker:getComputedStyle(el,'::after').content};});
+ assert.deepEqual(result.padding,[8,width<=600?10:12],`${width}px disclosure spacing`);
+ assert.ok(result.height>=48,`${width}px disclosure touch target`);
+ assert.equal(result.marker,opened?'"−"':'"+"');
+ assert.equal(await card.getAttribute('open'),opened?'':null);
+}
+
 async function labels(page,selector,expected) {
  const values=await page.locator(selector).evaluateAll(els=>els.map(el=>getComputedStyle(el,'::before').content));
  assert.ok(values.some(x=>x.includes(expected)),`Missing responsive label: ${expected}`);
@@ -54,14 +63,44 @@ try {
      if(slug==='monitor') {
        await visible(page,'#trendSignals .trend-signals a');
        assert.equal(await page.locator('#trendSignals .trend-signals a').count(),8);
+       await visible(page,'#monitorRecords .monitor-record');
+       const history=page.locator('.official-history');
+       const record=page.locator('#monitorRecords .monitor-record').first();
+       assert.equal(await page.locator('#monitorRecords .monitor-record[open]').count(),0);
+       await compactDisclosure(history,width);
+       await compactDisclosure(record,width);
+       await history.locator('summary').click();
+       await compactDisclosure(history,width,true);
+       await record.locator('summary').press('Space');
+       await compactDisclosure(record,width,true);
+       assert.equal(await record.locator('.compact-disclosure-body').isVisible(),true);
+       await noOverflow(page,`${width}px expanded monitor history and record`);
+       if(width===390) await visualShot(page,'monitor-record-expanded-390');
+       await record.locator('summary').click();
+       await history.locator('summary').click();
+
      }
      if(slug==='sources') {
        await visible(page,'#legislativeTrends .trend-card');
        assert.equal(await page.locator('#legislativeTrends .trend-card').count(),8);
        const second=page.locator('#legislativeTrends .trend-card').nth(1);
+       assert.equal(await page.locator('#legislativeTrends .trend-card[open]').count(),0);
+       await compactDisclosure(second,width);
+       assert.equal(await second.locator('.trend-financial').isVisible(),false);
+
        await second.locator('summary').first().click();
        await visible(page,'#legislativeTrends .trend-card[open] .trend-cbt');
        assert.equal(await second.getAttribute('open'),'');
+       await compactDisclosure(second,width,true);
+       assert.equal(await second.locator('.trend-financial').isVisible(),true);
+       const trendSources=second.locator('.watch-provision');
+       await compactDisclosure(trendSources,width);
+       await trendSources.locator('summary').press('Space');
+       await compactDisclosure(trendSources,width,true);
+       await noOverflow(page,`${width}px expanded trend primary sources`);
+       if(width===390) await visualShot(page,'sources-trend-expanded-390');
+       await trendSources.locator('summary').click();
+
        await noOverflow(page,`${width}px expanded legislative trend comparison`);
        await second.locator('summary').first().click();
 
@@ -72,8 +111,16 @@ try {
        assert.equal(await page.locator('#impactWatch .watch-case').count(),14);
        assert.equal(await page.locator('#impactWatch .watch-consequence').count(),14);
        assert.equal(await page.locator('#impactWatch .watch-monitoring').count(),14);
-       await page.locator('#impactWatch .watch-monitoring>summary').first().click();
-       assert.equal(await page.locator('#impactWatch .watch-monitoring').first().getAttribute('open'),'');
+       const question=page.locator('#impactWatch .watch-monitoring').first();
+       const references=page.locator('#impactWatch .watch-impact').first().locator('.watch-provision:not(.watch-monitoring)');
+       await compactDisclosure(question,width);
+       await compactDisclosure(references,width);
+       await question.locator('summary').click();
+       await compactDisclosure(question,width,true);
+       await references.locator('summary').press('Space');
+       await compactDisclosure(references,width,true);
+       await noOverflow(page,`${width}px expanded statutory references`);
+       await references.locator('summary').click();
        await noOverflow(page,`${width}px expanded impact monitoring questions`);
        await page.locator('#impactWatch .watch-monitoring>summary').first().click();
      }

@@ -72,7 +72,13 @@ assert.match($("#monitorRecords").innerHTML,/Unrelated fixture/);
 delete globalThis.location;
 console.log("PASS: scope links preselect actual monitor category, clear filter restores all records");
 assert.equal(data.legislativeTrends.length,8);
-assert.equal(($("#legislativeTrends").innerHTML.match(/class="trend-card"/g)||[]).length,8);
+assert.equal(($("#legislativeTrends").innerHTML.match(/class="trend-card compact-disclosure"/g)||[]).length,8);
+assert.equal(($("#legislativeTrends").innerHTML.match(/class="trend-financial"/g)||[]).length,8);
+assert.doesNotMatch($("#legislativeTrends").innerHTML,/<details[^>]+ open>/);
+assert.equal(($("#impactWatch").innerHTML.match(/class="watch-provision(?: watch-monitoring)? compact-disclosure"/g)||[]).length,28);
+assert.match($("#monitorRecords").innerHTML,/<details class="monitor-record compact-disclosure">/);
+assert.match(fs.readFileSync(new URL("../monitor.html",import.meta.url),"utf8"),/<details class="panel official-history compact-disclosure">/);
+
 assert.equal(($("#legislativeTrends").innerHTML.match(/Remain on CBT/g)||[]).length,8);
 assert.equal(($("#legislativeTrends").innerHTML.match(/Elect RBT \(proposed\)/g)||[]).length,8);
 assert.match($("#legislativeTrends").innerHTML,/\$6,200/);
