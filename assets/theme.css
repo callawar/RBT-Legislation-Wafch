@@ -454,3 +454,41 @@ html { scroll-padding-top:100px; }
   color:#fff;
   opacity:1;
 }
+
+/* Compact masthead and content-driven banner, shared by every page. */
+header > .mast { min-height:56px; padding-block:5px; gap:16px; }
+.mast .brand { gap:10px; min-width:0; }
+.mast .brandmark { flex:none; width:34px; height:34px; }
+.mast .brand strong { font-size:17px; line-height:1.15; }
+.mast .brand small { font-size:10px; line-height:1.2; margin-top:2px; }
+.mast #main-navigation { gap:14px; }
+.mast #main-navigation a { display:flex; align-items:center; min-height:44px; padding-block:6px; }
+.page-banner>.wrap, .page-index .page-banner>.wrap {
+  min-height:0; padding-block:14px; gap:0;
+}
+.page-banner h1 { font-size:clamp(26px,2.8vw,34px); line-height:1.15; margin:0 0 4px; }
+.page-banner p { font-size:14px; line-height:1.5; }
+html { scroll-padding-top:72px; }
+section, .tracked-records, .watch-impact, .watch-rec, .assessment-result-section,
+.assessment-questionnaire, .assessment-output, .impact-result-group, .retiree-directory,
+.watch-topic-panel, .page-sources #sources, #bill-records { scroll-margin-top:10px; }
+@media (min-width:1001px) and (max-width:1150px) {
+  .mast #main-navigation { gap:11px; }
+  .mast #main-navigation a { font-size:13px; }
+}
+@media (max-width:1000px) {
+  header > .mast { min-height:56px; padding-block:5px; gap:4px 10px; }
+  .mobile-menu-toggle { min-height:44px; padding:7px 10px; }
+  .mast #main-navigation { gap:5px; padding:5px 2px 3px; max-height:min(60vh,12rem); }
+  .mast #main-navigation a { padding:7px 9px; min-height:44px; font-size:13px; }
+  .mast #main-navigation a:focus-visible { outline-offset:-3px; }
+  .page-banner>.wrap, .page-index .page-banner>.wrap { padding-block:12px; }
+  html { scroll-padding-top:76px; }
+}
+@media (max-width:380px) {
+  header > .mast { column-gap:8px; }
+  .mast .brand { gap:8px; }
+  .mast .brandmark { width:30px; height:30px; }
+  .mast .brand strong { font-size:16px; }
+  .mobile-menu-toggle { padding-inline:8px; gap:6px; }
+}

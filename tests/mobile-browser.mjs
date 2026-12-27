@@ -35,10 +35,10 @@ async function labels(page,selector,expected) {
  assert.ok(values.some(x=>x.includes(expected)),`Missing responsive label: ${expected}`);
 }
 try {
- for(const width of [320,390,768,1366]){
+ for(const width of [320,390,768,1001,1366]){
    const context=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1});
    const page=await context.newPage();
-   let firstFooterHeight;
+   let firstFooterHeight, firstHeaderHeight;
    for(const slug of pages) {
      await page.goto(base+'/'+slug+'.html');
      await visible(page,'.page-banner h1');
@@ -83,6 +83,13 @@ try {
      assert.ok(footerBox.height<=(width<=720?124:70),`${width}px ${slug}: footer is unnecessarily tall (${footerBox.height}px)`);
      if(firstFooterHeight===undefined) firstFooterHeight=footerBox.height;
      assert.ok(Math.abs(footerBox.height-firstFooterHeight)<=1,`${width}px ${slug}: inconsistent footer height`);
+     const mast=page.locator('header').first(), mastBox=await mast.boundingBox();
+     assert.ok(mastBox.height<=76,`${width}px ${slug}: masthead is unnecessarily tall (${mastBox.height}px)`);
+     if(firstHeaderHeight===undefined) firstHeaderHeight=mastBox.height;
+     assert.ok(Math.abs(mastBox.height-firstHeaderHeight)<=1,`${width}px ${slug}: inconsistent masthead height`);
+     const bannerStyle=await page.locator('.page-banner > .wrap').evaluate(el=>{const s=getComputedStyle(el);return {minHeight:s.minHeight,padding:Number.parseFloat(s.paddingBlockStart),paddingEnd:Number.parseFloat(s.paddingBlockEnd)};});
+     assert.equal(bannerStyle.minHeight,'0px');
+     assert.ok(bannerStyle.padding<=14 && bannerStyle.paddingEnd<=14,`${width}px ${slug}: oversized banner padding`);
      const menu=page.locator('.mobile-menu-toggle');
      const nav=page.locator('#main-navigation');
      if(width<=1000){
@@ -91,7 +98,11 @@ try {
        assert.ok((await menu.boundingBox()).height>=44);
        await menu.click();
        assert.equal(await menu.getAttribute('aria-expanded'),'true');
-       for(const link of await nav.locator('a').all()) assert.equal(await link.isVisible(),true);
+       for(const link of await nav.locator('a').all()) {
+         assert.equal(await link.isVisible(),true);
+         assert.ok((await link.boundingBox()).height>=44,`${width}px ${slug}: small navigation target`);
+       }
+       assert.ok((await mast.boundingBox()).height<=270,`${width}px ${slug}: expanded navigation unnecessarily tall`);
        await noOverflow(page,`${width}px open menu ${slug}`);
        await page.keyboard.press('Escape');
        assert.equal(await nav.isVisible(),false);
@@ -99,6 +110,7 @@ try {
      } else {
        assert.equal(await menu.isVisible(),false);
        assert.equal(await nav.isVisible(),true);
+       for(const link of await nav.locator('a').all()) assert.ok((await link.boundingBox()).height>=44);
      }
    }
    await page.goto(base+'/index.html');
@@ -150,7 +162,7 @@ try {
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
    if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
-   console.log(`PASS: ${width}px — eight pages, compact footer, menu, assessment steps/results, estimates, pension and Social Security cards`);
+   console.log(`PASS: ${width}px — eight pages, compact masthead, banner and footer, menu, assessment steps/results, estimates, pension and Social Security cards`);
    await context.close();
  }
  const noJS=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
