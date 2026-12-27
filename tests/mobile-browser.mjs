@@ -127,7 +127,7 @@ try {
      await noOverflow(page,`${width}px ${slug}`);
      if(width<=600 && ['sources','monitor'].includes(slug)){
        const links=page.locator('.page-toolbar a');
-       const a=await links.nth(0).boundingBox(),b=await links.nth(1).boundingBox();
+       const [a,b]=await links.evaluateAll(els=>els.slice(0,2).map(el=>{const {x,y,width,height}=el.getBoundingClientRect();return {x,y,width,height};}));
        assert.ok(Math.abs(a.y-b.y)<=1&&Math.abs(a.height-b.height)<=1,`${width}px ${slug}: uneven toolbar actions`);
      }
      if(width===390) { await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'})); await visualShot(page,slug+'-390'); }
@@ -194,11 +194,16 @@ try {
      }
 
      const footer=page.locator('footer');
-     const footerBox=await footer.boundingBox();
      const privacy=footer.locator('a[href="privacy.html"]'), top=footer.locator('a[href="#top"]');
      assert.equal(await privacy.count(),1);
      assert.equal(await top.count(),1);
-     const privacyBox=await privacy.boundingBox(), topBox=await top.boundingBox();
+     // Measure all three boxes in the same layout frame. Smooth scrolling or
+     // scroll anchoring after a disclosure closes can shift viewport y between
+     // separate asynchronous measurements without changing the alignment.
+     const {footerBox,privacyBox,topBox}=await footer.evaluate(el=>{
+       const box=node=>{const {x,y,width,height}=node.getBoundingClientRect();return {x,y,width,height};};
+       return {footerBox:box(el),privacyBox:box(el.querySelector('a[href="privacy.html"]')),topBox:box(el.querySelector('a[href="#top"]'))};
+     });
      assert.ok(privacyBox.height>=36 && topBox.height>=36,`${width}px ${slug}: footer links too small`);
      assert.ok(Math.abs(privacyBox.y-topBox.y)<=1,`${width}px ${slug}: footer links are not aligned`);
      assert.ok(privacyBox.x+privacyBox.width+8<=topBox.x,`${width}px ${slug}: footer links overlap or crowd`);
