@@ -43,12 +43,13 @@ async function noOverflow(page,label) {
   assert.ok(dimensions.scroll<=dimensions.viewport+1,label+': horizontal document overflow '+JSON.stringify(dimensions));
 }
 async function visibleBelowMast(page,selector){
-  await page.waitForFunction(sel=>{
+  try{await page.waitForFunction(sel=>{
     const el=document.querySelector(sel), mast=document.querySelector('header');
     if(!el||!mast)return false;
     const bounds=el.getBoundingClientRect();
     return bounds.top>=mast.getBoundingClientRect().bottom-2&&bounds.top<innerHeight;
-  },selector,{timeout:5000});
+  },selector,{timeout:5000});}
+  catch(error){throw new Error("Obscured destination "+selector+" on "+page.url()+" ("+page.viewportSize().width+"px), geometry="+JSON.stringify(await page.evaluate(sel=>({top:document.querySelector(sel)?.getBoundingClientRect().top,mast:document.querySelector("header")?.getBoundingClientRect().bottom,scrollY,innerHeight}),selector)),{cause:error});}
 }
 async function snapshot(page,name) {
   if(process.env.ENGINE_VISUAL!=='1')return;
@@ -107,8 +108,8 @@ try {
     await page.locator('#impactDays').selectOption('low');
     await page.locator('#impactEmployment').selectOption('none');
     await keyboardActivate(page,'#impactNext');
-    await focusIs(page,'fieldset[data-assessment-panel="1"] legend');
-    await visibleBelowMast(page,'fieldset[data-assessment-panel="1"] legend');
+    await focusIs(page,'fieldset[data-assessment-panel="1"] .assessment-step-heading');
+    await visibleBelowMast(page,'fieldset[data-assessment-panel="1"] .assessment-step-heading');
     await page.locator('input[name="income"][value="foreign-pension"]').focus();
     await page.keyboard.press('Space');
     assert.equal(await page.locator('input[name="income"][value="foreign-pension"]').isChecked(),true);
@@ -121,7 +122,7 @@ try {
     await visibleBelowMast(page,'#compare-jurisdiction');
     if(width===390) await snapshot(page,engine+'-assessment-jurisdiction');
     await keyboardActivate(page,'#impactClearResults');
-    await focusIs(page,'fieldset[data-assessment-panel="0"] legend');
+    await focusIs(page,'fieldset[data-assessment-panel="0"] .assessment-step-heading');
     assert.equal(await page.locator('#impactCountry').inputValue(),'unknown');
 
     await ready(page,'retirees');
@@ -179,7 +180,7 @@ try {
     const page=await hc.newPage();await ready(page,'issues');
     await keyboardActivate(page,'[data-filter="Retirement"]');
     assert.equal(await page.locator('[data-filter="Retirement"]').getAttribute('aria-pressed'),'true');
-    assert.ok(await page.locator('[data-filter="Retirement"]').evaluate(el=>getComputedStyle(el).outlineStyle!=='none'));
+    assert.ok(await page.locator('[data-filter="Retirement"]').evaluate(el=>{const s=getComputedStyle(el);return s.outlineStyle!=='none'&&s.color!==s.backgroundColor&&s.forcedColorAdjust==='none';}));
     await snapshot(page,'chromium-forced-colors');
     await hc.close();
     console.log('PASS: Chromium forced-colors focus and selected controls');

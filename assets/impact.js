@@ -672,7 +672,7 @@ export function mountImpact(doc=document){
     next.hidden=last;quick.hidden=last;final.hidden=!last;
     if(!last)next.textContent=nextLabels[activeStep];
     conditionals();
-    if(focus){const legend=panels[activeStep].querySelector("legend");legend.focus({preventScroll:true});questionnaire.scrollIntoView({block:"start"});}
+    if(focus){const heading=panels[activeStep].querySelector(".assessment-step-heading");heading.focus({preventScroll:true});questionnaire.scrollIntoView({block:"start"});}
   };
   const summary=()=>{
     const fieldLabel=n=>form.elements[n].selectedOptions[0]?.textContent||"Unsure";

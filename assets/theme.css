@@ -924,3 +924,19 @@ main { padding-bottom:var(--page-gap); }
     [data-label="Elect RBT (proposed)"],[data-label="U.S. Social Security — proposed RBT"]) { border:1px solid CanvasText; }
   .mast nav a[aria-current="page"] { text-decoration:underline; border:1px solid Highlight; }
 }
+
+.assessment-step-heading:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; }
+@media(forced-colors:active) {
+  /* Use system colors explicitly: automatic backplates can obscure HighlightText. */
+  .page-content :is(.filter[aria-pressed="true"],.assessment-steps button[aria-current="step"]),
+  .mobile-menu-toggle[aria-expanded="true"] {
+    forced-color-adjust:none; background:Highlight; color:HighlightText; border-color:Highlight;
+  }
+  .page-content .assessment-steps button[aria-current="step"] :is(small,.step-number) {
+    forced-color-adjust:none; color:HighlightText; background:Highlight;
+  }
+  .mobile-menu-toggle .menu-icon, .mobile-menu-toggle .menu-icon i { forced-color-adjust:none; }
+  .mobile-menu-toggle:not([aria-expanded="true"]) .menu-icon i { background:ButtonText; }
+  .mobile-menu-toggle[aria-expanded="true"] .menu-icon i { background:HighlightText; }
+  .assessment-step-heading:focus-visible { outline-color:Highlight; }
+}

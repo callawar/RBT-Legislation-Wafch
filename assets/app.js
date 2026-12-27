@@ -37,11 +37,19 @@ const renderTopicLinks=t=>(topicLinks[t.title]||[["View monitoring records","mon
 // Trend profiles are editorial explanations, separate from automated record screening.
 function focusRenderedFragment(element){
   if(!element)return;
-  if(element.matches?.("details"))element.open=true;
-  const target=element.matches?.("details")?element.querySelector("summary")||element:element;
-  if(!target.matches?.("summary,[tabindex]"))target.tabIndex=-1;
-  target.focus?.({preventScroll:true});
-  element.scrollIntoView?.({block:"start"});
+  // Wait until both asynchronously generated sections have been laid out.
+  const move=()=>{
+    if(element.matches?.("details"))element.open=true;
+    const target=element.matches?.("details")?element.querySelector("summary")||element:element;
+    if(!target.matches?.("summary,[tabindex]"))target.tabIndex=-1;
+    target.focus?.({preventScroll:true});
+    const mast=document.querySelector("header");
+    if(typeof window!=="undefined"&&element.getBoundingClientRect&&mast?.getBoundingClientRect){
+      const top=window.scrollY+element.getBoundingClientRect().top-mast.getBoundingClientRect().height-10;
+      window.scrollTo({top:Math.max(0,top),behavior:"auto"});
+    }else element.scrollIntoView?.({block:"start"});
+  };
+  if(typeof requestAnimationFrame==="function")requestAnimationFrame(move);else move();
 }
 function renderTrends(entries) {
   $("#legislativeTrends").innerHTML=entries.map((t,i)=>`<details class="trend-card" id="trend-${esc(t.id)}"${i===0?' open':''}>
@@ -127,8 +135,8 @@ async function boot() {
   if($("#legislativeEvents")) $("#legislativeEvents").innerHTML = data.legislativeEvents.length
     ? '<div class="timeline">'+[...data.legislativeEvents].sort((a,b)=>b.date.localeCompare(a.date)).map(officialEvent).join("")+'</div>'
     : '<p>No verified congressional actions have been entered in this dataset.</p>';
-  if($("#impactWatch")) renderImpactWatch(data.impactWatch||[]);
   if($("#legislativeTrends")) renderTrends(data.legislativeTrends||[]);
+  if($("#impactWatch")) renderImpactWatch(data.impactWatch||[]);
   if($("#topics")) $("#topics").innerHTML = data.topics.map(t=>`<article class="topic"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="topic-links">${renderTopicLinks(t)}</div></article>`).join("");
   document.querySelectorAll("#issues [data-filter]").forEach(button=>button.addEventListener("click",()=>{
     selected=button.dataset.filter;
