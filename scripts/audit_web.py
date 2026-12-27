@@ -5,10 +5,15 @@ Passes here do not imply GDPR, WCAG or ISO certification.
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, urljoin
+from base64 import b64encode
+from hashlib import sha384
+from os import getenv
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import argparse
+from time import sleep
+from urllib.error import URLError
 import json
 import re
 
@@ -72,7 +77,7 @@ def static():
             if tag=="link" and a.get("rel") in {"stylesheet","icon","preload","prefetch","modulepreload"}:
                 assert local_url(a["href"]) and (ROOT/urlsplit(a["href"]).path).is_file(),(fn,a)
             if tag=="a" and a.get("href"):
-                assert local_url(a["href"]) or urlsplit(a["href"]).scheme=="https",(fn,a)
+                assert local_url(a["href"]) or (urlsplit(a["href"]).scheme=="https" and urlsplit(a["href"]).hostname and not urlsplit(a["href"]).username and not urlsplit(a["href"]).password),(fn,a)
                 if a.get("target")=="_blank":
                     assert {"noopener","noreferrer"}<=set(a.get("rel","").split()),(fn,a)
         if fn=="assessment.html":
@@ -111,18 +116,40 @@ def static():
 def live():
     # Host-level response headers, never cookies or sensitive header values.
     headers=("strict-transport-security","content-security-policy","x-content-type-options","x-frame-options","referrer-policy","permissions-policy")
-    for fn in ("index.html","assessment.html","privacy.html"):
-        request=Request(BASE+fn,headers={"User-Agent":"RBT-Watch-Web-Audit/1.0","Cache-Control":"no-cache"})
-        with urlopen(request,timeout=20) as response:
-            assert response.status==200 and response.url.startswith("https://"),fn
+    verified_assets={}
+    for fn in PAGES:
+        request=Request(BASE+fn+"?publication="+getenv("GITHUB_SHA","manual"),headers={"User-Agent":"RBT-Watch-Web-Audit/1.0","Cache-Control":"no-cache"})
+        # Pages can briefly serve the prior deployment during edge propagation.
+        for attempt in range(4):
+            try:
+                response=urlopen(request,timeout=15)
+                break
+            except (URLError, TimeoutError):
+                if attempt==3: raise
+                sleep(3)
+        with response:
+            assert response.status==200 and response.url.startswith(BASE),fn
             content=response.read().decode("utf-8")
             p=Page(content)
             assert any(a.get("http-equiv","").lower()=="content-security-policy" for a in p.attrs("meta")),fn
             missing=[h for h in headers if not response.headers.get(h)]
+            assets=[a for a in p.attrs("script")+p.attrs("link") if a.get("src","").startswith("assets/") or a.get("rel")=="stylesheet"]
+            assert all(a.get("integrity","").startswith("sha384-") and a.get("crossorigin")=="anonymous" for a in assets),f"{fn}: published script/style integrity not verified"
+            assert not response.headers.get("Set-Cookie"),f"{fn}: unexpected cookie set by host"
+            for a in assets:
+                path=a.get("src") or a.get("href")
+                assert local_url(path) and path.startswith("assets/"),(fn,path)
+                asset_url=urljoin(BASE,path)
+                if asset_url not in verified_assets:
+                    with urlopen(Request(asset_url,headers={"User-Agent":"RBT-Watch-Web-Audit/1.0","Cache-Control":"no-cache"}),timeout=15) as asset:
+                        assert asset.status==200 and asset.url.startswith(BASE),asset_url
+                        verified_assets[asset_url]="sha384-"+b64encode(sha384(asset.read()).digest()).decode("ascii")
+                assert verified_assets[asset_url]==a["integrity"],f"{fn}: asset integrity mismatch"
+
             print(f"{fn}: HTTPS 200; page CSP present; Set-Cookie present={bool(response.headers.get('Set-Cookie'))}; host header gaps={', '.join(missing) or 'none in checked set'}")
-    with urlopen(BASE.replace("https:","http:",1),timeout=20) as response:
+    with urlopen(Request(BASE.replace("https:","http:",1),headers={"User-Agent":"RBT-Watch-Web-Audit/1.0"}),timeout=20) as response:
         assert response.url.startswith("https://"),"HTTP did not redirect to HTTPS"
-    print("PASS: HTTP redirects to HTTPS. Missing host headers remain documented; no blanket security score claimed.")
+    print("PASS: all eight live pages use HTTPS, meta CSP and asset integrity; HTTP redirects to HTTPS. Missing host headers remain documented; no blanket security score claimed.")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

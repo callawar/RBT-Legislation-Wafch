@@ -20,6 +20,7 @@
 <div class="impact-disclaimer"><strong>Proposed legislation, not current law.</strong> All RBT outcomes assume enactment and a valid election. <details class="assessment-scope"><summary>Scope of the assessment</summary><p>The CBT column reflects current law and identifies relevant non-election provisions of H.R. 11496 as introduced. The GPO House text matches the substantive research copy; the Senate filed text awaits separate verification. The conclusions are conditional screening results. The optional financial comparison uses your estimates, rather than calculating your tax return or determining eligibility.</p></details></div>
 <div id="impactQuestionnaire" class="assessment-questionnaire">
   <div class="assessment-intro"><h2>Tell us about your circumstances</h2><p>Choose your circumstances. Leave uncertain answers as “Unsure.”</p></div>
+    <p class="assessment-privacy">Private assessment: answers and estimates stay in your browser. Use the clear controls to remove them. <a href="privacy.html">Privacy notice</a>.</p>
   <p id="impactStepStatus" class="assessment-step-status" aria-live="polite">Step 1 of 4 · Residence</p>
   <ol class="assessment-steps" aria-label="Assessment steps">
     <li><button type="button" data-assessment-step="0" aria-current="step"><span class="step-number">1</span><span>Residence<small>Country &amp; travel</small></span></button></li>
@@ -97,7 +98,6 @@
       <div class="assessment-right-actions"><button type="submit" id="impactCompareNow" disabled class="assessment-button secondary">Review partial answers</button><button type="button" id="impactNext" disabled class="assessment-button primary">Continue to income →</button><button type="submit" id="impactCompareFinal" disabled class="assessment-button primary" hidden>See my results →</button></div>
     </div>
   </form>
-  <p class="assessment-privacy">Your answers and dollar estimates are processed locally in this browser. No account is required; this website does not send your answers to a server. Use Clear selections or Clear all answers to remove them from the page. <a href="privacy.html">Privacy notice</a>.</p>
 </div>
 <section id="impactComparison" class="impact-output assessment-output" aria-labelledby="impactResultsTitle" hidden>
   <div class="impact-output-header"><div><h2 id="impactResultsTitle" tabindex="-1">Your CBT vs. RBT comparison</h2><p id="impactSummary" role="status"></p></div><div class="assessment-output-actions"><button class="assessment-button secondary" type="button" id="impactEdit">← Edit circumstances</button><button class="assessment-reset" type="button" id="impactClearResults">Clear all answers</button></div></div>
@@ -122,7 +122,7 @@
   <section class="assessment-result-section" id="compare-niit" aria-labelledby="niit-scenario-title">
     <h3 id="niit-scenario-title">Pending NIIT legislation: separate scenario</h3>
     <p>S. 5922 § 5(a), as introduced, would increase the rate under I.R.C. § 1411 from 3.8% to 10% by 2032. It is not current law. The calculation assumes a constant, already determined NIIT taxable base (the lesser of net investment income and excess MAGI); it is not your asset value or total income.</p>
-    <div class="assessment-followup"><label for="niitScenarioBase">Illustrative annual NIIT taxable base ($)</label><input id="niitScenarioBase" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" value="100000"><div id="niitScenarioResult" aria-live="polite"></div></div>
+    <div class="assessment-followup"><label for="niitScenarioBase">Illustrative annual NIIT taxable base ($)</label><input aria-describedby="niitScenarioBaseError" id="niitScenarioBase" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" value="100000"><p class="field-error" id="niitScenarioBaseError" hidden></p><div id="niitScenarioResult" aria-live="polite"></div></div>
     <p class="impact-help">Ordinary RBT nonresident status, if enacted separately and effective, generally excludes an individual from NIIT under § 1411(e)(1); retained U.S.-person interests, trust taxation and other exceptions need review. If S. 5922 alone becomes law, CBT taxpayers subject to NIIT would face the increased rates. Check both bills' current status. <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5922is/xhtml/BILLS-119s5922is.html">Official S. 5922 § 5</a>.</p>
   </section>
   <section class="assessment-result-section" id="compare-estimates" aria-labelledby="estimates-title">
@@ -133,16 +133,16 @@
       <div class="estimate-body">
         <p class="impact-help">Include combined household income taxes after credits and exemptions in all relevant countries, including NIIT, applicable withholding after refunds, and applicable employee or self-employment taxes. Include changes in credits and deductions. Include annual preparation, reporting and related professional fees separately. Enter 0 only if you expect no cost; leave unknown amounts blank.</p>
         <div class="estimate-grid">
-          <div class="estimate-column"><h4>Remain on CBT</h4>
-            <label for="estimateCbtTax">Annual combined household taxes ($)</label><input id="estimateCbtTax" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
-            <label for="estimateCbtFees">Annual filing and compliance costs ($)</label><input id="estimateCbtFees" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+          <div class="estimate-column"><h4 id="estimateCbtHeading">Remain on CBT</h4>
+            <label id="estimateCbtTaxLabel" for="estimateCbtTax">Annual combined household taxes ($)</label><input id="estimateCbtTax" aria-labelledby="estimateCbtHeading estimateCbtTaxLabel" aria-describedby="estimateCbtTaxError" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown"><span class="field-error" id="estimateCbtTaxError" hidden></span>
+            <label id="estimateCbtFeesLabel" for="estimateCbtFees">Annual filing and compliance costs ($)</label><input id="estimateCbtFees" aria-labelledby="estimateCbtHeading estimateCbtFeesLabel" aria-describedby="estimateCbtFeesError" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown"><span class="field-error" id="estimateCbtFeesError" hidden></span>
           </div>
-          <div class="estimate-column"><h4>Elect RBT (proposed)</h4>
-            <label for="estimateRbtTax">Annual combined household taxes ($)</label><input id="estimateRbtTax" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
-            <label for="estimateRbtFees">Annual filing and compliance costs ($)</label><input id="estimateRbtFees" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+          <div class="estimate-column"><h4 id="estimateRbtHeading">Elect RBT (proposed)</h4>
+            <label id="estimateRbtTaxLabel" for="estimateRbtTax">Annual combined household taxes ($)</label><input id="estimateRbtTax" aria-labelledby="estimateRbtHeading estimateRbtTaxLabel" aria-describedby="estimateRbtTaxError" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown"><span class="field-error" id="estimateRbtTaxError" hidden></span>
+            <label id="estimateRbtFeesLabel" for="estimateRbtFees">Annual filing and compliance costs ($)</label><input id="estimateRbtFees" aria-labelledby="estimateRbtHeading estimateRbtFeesLabel" aria-describedby="estimateRbtFeesError" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown"><span class="field-error" id="estimateRbtFeesError" hidden></span>
           </div>
         </div>
-        <label for="estimateOnce">One-time RBT election costs ($)</label><input id="estimateOnce" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown">
+        <label id="estimateOnceLabel" for="estimateOnce">One-time RBT election costs ($)</label><input id="estimateOnce" aria-labelledby="estimateOnceLabel" aria-describedby="estimateOnceError" type="number" autocomplete="off" min="0" max="1000000000000" step="0.01" inputmode="decimal" placeholder="Unknown"><span class="field-error" id="estimateOnceError" hidden></span>
         <p class="impact-help">Include any departure tax, accelerated tax, valuation and setup fees, and the <strong>$250 proposed certificate issuance fee</strong> (indexed after 2027; exception for specified children). Include only incremental election costs. See H.R. 11496 § 2(a), proposed I.R.C. §§ 900A, 900B(d).</p>
         <div class="estimate-actions"><button type="button" id="estimateCalculate" class="assessment-button primary">Compare estimated costs</button><button type="button" id="estimateClear" class="assessment-button secondary">Clear estimates</button></div>
         <div id="impactEstimateResult" aria-live="polite"></div>

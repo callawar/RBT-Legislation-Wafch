@@ -997,3 +997,11 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 @media(max-height:480px) {
   html:not(.mast-tall) { scroll-padding-top:12px; }
 }
+
+/* Field-level errors use visible text, a border, and programmatic associations. */
+.page-content .field-error { color:#8e2436; display:block; font-size:var(--type-note); line-height:1.45; font-weight:650; margin:4px 0 7px; }
+.page-content .field-error[hidden] { display:none; }
+.page-content input[aria-invalid="true"] { border:2px solid #a12b3d; }
+.assessment-intro+.assessment-privacy { text-align:left; margin:0 0 10px; }
+.page-content .official-history .event-title { font:700 var(--type-control)/1.4 var(--sans); margin:3px 0 0; }
+@media(forced-colors:active) { .page-content input[aria-invalid="true"] { border:2px solid Mark; } .page-content .field-error{color:CanvasText;} }

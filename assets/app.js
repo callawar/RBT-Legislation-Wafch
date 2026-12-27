@@ -17,10 +17,16 @@ function timeline(items) {
     `<article class="event"><time datetime="${esc(item.date)}">${esc(fmtDate(item.date))}</time><h4>${esc(item.title)}</h4><p>${esc(item.description)}</p></article>`
   ).join("");
 }
+const researchSourceHosts=new Set(["www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov","www.govinfo.gov","www.congress.gov"]);
+function researchSourceLink(label,raw){
+  try{
+    const url=new URL(raw);
+    if(url.protocol==="https:"&&!url.username&&!url.password&&researchSourceHosts.has(url.hostname))return '<a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+  }catch{}
+  return esc(label)+' (source URL unavailable)';
+}
 function officialEvent(item) {
-  const url = new URL(item.sourceUrl);
-  if (url.protocol !== "https:") throw new Error("Invalid source protocol");
-  return `<article class="event"><time datetime="${esc(item.date)}">${esc(fmtDate(item.date))}</time><h4>${esc(item.title)}</h4><p>${esc(item.description)}</p><p><strong>Legal status:</strong> ${esc(item.status)}</p><p><a class="snapshot-link" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">Official source ↗</a></p></article>`;
+  return `<article class="event"><time datetime="${esc(item.date)}">${esc(fmtDate(item.date))}</time><h3 class="event-title">${esc(item.title)}</h3><p>${esc(item.description)}</p><p><strong>Legal status:</strong> ${esc(item.status)}</p><p>${researchSourceLink("Official source",item.sourceUrl)}</p></article>`;
 }
 // The linked areas map to actual monitor screening labels, or to separate official sources.
 const monitorCategories=["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions","Capital gains / asset transfers","Foreign business / investments","Households / estate and gift"];
@@ -59,7 +65,7 @@ function renderTrends(entries) {
       <div class="trend-pair"><div class="trend-cbt"><h4>Remain on CBT</h4><p>${esc(t.cbt)}</p></div><div class="trend-rbt"><h4>Elect RBT (proposed)</h4><p>${esc(t.rbt)}</p></div></div>
       <p class="trend-example"><strong>Example or legislative signal:</strong> ${esc(t.example)}</p>
       <details class="watch-provision"><summary>Primary sources and related analysis</summary>
-        <ul>${t.references.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a></li>`).join("")}</ul>
+        <ul>${t.references.map(r=>`<li>${researchSourceLink(r.label,r.url)}</li>`).join("")}</ul>
         <ul>${t.relatedImpactIds.map(id=>`<li><a href="#watch-${esc(id)}">${esc(data.impactWatch.find(x=>x.id===id)?.title||id)} ↓</a></li>`).join("")}</ul>
       </details>
       <p class="trend-links"><a href="${esc(monitorTopicUrl(t.category))}">View screened legislative records →</a></p>
@@ -101,7 +107,7 @@ function renderImpactWatch(entries) {
       </details>
       <details class="watch-provision"><summary>Statutory references and related analysis</summary>
         <p>${esc(w.current)}</p>
-        ${w.references.length?`<ul class="scope-issue-links">${w.references.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a></li>`).join("")}</ul>`:""}
+        ${w.references.length?`<ul class="scope-issue-links">${w.references.map(r=>`<li>${researchSourceLink(r.label,r.url)}</li>`).join("")}</ul>`:""}
         ${w.issueIds.length?`<ul class="scope-issue-links">${w.issueIds.map(id=>`<li><a href="issues.html#${esc(id)}">${esc(data.issues.find(x=>x.id===id)?.title||id)}</a></li>`).join("")}</ul>`:""}
       </details>
       <div class="watch-impact-links">

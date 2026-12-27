@@ -109,7 +109,7 @@ function ssRateText(rule){
   return rule==="exempt"?"0% if eligible":rule==="reduced"?"15% on total benefits if eligible":rule==="conditional"?"0% only if narrow treaty condition met; otherwise 25.5%":rule==="review"?"Verify rate; 25.5% absent relief":"25.5% of gross benefits absent relief";
 }
 const rateExample=rate=>"$"+(rate*10).toLocaleString("en-US")+" per $1,000";
-const sourceLinks=values=>[...new Map(values.map(x=>[x[1],x])).values()].map(([name,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a></li>').join("");
+const sourceLinks=values=>[...new Map(values.map(x=>[x[1],x])).values()].map(([name,url])=>'<li>'+externalSourceLink(name,url)+'</li>').join("");
 const localStatus={taxable:"Generally taxable",mixed:"Plan / exemption dependent",relief:"Qualifying exemption",exempt:"No general local personal income tax",unknown:"Local payout rule unverified"};
 export function jurisdictionContext(p={}){
   const country=p.country||"unknown", status=treatyStatus(country), j=getRetireeJurisdiction(country);
@@ -146,7 +146,7 @@ export function renderJurisdictionContext(p={}){
   const localHtml=c.localRows.map(x=>'<div class="pension-row"><h6>'+esc(x.label)+' · '+esc(x.status)+'</h6><p><strong>Local rule:</strong> '+esc(x.note)+'</p>'+(c.locallySourced&&c.pension?'<div class="country-pair"><div><h5>Remain on CBT</h5><p>'+esc(x.cbt)+'</p></div><div><h5>Elect RBT (proposed)</h5><p>'+esc(x.rbt+' '+x.retained)+'</p></div></div>':'')+'</div>').join("");
   const foreignNote=(c.usPension||c.ss||(c.pension&&!c.locallySourced))?'<div class="country-pension"><h5>Income paid from outside '+esc(c.name)+'</h5><p>'+esc(c.foreign?.note||"Domestic pension notes do not establish treatment of an overseas payment. Verify local taxation of foreign-source retirement income, remittance rules, withholding and credit relief. The residence-country rule is not confirmed here.")+'</p></div>':"";
   const rate='<p><strong>Ordinary U.S. pension reference:</strong> '+esc(pensionRateText(d))+' · <strong>U.S. Social Security:</strong> '+esc(ssRateText(j.rbt))+(d.ssArticle?' · Art. '+esc(d.ssArticle):'')+'.</p><p><strong>Separate social insurance:</strong> '+(j.totalization?"SSA lists a totalization agreement.":"No totalization agreement listed; verify coverage.")+'</p>';
-  return '<div class="jurisdiction-summary"><div class="country-head"><h4>'+esc(c.name)+'</h4><span class="treaty-chip '+(c.status==="none"?"none":c.status==="treaty"?"":"review")+'">'+esc(d.label)+'</span></div><div class="country-brief">'+rate+'<p>'+esc(d.note)+'</p></div><div class="country-pair"><div><h5>Remain on CBT</h5><p>'+esc(treatyText)+'</p></div><div><h5>Elect RBT (proposed)</h5><p>'+esc(rbtText)+'</p></div></div><div class="country-pension"><h5>'+pensionHeader+'</h5><p>'+esc(c.pension&&c.locallySourced?"Local treatment below assumes the pension was earned and paid in your residence country, and is wholly foreign-source for U.S. purposes.":c.pension?"The domestic-plan notes are not a determination of your pension tax because its source is different or unverified.":"Reference assumes a local pension earned and paid in the selected jurisdiction; no pension selected.")+'</p>'+(c.pension?localHtml:'<details><summary>See private, government and occupational pensions</summary>'+localHtml+'</details>')+'</div>'+foreignNote+'<div class="country-financial"><h5>Financial risks to compare in '+esc(c.name)+'</h5><ul>'+c.risks.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p>Illustrations use U.S. dollars. Do not add withholding and final tax twice. Local tax, treaty eligibility, and other assumptions must be verified before using the financial estimator.</p></div><details class="country-source-list"><summary>Primary-source references and verification</summary><ul>'+sourceLinks(c.sources)+'</ul><p>Sources: IRS treaty table 1, Pub. 915 and jurisdictional tax authorities; treaty and local rule coverage vary. See Dec. 15, 2026 H.R. 11496 § 2(a), proposed §§ 900 and 900A.</p></details></div>';
+  return '<div class="jurisdiction-summary"><div class="country-head"><h4>'+esc(c.name)+'</h4><span class="treaty-chip '+(c.status==="none"?"none":c.status==="treaty"?"":"review")+'">'+esc(d.label)+'</span></div><div class="country-brief">'+rate+'<p>'+esc(d.note)+'</p></div><div class="country-pair"><div><h5>Remain on CBT</h5><p>'+esc(treatyText)+'</p></div><div><h5>Elect RBT (proposed)</h5><p>'+esc(rbtText)+'</p></div></div><div class="country-pension"><h5>'+pensionHeader+'</h5><p>'+esc(c.pension&&c.locallySourced?"Local treatment below assumes the pension was earned and paid in your residence country, and is wholly foreign-source for U.S. purposes.":c.pension?"The domestic-plan notes are not a determination of your pension tax because its source is different or unverified.":"Reference assumes a local pension earned and paid in the selected jurisdiction; no pension selected.")+'</p>'+(c.pension?localHtml:'<details><summary>See private, government and occupational pensions</summary>'+localHtml+'</details>')+'</div>'+foreignNote+'<div class="country-financial"><h5>Financial risks to compare in '+esc(c.name)+'</h5><ul>'+c.risks.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p>Illustrations use U.S. dollars. Do not add withholding and final tax twice. Local tax, treaty eligibility, and other assumptions must be verified before using the financial estimator.</p></div><details class="country-source-list"><summary>Primary-source references and verification</summary><ul>'+sourceLinks(c.sources)+'</ul><p>Sources: IRS treaty table 1, Pub. 915 and jurisdictional tax authorities; treaty and local rule coverage vary. See Dec. 16, 2026 H.R. 11496 § 2(a), proposed §§ 900 and 900A.</p></details></div>';
 }
 export function retireeScenario(country){
   if(!countries.includes(country))return null;
@@ -159,7 +159,7 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
   const categories={taxable:["Generally taxable","neutral"],mixed:["Plan / exemption dependent","review"],relief:["Qualifying exemption","good"],exempt:["No general local PIT","good"],unknown:["Local rule not verified","review"]};
   if(view==="pension")return rows.map(j=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[j.country]?.[k]?.status||"unknown")===localFilter).map((k,i)=>{
     const p=foreignPensionComparison(j.country,k), local=p.local, rowId="pension-row-"+encodeURIComponent(j.country)+"-"+k;
-    const sourceList=p.sources.length?'<details class="pension-source-list"><summary>Local and treaty sources ('+p.sources.length+')</summary><ul>'+p.sources.map(([label,url])=>'<li><a class="pension-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a></li>').join("")+'</ul></details>':"";
+    const sourceList=p.sources.length?'<details class="pension-source-list"><summary>Local and treaty sources ('+p.sources.length+')</summary><ul>'+p.sources.map(([label,url])=>'<li>'+externalSourceLink(label,url,'pension-source')+'</li>').join("")+'</ul></details>':"";
     return '<tr role="row" class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th id="'+esc(rowId)+'" scope="row" role="rowheader">'+esc(j.country)+'<small>'+status(treatyLabel(j))+'</small><span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
       '<td role="cell" headers="pension-local '+esc(rowId)+'" data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
       '<td role="cell" headers="pension-cbt '+esc(rowId)+'" data-label="Remain on CBT"><strong>Worldwide tax, subject to treaty and statutory relief</strong><p>'+esc(p.treatyNote)+'</p><p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p></td>'+
@@ -189,6 +189,8 @@ export function mountRetireeDirectory(doc){
     dir.querySelector("#pensionTableHead").hidden=!isPension;
     dir.querySelector("#ssTableHead").hidden=isPension;
     dir.querySelector(".jurisdiction-table").classList.toggle("pension-view",isPension);
+    const caption=dir.querySelector(".jurisdiction-table caption");
+    if(caption)caption.textContent=isPension?"Foreign pensions: local tax, CBT and proposed RBT by jurisdiction and pension type":"U.S. Social Security and private pensions: CBT and proposed RBT by jurisdiction";
     dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.retirementView===view)));
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     page=Math.min(page,last);
@@ -359,9 +361,17 @@ export function evaluateProfile(p={}) {
   return {blocked,unresolved,cards:out};
 }
 const labels={risk:"Potential RBT exposure",check:"Different treatment — verify",relief:"Potential RBT relief"};
+function externalSourceLink(label,raw,className=""){
+  try{
+    const u=new URL(raw);
+    if(u.protocol==="https:"&&!u.username&&!u.password&&u.hostname)
+      return '<a'+(className?' class="'+esc(className)+'"':'')+' href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+  }catch{}
+  return esc(label)+' (source URL unavailable)';
+}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 export function renderComparison(result){
-  const sourceLinks=sources=>sources.map(s=>'<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a></li>').join('');
+  const sourceLinks=sources=>sources.map(s=>'<li>'+externalSourceLink(s[0],s[1])+'</li>').join('');
   const column=(kind,label,body)=>'<div class="impact-column impact-'+kind+'"><h5>'+label+'</h5><p>'+esc(body)+'</p></div>';
   return result.cards.map(c=>'<article class="impact-result '+esc(c.level)+'" data-impact-topic="'+esc(c.id)+'"><div class="impact-row-heading"><h4>'+esc(c.title)+'</h4><span class="impact-tag">'+(result.blocked?"Hypothetical RBT comparison":labels[c.level])+'</span></div><div class="impact-comparison">'+column("cbt","Remain on CBT",c.cbt)+column("rbt",result.blocked?"Elect RBT (hypothetical)":"Elect RBT (proposed)",c.rbt)+'</div><p class="impact-check"><strong>What to verify:</strong> '+esc(c.check)+'</p><details class="impact-references"><summary>Legal references and sources</summary><div class="impact-reference-grid"><div><strong>CBT</strong><p>'+esc(c.cbtCite)+'</p></div><div><strong>Proposed RBT</strong><p>'+esc(c.draftCite)+'</p></div></div>'+(c.sources.length?'<ul class="impact-cite">'+sourceLinks(c.sources)+'</ul>':'')+'</details></article>').join("");
 }
@@ -606,7 +616,7 @@ export function renderCostEstimate(c,blocked=false){
   if(!c.complete)return '<p class="assessment-incomplete">Enter all five estimates, including an explicit 0 if appropriate. Unknown costs cannot be assumed to be zero.</p>';
   const rows=[["Annual combined household taxes",c.cbtTax,c.rbtTax],["Annual filing/compliance costs",c.cbtFees,c.rbtFees],["Annual total",c.cbtAnnual,c.rbtAnnual],["One-time election costs",0,c.once],["First full year incl. election costs",c.cbtFirst,c.rbtFirst],["Five-year total",c.cbtFive,c.rbtFive]];
   return '<div class="estimate-outcome"><h4>'+esc(advantageText(c.five,"over five years"))+'</h4><p>'+esc(advantageText(c.first,"in the first full election year"))+'. '+esc(advantageText(c.annual,"per recurring year"))+'.</p>'+(blocked?'<p><strong>Hypothetical only:</strong> eligibility is blocked or incomplete; the arithmetic does not establish availability.</p>':'')+
-    '<table class="estimate-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Estimated cost</th><th scope="col" role="columnheader">CBT</th><th scope="col" role="columnheader">RBT</th></tr></thead><tbody role="rowgroup">'+rows.map(([n,a,b],i)=>'<tr role="row"'+(i===2||i===4||i===5?' class="estimate-total"':'')+'><th scope="row" role="rowheader">'+esc(n)+'</th><td role="cell" data-label="CBT">'+dollars(a)+'</td><td role="cell" data-label="RBT">'+dollars(b)+'</td></tr>').join("")+'</tbody></table>'+
+    '<table class="estimate-table" role="table" aria-label="Estimated CBT and RBT costs"><caption class="jurisdiction-sr-only">Estimated CBT and RBT costs in U.S. dollars</caption><thead role="rowgroup"><tr role="row"><th id="estimate-cost-heading" scope="col" role="columnheader">Estimated cost</th><th id="estimate-cbt-heading" scope="col" role="columnheader">CBT</th><th id="estimate-rbt-heading" scope="col" role="columnheader">RBT</th></tr></thead><tbody role="rowgroup">'+rows.map(([n,a,b],i)=>'<tr role="row"'+(i===2||i===4||i===5?' class="estimate-total"':'')+'><th id="estimate-row-'+i+'" scope="row" role="rowheader">'+esc(n)+'</th><td role="cell" headers="estimate-cbt-heading estimate-row-'+i+'" data-label="CBT">'+dollars(a)+'</td><td role="cell" headers="estimate-rbt-heading estimate-row-'+i+'" data-label="RBT">'+dollars(b)+'</td></tr>').join("")+'</tbody></table>'+
     '<p class="estimate-break-even"><strong>Break-even:</strong> '+(c.breakEven===null?(c.once===0&&c.annual===0?"Both options have equal estimated costs.":"No recovery of additional election costs from annual savings under these estimates."):(c.breakEven===0?"Immediate if all other assumptions hold.":c.breakEven<0.01?"Less than 0.01 years of recurring savings.":c.breakEven.toLocaleString("en-US",{maximumFractionDigits:2})+" years of recurring savings to offset the one-time election costs."))+'</p>'+
     (c.once<25000?'<p class="assessment-incomplete">One-time costs are below the introduced bill’s $250 certificate issuance fee. If a certificate is issued and no exception applies, review that estimate.</p>':'')+'</div>';
 }
@@ -629,7 +639,7 @@ export function niitScenario(base){
 }
 function renderNiitScenario(base){
  const rows=niitScenario(base);
- return rows?'<table class="estimate-table niit-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Tax year</th><th scope="col" role="columnheader">Proposed rate</th><th scope="col" role="columnheader">Current law</th><th scope="col" role="columnheader">If S. 5922 enacted</th><th scope="col" role="columnheader">Increase</th></tr></thead><tbody role="rowgroup">'+rows.map(r=>'<tr role="row"><th scope="row" role="rowheader">'+r.year+(r.year===2032?'+':'')+'</th><td role="cell" data-label="Proposed rate">'+r.rate.toFixed(2)+'%</td><td role="cell" data-label="Current law">'+dollars(r.current)+'</td><td role="cell" data-label="If S. 5922 enacted">'+dollars(r.proposed)+'</td><td role="cell" data-label="Increase">'+dollars(r.increase)+'</td></tr>').join("")+'</tbody></table>':'<p>Enter a nonnegative taxable base.</p>';
+ return rows?'<table class="estimate-table niit-table" role="table" aria-label="Illustrative NIIT by tax year"><caption class="jurisdiction-sr-only">Illustrative NIIT by tax year; current law compared with S. 5922 as introduced</caption><thead role="rowgroup"><tr role="row"><th id="niit-heading-year" scope="col" role="columnheader">Tax year</th><th id="niit-heading-rate" scope="col" role="columnheader">Proposed rate</th><th id="niit-heading-current" scope="col" role="columnheader">Current law</th><th id="niit-heading-proposed" scope="col" role="columnheader">If S. 5922 enacted</th><th id="niit-heading-increase" scope="col" role="columnheader">Increase</th></tr></thead><tbody role="rowgroup">'+rows.map(r=>'<tr role="row"><th id="niit-row-'+r.year+'" scope="row" role="rowheader">'+r.year+(r.year===2032?'+':'')+'</th><td role="cell" headers="niit-heading-rate niit-row-'+r.year+'" data-label="Proposed rate">'+r.rate.toFixed(2)+'%</td><td role="cell" headers="niit-heading-current niit-row-'+r.year+'" data-label="Current law">'+dollars(r.current)+'</td><td role="cell" headers="niit-heading-proposed niit-row-'+r.year+'" data-label="If S. 5922 enacted">'+dollars(r.proposed)+'</td><td role="cell" headers="niit-heading-increase niit-row-'+r.year+'" data-label="Increase">'+dollars(r.increase)+'</td></tr>').join("")+'</tbody></table>':'<p>Enter a nonnegative taxable base.</p>';
 }
 export function mountImpact(doc=document){
   const form=doc.querySelector("#impactForm");
@@ -649,7 +659,21 @@ export function mountImpact(doc=document){
   let activeStep=0, decision=null;
   const estimateFields={cbtTax:"estimateCbtTax",cbtFees:"estimateCbtFees",rbtTax:"estimateRbtTax",rbtFees:"estimateRbtFees",once:"estimateOnce"};
   const estimateInput=n=>doc.querySelector("#"+estimateFields[n]);
-  const resetEstimates=()=>{for(const n of Object.keys(estimateFields))estimateInput(n).value="";doc.querySelector("#impactEstimateResult").innerHTML="";if(decision)doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);};
+  const fieldError=(input,message)=>{
+    const feedback=doc.querySelector("#"+input.id+"Error");
+    if(message){input.setAttribute("aria-invalid","true");}
+    else input.removeAttribute("aria-invalid");
+    if(feedback){feedback.textContent=message;feedback.hidden=!message;}
+  };
+  const moneyError=input=>{
+    const raw=String(input.value??"").trim(),value=Number(raw);
+    if(input.validity?.badInput)return "Enter a number in U.S. dollars.";
+    if(!raw)return "Enter an amount, including 0 only if you expect no cost.";
+    if(!Number.isFinite(value)||value<0||value>1e12)return "Enter an amount from $0 to $1 trillion.";
+    if(input.validity?.stepMismatch)return "Enter no more than two decimal places.";
+    return "";
+  };
+  const resetEstimates=()=>{for(const n of Object.keys(estimateFields)){const input=estimateInput(n);input.value="";fieldError(input,"");}doc.querySelector("#impactEstimateResult").innerHTML="";if(decision)doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);};
   const checked=n=>[...form.querySelectorAll('[name="'+n+'"]:checked')];
   const get=()=>({filingStatus:form.elements.filingStatus.value,family:form.elements.family.value,spouse:form.elements.spouse.value,investmentOrigin:form.elements.investmentOrigin.value,country:country.value,residence:form.elements.residence.value,days:form.elements.days.value,employment:form.elements.employment.value,history:form.elements.history.value,niit:form.elements.niit.value,ssTax:form.elements.ssTax.value,foreignTax:form.elements.foreignTax.value,niitPaid:form.elements.niit.value==="below"?"unknown":form.elements.niitPaid.value,transitionTax:form.elements.transitionTax.value,pensionType:form.elements.pensionType.value,pensionOrigin:form.elements.pensionOrigin.value,income:checked("income").map(x=>x.value),assets:checked("assets").map(x=>x.value)});
   const conditionals=()=>{
@@ -721,13 +745,29 @@ export function mountImpact(doc=document){
   };
   const edit=()=>{comparison.hidden=true;questionnaire.hidden=false;showStep(activeStep,true);};
   const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;const title=doc.querySelector("#impactResultsTitle");title.focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
-  const calcEstimate=()=>{if(!decision)return;const c=compareEstimatedCosts(Object.fromEntries(Object.keys(estimateFields).map(n=>[n,estimateInput(n).value])));doc.querySelector("#impactEstimateResult").innerHTML=renderCostEstimate(c,decision.code==="blocked"||decision.code==="unknown");doc.querySelector("#impactDecision").innerHTML=renderDecision(decision,c);};
+  const calcEstimate=()=>{
+    if(!decision)return;
+    const invalid=[];
+    for(const n of Object.keys(estimateFields)){
+      const input=estimateInput(n),message=moneyError(input);
+      fieldError(input,message);
+      if(message)invalid.push(input);
+    }
+    if(invalid.length){
+      doc.querySelector("#impactEstimateResult").innerHTML='<p class="assessment-incomplete">Correct the '+invalid.length+' highlighted estimate field'+(invalid.length===1?'':'s')+' before comparing costs.</p>';
+      doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);
+      invalid[0].focus();return;
+    }
+    const c=compareEstimatedCosts(Object.fromEntries(Object.keys(estimateFields).map(n=>[n,estimateInput(n).value])));
+    doc.querySelector("#impactEstimateResult").innerHTML=renderCostEstimate(c,decision.code==="blocked"||decision.code==="unknown");
+    doc.querySelector("#impactDecision").innerHTML=renderDecision(decision,c);
+  };
   const scenarioBase=doc.querySelector("#niitScenarioBase");
-  const drawScenario=()=>{doc.querySelector("#niitScenarioResult").innerHTML=renderNiitScenario(scenarioBase.value);};
+  const drawScenario=()=>{const message=moneyError(scenarioBase);fieldError(scenarioBase,message);doc.querySelector("#niitScenarioResult").innerHTML=message?'<p>Enter a valid taxable base to view the comparison.</p>':renderNiitScenario(scenarioBase.value);};
   scenarioBase.addEventListener("input",drawScenario);drawScenario();
   doc.querySelector("#estimateCalculate").addEventListener("click",calcEstimate);
   doc.querySelector("#estimateClear").addEventListener("click",resetEstimates);
-  for(const n of Object.keys(estimateFields))estimateInput(n).addEventListener("input",()=>{if(decision){doc.querySelector("#impactEstimateResult").innerHTML="";doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);}});
+  for(const n of Object.keys(estimateFields))estimateInput(n).addEventListener("input",()=>{fieldError(estimateInput(n),"");if(decision){doc.querySelector("#impactEstimateResult").innerHTML="";doc.querySelector("#impactDecision").innerHTML=renderDecision(decision);}});
   form.addEventListener("change",conditionals);
   form.addEventListener("submit",e=>{e.preventDefault();compare();});
   steps.forEach(b=>b.addEventListener("click",()=>showStep(Number(b.dataset.assessmentStep),true)));

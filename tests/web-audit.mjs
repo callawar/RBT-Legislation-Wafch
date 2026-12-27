@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 
 const require=createRequire(import.meta.url);
 const axeSource=await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8');
-const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
+const root=resolve(fileURLToPath(new URL('..',import.meta.url)),process.env.PUBLIC_SITE_ROOT||'.');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.xml':'application/xml; charset=utf-8'};
 const seen=[];
 const server=createServer(async(req,res)=>{
@@ -55,6 +55,23 @@ try{
    await page.goto(base+'/'+slug+'.html');
    await ready(page,slug);
    await audit(page,`${slug} ${width}px`);
+   const contrast=await page.evaluate(()=>{
+     const rgb=c=>(c.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+     const l=c=>rgb(c).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+       .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+     const ratio=(a,b)=>{const x=l(a),y=l(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+     const banner=document.querySelector('.page-banner');
+     const gradient=getComputedStyle(banner).backgroundImage;
+     const backgrounds=gradient.match(/rgb\([^)]*\)/g)||[getComputedStyle(banner).backgroundColor];
+     return {title:Math.min(...backgrounds.map(b=>ratio(getComputedStyle(banner.querySelector('h1')).color,b))),
+       body:Math.min(...backgrounds.map(b=>ratio(getComputedStyle(banner.querySelector('p')).color,b)))};
+   });
+   assert.ok(contrast.title>=4.5&&contrast.body>=4.5,'Banner contrast below AA: '+JSON.stringify(contrast));
+   if(slug==='retirees'){
+     const relations=await page.locator('#jurisdictionRows td[headers]').evaluateAll(els=>els.every(td=>td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th'))));
+     assert.ok(relations,'Every retirement data cell must reference valid header cells');
+   }
+
    assert.equal(await page.locator('meta[name=referrer]').getAttribute('content'),'no-referrer');
    assert.ok(await page.locator('meta[http-equiv="Content-Security-Policy"]').count());
    assert.equal(await page.locator('footer a[href="privacy.html"]').count(),1);
@@ -80,8 +97,26 @@ try{
   await page.locator('#impactCompareNow').click();
   await page.locator('#impactComparison').waitFor({state:'visible'});
   await page.locator('#impactEstimatePanel > summary').click();
+  // Manual error review: negative/blank values identify their fields, retain
+  // context in the accessible name, and move focus to the first invalid entry.
+  await page.locator('#estimateCbtTax').fill('-100');
+  await page.locator('#estimateCalculate').press('Enter');
+  assert.equal(await page.locator('#estimateCbtTax').getAttribute('aria-invalid'),'true');
+  assert.equal(await page.locator('#estimateRbtTax').getAttribute('aria-invalid'),'true');
+  assert.match(await page.locator('#estimateCbtTaxError').innerText(),/from \$0/);
+  assert.match(await page.locator('#estimateRbtTaxError').innerText(),/Enter an amount/);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'estimateCbtTax');
+  assert.match(await page.locator('#estimateCbtTax').getAttribute('aria-labelledby'),/estimateCbtHeading/);
+  assert.match(await page.locator('#estimateRbtTax').getAttribute('aria-labelledby'),/estimateRbtHeading/);
+
   for(const [id,value] of Object.entries({estimateCbtTax:'12345.67',estimateCbtFees:'800',estimateRbtTax:'1000',estimateRbtFees:'200',estimateOnce:'3000'}))await page.locator('#'+id).fill(value);
   await page.locator('#estimateCalculate').click();
+  assert.equal(await page.locator('#estimateCbtTax').getAttribute('aria-invalid'),null);
+  assert.equal(await page.locator('#estimateCbtTaxError').isVisible(),false);
+  assert.ok(await page.locator('.estimate-table td').evaluateAll(els=>els.every(td=>td.getAttribute('headers')?.split(' ').length===2&&td.getAttribute('headers').split(' ').every(id=>document.getElementById(id)?.matches('th')))));
+  assert.ok(await page.locator('.estimate-table caption').count()>=2);
+  console.log('PASS: '+width+'px field-specific error feedback, focus and financial table header relationships.');
+
   await audit(page,`assessment financial results ${width}px`);
   assert.equal(seen.length,start,'Assessment generated a network request');
   assert.equal(page.url(),base+'/assessment.html');
@@ -103,7 +138,7 @@ try{
  assert.equal(await page.locator('#impactCompareFinal').isEnabled(),false);
  await disabled.close();
  assert.ok(seen.every(x=>x.method==='GET'),'Unexpected POST');
- console.log('PASS: local-only browser requests, no site cookies/storage, assessment clear, fail-closed form and no CSP errors.');
+ console.log('PASS: worst-stop banner text contrast, retirement header relationships, local-only browser requests, no site cookies/storage, assessment clear, fail-closed form and no CSP errors.');
  for(const v of violations)console.log('AXE VIOLATION',JSON.stringify(v));
  assert.equal(violations.length,0,'Automated WCAG rule violations require correction; automated checks alone do not establish conformance.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}
