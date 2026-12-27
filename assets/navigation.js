@@ -23,6 +23,7 @@
   const resizeMast = () => {
     if(!mast || toggle.getAttribute("aria-expanded")==="true") return;
     const height=mast.getBoundingClientRect().height;
+    root.style.setProperty("--mast-actual-height",Math.ceil(height)+"px");
     root.classList.toggle("mast-tall",height>Math.min(104,innerHeight*.25));
   };
   sync();

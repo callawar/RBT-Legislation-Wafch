@@ -672,7 +672,18 @@ export function mountImpact(doc=document){
     next.hidden=last;quick.hidden=last;final.hidden=!last;
     if(!last)next.textContent=nextLabels[activeStep];
     conditionals();
-    if(focus){const heading=panels[activeStep].querySelector(".assessment-step-heading");heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});}
+    if(focus){const heading=panels[activeStep].querySelector(".assessment-step-heading");heading.focus({preventScroll:true});
+      // Keep the progress controls in view when space permits. At high
+      // magnification the focused legend can fall below the viewport if we
+      // always scroll to the beginning of the questionnaire.
+      let destination=questionnaire;
+      if(typeof window!=="undefined"&&typeof getComputedStyle==="function"){
+        const padding=parseFloat(getComputedStyle(doc.documentElement).scrollPaddingTop)||0;
+        const margin=parseFloat(getComputedStyle(questionnaire).scrollMarginTop)||0;
+        const distance=heading.getBoundingClientRect().bottom-questionnaire.getBoundingClientRect().top;
+        if(distance+padding+margin+12>window.innerHeight)destination=heading;
+      }
+      destination.scrollIntoView({block:"start"});}
   };
   const summary=()=>{
     const fieldLabel=n=>form.elements[n].selectedOptions[0]?.textContent||"Unsure";
@@ -709,7 +720,7 @@ export function mountImpact(doc=document){
     comparison.hidden=true;questionnaire.hidden=false;showStep(0,true);
   };
   const edit=()=>{comparison.hidden=true;questionnaire.hidden=false;showStep(activeStep,true);};
-  const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;const title=doc.querySelector("#impactResultsTitle");title.focus({preventScroll:true});title.scrollIntoView({block:"start"});};
+  const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;const title=doc.querySelector("#impactResultsTitle");title.focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
   const calcEstimate=()=>{if(!decision)return;const c=compareEstimatedCosts(Object.fromEntries(Object.keys(estimateFields).map(n=>[n,estimateInput(n).value])));doc.querySelector("#impactEstimateResult").innerHTML=renderCostEstimate(c,decision.code==="blocked"||decision.code==="unknown");doc.querySelector("#impactDecision").innerHTML=renderDecision(decision,c);};
   const scenarioBase=doc.querySelector("#niitScenarioBase");
   const drawScenario=()=>{doc.querySelector("#niitScenarioResult").innerHTML=renderNiitScenario(scenarioBase.value);};

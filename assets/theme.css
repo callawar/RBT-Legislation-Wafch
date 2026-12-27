@@ -988,3 +988,12 @@ html.mast-tall .page-content [id] { scroll-margin-top:6px; }
 html.mast-tall .mast #main-navigation { max-height:none; overflow:visible; }
 
 .assessment-step-heading, #impactResultsTitle { scroll-margin-top:8px; }
+
+/* Align fragment scrolling with the measured closed masthead, including user text preferences. */
+html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height,60px) + 12px)); }
+@media(max-width:62.5em) {
+  html:not(.mast-tall) { scroll-padding-top:max(76px,calc(var(--mast-actual-height,60px) + 12px)); }
+}
+@media(max-height:480px) {
+  html:not(.mast-tall) { scroll-padding-top:12px; }
+}

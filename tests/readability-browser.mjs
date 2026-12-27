@@ -63,7 +63,7 @@ async function focusVisible(page,selector,tag){
     await page.waitForFunction(sel=>{
       const el=document.querySelector(sel),header=document.querySelector('header');
       if(!el||document.activeElement!==el)return false;
-      const rect=el.getBoundingClientRect(),sticky=getComputedStyle(header).position==='sticky';
+      const rect=el.getBoundingClientRect(),sticky=getComputedStyle(header).position==='sticky'&&!header.contains(el);
       const top=sticky?Math.max(0,header.getBoundingClientRect().bottom):0;
       return rect.top>=top-3&&rect.top<innerHeight&&rect.bottom>top;
     },selector,{timeout:3000});
