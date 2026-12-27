@@ -1033,3 +1033,80 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
   .page-content .jurisdiction-country>summary::after { color:ButtonText; }
   .page-content .jurisdiction-country[open]>summary { border-bottom:1px solid CanvasText; }
 }
+
+/* Expanded retirement comparisons: share country-wide context and sources;
+   keep the actual pension type and its three distinct tax treatments aligned. */
+.page-content .jurisdiction-country .jurisdiction-pension-basis {
+  padding:var(--table-cell-padding); display:grid; gap:var(--paragraph-gap);
+  border-bottom:1px solid var(--line); background:white; min-width:0;
+}
+.page-content .jurisdiction-basis-pair {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--card-gap);
+}
+.page-content .jurisdiction-basis-pair>div {
+  min-width:0; padding:var(--table-cell-padding); border-radius:6px;
+  border-left:3px solid var(--civic-navy); background:#f1f5fa;
+}
+.page-content .jurisdiction-basis-pair>.jurisdiction-basis-rbt {
+  border-left-color:var(--green); background:#eaf4ee;
+}
+.page-content .jurisdiction-basis-pair strong { color:var(--civic-navy); font-size:var(--type-control); }
+.page-content .jurisdiction-basis-rbt strong { color:var(--green-dark); }
+.page-content .jurisdiction-pension-basis :is(p,.pension-source-list) {
+  font-size:var(--type-control); line-height:1.5; margin:0; overflow-wrap:anywhere;
+}
+.page-content .jurisdiction-basis-pair p+p { margin-top:var(--paragraph-gap); }
+.page-content .jurisdiction-transition-note {
+  padding:var(--table-cell-padding); border-radius:6px; background:#f6f3eb;
+}
+.page-content .jurisdiction-pension-basis .pension-source-list {
+  border:1px solid var(--line); border-radius:6px; padding:0 var(--table-cell-padding);
+}
+.page-content .jurisdiction-pension-basis .pension-source-list[open] { padding-bottom:var(--table-cell-padding); }
+.page-content .jurisdiction-pension-basis .pension-source-list>summary {
+  padding-block:4px; min-height:32px;
+}
+.page-content .jurisdiction-country .pension-view .pension-kind {
+  margin:0; color:var(--civic-navy); font:750 var(--type-control)/1.4 var(--sans);
+}
+.page-content .jurisdiction-country .pension-view td p {
+  margin:0 0 var(--paragraph-gap); line-height:1.5;
+}
+.page-content .jurisdiction-country .pension-view td p:last-child { margin-bottom:0; }
+.page-content .jurisdiction-country .pension-view td>.jurisdiction-status+p { margin-top:4px; }
+.page-content .jurisdiction-country .pension-view td b { color:inherit; }
+@media(min-width:61.3125em) {
+  .page-content .jurisdiction-country .jurisdiction-table {
+    min-width:0; table-layout:fixed;
+  }
+  .page-content .jurisdiction-country .pension-view thead th:first-child { width:12%; min-width:0; }
+  .page-content .jurisdiction-country .pension-view thead th:nth-child(2) { width:24%; }
+  .page-content .jurisdiction-country .pension-view thead th:nth-child(3) { width:31%; }
+  .page-content .jurisdiction-country .pension-view thead th:nth-child(4) { width:33%; }
+  .page-content .jurisdiction-country .social-view thead th { width:25%; min-width:0; }
+}
+@media(max-width:61.25em) {
+  .page-content .jurisdiction-country .jurisdiction-table tbody tr {
+    padding:var(--table-cell-padding); gap:var(--paragraph-gap);
+  }
+  .page-content .jurisdiction-country .pension-view tbody th:first-child {
+    padding-block:6px; min-width:0;
+  }
+  .page-content .jurisdiction-country .jurisdiction-table td[data-label]::before {
+    padding-bottom:3px; margin-bottom:4px;
+  }
+  .page-content .jurisdiction-country .pension-source-list>summary { min-height:44px; }
+  .page-content .jurisdiction-country .social-view tbody td:nth-child(n) { grid-column:auto; }
+}
+@media(max-width:37.5em) {
+  .page-content .jurisdiction-country .jurisdiction-pension-basis { padding:6px; gap:5px; }
+  .page-content .jurisdiction-basis-pair { grid-template-columns:minmax(0,1fr); gap:5px; }
+  .page-content .jurisdiction-country .jurisdiction-table tbody tr { padding:6px; gap:5px; }
+  .page-content .jurisdiction-country .jurisdiction-table td[data-label]::before {
+    border-bottom:0; margin-bottom:3px; padding-bottom:0;
+  }
+  .page-content .jurisdiction-country .jurisdiction-table tbody tr+tr { border-top:1px solid var(--line); }
+}
+@media(forced-colors:active) {
+  .page-content .jurisdiction-basis-pair>div { border:1px solid CanvasText; }
+}

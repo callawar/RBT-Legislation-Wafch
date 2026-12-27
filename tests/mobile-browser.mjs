@@ -248,6 +248,19 @@ try {
    assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
    await page.locator('#jurisdictionRows .jurisdiction-country>summary').click();
    assert.equal(await page.locator('#jurisdictionRows tbody tr').count(),3);
+   assert.equal(await page.locator('#jurisdictionRows .jurisdiction-pension-basis').count(),1);
+   assert.equal(await page.locator('#jurisdictionRows .pension-source-list').count(),1);
+   const compactMetrics=await page.locator('#jurisdictionRows .jurisdiction-country[open]').evaluate(el=>{
+     const table=el.querySelector('table'),basis=el.querySelector('.jurisdiction-basis-pair');
+     const cols=getComputedStyle(basis).gridTemplateColumns.split(' ').length;
+     return {height:Math.round(el.getBoundingClientRect().height),cols,tableWidth:table.getBoundingClientRect().width,available:table.parentElement.clientWidth};
+   });
+   assert.equal(compactMetrics.cols,width<=600?1:2);
+   assert.ok(compactMetrics.tableWidth<=compactMetrics.available+1,'Expanded retirement comparison fits its container');
+   if(width===1366)assert.ok(compactMetrics.height<1100,'Expanded Malaysia desktop comparison remains compact: '+compactMetrics.height);
+   if(width===390)assert.ok(compactMetrics.height<2650,'Expanded Malaysia mobile comparison remains compact: '+compactMetrics.height);
+   console.log('RETIREMENT_COMPACT '+width+'px '+JSON.stringify(compactMetrics));
+
    await noOverflow(page,`${width}px local pensions`);
    assert.ok(await page.locator('#jurisdictionRows td[headers]').evaluateAll(cells=>cells.every(cell=>cell.getAttribute('headers').split(' ').every(id=>document.getElementById(id)))), 'Pension cell header associations');
    const row=page.locator('#jurisdictionRows tbody tr').first();
@@ -263,6 +276,8 @@ try {
    await page.locator('[data-retirement-view="social"]').click();
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
+   assert.equal(await page.locator('#jurisdictionRows .social-view tbody td').count(),4);
+   assert.equal(await page.locator('#jurisdictionRows td[data-label="Income-tax treaty"]').count(),0);
    assert.ok(await page.locator('#jurisdictionRows td[headers]').evaluateAll(cells=>cells.every(cell=>cell.getAttribute('headers').split(' ').every(id=>document.getElementById(id)))), 'Social Security cell header associations');
    if(width<=980) await labels(page,'#jurisdictionRows td','U.S. Social Security — CBT');
    console.log(`PASS: ${width}px — eight pages, compact masthead, banner, footer, cards, tables, controls and section spacing, menu, assessment steps/results, estimates, pension and Social Security cards`);

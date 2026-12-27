@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, retireeScenario, foreignPensionComparison, groupComparisonTopics, summarizeProfile, renderOverview, renderDoubleTax, assessAdvantage, compareEstimatedCosts, renderCostEstimate, renderDecision, mountImpact, mountRetireeDirectory} from '../assets/impact.js';
+import {evaluateProfile, treatyStatus, profiles, renderComparison, countries, getRetireeJurisdiction, matchRetireeJurisdictions, renderJurisdictionRows, renderJurisdictionDisclosures, retireeScenario, foreignPensionComparison, groupComparisonTopics, summarizeProfile, renderOverview, renderDoubleTax, assessAdvantage, compareEstimatedCosts, renderCostEstimate, renderDecision, mountImpact, mountRetireeDirectory} from '../assets/impact.js';
 import {pensionTypes} from '../assets/pension-types.js';
 const monitor=JSON.parse(fs.readFileSync(new URL('../data/monitor.json',import.meta.url),'utf8'));
 const data=JSON.parse(fs.readFileSync(new URL('../data/research.json',import.meta.url),'utf8'));
@@ -214,6 +214,33 @@ assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"go
 assert.equal((renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension").match(/<tr /g)||[]).length,3);
 assert.equal(assessment({...profiles.retiree,pensionType:"government"})["foreign-pension"].title,"Government / public foreign pension — double taxation");
 console.log("PASS: "+comparisons+" pension-type comparisons; "+unresolved+" unresolved local payout tax rules");
+// The compact country card keeps every substantive statement and source, including
+// when a reader filters to a single type. Country-wide text appears once.
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+for(const country of countries){
+  const j=getRetireeJurisdiction(country);
+  for(const type of ["all","private","government","occupational"]){
+    const compact=renderJurisdictionDisclosures([j],"pension",type,"all",new Set([country]));
+    assert.equal((compact.match(/class="pension-source-list"/g)||[]).length,1,country+" shared sources");
+    assert.equal((compact.match(/class="jurisdiction-pension-basis"/g)||[]).length,1,country+" shared framework");
+    assert.equal((compact.match(/Qualified plans can escape the deemed sale/g)||[]).length,1);
+    assert.equal((compact.match(/Worldwide tax, subject to treaty and statutory relief/g)||[]).length,1);
+    for(const k of type==="all"?["private","government","occupational"]:[type]){
+      const comp=foreignPensionComparison(country,k);
+      for(const statement of [comp.local.note,comp.cbtRisk,comp.rbtRisk,comp.treatyNote,comp.qualification]){
+        assert.ok(compact.includes(escapeHtml(statement)),country+" "+k+" must preserve "+statement);
+      }
+      for(const [label,url] of comp.sources){
+        assert.ok(compact.includes(escapeHtml(label))&&compact.includes(escapeHtml(url)),country+" "+k+" must preserve source "+label);
+      }
+    }
+  }
+}
+const compactSocial=renderJurisdictionDisclosures([getRetireeJurisdiction("Malaysia")],"social");
+assert.equal((compactSocial.match(/<td /g)||[]).length,4);
+assert.doesNotMatch(compactSocial,/data-label="Income-tax treaty"/);
+console.log("PASS: compact disclosure retains every local rule, treaty note, double-tax and residual risk, and source for every pension type.");
+
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/HASiL/);
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Ecuador")],"pension"),/Local rule not verified/);
 for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){

@@ -81,6 +81,10 @@ try{
      await audit(page,'retirees expanded '+width+'px');
      await page.locator('#jurisdictionCollapseAll').click();
      assert.equal(await page.locator('#jurisdictionRows .jurisdiction-country[open]').count(),0);
+     await page.locator('#jurisdictionCountry').selectOption('Malaysia');
+     await page.locator('[data-retirement-view="social"]').click();
+     assert.equal(await page.locator('#jurisdictionRows .social-view tbody td').count(),4);
+     await audit(page,'retirees U.S. retirement comparison '+width+'px');
    }
 
    assert.equal(await page.locator('meta[name=referrer]').getAttribute('content'),'no-referrer');
