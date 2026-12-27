@@ -60,6 +60,22 @@ try {
      await visible(page,'.page-banner h1');
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
+     if(slug==='legislation'){
+       const comparison=page.locator('.text-review-details');
+       await compactDisclosure(comparison,width);
+       const body=comparison.locator('.compact-disclosure-body');
+       assert.equal(await body.isVisible(),false);
+       await comparison.locator('summary').press('Space');
+       await compactDisclosure(comparison,width,true);
+       assert.equal(await body.isVisible(),true);
+       assert.equal(await body.locator('li').count(),3);
+       assert.equal(await body.locator('a[href="https://www.young.senate.gov/wp-content/uploads/Tax-bill.pdf"]').count(),1);
+       await noOverflow(page,`${width}px expanded legislative text comparison`);
+       if(width===390) await visualShot(page,'legislation-comparison-expanded-390');
+       await comparison.locator('summary').click();
+       await compactDisclosure(comparison,width);
+     }
+
      if(slug==='monitor') {
        await visible(page,'#trendSignals .trend-signals a');
        assert.equal(await page.locator('#trendSignals .trend-signals a').count(),8);

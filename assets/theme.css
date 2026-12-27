@@ -1300,44 +1300,44 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
   .page-content .issue-list .issue[open]>summary { border-bottom:1px solid CanvasText; }
 }
 
-/* Sources & scope and Live monitor use the same compact disclosure format as
+/* Legislation, Sources & scope and Live monitor use the same compact disclosure format as
    retirement, assessment and issue cards. Only explicit disclosure containers
    are changed: editorial scenarios and official status messages stay visible. */
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure {
   min-width:0; margin:0; padding:0; border:1px solid var(--line);
   border-radius:var(--panel-radius); background:var(--white); overflow:hidden;
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary {
   display:flex; align-items:center; justify-content:space-between;
   min-height:48px; padding:8px 12px; gap:10px; list-style:none;
   font:750 var(--type-subhead)/1.35 var(--sans); color:var(--civic-navy);
   scroll-margin-top:8px;
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary::-webkit-details-marker { display:none; }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary::after {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary::-webkit-details-marker { display:none; }
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary::after {
   content:"+"; font-size:1.5rem; font-weight:600; flex-shrink:0; color:var(--civic-link);
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure[open]>summary::after { content:"−"; }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary:hover { background:#eef3f8; }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure[open]>summary {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure[open]>summary::after { content:"−"; }
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary:hover { background:#eef3f8; }
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure[open]>summary {
   background:#edf2f8; border-bottom:1px solid var(--line);
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary>.compact-disclosure-label {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary>.compact-disclosure-label {
   flex:1; min-width:0; margin:0; font:inherit; color:inherit; overflow-wrap:anywhere;
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure>.compact-disclosure-body {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>.compact-disclosure-body {
   padding:var(--table-cell-padding); min-width:0; display:grid;
   gap:var(--paragraph-gap); overflow-wrap:anywhere;
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure-body>p {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure-body>p {
   margin:0; padding:0; line-height:1.5;
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure-body>ul {
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure-body>ul {
   margin:0; padding-inline-start:20px; min-width:0;
 }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure-body>ul:empty,
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure-body>ul:empty,
 :is(.page-sources,.page-monitor) .page-content .monitor-record-topics:empty { display:none; }
-:is(.page-sources,.page-monitor) .page-content .compact-disclosure-body>ul>li+li { margin-top:var(--paragraph-gap); }
+:is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure-body>ul>li+li { margin-top:var(--paragraph-gap); }
 .page-sources .page-content .trend-list,
 .page-monitor .page-content #monitorRecords { display:grid; gap:6px; min-width:0; }
 .page-sources .page-content .trend-content .trend-pair { gap:6px; min-width:0; }
@@ -1355,12 +1355,22 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 .page-monitor .page-content .compact-disclosure-body .event p { margin:var(--paragraph-gap) 0 0; }
 @media(max-width:37.5em) {
   .page-sources .page-content .trend-list,.page-monitor .page-content #monitorRecords { gap:5px; }
-  :is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary { padding:8px 10px; gap:8px; }
-  :is(.page-sources,.page-monitor) .page-content .compact-disclosure>.compact-disclosure-body { padding:8px 10px; }
+  :is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary { padding:8px 10px; gap:8px; }
+  :is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>.compact-disclosure-body { padding:8px 10px; }
   .page-sources .page-content .trend-content .trend-pair { grid-template-columns:minmax(0,1fr); gap:5px; }
   .page-sources .page-content .watch-impact>.compact-disclosure { margin-inline:6px; }
 }
 @media(forced-colors:active) {
-  :is(.page-sources,.page-monitor) .page-content .compact-disclosure>summary::after { color:ButtonText; }
-  :is(.page-sources,.page-monitor) .page-content .compact-disclosure[open]>summary { border-bottom:1px solid CanvasText; }
+  :is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure>summary::after { color:ButtonText; }
+  :is(.page-legislation,.page-sources,.page-monitor) .page-content .compact-disclosure[open]>summary { border-bottom:1px solid CanvasText; }
+}
+
+.page-legislation .page-content .text-review-details.compact-disclosure {
+  margin-top:var(--heading-gap);
+}
+.page-legislation .page-content .text-review-details .compact-disclosure-body>ul>li {
+  margin:0; line-height:1.5; color:var(--ink);
+}
+.page-legislation .page-content .text-review-details .compact-disclosure-body>ul>li+li {
+  margin-top:var(--paragraph-gap);
 }

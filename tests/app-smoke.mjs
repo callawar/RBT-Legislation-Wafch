@@ -267,6 +267,8 @@ const monitorPage = fs.readFileSync(new URL("../monitor.html",import.meta.url),"
 assert.doesNotMatch(homePage,/id="featured-legislation"|class="proposal-card home-feature"/);
 assert.doesNotMatch(homePage,/id="senateStatus"/);
 assert.match(legislationPage,/id="bill-records"/);
+assert.match(legislationPage,/<details class="text-review-details compact-disclosure"><summary><span class="compact-disclosure-label">House–Senate sponsor-copy comparison<\/span><\/summary><div class="compact-disclosure-body">/);
+
 assert.match(legislationPage,/house-bill\/11496/);
 assert.match(legislationPage,/senate-bill\/5999/);
 assert.doesNotMatch(legislationPage,/index\.html#featured-legislation/);
