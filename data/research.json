@@ -362,9 +362,9 @@
       ],
       "example": "A retiree in a non-treaty jurisdiction receiving $20,000 of U.S. Social Security annually, with no U.S. tax on those benefits under CBT, would face $5,100 in annual U.S. tax under the ordinary nonresident rule if the proposed status applies and neither a special exemption nor other relief applies. That is a $425 monthly reduction before any local tax.",
       "watch": [
-        "Preserve the current § 86 rules for U.S. Social Security paid to electors, or provide a specific exemption that works even without a treaty.",
-        "Specify the treatment of private and occupational pensions, government pensions, IRAs, Roth accounts and lump sums; ensure tax-free pension basis remains protected.",
-        "Address source-country withholding, interaction with local pension exemptions or credits, and transitional refunds. Do not assume that all retirees benefit."
+        "Would RBT change Social Security withholding for retirees in treaty and non-treaty countries?",
+        "Would U.S. private, government and occupational pensions, Roth withdrawals or lump sums receive different treatment?",
+        "Would changes to withholding, basis or credits leave retirees with more or less disposable income after both countries’ taxes?"
       ],
       "consequence": "An election that saves $1,000 on foreign-source income but introduces $5,100 in Social Security tax leaves the retiree $4,100 worse off annually before other changes.",
       "issueIds": [
@@ -383,32 +383,6 @@
           "label": "IRS — withholding on U.S.-source pensions and benefits",
           "url": "https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens"
         }
-      ],
-      "amendments": [
-        {
-          "title": "Preserve Social Security tax treatment for all overseas retirees",
-          "citation": "H.R. 11496 § 2(a), proposed § 900(a)(1); I.R.C. §§ 86, 871(a)(3), 1441(a).",
-          "change": "Insert a special rule in § 900(a): for U.S. Social Security benefits defined in § 86(d), determine the elector’s attributable U.S. tax under § 86 and ordinary citizen rates, limited to the tax that would otherwise apply after treaty relief. Amend § 871(a)(3) and § 1441 to exclude those protected benefits from mandatory nonresident withholding; authorize a simplified calculation and refund.",
-          "adverse": "Apply the ordinary nonresident rule to citizen electors, or limit the protection to residents of treaty countries.",
-          "harm": "On $20,000 in benefits that attracted no U.S. tax under CBT, the 25.5% ordinary nonresident rate would impose $5,100 a year absent other relief. Non-treaty retirees bear the full exposure.",
-          "safeguard": "Computing § 86 using full household income can recreate compliance burdens. Allow a threshold certification for low-income retirees, preserve more favorable treaty outcomes, and use only the information necessary to compute the benefit tax."
-        },
-        {
-          "title": "Prevent punitive withholding on U.S. retirement distributions",
-          "citation": "Proposed §§ 900(a)(1), 900C(1)–(2); I.R.C. §§ 72, 402, 408, 408A, 871(a), 1441.",
-          "change": "Make the exclusion directed in § 900C(1) an operative statutory rule. Amend §§ 871 and 1441 to limit withholding to taxable pension amounts; preserve tax-free basis and qualified Roth distributions. Provide an elective annual net-tax calculation for taxable periodic or lump-sum distributions, capped at the otherwise applicable nonresident or treaty tax, with prompt refund of excess withholding.",
-          "adverse": "Require flat gross withholding on all retirement payments, eliminate the basis exception, or postpone refunds until a full annual return.",
-          "harm": "A retiree could lose monthly cash flow and pay tax on already-taxed contributions. A $10,000 otherwise taxable U.S.-source pension payment can attract $3,000 of ordinary nonresident withholding absent relief.",
-          "safeguard": "An optional net-tax method requires documentation and could produce a higher amount if made mandatory. Preserve existing treaty rates, use payer basis records, and keep the alternative strictly elective."
-        },
-        {
-          "title": "Guarantee protection without an income-tax treaty",
-          "citation": "Proposed §§ 900(a)(6), 900A(d)(2)(C), 900C(1), (5); I.R.C. §§ 901, 904.",
-          "change": "Add a statutory non-treaty pension rule in § 900: grant eligible foreign pension relief based on source, plan function and actual tax, not treaty residence; preserve the § 900A(d)(2)(C) no-treaty rule. For U.S.-taxable pensions, allow a capped credit for qualifying residence-country tax on the same payment when ordinary foreign tax credits do not provide relief, regardless of RBT election.",
-          "adverse": "Condition pension relief on a comprehensive treaty or require foreign tax payment even where the residence country lawfully exempts retirement income.",
-          "harm": "Identical retirees can face different U.S. liabilities based solely on residence, including citizens whose local pension is tax-exempt. A later treaty termination could abruptly remove relief.",
-          "safeguard": "A broad credit could duplicate a credit already granted by the residence country. Limit it to final, nonrefundable tax on the same income, prohibit duplicate credits, and avoid requiring foreign tax where the payment is otherwise U.S.-exempt."
-        }
       ]
     },
     {
@@ -425,42 +399,16 @@
       ],
       "example": "A non-grandfathered elector saves $3,000 of chapter 1 tax in each of two years. A lengthy unplanned stay with an ill family member ends the election before year four. Without an applicable reasonable-cause determination, the introduced bill adds $6,000 to the first non-election year’s chapter 1 tax, on top of the return to CBT.",
       "watch": [
-        "Ensure emergency stays do not themselves end RBT; define permitted days and objective medical, caregiving and evacuation exceptions.",
-        "Clarify recapture, automatic termination dates, repayment, revocation, and the right to re-elect without losing prior transitional protection.",
-        "Protect children aging out of deemed elections and taxpayers changing residence between foreign jurisdictions."
+        "Would changes to the day-count test, emergency travel or foreign-residence rules affect who can retain RBT?",
+        "Would termination, recapture or re-election rules change the cost of returning to CBT?",
+        "Would moving between countries, changing employment or a child aging out of automatic status affect eligibility?"
       ],
       "consequence": "An unplanned return can restore worldwide taxation, create an immediate tax bill and remove future grandfathering; a tax saving is not necessarily permanent.",
       "issueIds": [
         "RBT-007",
         "RBT-008"
       ],
-      "references": [],
-      "amendments": [
-        {
-          "title": "Exclude involuntary U.S. presence from the 120-day test",
-          "citation": "Proposed §§ 900(a)(2)–(3), 900(c)(4)(A)(i)(I), 900(d)(3).",
-          "change": "Amend § 900(a)(2) to exclude days necessarily spent in the United States due to serious illness, essential family caregiving, natural disaster, evacuation, or comparable circumstances beyond the person’s control, upon documented reasonable cause. Provide that these excluded days do not independently terminate an election or trigger recapture; retain foreign residence as a separate condition with temporary displacement relief.",
-          "adverse": "Reduce the 120-day threshold or restrict emergency relief to recapture while still terminating RBT.",
-          "harm": "A family emergency or treatment stay can restore worldwide taxation for the affected year, cause a certificate to lapse, and jeopardize future grandfathering even after recapture is waived.",
-          "safeguard": "Open-ended exclusions invite inconsistent decisions or forced disclosure of sensitive medical records. Use objective documentation, limited necessary information and a reviewable decision."
-        },
-        {
-          "title": "Remove the cliff-edge recapture and loss of relief",
-          "citation": "Proposed §§ 900(c)(4), 900(d)(1)–(4), 900A(e)(3), 900A(f)(4).",
-          "change": "Replace § 900(d)(1) with recapture limited to intentional short-term avoidance, determined on notice and review; exclude involuntary termination and good-faith revocation. Amend § 900A(f)(4) to preserve unused transitional protection after involuntary termination or clerical error and § 900A(e)(3) to prevent a second charge on already-taxed gain. Require prospective termination for curable payment failures following notice and a 90-day cure.",
-          "adverse": "Mandate repayment of all prior tax savings, eliminate reasonable cause, or make every involuntary termination permanently forfeit transitional relief.",
-          "harm": "Two years of $3,000 chapter 1 savings can become a $6,000 charge, plus the costs of restored CBT and a second deemed-sale analysis.",
-          "safeguard": "Repeated deliberate short elections could exploit transition rules; limit restoration to documented good-faith cases and maintain records of previously taxed gains."
-        },
-        {
-          "title": "Protect legitimate mobility, children and employment changes",
-          "citation": "Proposed §§ 900(a)(3), 900(b)(2), 900(c)(4)(A), 900C(4); I.R.C. § 152.",
-          "change": "Permit consecutive foreign residences without an election interruption where no U.S. residence is established; adopt alternative proof of habitual foreign residence when local law imposes no individual income tax. Give a specified child 12 months after loss of dependent status to file an independent simplified election, with continuity if eligible. Clarify the scope of federal employment and provide notice before termination.",
-          "adverse": "Require a particular foreign tax payment, end a child’s status automatically without a cure period, or deem a short gap between foreign residences disqualifying.",
-          "harm": "Ordinary overseas moves, tax-free local income, and a child reaching adulthood can produce unexpected U.S. returns, penalties or loss of banking certification.",
-          "safeguard": "An overly broad residence alternative can cover people without a genuine foreign home; require credible evidence of habitual residence without making wealth or tax payment the test."
-        }
-      ]
+      "references": []
     },
     {
       "id": "departure-tax",
@@ -476,9 +424,9 @@
       ],
       "example": "Assume $1.2 million in otherwise included unrealized securities gains with no offsets or other exceptions. The $1 million exclusion leaves $200,000 of gain included under the introduced bill for a non-grandfathered elector, even without an actual sale. A person qualifying under either grandfathering route is exempt from § 900A for that first election. The actual tax depends on the gain character and applicable rates.",
       "watch": [
-        "Review the introduction-date cutoff, no net-worth cap, $80,000 net-tax threshold and whether transition relief treats similarly situated residents equitably.",
-        "Allow workable valuation rules, foreign-currency basis records, deferred payment and protection when the local country taxes a later actual sale.",
-        "Correct § 900(e)(4), clarify asset inventories for grandfathered electors, and coordinate tax basis across re-election."
+        "Would changes to the transitional routes, residence cutoff, gain exclusion or tax thresholds affect who pays the departure tax?",
+        "Would changes to valuations, payment timing or local tax credits affect the tax due before assets are sold?",
+        "Would clarification of retained-asset reporting and cost basis change the obligations of people who later return to CBT?"
       ],
       "consequence": "The first-year tax and appraisal bill can outweigh several years of savings. Grandfathering can produce sharply different entry costs for citizens living side by side.",
       "issueIds": [
@@ -493,32 +441,6 @@
         {
           "label": "26 U.S.C. § 877A — expatriation tax and statutory deferral model (comparison only)",
           "url": "https://uscode.house.gov/us/usc/119-120/t26/s877A/"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Make grandfathering equitable and prospective",
-          "citation": "Proposed § 900A(f)(1)–(4); compare I.R.C. §§ 877(a)(2)(B), 877A(g)(1)(A).",
-          "change": "Replace the unequal historical routes with one transition test for bona fide residents abroad at enactment or election availability. Apply the existing $1 million gain exclusion and protected-home/retirement rules uniformly, and an indexed $2 million net-worth screen modeled on § 877(a)(2)(B) for additional departure-tax waiver; retain the existing $80,000 tax-liability figure only as a simplified compliance safe harbor, not a wealth proxy. Apply prospectively and phase in exposure above the screen rather than a cliff.",
-          "adverse": "Preserve the unlimited-net-worth second route while lowering the gain exclusion or tightening the residence cutoff for everyone else.",
-          "harm": "A wealthy grandfathered person can avoid the transition tax entirely while a recent mover with a much smaller portfolio faces taxable unrealized gains and appraisal expense.",
-          "safeguard": "A net-worth test can force expensive appraisals or penalize people with valuable homes and little cash. Exclude protected pension/home interests from the additional screen, use thresholds and self-certification where plainly below it, and avoid double-counting shared property. The $2 million threshold is a policy proposal, not an existing RBT rule."
-        },
-        {
-          "title": "Defer tax until liquidity exists and coordinate foreign tax timing",
-          "citation": "Proposed § 900A(a), (c), (d)(1)(E)–(G), (e)(1); compare I.R.C. § 877A(b); I.R.C. §§ 901, 904.",
-          "change": "Add an asset-by-asset deferral election for property subject to deemed sale, with the tax assessed at election but payment due upon actual disposition or another defined realization event. Require proportionate security only where collection risk is demonstrated. Add a credit/recomputation when a foreign jurisdiction later taxes the same pre-election gain, limited to the attributable U.S. transition tax.",
-          "adverse": "Require immediate payment, shorten deferral, impose excessive security costs, or deny later credit for foreign tax on the same gain.",
-          "harm": "An elector may sell assets simply to pay U.S. tax on a fictitious sale, then pay the residence country on actual disposition without matching relief.",
-          "safeguard": "Indefinite deferral shifts collection risk and interest or security can itself strain cash. Specify realization events, affordable security and interest limits; avoid requiring property sales for small liabilities."
-        },
-        {
-          "title": "Use administrable valuation and correct the illiquid-asset reference",
-          "citation": "Proposed §§ 900(e)(2)–(4), 900A(c), (d)(1)(G), (d)(5), (e)(2)–(3).",
-          "change": "Replace § 900(e)(4)’s reference to § 900A(f)(5) with § 900A(d)(5). Permit a contemporaneous valuation date tied to the election’s effective date with published exchange-rate conventions, safe-harbor estimates and independent appraisal only for material disputed assets. Explicitly waive unnecessary asset lists for transition-exempt assets unless retained status actually requires them.",
-          "adverse": "Increase valuation lookback, require professional appraisal of every asset, or keep the broken statutory reference.",
-          "harm": "A filer can spend substantial sums reconstructing historical values and face uncertainty over whether an illiquid asset remains an ongoing U.S. reporting obligation.",
-          "safeguard": "Elector-selected values could distort future basis and create arbitrage; use consistent objective methodology and preserve the IRS’s ability to review material inconsistencies."
         }
       ]
     },
@@ -536,9 +458,9 @@
       ],
       "example": "A non-grandfathered worker has a $200,000 nonqualified foreign deferred-compensation interest that is subject to § 900A(a). The introduced bill treats the interest as distributed at valuation despite no payment. The amount actually included depends on basis, the gain exclusion and other rules; the local country might tax an actual payout years later.",
       "watch": [
-        "Align the trust exception with qualified foreign plans and explicitly address statutory social benefits, private arrangements and small employer schemes.",
-        "Protect accrued benefits, previously taxed contributions and lump sums; distinguish inaccessible benefits from investment assets.",
-        "Correct the deferred-compensation reference and coordinate local tax timing so an actual payout does not create a second tax without effective relief."
+        "Would a local retirement plan qualify for the departure-tax exception, and would a separate trust rule still apply?",
+        "Would accrued benefits, already-taxed contributions, lump sums or inaccessible balances be taxed before payment?",
+        "Would deferred-compensation or tax-credit rules leave a pension taxable in both countries at different times?"
       ],
       "consequence": "A retirement account can generate tax without making cash available. Leaving the trust rules intact can also preserve costly U.S. reporting despite an election.",
       "issueIds": [
@@ -549,32 +471,6 @@
         {
           "label": "IRS — foreign pension and annuity distributions",
           "url": "https://www.irs.gov/businesses/the-taxation-of-foreign-pension-and-annuity-distributions"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Recognize ordinary locally regulated retirement arrangements",
-          "citation": "Proposed § 900A(d)(1)(A), (d)(2)(A)–(C).",
-          "change": "Amend § 900A(d)(2) to include statutory social-insurance pension rights, government/public-service plans, regulated occupational arrangements and individual retirement plans recognized under residence-country law. Replace the rigid 5% concentration condition for genuine small-employer plans with a functional retirement-purpose and anti-abuse test. Preserve the express absence of a treaty requirement.",
-          "adverse": "Require U.S.-style plan structure, a treaty, or absolute compliance with participant concentration rules despite genuine local pension regulation.",
-          "harm": "An ordinary employee or pensioner outside U.S.-style plan systems can be treated as holding nonqualified deferred compensation and face accelerated tax before retirement.",
-          "safeguard": "Broad recognition could shelter private investment vehicles labeled pensions. Limit relief to genuine retirement arrangements with local regulatory oversight and anti-abuse rules, without discriminatory country lists."
-        },
-        {
-          "title": "Align pension trust status and reporting exceptions",
-          "citation": "Proposed §§ 900(a)(7)–(8), 900A(d)(2), 900C(5); I.R.C. §§ 671–679, 6048, 6677.",
-          "change": "Append qualified foreign retirement plans under § 900A(d)(2) to the trust exception in § 900(a)(7). Coordinate § 900(a)(8), § 6048 and § 6677 so a qualifying pension is not treated as a reporting trust solely because the local plan uses trust form; retain reporting for separate abusive or non-pension trusts.",
-          "adverse": "Leave the trust exception limited to §§ 219(g)(5)(A) and 7701(a)(37), or introduce a new pension trust filing penalty.",
-          "harm": "A qualifying plan can escape the deemed-sale rule while its trustor or beneficiary retains U.S.-person exposure, expensive trust reporting and penalties.",
-          "safeguard": "An unqualified trust might masquerade as a pension. Require proof of genuine plan status and payments while expressly preserving relief for lawful foreign schemes."
-        },
-        {
-          "title": "Prevent taxation of inaccessible deferred income",
-          "citation": "Proposed §§ 900A(d)(1), 900A(e)(4)(A)–(B), 900A(e)(5), 900C(1), (5).",
-          "change": "In § 900A(e)(4)(B)(ii), replace the apparent erroneous reference to § 900A(f)(1) with § 900A(d)(1), after conforming the exception to the intended deferred-compensation categories. Replace deemed distribution of protected inaccessible retirement interests with tax at actual receipt to the extent otherwise U.S.-taxable; credit previously taxed contributions, protect qualified plans and coordinate tax on actual local payouts.",
-          "adverse": "Accelerate taxation of nonvested or inaccessible entitlements, eliminate basis credit, or require payment before actual receipt.",
-          "harm": "A worker can incur federal tax on a pension balance or deferred pay not available for withdrawal and face another country’s tax years later.",
-          "safeguard": "Deferral without a realization rule can create untaxed amounts or disputes over vesting. Define actual receipt, preserve source rules, and reconcile earlier U.S. inclusion without duplicate credits."
         }
       ]
     },
@@ -592,9 +488,9 @@
       ],
       "example": "Assume a $100,000 net taxable investment gain and MAGI sufficiently above the applicable threshold that the entire gain enters the NIIT base. Even if local tax credits eliminate regular U.S. income tax, current NIIT can add $3,800. Every hypothetical one-percentage-point rate increase adds another $1,000 on the same base. No increase is assumed enacted.",
       "watch": [
-        "Screen full revenue provisions of Social Security, Medicare, budget and reconciliation bills for § 1411 rates, thresholds, definitions or new surtaxes.",
-        "Identify whether an amendment expressly allows relief for foreign income taxes against chapter 2A, including for Americans remaining on CBT.",
-        "Track transition and retained-asset treatment, treatment of married filers, and whether independent NIIT relief avoids a selective windfall."
+        "Would Social Security, Medicare, budget or other revenue bills increase the NIIT rate, broaden its base or introduce another investment surtax?",
+        "Would a change to foreign-tax-credit rules reduce or increase residual double taxation for people remaining on CBT?",
+        "Would retained assets, transitional relief or the treatment of married households change the financial results under RBT?"
       ],
       "consequence": "Residual double taxation directly reduces after-tax wealth. A later increase can amplify the difference between otherwise comparable residents.",
       "issueIds": [
@@ -625,32 +521,6 @@
           "label": "26 U.S.C. § 901 — ordinary foreign tax credit",
           "url": "https://uscode.house.gov/us/usc/119-118/t26/s901/"
         }
-      ],
-      "amendments": [
-        {
-          "title": "Authorize a direct foreign tax credit against NIIT",
-          "citation": "I.R.C. §§ 27(a), 901(a), 904, 1411(a), (e); proposed § 900(a).",
-          "change": "Add a subsection to § 1411 expressly allowing individuals a credit against chapter 2A tax for qualifying compulsory foreign income tax on the same net investment income, up to the NIIT attributable to that income. Allocate eligible foreign tax first to the ordinary chapter 1 credit, then to NIIT only to the extent unused; coordinate deductions and carryovers. Apply to U.S. citizens abroad whether or not they elect RBT.",
-          "adverse": "Increase NIIT or extend the base without independent foreign tax credits, or provide the credit exclusively to RBT electors.",
-          "harm": "Assuming sufficient MAGI, a $100,000 gain on which ordinary U.S. tax is fully offset can still produce $3,800 of NIIT. A one-point rate rise adds $1,000. Elective-only relief leaves the underlying problem intact.",
-          "safeguard": "An uncapped or duplicate credit can eliminate tax on unrelated gains. Limit relief to final unused tax on the same income and require no foreign tax documentation from persons with no NIIT liability."
-        },
-        {
-          "title": "Prevent high-income electors from receiving blanket NIIT exemption",
-          "citation": "I.R.C. § 1411(b), (d), (e); proposed §§ 900(a)(1), 900A(f).",
-          "change": "Amend § 1411(e) to state that § 900 treatment alone does not exclude a citizen elector from chapter 2A. Define the elector’s NIIT base and MAGI specifically for this chapter, preserving the applicable high-income thresholds and the direct foreign tax credit above. Exempt persons who certify income below the threshold from detailed worldwide reporting; require a limited NIIT schedule only when liable or when the IRS has a specific discrepancy.",
-          "adverse": "Retain blanket NIIT exemption for high-income electors while raising NIIT on citizens remaining on CBT, or demand worldwide returns from all electors to enforce the tax.",
-          "harm": "A wealthy grandfathered taxpayer can escape NIIT and transition tax while otherwise comparable CBT taxpayers accumulate recurring losses. Conversely, blanket worldwide disclosures recreate CBT complexity for ordinary retirees and workers.",
-          "safeguard": "The recommended rule intentionally retains residual NIIT for high-income electors where creditable foreign tax is insufficient; it can reduce their RBT advantage. Limit reporting to affected taxpayers, avoid duplicate tax, and publish clear thresholds and examples."
-        },
-        {
-          "title": "Protect thresholds, joint filers and future surtax coordination",
-          "citation": "I.R.C. § 1411(a)–(b), (d); I.R.C. §§ 901, 904, 7703; proposed § 900A(f).",
-          "change": "Index the § 1411(b) thresholds for inflation and amend joint/separate thresholds so marriage itself does not reduce the per-person threshold, with rules preventing double use. Require any new federal investment-income surtax to specify applicability to overseas citizens and include equivalent same-income foreign-tax-credit relief. Define expressly the treatment of grandfathered, trust-held and retained illiquid assets.",
-          "adverse": "Lower thresholds, broaden income definitions, penalize marriage or insert a new surtax in a Social Security or budget bill without cross-border coordination.",
-          "harm": "More middle-income households can become liable; combined taxation and differing election status can produce widening after-tax wealth disparities over time.",
-          "safeguard": "Indexing and marriage-neutral thresholds reduce revenue relative to unchanged law; avoid shifting thresholds through unrelated increases on lower-income overseas taxpayers, and assess fiscal and distributional effects."
-        }
       ]
     },
     {
@@ -667,9 +537,9 @@
       ],
       "example": "An employee abroad pays $15,000 in creditable local income tax and would otherwise owe $12,000 regular U.S. tax on the same foreign-source salary. If the full applicable credit offsets that U.S. tax under CBT, RBT saves no regular U.S. income tax on that salary. Other income, fees and any new withholding still determine the net result.",
       "watch": [
-        "Track treaty protocols, suspensions and restoration; identify the specific article and saving-clause exception for each income type.",
-        "Clarify sourcing and tax-credit coordination for pensions, capital gains, trusts and deemed sales, particularly where tax years differ.",
-        "Provide equivalent statutory protection in non-treaty jurisdictions when overlapping taxation would otherwise remain."
+        "Would a treaty amendment, suspension or termination change the relief available for a particular pension, salary or investment?",
+        "Would sourcing, credit limits, tax-year differences or deemed-sale rules leave tax payable in both countries?",
+        "Would statutory changes affect residents of countries without a comprehensive U.S. income-tax treaty?"
       ],
       "consequence": "Evaluate combined taxes in both countries, rather than assuming a lower U.S. bill means a lower worldwide bill.",
       "issueIds": [
@@ -689,32 +559,6 @@
           "label": "26 U.S.C. § 904 — credit limitations",
           "url": "https://uscode.house.gov/us/usc/t26/s904/"
         }
-      ],
-      "amendments": [
-        {
-          "title": "Create same-income credit relief independent of treaty and election",
-          "citation": "Proposed § 900(a)(6); I.R.C. §§ 894, 901(a), 904(a), (d).",
-          "change": "Add a limited statutory credit for compulsory final residence-country income tax on income also taxed by the United States when the ordinary § 904 source/category limitation prevents effective relief. Apply to overseas citizens under either regime, regardless of treaty; cap at attributable U.S. tax and net foreign tax after any credit or refund. Preserve greater relief under applicable treaty or existing statutory credits.",
-          "adverse": "Condition all double-tax relief on a treaty, an election or a certificate, or narrow creditable taxes without a replacement safeguard.",
-          "harm": "Residents without treaties and citizens who remain on CBT can pay both countries on the same income, especially pensions, capital gains and differently sourced receipts.",
-          "safeguard": "A credit for foreign tax already offset abroad could produce a double benefit; require proof of the final burden, and do not permit elective shifting of unrelated tax."
-        },
-        {
-          "title": "Coordinate different tax years and deemed-sale basis",
-          "citation": "Proposed §§ 900A(a), (c), (e)(2), 900C(6); I.R.C. §§ 901, 904(c), 905(c).",
-          "change": "Add a special § 904 carryback/recomputation for foreign tax paid after the year of a U.S. inclusion of the same gain or deferred income, without the ordinary carryback time barrier for the identified item. Permit matching by actual transaction and require adjustment for later foreign refunds under § 905(c). Protect previously taxed basis on return to CBT.",
-          "adverse": "Maintain mismatched timing or shorten credit carryback periods for electors while the foreign country taxes only actual receipt.",
-          "harm": "The U.S. and foreign country can each tax a single economic gain in separate years, leaving no available credit despite full documentary proof.",
-          "safeguard": "An unlimited reopening period burdens taxpayers and administration. Restrict the remedy to identified overlapping tax and establish a defined claims window after final foreign assessment."
-        },
-        {
-          "title": "Protect relief when treaties change or local laws differ",
-          "citation": "Proposed § 900(a)(6), 900C; I.R.C. §§ 894, 901, 911.",
-          "change": "Retain the saving-clause waiver for electors but add a statutory floor of same-income protection if a treaty terminates or is suspended. Require Treasury to issue country-and-income-specific guidance identifying treaty articles, exempt pensions, withholding and residence-country credit interactions before effective election. Permit penalty-free prospective revocation and transition protection when a material treaty change makes the election unfavorable.",
-          "adverse": "Withdraw treaty relief midyear, narrow the saving-clause waiver, or require residents of treaty-limited countries to remain locked in.",
-          "harm": "A retiree or worker who committed based on a valid treaty can suddenly face increased withholding or local tax without an effective remedy.",
-          "safeguard": "Statutory protections cannot bind another country or restore a suspended treaty. Limit U.S. relief to U.S. liability and verify actual foreign law; avoid promising bilateral outcomes."
-        }
       ]
     },
     {
@@ -731,9 +575,9 @@
       ],
       "example": "Two U.S. citizens living in the same country open identical local savings accounts at the same bank. A valid certificate can change FATCA classification for one. The other remains within existing reporting treatment. Both fall within the proposed nondiscrimination standard when its conditions apply, but bank compliance costs can differ.",
       "watch": [
-        "Separate local-account FATCA relief from income-tax election; cover both citizens in the example.",
-        "Require effective enforcement and complaints, specify account/product coverage and align intergovernmental agreement implementation.",
-        "Limit verification data, correct stale certificate entries, and address existing accounts and FBAR/reporting burdens independently."
+        "Would a change to FATCA certification affect how banks treat customers who elect RBT and those who remain on CBT?",
+        "Would the nondiscrimination standard or its implementation affect access to local accounts, mortgages and retirement income?",
+        "Would certificate verification, expiry, FBAR or other reporting changes increase or reduce compliance burdens?"
       ],
       "consequence": "Banking restrictions can affect access to salaries, pensions, mortgages or ordinary savings. A change in election status should not determine whether a resident can maintain a basic account.",
       "issueIds": [
@@ -749,32 +593,6 @@
         {
           "label": "26 U.S.C. § 1474 — current FATCA special rules",
           "url": "https://uscode.house.gov/us/usc/t26/s1474/"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Separate local-account reporting relief from RBT election",
-          "citation": "H.R. 11496 §§ 2(a), 4; proposed §§ 900(a)(5), 1474(f); I.R.C. §§ 1471–1472, 6038D; 31 U.S.C. § 5314.",
-          "change": "Replace the certificate-dependent exclusion in proposed § 1474(f)(1) for ordinary accounts held at regulated financial institutions in the citizen’s bona fide residence country with a same-country account exemption available to CBT and RBT residents alike. Amend § 6038D and 31 U.S.C. § 5314 to provide corresponding targeted reporting relief for those accounts, with ordinary reporting preserved for other accounts and material anti-abuse cases.",
-          "adverse": "Retain certificate-based exemptions only, or require electors to report the same local account under multiple systems.",
-          "harm": "Two U.S. citizens living in the same place and banking at the same institution face unequal compliance treatment. A bank retains an incentive to refuse or restrict service to the non-elector.",
-          "safeguard": "An unrestricted exemption could conceal assets or permit account shifting. Limit it to verified habitual residence and regulated local institutions, distinguish business/third-country accounts, and prohibit artificial routing."
-        },
-        {
-          "title": "Give nondiscrimination duties enforceable consequences",
-          "citation": "H.R. 11496 § 5(a)–(b), proposed § 1471(b)(1)(G); H.R. 11496 § 4; I.R.C. § 1471(b).",
-          "change": "Expand § 1471(b)(1)(G) to prohibit account opening, maintenance, closure, pricing and service restrictions based solely on U.S. citizenship or lawful tax-election status for otherwise eligible local residents. Direct Treasury to incorporate equivalent clauses in implementation agreements, provide a complaint channel, investigate and require corrective action or proportionate agreement sanctions with review rights.",
-          "adverse": "Retain a broad nominal nondiscrimination clause without enforcement, or exempt institutions operating under different implementing agreements.",
-          "harm": "Citizens can lose access to ordinary deposit or payment services even though the legislation purports to protect them. A bank may avoid the higher-cost category of customer.",
-          "safeguard": "A rigid duty cannot compel unlawful or imprudent banking. Preserve generally applicable AML, sanctions, creditworthiness and local legal requirements; use proportionate enforcement and coordinate with foreign regulators."
-        },
-        {
-          "title": "Protect certificate privacy and prevent erroneous loss of protection",
-          "citation": "Proposed §§ 900B(a)–(c), 1474(f)(1)–(2), 900C(3); I.R.C. § 6103.",
-          "change": "Replace the public bulk-search database under § 900B(c) with a restricted yes/no verification service for authorized institutions and the taxpayer; record only necessary status and validity dates, provide a correction and audit process, and allow continued reliance on a verified status during a short good-faith correction period. Separate proof of local account residence from the income-tax certificate.",
-          "adverse": "Publish additional identity details, deny data correction, or make banks immediately remove relief because of delayed database updates.",
-          "harm": "A clerical error or exposed identifier can trigger account restrictions, reporting, or privacy harms that a citizen cannot quickly correct from abroad.",
-          "safeguard": "Access controls can delay bank verification if implementation is unreliable. Require accessible electronic verification, time limits, audit logs and a manual fallback."
         }
       ]
     },
@@ -792,9 +610,9 @@
       ],
       "example": "A consultant in a country without a totalization agreement whose income tax is entirely offset under CBT can still owe U.S. self-employment tax and local social contributions if both systems cover the work. Even if RBT eliminates the remaining ordinary U.S. tax, a contribution liability that remains produces no additional savings.",
       "watch": [
-        "Clarify §§ 1401–1402 and payroll-tax status explicitly, including coverage credits and whether contribution changes affect future benefits.",
-        "Track taxable wage-base and rate increases, additional Medicare taxes, investment-income funding and amendments affecting benefit taxation.",
-        "Examine new totalization agreements and rules for residents without one."
+        "Would the legislation change U.S. self-employment tax, payroll contributions or future Social Security benefit accrual?",
+        "Would new Social Security financing measures change taxable earnings, contribution rates, Medicare taxes or benefit taxation?",
+        "Would a change to totalization coverage affect the possibility of contributions to two systems on the same work?"
       ],
       "consequence": "Income-tax relief alone does not settle the total cost of work or retirement benefit accrual.",
       "issueIds": [],
@@ -810,32 +628,6 @@
         {
           "label": "SSA — international Social Security agreements",
           "url": "https://www.ssa.gov/international/agreement_descriptions.html"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Make self-employment treatment express rather than implicit",
-          "citation": "Proposed § 900(a)(1); I.R.C. §§ 1401, 1402(b); Social Security Act § 233, 42 U.S.C. § 433.",
-          "change": "Add to § 1402(b) an express rule specifying that a valid RBT elector is nonresident for that subsection, subject to an applicable totalization agreement. Preserve earned coverage already accrued and provide an advance explanation of future coverage and benefit consequences before election. Coordinate with the agreement rules, rather than creating a blanket exemption from all social insurance.",
-          "adverse": "Leave the transition ambiguous or expressly impose full U.S. self-employment tax without relief for people already covered abroad.",
-          "harm": "A consultant could pay both social-insurance systems despite an income-tax election; unexpected changes also affect retirement contributions and future benefits.",
-          "safeguard": "Removing contributions can lower future U.S. benefit accrual or eligibility for workers relying on that coverage. Require an individualized coverage explanation and clear optional coverage only where legally and fiscally authorized."
-        },
-        {
-          "title": "Address duplicate payroll contributions in non-agreement countries",
-          "citation": "I.R.C. §§ 1401–1402, 3101, 3111, 3121; 42 U.S.C. § 433.",
-          "change": "Authorize a capped domestic offset or coordinated exemption for compulsory foreign social-insurance contributions on the same covered earnings in countries without a totalization agreement, separately from income-tax credits. Direct SSA and Treasury to define qualifying coverage and credit assignment; preserve employer/worker accrued rights and pursue bilateral agreements.",
-          "adverse": "Expand taxable payroll or Medicare earnings without any foreign-coverage coordination, or make relief contingent on RBT alone.",
-          "harm": "Citizens abroad may contribute to two systems on the same work income and cannot rely on an income-tax treaty to resolve duplicate social insurance.",
-          "safeguard": "A unilateral exemption can create gaps or duplicate benefit credits. Condition it on verified actual foreign coverage, specify benefit-credit effects and fund any compensating coverage policy explicitly."
-        },
-        {
-          "title": "Review new Social Security revenue measures for cross-border impact",
-          "citation": "I.R.C. §§ 86, 1401, 1402, 3101, 3111, 1411; proposed § 900(a).",
-          "change": "Require a separate cross-border applicability and coordination provision in legislation increasing payroll, self-employment or investment-income taxes or changing taxation of benefits. Preserve direct same-income tax relief, make benefit-tax changes residence-neutral, and publish coverage and benefit illustrations for non-agreement residents before implementation.",
-          "adverse": "Raise taxable wage caps, rates, or benefit taxes without clarifying application to citizens abroad, or offer protection only under RBT.",
-          "harm": "Workers may experience higher taxes in both systems, and pensioners may lose disposable benefit income while already exposed to ordinary source-country withholding.",
-          "safeguard": "Broad exemptions can weaken contribution-based funding or generate benefit inequity. Specify which amounts are contributions versus income taxes, protect accrued rights and obtain distributional and fiscal analysis."
         }
       ]
     },
@@ -853,9 +645,9 @@
       ],
       "example": "Two adults need initial certificates: $500 in issuance taxes before professional or valuation fees. If one later misses a covered annual report and the failure continues long enough to reach the statutory cap, the unindexed penalty can reach $2,000 for that failure absent reasonable cause.",
       "watch": [
-        "Use records already held by the IRS; clarify scope of asset lists, evidence, grandfathered and simplified filings, and access from abroad.",
-        "Provide predictable processing, affordable fees, correction opportunities, review rights and automatic reasonable-cause protection for documented delays.",
-        "Monitor dates of enactment, election availability, effective years, termination notice deadlines, and implementation guidance."
+        "Would lookback periods, required records, asset lists or certification rules increase the cost of qualifying for RBT?",
+        "Would certificate fees, processing delays, correction rights or penalties change the financial consequences of an election?",
+        "Would effective dates, deadlines or implementing guidance affect how and when overseas taxpayers can elect or revoke RBT?"
       ],
       "consequence": "A low-income elector with little existing U.S. tax can pay more in fees and professional costs than the election saves.",
       "issueIds": [
@@ -865,33 +657,7 @@
         "RBT-007",
         "RBT-012"
       ],
-      "references": [],
-      "amendments": [
-        {
-          "title": "Replace duplicative certification and make compliance remediation available",
-          "citation": "H.R. 11496 § 3; proposed §§ 900(c)(2)–(3), 900A(f)(1), 900(e)(2).",
-          "change": "Amend § 900(c)(2)(A)(i) to accept prior filed returns and IRS-held information without resubmission unless a material discrepancy is identified; provide simplified self-certification and correction for nonwillful omissions. Replace discretionary “may” in H.R. 11496 § 3(a) with a duty to establish a streamlined program for qualifying nonresident citizens, with published eligibility, reasonable-cause penalty relief, and appeal.",
-          "adverse": "Require certified copies of every prior return, expand the lookback, or make discretionary compliance relief unavailable to ordinary late filers.",
-          "harm": "Citizens who have complex histories, limited resources or records held abroad can face substantial professional fees and delayed eligibility even when no tax was owed.",
-          "safeguard": "Relaxed proof could facilitate intentional noncompliance. Retain fraud enforcement, targeted examination and the requirement to pay properly assessed tax; do not promise blanket forgiveness."
-        },
-        {
-          "title": "Make fees affordable and processing predictable",
-          "citation": "Proposed §§ 900(c)(1)–(3), 900B(d), 900C(4).",
-          "change": "Replace the § 900B(d) $250 issuance tax with a cost-based fee capped at $250 and automatically waived for qualifying low-income individuals and specified children; prohibit a fee for corrections or reissuance caused by agency error. Require electronic submission from abroad, receipt confirmation, a 60-day determination and an appeal or provisional effective-date protection when agency delay exceeds the deadline.",
-          "adverse": "Raise the fee, impose annual renewal fees or delay eligibility while an application is pending after complete timely submission.",
-          "harm": "Two adult applicants already face $500 in ordinary issuance taxes before adviser costs; unnecessary repeat fees and processing delays can exceed expected annual tax savings.",
-          "safeguard": "Fee waivers and mandatory processing require administrative capacity and a clear eligibility standard. Avoid demanding a full worldwide return merely to show hardship."
-        },
-        {
-          "title": "Add notice, cure and review before automatic penalties",
-          "citation": "Proposed §§ 900(c)(4)(B), 900(e)(2)–(3), 6678(a)–(c); I.R.C. §§ 6662, 6664.",
-          "change": "Replace automatic initial § 6678 penalties with written notice and a 90-day opportunity to cure for nonwillful failures; limit continuing penalties to intentional or unresolved material failures after notice. Add administrative appeal and judicial prepayment review analogous to deficiency review or expressly restore applicable procedures, while preserving reasonable-cause relief.",
-          "adverse": "Increase penalties, remove reasonable cause, impose per-asset penalties or exclude meaningful review for all late filings.",
-          "harm": "One covered failure can generate $2,000 at the unindexed statutory maximum even with no income-tax deficiency. Per-asset assessments could multiply the burden.",
-          "safeguard": "Long cure periods can delay enforcement for deliberate failures. Apply the protection to good-faith conduct, retain proportionate sanctions for fraud, and use reliable overseas notice."
-        }
-      ]
+      "references": []
     },
     {
       "id": "employment",
@@ -907,9 +673,9 @@
       ],
       "example": "A remote employee works 20 days in the United States and 200 days abroad for an overseas employer. The proposed residence test and wage-sourcing tests address different questions. Even if the employee remains nonresident under the 120-day rule, the U.S. workdays can create U.S.-source wages.",
       "watch": [
-        "Clarify sourcing for mixed-location work, deferred compensation and self-employment alongside treaty employment provisions.",
-        "Examine modifications to §§ 901 and 911, new surtaxes or exclusions, and whether U.S. work or employment changes jeopardize RBT.",
-        "Track rules for foreign businesses with U.S. customers, offices, or effectively connected income."
+        "Would changes to wage sourcing, workdays or deferred compensation alter the treatment of income earned across borders?",
+        "Would changes to foreign tax credits, the foreign earned income exclusion or new surtaxes affect the cost of remaining on CBT?",
+        "Would business-income and effectively connected income rules change U.S. tax exposure for overseas firms and remote workers?"
       ],
       "consequence": "RBT can simplify foreign salary tax without eliminating U.S.-source wages or local tax. The benefit can be small where existing credits fully offset CBT.",
       "issueIds": [],
@@ -917,32 +683,6 @@
         {
           "label": "IRS — source and classification of earned income",
           "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion-what-is-foreign-earned-income"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Clarify source and allocation for cross-border work",
-          "citation": "Proposed § 900(a)(1)–(3); I.R.C. §§ 861(a)(3), 862(a)(3), 863, 864, 871(b).",
-          "change": "Add a rule in § 900C requiring published service-location allocation for compensation, remote work, bonuses, options and mixed-period services; provide an administrable workday safe harbor when no more accurate allocation is available. Preserve applicable § 861 exceptions and treaty protections and distinguish presence days from income-source days.",
-          "adverse": "Deem foreign-performed services U.S.-source merely because the employer, customer or bank is in the United States, or impose an inflexible gross sourcing rule.",
-          "harm": "Remote workers and local entrepreneurs could pay U.S. income tax on work performed abroad even after RBT and pay tax again where the work is performed.",
-          "safeguard": "A workday rule may misallocate equity or deferred compensation. Allow the method that reflects actual service periods with simple documentation and correct source-specific exceptions."
-        },
-        {
-          "title": "Preserve existing credits and exclusions for CBT residents",
-          "citation": "I.R.C. §§ 901, 904, 911; proposed § 900(a).",
-          "change": "Insert a savings clause in the Act stating that no election requirement or certificate limits eligibility for existing §§ 901, 904 or 911 relief. Index existing exclusion amounts as provided by current law and require explicit same-income credit coordination in any replacement or new surtax provision.",
-          "adverse": "Repeal or narrow § 911 or § 901 for overseas citizens who do not elect RBT, or tax excluded earnings indirectly without coherent credits.",
-          "harm": "Residents who already owe little regular U.S. tax due to local taxes or an exclusion may be pressured to elect despite pension, asset or eligibility risks.",
-          "safeguard": "Overlapping relief can result in duplicate benefits if credits are also awarded for taxes paid on excluded income. Preserve current coordination including § 911(d)(6)."
-        },
-        {
-          "title": "Avoid treating ordinary overseas businesses as U.S. businesses by default",
-          "citation": "I.R.C. §§ 864(b)–(c), 871(b); proposed §§ 900(a)(1), (c)(4), 900C.",
-          "change": "Add a clarifying § 900C mandate that foreign services and business activity conducted outside the United States are not effectively connected solely because customers or payment intermediaries are American; apply established trade-or-business and permanent-establishment rules as appropriate, including separate treatment for an actual U.S. office or operations. Provide prospective guidance and correction before penalties.",
-          "adverse": "Expand effectively connected income through customer-location presumptions or retroactive administrative interpretations.",
-          "harm": "Small overseas businesses could pay tax and incur filing costs in both countries even when they perform the work abroad.",
-          "safeguard": "An overly broad exclusion could shelter income from genuine U.S. operations. Preserve existing source, U.S. office and effectively connected income rules and treaty-specific limitations."
         }
       ]
     },
@@ -960,9 +700,9 @@
       ],
       "example": "Assume $10,000 of ordinary taxable U.S.-source portfolio dividends and no treaty or statutory exception. Nonresident withholding at 30% would be $3,000. If the actual citizen-rate U.S. tax attributable to those dividends under CBT is $1,500, the U.S. tax increases by $1,500 before any residence-country tax or credit.",
       "watch": [
-        "Look for special withholding protections, deductions, treaty rates, treatment of taxable distributions and capital-gain source rules.",
-        "Clarify withholding documentation, corrections, cross-border credit relief and treatment of real-estate sales.",
-        "Ensure comparison of net versus gross tax bases, rather than comparing headline rates alone."
+        "Would changes to treaty rates, withholding, deductions or exemptions affect the U.S. tax on dividends, pensions or rents?",
+        "Would documentation, refund or real-estate rules change the amount withheld or the timing of refunds?",
+        "Would the tax apply to gross receipts or net income, and how would that affect the total financial result?"
       ],
       "consequence": "Some citizens with U.S.-source income can pay more under RBT even when foreign-source income receives relief.",
       "issueIds": [],
@@ -974,32 +714,6 @@
         {
           "label": "IRS — U.S. rental property",
           "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens-real-property-located-in-the-us"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Cap ordinary U.S. withholding by a transparent alternative",
-          "citation": "I.R.C. §§ 1, 63, 871(a)–(b), 1441; proposed §§ 900(a)(1), (6), 900C(2).",
-          "change": "Create an elective net-tax computation for eligible citizen electors’ U.S.-source investment income, applying appropriate ordinary or preferential citizen rates to that U.S. income after attributable deductions, without exceeding current nonresident or treaty liability. Permit excess withholding recovery through a short-form filing with necessary rate information and preserve statutory exemptions.",
-          "adverse": "Mandate 30% gross-basis tax regardless of deductions, reduce treaty-rate availability, or reclassify exempt investment payments.",
-          "harm": "On $10,000 of taxable U.S. portfolio dividends without treaty relief, $3,000 withholding can exceed the $1,500 tax a qualifying citizen paid under CBT.",
-          "safeguard": "A computation that ignores other income could grant unintended low-rate treatment to high-income electors. Define limited rate-setting information or targeted anti-abuse rules, without requiring a worldwide return from ordinary taxpayers."
-        },
-        {
-          "title": "Preserve real-estate net taxation and prevent overwithholding",
-          "citation": "I.R.C. §§ 871(d), 897, 1445; proposed § 900A(d)(1)(E).",
-          "change": "Preserve the U.S. real-property departure-tax exception and statutory § 871(d) net-income election. Require accessible certification and timely refund/withholding adjustment for eligible electing citizens under § 1445, using net taxable gain and basis information; clarify residence-country credit coordination through applicable treaty or same-income relief.",
-          "adverse": "Revoke the net-rental election or mandate withholding without considering a documented low or zero gain.",
-          "harm": "Taxes calculated on gross rent or sales proceeds can exceed tax on actual profit and force owners to finance excessive withholding.",
-          "safeguard": "Underwithholding can jeopardize collection and create later debt; retain FIRPTA collection security while allowing documented reductions and timely refunds."
-        },
-        {
-          "title": "Guarantee accurate payer classification and refunds",
-          "citation": "Proposed §§ 900(c)(2)(A)(ii), 900C(1)–(3); I.R.C. §§ 1441, 1461, 6402.",
-          "change": "Provide a uniform electronic status and treaty-eligibility notice, accessible to payers and electors, with advance effective dates, correction and safe-harbor reliance. Add a statutory expedited refund process for demonstrable erroneous withholding and protect unaffected treaty or statutory exemption claims.",
-          "adverse": "Require different notices for each payer with immediate penalties, delay refunds indefinitely or deny treaty treatment during agency processing delays.",
-          "harm": "Incorrect classification can reduce monthly income and leave overseas recipients financing the U.S. Treasury while awaiting refunds.",
-          "safeguard": "Safe harbors must not shield deliberate underwithholding. Use verified data, payer correction procedures and liability for intentional misstatements."
         }
       ]
     },
@@ -1017,9 +731,9 @@
       ],
       "example": "An elector buys shares in a local investment fund during RBT and returns to CBT several years later. The introduced bill directs Treasury to address PFIC holding periods and basis on reentry, but does not itself supply a universal reset for that fund. The owner cannot safely assume the entire RBT-period gain will be ignored after returning.",
       "watch": [
-        "Require clear opening and closing basis rules, treatment of earnings accumulated during RBT, and protection against duplicate income inclusions.",
-        "Specify which CFC/PFIC, trust and other foreign-entity reporting requirements end or resume, including grandfathered assets.",
-        "Define anti-abuse rules and ensure ordinary local savers and business owners have administrable reentry procedures."
+        "Would basis or accumulated-earnings rules change the tax due when an elector returns to CBT?",
+        "Would retained-status, foreign-company, local investment-fund or trust reporting rules still apply during RBT?",
+        "Would transition and anti-abuse provisions affect investments acquired while RBT was in effect?"
       ],
       "consequence": "A later move or termination can revive complex reporting and tax exposure on ordinary foreign investments that were acquired in good faith during RBT.",
       "issueIds": [
@@ -1035,32 +749,6 @@
         {
           "label": "IRS — reporting foreign corporations",
           "url": "https://www.irs.gov/individuals/international-taxpayers/certain-taxpayers-related-to-foreign-corporations-must-file-form-5471"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Set clear basis and earnings rules when CBT resumes",
-          "citation": "Proposed §§ 900A(e)(2)–(3), 900C(6)(A)–(E); I.R.C. §§ 951, 951A, 956, 959, 961, 1291–1298.",
-          "change": "Convert § 900C(6) from a general guidance mandate to an operative transition rule: establish documented fair-market-value entry basis on reentry for eligible foreign assets acquired during RBT or gains otherwise outside U.S. taxing jurisdiction; separately track previously taxed and grandfathered property; exclude pre-reentry earnings from automatic duplicate inclusion where previously taxed or validly outside U.S. tax, with targeted anti-abuse exceptions.",
-          "adverse": "Tax all accumulated RBT-period gains and foreign company earnings on reentry without a basis reset or credit.",
-          "harm": "Ordinary investors who acquire local funds during RBT can unexpectedly face retroactive U.S. tax and complex foreign-company inclusions upon an involuntary return.",
-          "safeguard": "A blanket reset can erase genuinely deferred pre-election gains. Distinguish prior CBT gains, taxes already paid and assets acquired during RBT, with consistent documented valuation."
-        },
-        {
-          "title": "Limit retained status and clarify foreign entity reporting",
-          "citation": "Proposed §§ 900(a)(4), (7)–(9), 900(e)(1)–(3), 900C(5)–(6); I.R.C. §§ 6038, 6046, 6048, 1298(f).",
-          "change": "Specify in § 900 which income and reporting provisions survive retained U.S.-person treatment for identified trusts and illiquid assets. Exclude ordinary eligible foreign companies and regulated local investment funds from overlapping filing solely by citizenship when valid RBT applies; require only a simplified retained-property statement for actual retained positions. Preserve necessary anti-abuse and U.S.-source reporting.",
-          "adverse": "Retain all CFC, PFIC and trust forms regardless of election, or impose penalties on funds acquired while an individual was treated as nonresident.",
-          "harm": "Local investment and business ownership can remain disproportionately expensive because of U.S. filings and potential penalties even when ordinary foreign-source income is relieved.",
-          "safeguard": "Broad form exclusions can obscure material ownership and related-party transactions. Limit the waiver to eligible nonresident activities and use focused reporting above materiality thresholds."
-        },
-        {
-          "title": "Constrain anti-abuse and transition rules to actual avoidance",
-          "citation": "Proposed §§ 900(c)(4), 900A(e)(3)–(5), 900C(6)–(7); I.R.C. §§ 83, 1291–1298.",
-          "change": "Require prospective regulations for stock options, deferred pay, fund holding periods, attribution and business profits with explicit grandfathering for ordinary transactions completed in good faith. Limit anti-abuse rules to transactions having a principal tax-avoidance purpose and give notice and correction for nonwillful basis or status errors.",
-          "adverse": "Authorize retroactive recategorization or automatic penalties for ordinary local retirement investments and business holdings.",
-          "harm": "An elector can incur unanticipated tax and liability for years of investments made while the United States treated that person as nonresident.",
-          "safeguard": "An overly narrow anti-abuse test may permit artificial schemes. Preserve objective related-party and anti-deferral rules, and ensure the good-faith protection does not immunize intentional evasion."
         }
       ]
     },
@@ -1078,9 +766,9 @@
       ],
       "example": "A U.S. citizen elects RBT, lives abroad and leaves a foreign home to family. The foreign home may still be part of the citizen’s U.S. gross estate; whether any actual estate tax is due depends on valuation, applicable exclusions, credits and treaty rules. RBT is not a transfer-tax exemption.",
       "watch": [
-        "Track estate and gift tax amendments and any explicit treatment of electing citizens, overseas assets and mixed-citizenship spouses.",
-        "Check independent estate-tax treaties, credit provisions and potential reporting obligations for gifts and inheritances.",
-        "Watch state conformity or residency developments separately from federal RBT legislation."
+        "Would estate or gift tax legislation change the treatment of overseas assets, inheritances or mixed-citizenship spouses?",
+        "Would separate estate-tax treaties, transfer-tax credits or cross-border gift reporting affect a family’s overall liability?",
+        "Would state residency, domicile or conformity rules change independently of federal income-tax treatment?"
       ],
       "consequence": "Income-tax savings need not resolve inheritance taxation or family transfer obligations. Avoid basing estate-planning decisions on RBT alone.",
       "issueIds": [],
@@ -1092,32 +780,6 @@
         {
           "label": "26 U.S.C. § 2014 — foreign death-tax credit",
           "url": "https://uscode.house.gov/us/usc/119-136/t26/s2014/"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Expressly coordinate estate taxation and foreign death-tax credits",
-          "citation": "H.R. 11496 § 2(a), proposed § 900(a) (subtitle A); I.R.C. §§ 2001, 2010, 2014, 2031–2046.",
-          "change": "Add a separate subtitle B amendment to § 2014 allowing limited credit for qualifying final residence-country death or inheritance taxes attributable to the same estate property where existing situs restrictions prevent credit; cap it at attributable U.S. estate tax and net foreign tax after treaty relief. Retain existing U.S. estate inclusion and applicable exclusions unless Congress expressly changes them.",
-          "adverse": "Narrow estate-tax credits or exemptions for citizens abroad, or imply that RBT income-tax status automatically removes a citizen’s estate from subtitle B.",
-          "harm": "Families may pay overlapping death taxes on the same foreign property or make plans based on a false assumption that RBT removes worldwide transfer-tax exposure.",
-          "safeguard": "A credit exceeding attributable U.S. tax would shelter unrelated wealth. Coordinate existing § 2014 limitations and estate treaties, prohibit duplicate credits and assess distributional effects."
-        },
-        {
-          "title": "Protect ordinary cross-border gifts and mixed-nationality families",
-          "citation": "I.R.C. §§ 2501, 2512, 2523(i), 6039F; proposed § 900(a)(5).",
-          "change": "Clarify that the Act does not change gift or estate tax citizenship status. Add a limited credit mechanism in chapter 12 for qualifying compulsory foreign gift tax on the same property transfer, capped at attributable U.S. gift tax, and require clear guidance on mixed-nationality spousal gifts and foreign gift reporting exceptions. Preserve existing statutory exclusions.",
-          "adverse": "Remove ordinary gift exclusions or require RBT certification to obtain any relief for duplicate gift tax or routine family transfers.",
-          "harm": "Mixed-citizenship spouses and families transferring legitimately earned savings or a foreign home can face two tax systems and costly reporting.",
-          "safeguard": "Broad exemptions may enable transfer-tax avoidance. Use actual final tax, common valuations and anti-abuse coordination; do not waive tax on unrelated transfers."
-        },
-        {
-          "title": "Avoid misleading claims about state taxation",
-          "citation": "Proposed § 900(a); separate state residency, domicile, tax and conformity statutes.",
-          "change": "Add a federal implementation provision directing Treasury to state expressly that a federal RBT election does not determine state domicile or tax residence, publish links to state authorities and identify federal conformity issues. Invite states to adopt independent objective nonresident safe harbors for bona fide overseas residents; do not purport to amend state codes through a federal income-tax election.",
-          "adverse": "Require federal certificates as exclusive proof of state nonresidence or market RBT as automatically eliminating all state liability.",
-          "harm": "People abroad can overlook state filing obligations or continue to face state domicile disputes after federal relief, with interest and penalties.",
-          "safeguard": "Federal guidance cannot control individual state law; any state safe harbor requires that state’s legislative action and must protect genuine overseas residents without creating sham domicile."
         }
       ]
     },
@@ -1134,9 +796,9 @@
       ],
       "example": "A parent elects RBT and a child qualifies as a specified child. The child's election-specific dependent exclusion requires reassessment of qualifying-child benefits even if the child otherwise meets normal requirements.",
       "watch": [
-        "Preserve otherwise eligible dependent and qualifying-child status under § 152.",
-        "Clarify mixed-spouse filing and deductions under §§ 63 and 6013.",
-        "Prevent duplicate benefits without penalizing families for legitimate residence-based elections."
+        "Would the election-specific dependent or qualifying-child exclusion alter benefits for otherwise eligible households?",
+        "Would mixed CBT/RBT filing status, deductions or credits change the household’s combined income-tax liability?",
+        "Would changes to specified-child rules affect families in which only some members elect RBT?"
       ],
       "consequence": "Household-level loss of credits or deductions can offset individual income-tax relief; evaluate the actual credits and eligibility rather than assuming every family loses a particular benefit.",
       "issueIds": [
@@ -1154,32 +816,6 @@
         {
           "label": "26 U.S.C. § 6013",
           "url": "https://uscode.house.gov/us/usc/t26/s6013/"
-        }
-      ],
-      "amendments": [
-        {
-          "title": "Preserve ordinary dependent status",
-          "citation": "H.R. 11496 § 2(c); I.R.C. § 152(b).",
-          "change": "Strike bill § 2(c) and conform the exceptions in proposed § 900(b)(2) and (c) to preserve the existing § 152 tests without election-based disqualification.",
-          "adverse": "Retain the categorical election-only restriction.",
-          "harm": "Otherwise eligible household members can lose dependent or qualifying-child status solely because an election applies.",
-          "safeguard": "Preserve ordinary age, residence, relationship, support, joint-return and other statutory eligibility tests."
-        },
-        {
-          "title": "Clarify mixed-election filing treatment",
-          "citation": "I.R.C. §§ 63(c)(6)(B), 6013(a), (g)–(h); proposed § 900.",
-          "change": "Specify whether spouses with different election status can elect a joint computation without automatically terminating foreign-source treatment and clarify deduction allocation and income reporting.",
-          "adverse": "Force mixed-election spouses into a less favorable filing position without transition or explanation.",
-          "harm": "Additional household tax and compliance work can negate the election's benefit.",
-          "safeguard": "Prevent duplicate deductions or credits and require consistent income allocation."
-        },
-        {
-          "title": "Protect qualifying family benefits",
-          "citation": "I.R.C. §§ 24, 152; proposed § 900(b)(2).",
-          "change": "Preserve eligibility for otherwise available child-related benefits where election status is the only disqualifying factor; retain all other credit requirements and explicit anti-duplication rules.",
-          "adverse": "Automatically disqualify children because a parent elects residence-based treatment.",
-          "harm": "Families with the same income and residence can experience different household tax costs solely because of election status.",
-          "safeguard": "Do not create entitlement where other existing credit requirements are not met."
         }
       ]
     }

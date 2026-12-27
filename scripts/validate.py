@@ -30,12 +30,8 @@ for item in data["impactWatch"]:
     watch_ids.add(item["id"])
     assert isinstance(item["problem"], list) and len(item["problem"]) >= 2 and all(isinstance(p,str) and len(p)>80 for p in item["problem"])
     assert isinstance(item["watch"], list) and len(item["watch"]) >= 2 and all(isinstance(p,str) and len(p)>20 for p in item["watch"])
-    assert isinstance(item["amendments"], list) and len(item["amendments"]) >= len(item["problem"]), "Missing problem-specific amendment"
-    for amendment in item["amendments"]:
-        for key in ("title","citation","change","adverse","harm","safeguard"):
-            assert isinstance(amendment.get(key),str) and amendment[key].strip(), (item["id"],key)
-        assert ("§" in amendment["citation"] or "U.S.C." in amendment["citation"]), "Missing statutory reference"
-        assert all(len(amendment[k])>40 for k in ("change","adverse","harm","safeguard")), "Incomplete amendment analysis"
+    assert "amendments" not in item, "Public impact analysis must not include draft amendment recommendations"
+    assert all(question.endswith("?") for question in item["watch"]), "Monitoring questions must be neutral questions"
     assert isinstance(item["references"], list)
     for ref in item["references"]:
         assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and urlsplit(ref["url"]).hostname in {"www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov","www.govinfo.gov"}, ref

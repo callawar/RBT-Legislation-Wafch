@@ -441,17 +441,16 @@ assert.match($('#impactWatch').innerHTML,/\$3,800/);
 assert.match($('#impactWatch').innerHTML,/Christensen opinion/);
 assert.match($('#impactWatch').innerHTML,/Statutory references and related analysis/);
 assert.match($('#impactWatch').innerHTML,/loss of foreign tax residence/);
-assert.match($('#impactWatch').innerHTML,/What to look for in new text/);
-assert.equal(data.impactWatch.reduce((sum,w)=>sum+w.amendments.length,0),42);
-assert.equal(($('#impactWatch').innerHTML.match(/class="watch-rec"/g)||[]).length,42);
-assert.equal(($('#impactWatch').innerHTML.match(/Recommended statutory change/g)||[]).length,42);
-assert.equal(($('#impactWatch').innerHTML.match(/Harmful amendment or omission to monitor/g)||[]).length,42);
-assert.equal(($('#impactWatch').innerHTML.match(/Potential cost or risk of the recommendation/g)||[]).length,42);
+assert.equal(($('#impactWatch').innerHTML.match(/What to monitor in future legislation/g)||[]).length,14);
+assert.doesNotMatch($('#impactWatch').innerHTML,/Recommended amendments|Recommended statutory change|class="watch-rec"|Harmful amendment or omission to monitor|Potential cost or risk of the recommendation/);
 for(const entry of data.impactWatch){
-  entry.amendments.forEach((a,i)=>assert.ok($('#impactWatch').innerHTML.includes(`id="amend-${entry.id}-${i+1}"`)));
+  assert.equal("amendments" in entry,false);
+  assert.ok(entry.watch.every(question=>question.endsWith("?")));
 }
-assert.match($('#impactWatch').innerHTML,/Replace § 900\(e\)\(4\)/);
-assert.match($('#impactWatch').innerHTML,/direct foreign tax credit against NIIT/);
+const sourcesPage = fs.readFileSync(new URL("../sources.html",import.meta.url),"utf8");
+assert.doesNotMatch(sourcesPage,/recommended amendments|recommended statutory amendments|amendment priorities|drafting proposals/i);
+assert.doesNotMatch(homePage,/recommended legislative amendments/i);
+assert.doesNotMatch(legislationPage,/Review proposed amendments/i);
 assert.match($('#impactWatch').innerHTML,/Section 1411|§ 1411/);
 assert.match($('#impactWatch').innerHTML,/NIIT: double taxation and future surtax increases/);
 assert.match($('#impactWatch').innerHTML,/25.5%/);

@@ -43,7 +43,19 @@ try {
      await visible(page,'.page-banner h1');
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
-     if(slug==='sources') await visible(page,'#impactWatch .watch-impact');
+     if(slug==='sources') {
+       await visible(page,'#impactWatch .watch-impact');
+       assert.equal(await page.locator('#impactWatch .watch-impact').count(),14);
+       assert.equal(await page.locator('#impactWatch .watch-rec').count(),0);
+       assert.equal(await page.locator('#impactWatch .watch-problem').count(),14);
+       assert.equal(await page.locator('#impactWatch .watch-case').count(),14);
+       assert.equal(await page.locator('#impactWatch .watch-consequence').count(),14);
+       assert.equal(await page.locator('#impactWatch .watch-monitoring').count(),14);
+       await page.locator('#impactWatch .watch-monitoring>summary').first().click();
+       assert.equal(await page.locator('#impactWatch .watch-monitoring').first().getAttribute('open'),'');
+       await noOverflow(page,`${width}px expanded impact monitoring questions`);
+       await page.locator('#impactWatch .watch-monitoring>summary').first().click();
+     }
      await noOverflow(page,`${width}px ${slug}`);
      const menu=page.locator('.mobile-menu-toggle');
      const nav=page.locator('#main-navigation');
