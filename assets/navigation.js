@@ -10,8 +10,11 @@
     if (restoreFocus) toggle.focus();
   };
   const sync = () => {
+    const active=document.activeElement, fromNav=nav.contains(active), fromToggle=active===toggle;
     toggle.hidden = !compact.matches;
     setOpen(false);
+    if(compact.matches&&fromNav) toggle.focus({preventScroll:true});
+    else if(!compact.matches&&fromToggle) (nav.querySelector('[aria-current="page"]')||nav.querySelector("a"))?.focus({preventScroll:true});
   };
   sync();
   if (compact.addEventListener) compact.addEventListener("change", sync);
@@ -23,8 +26,35 @@
       setOpen(false, true);
     }
   });
+  // A disclosure is not a modal. Close it when keyboard focus travels beyond it.
+  document.addEventListener("focusin", event => {
+    if (compact.matches && toggle.getAttribute("aria-expanded") === "true" &&
+        !nav.contains(event.target) && event.target!==toggle) setOpen(false);
+  });
   document.addEventListener("click", event => {
     if (compact.matches && toggle.getAttribute("aria-expanded") === "true" &&
         !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
   });
+  // Retain ordinary fragment URLs and browser history, but put keyboard focus
+  // at the destination rather than leaving it on a link far above the content.
+  const focusFragment=()=>{
+    let id;
+    try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if(!id)return;
+    if(id==="top"){document.querySelector(".brand")?.focus({preventScroll:true});return;}
+    const target=document.getElementById(id);
+    if(!target||target.closest("[hidden]"))return;
+    for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.matches("details:not([open])"))parent.open=true;
+    if(target.matches("details"))target.open=true;
+    const focusTarget=target.matches("details")?target.querySelector("summary")||target:target;
+    if(!focusTarget.matches("a[href],button,input,select,textarea,summary,[tabindex]"))focusTarget.tabIndex=-1;
+    focusTarget.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  };
+  window.addEventListener("hashchange",focusFragment);
+  document.addEventListener("click",event=>{
+    const link=event.target.closest?.('a[href^="#"]');
+    if(link&&link.hash===location.hash&&!event.defaultPrevented&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)requestAnimationFrame(focusFragment);
+  });
+  if(location.hash)requestAnimationFrame(focusFragment);
 })();

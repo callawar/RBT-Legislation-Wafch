@@ -34,7 +34,7 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.55.0 axe-core@4.10.3
       - name: Verify mobile and desktop layouts
         env:
-          VISUAL_AUDIT: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+          VISUAL_AUDIT: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: |
           if command -v google-chrome >/dev/null; then
             CHROMIUM_CHANNEL=chrome node tests/web-audit.mjs
@@ -43,4 +43,35 @@ jobs:
             npx playwright install --with-deps chromium
             node tests/web-audit.mjs
             node tests/mobile-browser.mjs
+          fi
+
+  cross-browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Install browser engine
+        run: |
+          if [ "${{ matrix.engine }}" != "chromium" ] || ! command -v google-chrome >/dev/null; then
+            npx playwright install --with-deps ${{ matrix.engine }}
+          fi
+      - name: Keyboard, reduced motion, and cross-engine interaction checks
+        env:
+          ENGINE_VISUAL: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+        run: |
+          if [ "${{ matrix.engine }}" = "chromium" ] && command -v google-chrome >/dev/null; then
+            CHROMIUM_CHANNEL=chrome node tests/interaction-browser.mjs chromium
+          else
+            node tests/interaction-browser.mjs ${{ matrix.engine }}
           fi

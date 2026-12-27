@@ -35,6 +35,14 @@ const topicLinks={
 };
 const renderTopicLinks=t=>(topicLinks[t.title]||[["View monitoring records","monitor.html#tracked-records"]]).map(([label,url])=>'<a href="'+esc(url)+'"'+(url.startsWith("https:")?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+' →</a>').join("");
 // Trend profiles are editorial explanations, separate from automated record screening.
+function focusRenderedFragment(element){
+  if(!element)return;
+  if(element.matches?.("details"))element.open=true;
+  const target=element.matches?.("details")?element.querySelector("summary")||element:element;
+  if(!target.matches?.("summary,[tabindex]"))target.tabIndex=-1;
+  target.focus?.({preventScroll:true});
+  element.scrollIntoView?.({block:"start"});
+}
 function renderTrends(entries) {
   $("#legislativeTrends").innerHTML=entries.map((t,i)=>`<details class="trend-card" id="trend-${esc(t.id)}"${i===0?' open':''}>
     <summary><div><h3>${esc(t.title)}</h3><p>${esc(t.financial)}</p></div></summary>
@@ -50,7 +58,7 @@ function renderTrends(entries) {
   const hash=globalThis.location?.hash?.slice(1);
   if(hash&&/^trend-[a-z-]+$/.test(hash)){
     const el=document.getElementById?.(hash);
-    if(el){el.open=true;el.scrollIntoView?.({block:"start"});}
+    if(el)focusRenderedFragment(el);
   }
 }
 // Each topic separates the reviewed proposal, an illustrative scenario, practical consequences and neutral monitoring questions.
@@ -102,7 +110,7 @@ function renderImpactWatch(entries) {
     const item=document.getElementById?.(target);
     if(item){
       if(legacy) globalThis.history?.replaceState?.(null,"","#"+target);
-      item.scrollIntoView?.({block:"start"});
+      focusRenderedFragment(item);
     }
   }
 }
@@ -134,7 +142,7 @@ async function boot() {
     const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
     a.href=blobUrl;a.download="rbt-watch-research.json";a.click();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
   });
-  if($("#issuesList")) {render();const id=globalThis.location?.hash?.slice(1);if(id&&/^RBT-\d+$/.test(id)){const item=document.getElementById?.(id);if(item){item.open=true;item.scrollIntoView?.({block:"start"});}}}
+  if($("#issuesList")) {render();const id=globalThis.location?.hash?.slice(1);if(id&&/^RBT-\d+$/.test(id)){const item=document.getElementById?.(id);if(item)focusRenderedFragment(item);}}
 }
 boot().catch(error=>{
   console.error(error);
@@ -193,17 +201,24 @@ function loadMonitor(){
     let shown=15;
     const initialTopic=new URLSearchParams(globalThis.location?.search||"").get("topic");
     if(monitorCategories.includes(initialTopic))$("#monitorSearch").value=initialTopic;
-    const renderMonitorRecords=()=>{
+    const renderMonitorRecords=(append=false)=>{
       const term=$("#monitorSearch").value.trim().toLowerCase();
       const category=monitorCategories.find(t=>t.toLowerCase()===term);
       const found=items.filter(r=>($("#monitorAll")?.checked||relevant(r))&&(category?r.topics.includes(category):JSON.stringify(r).toLowerCase().includes(term)));
       $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
-      $("#monitorRecords").innerHTML=found.slice(0,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></details>`).join("")||'<p>No matching records in the available snapshot. Review source coverage before inferring that no legislation exists.</p>';
+      const records=$("#monitorRecords");
+      const offset=append?records.querySelectorAll(".monitor-record").length:0;
+      const markup=found.slice(offset,shown).map(r=>`<details class="monitor-record"><summary>${esc(r.identifier)} · ${esc(r.title)}</summary><p>${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></details>`).join("");
+      if(append&&markup){
+        records.insertAdjacentHTML("beforeend",markup);
+        const added=records.querySelectorAll(".monitor-record>summary")[offset];
+        if(added){added.focus({preventScroll:true});added.scrollIntoView({block:"start"});}
+      } else if(!append) records.innerHTML=markup||'<p>No matching records in the available snapshot. Review source coverage before inferring that no legislation exists.</p>';
       $("#monitorMore").hidden=shown>=found.length;
     };
     $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});
     $("#monitorAll")?.addEventListener("change",()=>{shown=15;renderMonitorRecords()});
-    $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords()});
+    $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords(true)});
     renderMonitorRecords();
   }).catch(()=>{if($("#trendSignals"))$("#trendSignals").textContent="Screening snapshot unavailable; review the trend explanations in Sources & scope.";if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Automated record unavailable. The independently verified GPO House text remains available above.";});
 }

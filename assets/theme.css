@@ -913,3 +913,14 @@ main { padding-bottom:var(--page-gap); }
   .page-content .assessment-steps button[data-assessment-step] { min-height:44px; }
   .page-content .assessment-scope>summary { padding-block:5px; }
 }
+
+/* Focused fragment destinations and high-contrast states must remain visible. */
+.page-content :is(section,article,div,h2,h3,legend,p)[tabindex="-1"]:focus-visible {
+  outline:3px solid var(--focus-ring); outline-offset:2px;
+}
+@media(forced-colors:active) {
+  :is(a,button,input,select,textarea,summary,[tabindex="-1"]):focus-visible { outline:3px solid Highlight; }
+  .page-content .jurisdiction-table td:is([data-label="Remain on CBT"],[data-label="U.S. Social Security — CBT"],
+    [data-label="Elect RBT (proposed)"],[data-label="U.S. Social Security — proposed RBT"]) { border:1px solid CanvasText; }
+  .mast nav a[aria-current="page"] { text-decoration:underline; border:1px solid Highlight; }
+}

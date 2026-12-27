@@ -200,9 +200,11 @@ export function mountRetireeDirectory(doc){
     dir.querySelector("#jurisdictionEvidence").textContent=unresolved+" of "+Object.keys(pensionTypes).length*3+" type-level local payout rules remain unresolved; use the Local rule not verified filter to find them.";
   };
   for(const x of [country,treaty,ss,cbt,local,type])x.addEventListener("change",()=>{page=0;showAll=false;draw()});
-  prev.addEventListener("click",()=>{page=Math.max(0,page-1);draw()});
-  next.addEventListener("click",()=>{page++;draw()});
-  const advanceBottom=(delta)=>{page=Math.max(0,page+delta);draw();count.focus({preventScroll:true});count.scrollIntoView({block:"start"});};
+  const focusCount=()=>{count.focus({preventScroll:true});count.scrollIntoView({block:"start"});};
+  const advanceTop=(delta,control)=>{const hadFocus=doc.activeElement===control;page=Math.max(0,page+delta);draw();if(control.disabled&&hadFocus)focusCount();};
+  prev.addEventListener("click",()=>advanceTop(-1,prev));
+  next.addEventListener("click",()=>advanceTop(1,next));
+  const advanceBottom=(delta)=>{page=Math.max(0,page+delta);draw();focusCount();};
   prevBottom.addEventListener("click",()=>advanceBottom(-1));
   nextBottom.addEventListener("click",()=>advanceBottom(1));
   all.addEventListener("click",()=>{showAll=!showAll;page=0;draw()});
