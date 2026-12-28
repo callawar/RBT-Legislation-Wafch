@@ -289,13 +289,13 @@ export function evaluateProfile(p={}) {
   const residenceMessage=blocked?"Your selections identify a barrier to nonresident treatment.":unresolved?"Confirm the residence and employment conditions before relying on RBT.":"Your selections appear consistent with the basic residence conditions, subject to the other election requirements.";
   const obstacles=[
     p.residence==="no"?"Without foreign tax residence, the introduced bill treats an elector as a U.S. resident.":"",
-    p.days==="high"?"At least 120 counted U.S. days in a calendar year triggers the proposed substantial-presence test.":"",
+    p.days==="high"?"At least 120 counted days in the United States and its possessions in a calendar year triggers the proposed substantial-presence test.":"",
     p.employment==="federal"?"Federal government employment triggers termination of the election.":"",
   ].filter(Boolean);
   add("residence",blocked?"risk":unresolved?"check":"relief","U.S. tax status and travel",
     "U.S. citizenship ordinarily keeps worldwide income within the U.S. income-tax system regardless of where you live. Travel to the United States does not trigger a change from CBT; existing exclusions and treaty claims have their own tests.",
     residenceMessage+" "+(obstacles.length?obstacles.join(" "):"An effective nonresident election generally limits federal income tax to U.S.-source or effectively connected income. Foreign tax residence and fewer than 120 counted U.S. days are essential."),
-    "Verify legal foreign tax residence, counted U.S. days (including possessions), employment, and the proposed effective date. Other rules can still preserve U.S.-person treatment.",
+    "Verify foreign tax residence, counted days in the United States and its possessions, employment, and the proposed effective date. Count any part of a day, subject to qualifying transit and crew exceptions. The ordinary medical-condition, exempt-individual and commuter exclusions do not apply. Other rules can still preserve U.S.-person treatment.",
     "I.R.C. §§ 1, 61, 911.","H.R. 11496 § 2(a), proposed I.R.C. § 900(a)(1)–(4), (c)(4).",[links.current,links.nonresident]);
   const tName=country==="other-no-treaty"?"Your country":country&&country!=="unknown"?country:"Your jurisdiction";
   const td=treatyDetail(country,treaty);
