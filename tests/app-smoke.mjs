@@ -17,6 +17,8 @@ await new Promise(resolve=>setTimeout(resolve,50));
 const $=selector=>document.querySelector(selector);
 const htmlFile=name=>fs.readFileSync(new URL("../"+name,import.meta.url),"utf8");
 for(const name of ["index.html","monitor.html"]){assert.match(htmlFile(name),/within ten days of presentment, excluding Sundays/);assert.match(htmlFile(name),/If adjournment prevents return/);assert.doesNotMatch(htmlFile(name),/Pending bills lapse/);}
+assert.match(htmlFile("assessment.html"),/Counted days in the United States and its possessions/);
+assert.match(htmlFile("assessment.html"),/medical-condition, exempt-individual and Canada\/Mexico commuter exclusions do not apply/);
 assert.match(htmlFile("retirees.html"),/actual local tax liability can differ/);
 assert.match(htmlFile("assessment.html"),/value="head">Head of household<\/option><option value="surviving">Qualifying surviving spouse/);
 assert.match(htmlFile("assets/jurisdiction-treaties.js"),/2009 Protocol art\. VI/);
@@ -56,6 +58,7 @@ assert.equal(($("#researchActivity").innerHTML.match(/<article /g)||[]).length,d
 console.log('PASS: data load, counts, category filters, search, empty state, export and timeline rendering in mocked DOM');
 
 assert.match($("#monitorState").innerHTML,monitor.lastAttempt?.status==="incomplete"?/Latest source check incomplete/:monitor.coverage?/Screening incomplete|Screening catching up|Screening current|Source window screening current/:/Awaiting first successful API check/);
+if(monitor.coverage)assert.match($("#monitorState").innerHTML,/Last completed screening pass, including date-window discoveries, tracked records and retries/);
 console.log("PASS: monitoring panel loads separately");
 
 monitor.lastAttempt={status:"incomplete",checkedAt:"2026-12-26T00:00:00Z",errorCount:1,errors:["Fixture upstream error <unsafe>"]};
@@ -516,6 +519,8 @@ assert.doesNotMatch(renderJurisdictionContext({country:"Malaysia",income:["forei
 assert.equal(treatyDetail('Chile','treaty').pensionRate,15);
 assert.match(treatyDetail('Chile','treaty').note,/18\(3\)/);
 assert.equal(treatyDetail('Russia','partial').pensionRate,null);
+assert.match(treatyDetail('Belarus','partial').note,/December 31, 2027.*December 31, 2026.*U.S. extension remains unverified/);
+assert.match(treatyDetail('Belarus','partial').note,/not pensions/);
 assert.match(treatyDetail('Hungary','none').note,/January 1, 2024/);
 assert.equal(data.impactWatch.length,14);
 assert.equal(($('#impactWatch').innerHTML.match(/class="watch-impact"/g)||[]).length,14);

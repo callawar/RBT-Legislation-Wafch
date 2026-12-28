@@ -70,6 +70,9 @@ jobs:
     if: always() && github.ref == 'refs/heads/main' && (needs.monitor.result == 'success' || needs.monitor.result == 'skipped' || needs.monitor.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      commit: ${{ steps.stage.outputs.commit }}
+      monitor_sha256: ${{ steps.stage.outputs.monitor_sha256 }}
     permissions:
       contents: read
       pages: read
@@ -86,8 +89,11 @@ jobs:
           node tests/app-smoke.mjs
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Stage only public static site files
+        id: stage
         run: |
           python3 scripts/stage_site.py
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "monitor_sha256=$(sha256sum _site/data/monitor.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site
@@ -110,15 +116,20 @@ jobs:
 
 
   verify-publication:
-    needs: [deploy]
-    if: needs.deploy.result == 'success'
+    needs: [build, deploy]
+    if: always() && !cancelled() && needs.deploy.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ needs.build.outputs.commit }}
           persist-credentials: false
-      - name: Verify live HTTPS, cookie and header controls
-        run: python3 scripts/audit_web.py --live
+      - name: Verify exact deployed snapshot and live HTTPS, cookie and header controls
+        env:
+          EXPECTED_MONITOR_SHA256: ${{ needs.build.outputs.monitor_sha256 }}
+        run: |
+          test -n "$EXPECTED_MONITOR_SHA256"
+          python3 scripts/audit_web.py --live --expected-monitor-sha256 "$EXPECTED_MONITOR_SHA256"

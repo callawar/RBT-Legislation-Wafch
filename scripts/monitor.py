@@ -223,9 +223,10 @@ def record_url(key):
     kind,c,t,n=key.split("/")
     return f"https://www.congress.gov/{'bill' if kind=='bill' else 'amendment'}/{c}th-congress/{(BILL_TYPES if kind=='bill' else AMEND_TYPES)[t]}/{n}"
 def current_congress(now):
-    # A new Congress begins on January 3 of each odd-numbered year; use UTC date as a screening boundary.
-    yr=now.year-(1 if now.year%2==0 or (now.month,now.day)<(1,3) else 0)
-    if yr%2==0: yr-=1
+    # U.S. Const. amend. XX, § 1: noon on January 3, Eastern Standard Time.
+    now=now.astimezone(timezone.utc)
+    yr=now.year if now.year%2 else now.year-1
+    if now<datetime(yr,1,3,17,tzinfo=timezone.utc): yr-=2
     return (yr-1789)//2+1
 def row_title(kind,detail):
     return norm(detail.get("title") or detail.get("description") or detail.get("purpose") or display_id(rid(kind,detail)))
@@ -271,24 +272,41 @@ def action_rows(client,key):
 def event(key,kind,source_date,title,description,url,previous,current,observed):
     identifier=digest({"record":key,"kind":kind,"current":current,"sourceDate":source_date})
     return {"id":identifier,"recordId":key,"kind":kind,"sourceDate":source_date,"observedAt":utc(observed),"title":title,"description":description,"sourceUrl":url,"previous":previous,"current":current,"reviewStatus":"Official source record; legal relevance and practical effect require review."}
-def run(client,old,config,now,*,allow_partial=False):
-    state=copy.deepcopy(old); records=state["records"]; events={e["id"]:e for e in state["events"]}; cc=current_congress(now)
+def window_bounds(state,config,now):
     initial=not state.get("coverage")
-    request_start=client.requests
     legacy="pendingText" not in state
-    pending=state.setdefault("pendingText",{})
-    # The previous schema stored gaps only for matched records. Replay its last
-    # window once to inventory unmatched gaps without skipping intervening dates.
     replay=bool(not initial and (state.get("retryInventoryPending") or (legacy and state["coverage"]["statistics"]["recordsWithUnavailableText"])))
-    state["retryInventoryPending"]=replay
-    if legacy:
-        for key,record in records.items():
-            if record.get("unavailableText"):pending[key]={"unavailableText":record["unavailableText"],"packageIds":[],"lastAttemptAt":state.get("lastSuccessfulCheck")}
     last=parse_utc(state["coverage"]["through"]) if not initial else (parse_utc(state["lastAttempt"]["attemptedWindow"]["from"]) if state.get("lastAttempt") else now-timedelta(days=config["initialLookbackDays"]))
     start=last-timedelta(hours=config["overlapHours"]) if not initial else last
     end=min(now,last+timedelta(hours=config["maximumWindowHours"]))
     if replay:
         start=parse_utc(state["coverage"]["from"]);end=last
+    return start,end,replay
+
+def failed_attempt(old,config,now,exc,client=None):
+    """Record an aborted attempt separately from the last completed coverage."""
+    state=copy.deepcopy(old)
+    start,end,_=window_bounds(state,config,now)
+    cc=current_congress(now)
+    message=str(exc) if isinstance(exc,MonitorError) else f"Unexpected {type(exc).__name__}; prior completed records preserved."
+    stage=client.stage if client else "initialization"
+    state["lastAttempt"]={"checkedAt":utc(now),"status":"incomplete","errorCount":1,
+        "errors":[f"{stage}: {message}"],"attemptedWindow":{"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),
+        "initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}}
+    return state
+
+def run(client,old,config,now,*,allow_partial=False):
+    start,end,replay=window_bounds(old,config,now)
+    state=copy.deepcopy(old); records=state["records"]; events={e["id"]:e for e in state["events"]}; cc=current_congress(now)
+    request_start=client.requests
+    legacy="pendingText" not in state
+    pending=state.setdefault("pendingText",{})
+    # The previous schema stored gaps only for matched records. Replay its last
+    # window once to inventory unmatched gaps without skipping intervening dates.
+    state["retryInventoryPending"]=replay
+    if legacy:
+        for key,record in records.items():
+            if record.get("unavailableText"):pending[key]={"unavailableText":record["unavailableText"],"packageIds":[],"lastAttemptAt":state.get("lastSuccessfulCheck")}
     if end<=start: raise MonitorError("Invalid scan cursor.")
     params={"fromDateTime":utc(start),"toDateTime":utc(end)}
     rows={}; packages={}; failures=[]
@@ -417,10 +435,9 @@ def collect(client,old,config,now,checkpoint,*,max_windows=8):
     for index in range(max_windows):
         try:
             result=run(client,updated,config,now,allow_partial=True)
-        except ScanLimit as exc:
-            if index==0:raise
-            print("::warning::"+str(exc)+" Prior completed windows were checkpointed.",flush=True)
-            break
+        except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
+            result=failed_attempt(updated,config,now,exc,client)
+            print("::warning::Collection interrupted; prior completed windows preserved.",flush=True)
         checkpoint(result)
         updated=result
         attempt=updated["lastAttempt"]; window=attempt["attemptedWindow"]
@@ -447,13 +464,19 @@ def main():
     client=None
     try:
         old=json.loads(args.data.read_text());config=json.loads(args.config.read_text())
-        client=Client(os.environ.get("CONGRESS_API_KEY",""),config["requestBudget"],deadline=time.monotonic()+max(1,args.max_minutes)*60)
+        now=datetime.now(timezone.utc)
         def checkpoint(state):
             if not args.dry_run:
                 temp=args.data.with_suffix(".tmp");temp.write_text(json.dumps(state,indent=2,ensure_ascii=False)+"\n");temp.replace(args.data)
-        updated=collect(client,old,config,datetime.now(timezone.utc),checkpoint)
+        try:
+            client=Client(os.environ.get("CONGRESS_API_KEY",""),config["requestBudget"],deadline=time.monotonic()+max(1,args.max_minutes)*60)
+        except MonitorError as exc:
+            checkpoint(failed_attempt(old,config,now,exc))
+            raise
+        updated=collect(client,old,config,now,checkpoint)
         attempt=updated["lastAttempt"]
         print(f"Snapshot: {attempt['status']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {client.requests} cumulative requests.",flush=True)
+        if attempt["status"]=="incomplete":return 1
     except (MonitorError,ValueError,KeyError,TypeError,OSError) as e:
         # Never print request URLs, headers, API responses or secret values.
         # Only controlled labels and the exception class are reported, never arbitrary exception text.

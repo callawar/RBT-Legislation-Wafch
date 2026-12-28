@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, urljoin
 from base64 import b64encode
-from hashlib import sha384
+from hashlib import sha256, sha384
 from os import getenv
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
@@ -151,9 +151,29 @@ def live():
         assert response.url.startswith("https://"),"HTTP did not redirect to HTTPS"
     print("PASS: all eight live pages use HTTPS, meta CSP and asset integrity; HTTP redirects to HTTPS. Missing host headers remain documented; no blanket security score claimed.")
 
+def verify_live_snapshot(expected_sha256):
+    """Compare live monitor.json to the exact bytes staged by the build job."""
+    assert re.fullmatch(r"[0-9a-f]{64}",expected_sha256),"Invalid expected snapshot digest"
+    live_url=BASE+"data/monitor.json?verify="+expected_sha256
+    request=Request(live_url,headers={"User-Agent":"RBT-Watch-Web-Audit/1.0","Cache-Control":"no-cache"})
+    for attempt in range(12):
+        try:
+            with urlopen(request,timeout=12) as response:
+                assert response.status==200 and response.url.split("?",1)[0]==BASE+"data/monitor.json"
+                actual=sha256(response.read()).hexdigest()
+            if actual==expected_sha256:
+                print(f"PASS: live monitor.json matches the exact staged snapshot (SHA-256 {actual}).")
+                return
+        except (URLError,TimeoutError):
+            pass
+        if attempt<11:sleep(5)
+    raise AssertionError("Live monitor.json never matched the deployed snapshot digest.")
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--live",action="store_true")
+    parser.add_argument("--expected-monitor-sha256",help="SHA-256 of the exact staged monitor.json")
     args=parser.parse_args()
     static()
+    if args.expected_monitor_sha256:verify_live_snapshot(args.expected_monitor_sha256)
     if args.live:live()

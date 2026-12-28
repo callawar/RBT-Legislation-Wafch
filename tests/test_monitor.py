@@ -3,11 +3,14 @@ from pathlib import Path
 import copy
 import importlib.util
 import json
+from hashlib import sha256
 import unittest
 from unittest.mock import patch, MagicMock
 from urllib.error import HTTPError
 spec=importlib.util.spec_from_file_location("monitor",Path(__file__).resolve().parents[1]/"scripts/monitor.py")
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+audit_spec=importlib.util.spec_from_file_location("audit_web",m.ROOT/"scripts/audit_web.py")
+audit=importlib.util.module_from_spec(audit_spec);audit_spec.loader.exec_module(audit)
 CONFIG=json.loads((m.ROOT/"data/monitor-config.json").read_text())
 EMPTY={"schemaVersion":1,"lastSuccessfulCheck":None,"coverage":None,"candidate":{"status":"awaiting-api-check"},"records":{},"events":[]}
 NOW=datetime(2026,12,26,5,0,0,tzinfo=timezone.utc)
@@ -88,7 +91,11 @@ class Tests(unittest.TestCase):
     def test_rollover(self):
         self.assertEqual(m.current_congress(NOW),119)
         self.assertEqual(m.current_congress(datetime(2027,1,2,tzinfo=timezone.utc)),119)
-        self.assertEqual(m.current_congress(datetime(2027,1,3,tzinfo=timezone.utc)),120)
+        self.assertEqual(m.current_congress(datetime(2027,1,3,tzinfo=timezone.utc)),119)
+        self.assertEqual(m.current_congress(datetime(2027,1,3,16,59,59,tzinfo=timezone.utc)),119)
+        self.assertEqual(m.current_congress(datetime(2027,1,3,17,tzinfo=timezone.utc)),120)
+        self.assertEqual(m.current_congress(datetime(2029,1,2,tzinfo=timezone.utc)),120)
+        self.assertEqual(m.current_congress(datetime(2029,1,3,17,tzinfo=timezone.utc)),121)
     def test_text_link_security(self):
         with self.assertRaises(m.MonitorError):m.safeurl("https://bogus.invalid/test",m.SOURCE_HOSTS)
         self.assertEqual(m.safeurl("https://www.congress.gov/test?api_key=secret",m.SOURCE_HOSTS),"https://www.congress.gov/test")
@@ -210,9 +217,53 @@ class Tests(unittest.TestCase):
             return original(*args,**kwargs)
         with patch.object(m,"run",side_effect=interrupted):
             updated=m.collect(client,EMPTY,CONFIG,NOW,saved.append)
-        self.assertEqual(len(saved),1)
-        self.assertEqual(updated,saved[0])
+        self.assertEqual(len(saved),2)
+        self.assertEqual(updated,saved[1])
+        self.assertEqual(updated["coverage"],saved[0]["coverage"])
+        self.assertEqual(updated["lastSuccessfulCheck"],saved[0]["lastSuccessfulCheck"])
+        self.assertEqual(updated["lastAttempt"]["status"],"incomplete")
+        self.assertIn("test budget exhausted",updated["lastAttempt"]["errors"][0])
         self.assertTrue(updated["coverage"]["catchingUp"])
+    def test_first_window_limit_records_failed_attempt_without_advancing_coverage(self):
+        client=Fake();client.budget=3800;client.deadline=None;client.stage="discovering bills"
+        baseline=m.run(client,EMPTY,CONFIG,NOW)
+        snapshot=copy.deepcopy(baseline)
+        saved=[]
+        later=NOW+timedelta(hours=3)
+        with patch.object(m,"run",side_effect=m.ScanLimit("Collection time limit reached.")):
+            updated=m.collect(client,baseline,CONFIG,later,saved.append)
+        self.assertEqual(baseline,snapshot)
+        self.assertEqual(updated["coverage"],baseline["coverage"])
+        self.assertEqual(updated["lastSuccessfulCheck"],baseline["lastSuccessfulCheck"])
+        self.assertEqual(updated["records"],baseline["records"])
+        self.assertEqual(updated["lastAttempt"]["checkedAt"],m.utc(later))
+        self.assertEqual(updated["lastAttempt"]["status"],"incomplete")
+        self.assertEqual(len(saved),1)
+        self.assertNotIn("statistics",updated["lastAttempt"]["attemptedWindow"])
+    def test_first_ever_failure_retains_initial_lookback_for_retry(self):
+        client=Fake();client.budget=3800;client.deadline=None;client.stage="discovery"
+        with patch.object(m,"run",side_effect=m.ScanLimit("Collection time limit reached.")):
+            incomplete=m.collect(client,EMPTY,CONFIG,NOW,lambda s:None)
+        self.assertIsNone(incomplete["coverage"])
+        self.assertIsNone(incomplete["lastSuccessfulCheck"])
+        recovered=m.run(client,incomplete,CONFIG,NOW+timedelta(hours=1))
+        self.assertEqual(recovered["coverage"]["from"],incomplete["lastAttempt"]["attemptedWindow"]["from"])
+    def test_live_snapshot_must_match_staged_bytes(self):
+        staged=b'{"covered":true}'
+        stale=b'{"covered":null}'
+        expected=sha256(staged).hexdigest()
+        def response(payload):
+            mock=MagicMock()
+            mock.__enter__.return_value.status=200
+            mock.__enter__.return_value.url=audit.BASE+"data/monitor.json?verify="+expected
+            mock.__enter__.return_value.read.return_value=payload
+            return mock
+        with patch.object(audit,"urlopen",side_effect=[response(stale),response(staged)]) as fetch,patch.object(audit,"sleep"):
+            audit.verify_live_snapshot(expected)
+            self.assertEqual(fetch.call_count,2)
+        with patch.object(audit,"urlopen",side_effect=lambda *a,**k:response(stale)),patch.object(audit,"sleep"):
+            with self.assertRaisesRegex(AssertionError,"never matched"):
+                audit.verify_live_snapshot(expected)
     def test_missing_key(self):
         with self.assertRaisesRegex(m.MonitorError,"CONGRESS_API_KEY"):m.Client("",100)
 if __name__=="__main__":unittest.main()
