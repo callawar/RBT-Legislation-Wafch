@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-28T11:25:53Z",
+  "lastSuccessfulCheck": "2026-12-28T22:25:17Z",
   "coverage": {
-    "from": "2026-12-27T04:09:01Z",
-    "through": "2026-12-28T11:25:53Z",
+    "from": "2026-12-28T09:25:53Z",
+    "through": "2026-12-28T22:25:17Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 69,
-      "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 53,
-      "recordsWithUnavailableText": 48,
-      "recordsMatched": 23,
+      "billRecordsScreened": 525,
+      "amendmentRecordsScreened": 9,
+      "textVersionsScreened": 1335,
+      "recordsWithUnavailableText": 50,
+      "recordsMatched": 33,
       "govInfoPackages": 0
     },
-    "requestCount": 221,
+    "requestCount": 2562,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -308,7 +308,7 @@
           "date": "2026-12-18",
           "time": null,
           "type": "Floor",
-          "text": "Amendment SA 7143 proposed by Senator Hoeven for Senator Reed. In the nature of a substitute.",
+          "text": "Amendment SA 7143 proposed by Senator Hoeven for Senator Reed. In the nature of a substitute. (consideration: CR S6761)",
           "code": null
         },
         {
@@ -344,8 +344,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
       "introducedDate": "2026-12-09",
       "latestAction": {
-        "date": "2026-12-18",
-        "text": "Presented to President."
+        "date": "2026-12-23",
+        "text": "Signed by President."
       },
       "topics": [],
       "metadataMatches": [],
@@ -579,7 +579,7 @@
           "date": "2026-12-18",
           "time": null,
           "type": "Floor",
-          "text": "Considered by Senate.",
+          "text": "Considered by Senate. (consideration: CR S6701-6702)",
           "code": null
         },
         {
@@ -616,6 +616,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-23",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-23",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
         }
       ],
       "parentBill": null,
@@ -2378,7 +2392,7 @@
           "date": "2026-12-18",
           "time": null,
           "type": "Floor",
-          "text": "Passed Senate with an amendment by Unanimous Consent.",
+          "text": "Passed Senate with an amendment by Unanimous Consent. (consideration: CR S6760-6761; text: CR S6760-6761)",
           "code": null
         },
         {
@@ -3972,8 +3986,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9237",
       "introducedDate": "2026-06-10",
       "latestAction": {
-        "date": "2026-12-21",
-        "text": "Presented to President."
+        "date": "2026-12-28",
+        "text": "Signed by President."
       },
       "topics": [
         "Social Security / payroll"
@@ -4297,6 +4311,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-28",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-28",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
         }
       ],
       "parentBill": null,
@@ -4430,7 +4458,7 @@
           "date": "2026-12-18",
           "time": null,
           "type": "Floor",
-          "text": "Considered by Senate.",
+          "text": "Considered by Senate. (consideration: CR S6701)",
           "code": null
         },
         {
@@ -5693,7 +5721,7 @@
           "date": "2026-12-20",
           "time": null,
           "type": "Floor",
-          "text": "Passed Senate without amendment by Unanimous Consent.",
+          "text": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6840-6841)",
           "code": null
         },
         {
@@ -6019,9 +6047,1697 @@
       ],
       "parentBill": null,
       "screeningVersion": 3
+    },
+    "bill/119/hr/227": {
+      "id": "bill/119/hr/227",
+      "identifier": "H.R. 227 (119th Congress)",
+      "kind": "bill",
+      "title": "Clergy Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/227",
+      "introducedDate": "2025-01-07",
+      "latestAction": {
+        "date": "2026-10-20",
+        "text": "Became Public Law No: 119-125."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr227/BILLS-119hr227enr.xml",
+          "sha256": "26aa7cc931dc3f6d7dec36693d7fc677c4fb193aaac6d8b310051d6bc4c6f8df",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 1402(e)(4) of the Internal Revenue Code of 1986",
+              "context": " by members of the clergy of exemption from social security coverage (a) In general Notwithstanding section 1402(e)(4) of the Internal Revenue Code of 1986, any exemption which has been received under section 1402(e)(1) of such Code by a duly ordained, co"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-01-07",
+          "url": "https://www.congress.gov/119/bills/hr227/BILLS-119hr227ih.xml",
+          "sha256": "2f6c93a46a17b386c25f9ff4971c9f6e241c14f991c9d824e79ddcc330be4f87",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 1402(e)(4) of the Internal Revenue Code of 1986",
+              "context": " by members of the clergy of exemption from social security coverage (a) In general Notwithstanding section 1402(e)(4) of the Internal Revenue Code of 1986, any exemption which has been received under section 1402(e)(1) of such Code by a duly ordained, co"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-01-07",
+          "url": "https://www.congress.gov/119/bills/hr227/BILLS-119hr227rh.xml",
+          "sha256": "9f331e23d831a8dcac5f12de13022f16e020cbae2951a2b1dc0cf6a228c04cf5",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 1402(e)(4) of the Internal Revenue Code of 1986",
+              "context": " by members of the clergy of exemption from social security coverage (a) In general Notwithstanding section 1402(e)(4) of the Internal Revenue Code of 1986, any exemption which has been received under section 1402(e)(1) of such Code by a duly ordained, co"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-27",
+          "url": "https://www.congress.gov/119/bills/hr227/BILLS-119hr227eh.xml",
+          "sha256": "dfc6aab4585f31fbb3e206dabdb3fd9d36675e614245cd842e83fd2c55936f59",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 1402(e)(4) of the Internal Revenue Code of 1986",
+              "context": " by members of the clergy of exemption from social security coverage (a) In general Notwithstanding section 1402(e)(4) of the Internal Revenue Code of 1986, any exemption which has been received under section 1402(e)(1) of such Code by a duly ordained, co"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Referred in Senate",
+          "date": "2026-04-28",
+          "url": "https://www.congress.gov/119/bills/hr227/BILLS-119hr227rfs.xml",
+          "sha256": "d43b03129666c99d0a449d67f67dec8408fcb5c9c53dbc774fac351f55d50c52",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 1402(e)(4) of the Internal Revenue Code of 1986",
+              "context": " by members of the clergy of exemption from social security coverage (a) In general Notwithstanding section 1402(e)(4) of the Internal Revenue Code of 1986, any exemption which has been received under section 1402(e)(1) of such Code by a duly ordained, co"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Public Law",
+          "date": "2026-10-21",
+          "url": "https://www.congress.gov/119/plaws/publ125/PLAW-119publ125.htm",
+          "sha256": "daf39b1b7098964054326ebeb56763fedd333860df6fc87a1a6cfc02029c1a70",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "26 USC 1402",
+              "context": " note.>> SHORT TITLE. This Act may be cited as the ``Clergy Act''. SEC. 2. <<NOTE: Effective dates. 26 USC 1402 note.>> REVOCATION BY MEMBERS OF THE CLERGY OF EXEMPTION FROM SOCIAL SECURITY COVERAGE. (a) <<NOTE:"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-01-07",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-01-07",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-01-07",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        },
+        {
+          "date": "2025-12-10",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2025-12-10",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 40 - 0.",
+          "code": "H19000"
+        },
+        {
+          "date": "2026-01-07",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 370.",
+          "code": "H12410"
+        },
+        {
+          "date": "2026-01-07",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-425.",
+          "code": "H12200"
+        },
+        {
+          "date": "2026-01-07",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-425.",
+          "code": "5000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:57:12",
+          "type": "Floor",
+          "text": "Mr. Carey moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:57:30",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H3115-3116)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:57:32",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 227.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "17:03:35",
+          "type": "Floor",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.",
+          "code": "H37220"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "19:01:53",
+          "type": "Floor",
+          "text": "Considered as unfinished business. (consideration: CR H3118-3119)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "19:10:14",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 350 - 5 (Roll no. 139). (text: CR H3115-3116)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "19:10:14",
+          "type": "Floor",
+          "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 350 - 5 (Roll no. 139). (text: CR H3115-3116)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "19:10:15",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-04-28",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate and Read twice and referred to the Committee on Finance.",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S5298)",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate without amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Discharge",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Committee",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": "14500"
+        },
+        {
+          "date": "2026-10-14",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-10-15",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-10-15",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        },
+        {
+          "date": "2026-10-20",
+          "time": null,
+          "type": "President",
+          "text": "Became Public Law No: 119-125.",
+          "code": "E40000"
+        },
+        {
+          "date": "2026-10-20",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Became Public Law No: 119-125.",
+          "code": "36000"
+        },
+        {
+          "date": "2026-10-20",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-10-20",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/2528": {
+      "id": "bill/119/hr/2528",
+      "identifier": "H.R. 2528 (119th Congress)",
+      "kind": "bill",
+      "title": "Association Health Plans Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2528",
+      "introducedDate": "2025-04-01",
+      "latestAction": {
+        "date": "2025-12-15",
+        "text": "Placed on the Union Calendar, Calendar No. 357."
+      },
+      "topics": [
+        "Social Security / payroll"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-04-01",
+          "url": "https://www.congress.gov/119/bills/hr2528/BILLS-119hr2528ih.xml",
+          "sha256": "0a10ff483394538a725365064b3098df7a3043acc3cf6f575ca0537389196d03",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3121(a) of the Internal Revenue Code of 1986",
+              "context": " whether such trade or business is incorporated or unincorporated; (III) earns wages (as defined in section 3121(a) of the Internal Revenue Code of 1986) or self-employment income (as defined in section 1402(b) of such Code) from such trade or business"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2025-12-15",
+          "url": "https://www.congress.gov/119/bills/hr2528/BILLS-119hr2528rh.xml",
+          "sha256": "6b8253dfa23913a6253affbe8bb07812f1f30845657b6a5d24beff9ce4396ed8",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3121(a) of the Internal Revenue Code of 1986",
+              "context": " whether such trade or business is incorporated or unincorporated; (III) earns wages (as defined in section 3121(a) of the Internal Revenue Code of 1986) or self-employment income (as defined in section 1402(b) of such Code) from such trade or business"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-04-01",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-04-01",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-04-01",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Education and Workforce.",
+          "code": "H11100"
+        },
+        {
+          "date": "2025-06-25",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2025-06-25",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 21 - 15.",
+          "code": "H19000"
+        },
+        {
+          "date": "2025-12-15",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 357.",
+          "code": "H12410"
+        },
+        {
+          "date": "2025-12-15",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-409.",
+          "code": "H12200"
+        },
+        {
+          "date": "2025-12-15",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-409.",
+          "code": "5000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/4346": {
+      "id": "bill/119/hr/4346",
+      "identifier": "H.R. 4346 (119th Congress)",
+      "kind": "bill",
+      "title": "PEACE Act of 2025",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4346",
+      "introducedDate": "2025-07-10",
+      "latestAction": {
+        "date": "2025-10-03",
+        "text": "Placed on the Union Calendar, Calendar No. 277."
+      },
+      "topics": [
+        "FATCA / FBAR"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-07-10",
+          "url": "https://www.congress.gov/119/bills/hr4346/BILLS-119hr4346ih.xml",
+          "sha256": "748dc872bdeb339cb1548cbd464a5aeb9f34ae703328ff0d1cddb2141cfe79f4",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign financial institutions",
+              "context": "maintaining in the United States of a correspondent account or a payable-through account by certain foreign financial institutions, and for other purposes. 1. Short title This Act may be cited as the Preventing the Escalation of A"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2025-10-03",
+          "url": "https://www.congress.gov/119/bills/hr4346/BILLS-119hr4346rh.xml",
+          "sha256": "f0aef7c3cf8d5240c1bf365950dfdcedb3a8d7d62f70a00bcc245077be63a007",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign financial institutions",
+              "context": "maintaining in the United States of a correspondent account or a payable-through account by certain foreign financial institutions, and for other purposes. 1. Short title This Act may be cited as the Preventing the Escalation of A"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-07-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-07-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-07-10",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Financial Services.",
+          "code": "H11100"
+        },
+        {
+          "date": "2025-07-22",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2025-07-22",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported (Amended) by the Yeas and Nays: 53 - 1.",
+          "code": "H19000"
+        },
+        {
+          "date": "2025-10-03",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 277.",
+          "code": "H12410"
+        },
+        {
+          "date": "2025-10-03",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Financial Services. H. Rept. 119-324.",
+          "code": "H12200"
+        },
+        {
+          "date": "2025-10-03",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Financial Services. H. Rept. 119-324.",
+          "code": "5000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/5334": {
+      "id": "bill/119/hr/5334",
+      "identifier": "H.R. 5334 (119th Congress)",
+      "kind": "bill",
+      "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5334",
+      "introducedDate": "2025-09-11",
+      "latestAction": {
+        "date": "2026-09-18",
+        "text": "Became Public Law No: 119-111."
+      },
+      "topics": [
+        "FATCA / FBAR"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334enr.xml",
+          "sha256": "3aff2e12ad96eb3b9f4d39b526dddd6e3dcba2c557af2ba813cd0650a10312c0",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign financial institutions",
+              "context": "es to, and the knowing enabling and facilitation of direct or indirect access to such services for, foreign financial institutions identified under such governing foreign law for purposes of that sanctions regime if the President "
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-09-11",
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334ih.xml",
+          "sha256": "0dc55aa573d8f0cd10bcfcb6c0ebfcb258637816d14c8784e7bd90802595fa0e",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-04-09",
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334rh.xml",
+          "sha256": "7aac11ffd1c9301de17152214b9ddf484497f3ef7c6f0f2492d85e435e3f40c8",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-27",
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334eh.xml",
+          "sha256": "9046418c98713b14c3edcff73fca9cf1a55778fa62ddac294ffc3eb3d4239df1",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Placed on Calendar Senate",
+          "date": "2026-07-14",
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334pcs.xml",
+          "sha256": "54f3c0f0bf59124bceba5eca7a68032fdb822af799d6db0fb68c4772ee575fe4",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment Senate",
+          "date": "2026-08-07",
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334eas.xml",
+          "sha256": "b5241f67e2a7937440d302862ee8ca1d09f3a0079323b28964b1c8fb06d0500e",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign financial institutions",
+              "context": "es to, and the knowing enabling and facilitation of direct or indirect access to such services for, foreign financial institutions identified under such governing foreign law for purposes of that sanctions regime if the President "
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Public Law",
+          "date": "2026-09-19",
+          "url": "https://www.congress.gov/119/plaws/publ111/PLAW-119publ111.htm",
+          "sha256": "062a24bc35f77c5407ccdbbbe955573f9f4f2537785d75a5cb3faa712ec88fab",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign financial institutions",
+              "context": "es to, and the knowing enabling and facilitation of direct or indirect access to such services for, foreign financial institutions identified under such governing foreign law for purposes of that sanctions regime if the President "
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-09-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-09-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-09-11",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 43 - 0.",
+          "code": "H19000"
+        },
+        {
+          "date": "2026-04-09",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 520.",
+          "code": "H12410"
+        },
+        {
+          "date": "2026-04-09",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-600.",
+          "code": "H12200"
+        },
+        {
+          "date": "2026-04-09",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-600.",
+          "code": "5000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:27:07",
+          "type": "Floor",
+          "text": "Mr. Smith (MO) moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:27:10",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H3111-3113)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:27:20",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 5334.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:35:00",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3111-3112)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:35:00",
+          "type": "Floor",
+          "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3111-3112)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:35:01",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-04-28",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate.",
+          "code": null
+        },
+        {
+          "date": "2026-07-13",
+          "time": null,
+          "type": "Calendars",
+          "text": "Read the first time. Placed on Senate Legislative Calendar under Read the First Time.",
+          "code": null
+        },
+        {
+          "date": "2026-07-14",
+          "time": null,
+          "type": "Calendars",
+          "text": "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 454.",
+          "code": null
+        },
+        {
+          "date": "2026-07-23",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture motion on the motion to proceed to the measure presented in Senate. (CR S4253)",
+          "code": null
+        },
+        {
+          "date": "2026-07-23",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of measure made in Senate. (CR S4253)",
+          "code": null
+        },
+        {
+          "date": "2026-07-28",
+          "time": null,
+          "type": "Floor",
+          "text": "Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 86 - 12. Record Vote Number: 212. (CR S4292)",
+          "code": null
+        },
+        {
+          "date": "2026-07-29",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by motion. (consideration: CR S4323)",
+          "code": null
+        },
+        {
+          "date": "2026-07-29",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to consideration of measure agreed to in Senate by Yea-Nay Vote. 84 - 12. Record Vote Number: 213.",
+          "code": null
+        },
+        {
+          "date": "2026-07-29",
+          "time": null,
+          "type": "Floor",
+          "text": "Motion to proceed to measure considered in Senate. (CR S4301)",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Floor",
+          "text": "Considered by Senate. (consideration: CR S4538-4540)",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 86 - 11. Record Vote Number: 224.",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 86 - 11. Record Vote Number: 224.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-08-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-09-16",
+          "time": null,
+          "type": "NotUsed",
+          "text": "Resolving differences -- House actions: On motion that the House agree to the Senate amendments Agreed to by the Yeas and Nays: 262 - 159 (Roll no. 308).",
+          "code": "19500"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "09:13:18",
+          "type": "Floor",
+          "text": "Pursuant to the provisions of H. Res. 1530, Mr. McCaul called up the Senate amendments to H.R. 5334.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "09:13:22",
+          "type": "ResolvingDifferences",
+          "text": "Mr. McCaul moved that the House agree to the Senate amendments.",
+          "code": "H40150"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "09:13:49",
+          "type": "Floor",
+          "text": "DEBATE - Pursuant to the provisions of H. Res. 1530, the House proceeded with one hour of debate on motion to agree to the Senate amendments to H.R. 5334.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "10:20:29",
+          "type": "ResolvingDifferences",
+          "text": "The previous question was ordered pursuant to the rule.",
+          "code": "H41400"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "10:20:38",
+          "type": "Floor",
+          "text": "POSTPONED PROCEEDINGS - At the conclusion of debate on H.R. 5334, the Chair put the question on agreeing to the Senate amendments and by voice vote, announced the ayes had prevailed. Mr. Meeks demanded the yeas and nays and the Chair postponed further proceedings until a time to be announced.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "18:28:20",
+          "type": "ResolvingDifferences",
+          "text": "On motion that the House agree to the Senate amendments Agreed to by the Yeas and Nays: 262 - 159 (Roll no. 308).",
+          "code": "H41610"
+        },
+        {
+          "date": "2026-09-16",
+          "time": "18:28:23",
+          "type": "ResolvingDifferences",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H41931"
+        },
+        {
+          "date": "2026-09-17",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-09-17",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        },
+        {
+          "date": "2026-09-18",
+          "time": null,
+          "type": "President",
+          "text": "Became Public Law No: 119-111.",
+          "code": "E40000"
+        },
+        {
+          "date": "2026-09-18",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Became Public Law No: 119-111.",
+          "code": "36000"
+        },
+        {
+          "date": "2026-09-18",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-09-18",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/5349": {
+      "id": "bill/119/hr/5349",
+      "identifier": "H.R. 5349 (119th Congress)",
+      "kind": "bill",
+      "title": "TAS Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5349",
+      "introducedDate": "2025-09-15",
+      "latestAction": {
+        "date": "2026-12-09",
+        "text": "Message on Senate action sent to the House."
+      },
+      "topics": [
+        "Capital gains / asset transfers",
+        "FATCA / FBAR",
+        "Foreign business / investments",
+        "Foreign tax / pensions"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-09-15",
+          "url": "https://www.congress.gov/119/bills/hr5349/BILLS-119hr5349ih.xml",
+          "sha256": "393ba88573cc37eac77ca6f289e4fffc9f0f248405412c131d6f3e5d95a02c04",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2025-10-03",
+          "url": "https://www.congress.gov/119/bills/hr5349/BILLS-119hr5349rh.xml",
+          "sha256": "165a0fc5c95b550f06e3d8c1ab2401a57868303c268b013a0db829db764e19ff",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2025-12-01",
+          "url": "https://www.congress.gov/119/bills/hr5349/BILLS-119hr5349eh.xml",
+          "sha256": "a6ce318093176debd661621edb96bb47bda5dd61419a9d25a9d2bad3099e1ac6",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Referred in Senate",
+          "date": "2025-12-02",
+          "url": "https://www.congress.gov/119/bills/hr5349/BILLS-119hr5349rfs.xml",
+          "sha256": "6a89cebbd87b6678d11585da76c16145aeca41c80352bf93b9249f8ed078883c",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed Amendment Senate",
+          "date": "2026-09-30",
+          "url": "https://www.congress.gov/119/bills/hr5349/BILLS-119hr5349eas.xml",
+          "sha256": "239d96576179f878f98d42d437adfa7852777a31a31ceb5e3110e92e01e85939",
+          "matches": [
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign bank and financial account reporting",
+              "context": "c. 115. Reports to Congress. TITLE II—American Citizens Abroad Sec. 201. Report on combined tax and foreign bank and financial account reporting. Sec. 202. Study and reports on simplification. Sec. 203. Extension of time for persons outside of "
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "tax treaties",
+              "context": "lay-inline\">the duty to file returns and pay taxes while living abroad, including in the absence of tax treaties that otherwise eliminate double taxation of income;</text></clause><clause commented=\"no\" display-i"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency gains",
+              "context": "\" display-inline=\"no-display-inline\" id=\"idac7fb35324964ea0a6d366ef44f9e0b5\"><enum>(iv)</enum><text>foreign currency gains;</text></clause></subparagraph><subparagraph commented=\"no\" display-inline=\"no-display-inline\" id=\""
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "passive foreign investment companies",
+              "context": "0b\"><enum>(iii)</enum><text display-inline=\"yes-display-inline\">foreign retirement plans treated as passive foreign investment companies; and</text></clause><clause commented=\"no\" display-inline=\"no-display-inline\" id=\"idac7fb35324964ea"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-09-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-09-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-09-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        },
+        {
+          "date": "2025-09-17",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2025-09-17",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 40 - 0.",
+          "code": "H19000"
+        },
+        {
+          "date": "2025-10-03",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 287.",
+          "code": "H12410"
+        },
+        {
+          "date": "2025-10-03",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-335.",
+          "code": "H12200"
+        },
+        {
+          "date": "2025-10-03",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-335.",
+          "code": "5000"
+        },
+        {
+          "date": "2025-12-01",
+          "time": "17:28:32",
+          "type": "Floor",
+          "text": "Mr. Smith (MO) moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2025-12-01",
+          "time": "17:28:56",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H4942-4944)",
+          "code": "H30000"
+        },
+        {
+          "date": "2025-12-01",
+          "time": "17:28:58",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 5349.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2025-12-01",
+          "time": "17:41:51",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H4942-4944)",
+          "code": "H37300"
+        },
+        {
+          "date": "2025-12-01",
+          "time": "17:41:51",
+          "type": "Floor",
+          "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H4942-4944)",
+          "code": "8000"
+        },
+        {
+          "date": "2025-12-01",
+          "time": "17:41:53",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2025-12-02",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate and Read twice and referred to the Committee on Finance.",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Floor",
+          "text": "Measure laid before Senate by unanimous consent. (consideration: CR S5207-5208)",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate with an amendment and an amendment to the Title by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate with an amendment and an amendment to the Title by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Discharge",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-09-30",
+          "time": null,
+          "type": "Committee",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": "14500"
+        },
+        {
+          "date": "2026-12-09",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/hr/5366": {
+      "id": "bill/119/hr/5366",
+      "identifier": "H.R. 5366 (119th Congress)",
+      "kind": "bill",
+      "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5366",
+      "introducedDate": "2025-09-15",
+      "latestAction": {
+        "date": "2026-09-11",
+        "text": "Became Public Law No: 119-108."
+      },
+      "topics": [
+        "RBT / CBT"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "url": "https://www.congress.gov/119/bills/hr5366/BILLS-119hr5366enr.xml",
+          "sha256": "2866517ea836d0731b5c334522daa7b42444e99fe5ade9ed3d24097e71c5e05f",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-09-15",
+          "url": "https://www.congress.gov/119/bills/hr5366/BILLS-119hr5366ih.xml",
+          "sha256": "031f9ceeb6ab760abbf23ec0d51df920095e2caa1e89a892766ea5504a3e87cd",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "Section 63(c)(1) of the Internal Revenue Code of 1986",
+              "context": "se of any net disaster loss to which paragraph (3) applies) . (c) Standard deduction (1) In general Section 63(c)(1) of the Internal Revenue Code of 1986 is amended by striking and at the end of subparagraph (A), by striking the period at the end of sub"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-04-09",
+          "url": "https://www.congress.gov/119/bills/hr5366/BILLS-119hr5366rh.xml",
+          "sha256": "093a0e9dee0196f7f469a5d87c026c29e37345ef59c8ea36fb3a01d96819ce19",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-27",
+          "url": "https://www.congress.gov/119/bills/hr5366/BILLS-119hr5366eh.xml",
+          "sha256": "5fb3fb1a1a942cf17215cb3079f1ae2601bba712eb84653855219758d7f57790",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Referred in Senate",
+          "date": "2026-04-28",
+          "url": "https://www.congress.gov/119/bills/hr5366/BILLS-119hr5366rfs.xml",
+          "sha256": "28144b86d1f2c850364a63110a3d64bd0b21fea57de34e88510e70db0f3d9b2b",
+          "matches": [],
+          "packageId": null
+        },
+        {
+          "type": "Public Law",
+          "date": "2026-09-12",
+          "url": "https://www.congress.gov/119/plaws/publ108/PLAW-119publ108.htm",
+          "sha256": "4fce226306ae5c49997d4b8648cfdfa48de3dfbcb0182d4d0dde36d830e1e3f9",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "26 USC 63",
+              "context": " Allowed to Individuals Who Do Not Elect to Itemize Deductions.--Section 63(b) of such Code <<NOTE: 26 USC 63.>> is amended-- (1) by striking ``and'' at the end of paragraph (6) and inserting a comma, (2) by s"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2025-09-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2025-09-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2025-09-15",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 43 - 0.",
+          "code": "H19000"
+        },
+        {
+          "date": "2026-04-09",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 525.",
+          "code": "H12410"
+        },
+        {
+          "date": "2026-04-09",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-605.",
+          "code": "H12200"
+        },
+        {
+          "date": "2026-04-09",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-605.",
+          "code": "5000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "15:54:41",
+          "type": "Floor",
+          "text": "Mr. Smith (MO) moved to suspend the rules and pass the bill, as amended.",
+          "code": "H30300"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "15:54:58",
+          "type": "Floor",
+          "text": "Considered under suspension of the rules. (consideration: CR H3107-3110)",
+          "code": "H30000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "15:55:01",
+          "type": "Floor",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on H.R. 5366.",
+          "code": "H8D000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:15:09",
+          "type": "Floor",
+          "text": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3107-3108)",
+          "code": "H37300"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:15:09",
+          "type": "Floor",
+          "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3107-3108)",
+          "code": "8000"
+        },
+        {
+          "date": "2026-04-27",
+          "time": "16:15:13",
+          "type": "Floor",
+          "text": "Motion to reconsider laid on the table Agreed to without objection.",
+          "code": "H38310"
+        },
+        {
+          "date": "2026-04-28",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Received in the Senate and Read twice and referred to the Committee on Finance.",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S4547)",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Floor",
+          "text": "Passed/agreed to in Senate: Passed Senate without amendment by Unanimous Consent.",
+          "code": "17000"
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Discharge",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": null
+        },
+        {
+          "date": "2026-08-07",
+          "time": null,
+          "type": "Committee",
+          "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+          "code": "14500"
+        },
+        {
+          "date": "2026-08-10",
+          "time": null,
+          "type": "Floor",
+          "text": "Message on Senate action sent to the House.",
+          "code": null
+        },
+        {
+          "date": "2026-09-03",
+          "time": null,
+          "type": "Floor",
+          "text": "Presented to President.",
+          "code": "E20000"
+        },
+        {
+          "date": "2026-09-03",
+          "time": null,
+          "type": "President",
+          "text": "Presented to President.",
+          "code": "28000"
+        },
+        {
+          "date": "2026-09-11",
+          "time": null,
+          "type": "President",
+          "text": "Became Public Law No: 119-108.",
+          "code": "E40000"
+        },
+        {
+          "date": "2026-09-11",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Became Public Law No: 119-108.",
+          "code": "36000"
+        },
+        {
+          "date": "2026-09-11",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-09-11",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "f83366f5bb9e410703d8f08ec749341ae7474e75996688ddd3b075c83a2c85ec",
+      "recordId": "bill/119/hr/11270",
+      "kind": "official-action",
+      "sourceDate": "2026-12-23",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Farm, Food, and National Security Act of 2026",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-23",
+        "time": null,
+        "type": "BecameLaw",
+        "text": "Signed by President.",
+        "code": "36000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "ed49dc4cc98ff764c00ba94849feeff55a9f599a86e7623dc29a221880f5be07",
+      "recordId": "bill/119/hr/5349",
+      "kind": "first-observed",
+      "sourceDate": "2025-09-15",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "TAS Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5349",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/5349"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "e1c84716c99c2230d732b8907654fb4ee05b02d71486aa57242e22859fc61947",
+      "recordId": "bill/119/hr/5366",
+      "kind": "first-observed",
+      "sourceDate": "2025-09-15",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5366",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/5366"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "af37da7083ef1b60402ffdcc82323ced57a6d7f006a49d8ecf59fe57ff0cbe26",
+      "recordId": "bill/119/hr/227",
+      "kind": "first-observed",
+      "sourceDate": "2025-01-07",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Clergy Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/227",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/227"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "9e01bfb18f3338d54125f4c87227c271984c243a6bcbd99f3f622aea8510e204",
+      "recordId": "bill/119/hr/4346",
+      "kind": "first-observed",
+      "sourceDate": "2025-07-10",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "PEACE Act of 2025",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4346",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/4346"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "8ff34de9a3bcede0f91147e5f4e314d6700fa2fa1a88b6792b9927dc539fa387",
+      "recordId": "bill/119/hr/11270",
+      "kind": "official-action",
+      "sourceDate": "2026-12-18",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Farm, Food, and National Security Act of 2026",
+      "description": "Considered by Senate. (consideration: CR S6701-6702)",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-18",
+        "time": null,
+        "type": "Floor",
+        "text": "Considered by Senate. (consideration: CR S6701-6702)",
+        "code": null
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "862348761cc9f67927aefd881758906a5a087036f4de9420350f11a45f41ef1f",
+      "recordId": "bill/119/hr/11270",
+      "kind": "official-action",
+      "sourceDate": "2026-12-23",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Farm, Food, and National Security Act of 2026",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-23",
+        "time": null,
+        "type": "President",
+        "text": "Signed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "808ab189213dc2cbf5e17490a5ece35cd436cd5c9b2f386ef337eb1d57181579",
+      "recordId": "amendment/119/samdt/7096",
+      "kind": "official-action",
+      "sourceDate": "2026-12-18",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "To improve the bill.",
+      "description": "Considered by Senate. (consideration: CR S6701)",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7096",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "SA 7096 fell when SA 7095 withdrawn."
+      },
+      "current": {
+        "date": "2026-12-18",
+        "time": null,
+        "type": "Floor",
+        "text": "Considered by Senate. (consideration: CR S6701)",
+        "code": null
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "79b2d4c8ac3562e1aeb68daa23c9b148e2f9219bd40827b5be2377bc70c5f101",
+      "recordId": "bill/119/hr/5334",
+      "kind": "first-observed",
+      "sourceDate": "2025-09-11",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5334",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/5334"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "767096ab131caa187cf779757e43e10e8399847f50e95cccee6b4abb65a6a6ad",
+      "recordId": "bill/119/hr/4584",
+      "kind": "official-action",
+      "sourceDate": "2026-12-20",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors.",
+      "description": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6840-6841)",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4584",
+      "previous": {
+        "date": "2026-12-22",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-20",
+        "time": null,
+        "type": "Floor",
+        "text": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6840-6841)",
+        "code": null
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "5d152c57bdb74162b196e712753fc64ffa0a09417554b16f04fcb8bd24056132",
+      "recordId": "bill/119/hr/2528",
+      "kind": "first-observed",
+      "sourceDate": "2025-04-01",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Association Health Plans Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2528",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/2528"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "51aeb15a9cd14373a24d20bcdfe8df6eb32a6599e6c54f859a3a6444b615c735",
+      "recordId": "bill/119/hr/9237",
+      "kind": "official-action",
+      "sourceDate": "2026-12-28",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Major Richard Star Take Care of America’s Veterans Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9237",
+      "previous": {
+        "date": "2026-12-21",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-28",
+        "time": null,
+        "type": "President",
+        "text": "Signed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "2ba0aa9b4df199568e920668481076859fbc427053ad2b30d73c9633ad5a0c57",
+      "recordId": "bill/119/s/4110",
+      "kind": "official-action",
+      "sourceDate": "2026-12-18",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "EMPOWER for Health Act",
+      "description": "Passed Senate with an amendment by Unanimous Consent. (consideration: CR S6760-6761; text: CR S6760-6761)",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4110",
+      "previous": {
+        "date": "2026-12-21",
+        "text": "Held at the desk."
+      },
+      "current": {
+        "date": "2026-12-18",
+        "time": null,
+        "type": "Floor",
+        "text": "Passed Senate with an amendment by Unanimous Consent. (consideration: CR S6760-6761; text: CR S6760-6761)",
+        "code": null
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "03a7992c8e177772d6284d28244909c11449fd920b5309cc8680c7b8afa85524",
+      "recordId": "amendment/119/samdt/7143",
+      "kind": "official-action",
+      "sourceDate": "2026-12-18",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "In the nature of a substitute.",
+      "description": "Amendment SA 7143 proposed by Senator Hoeven for Senator Reed. In the nature of a substitute. (consideration: CR S6761)",
+      "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7143",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Amendment SA 7143 agreed to in Senate by Unanimous Consent."
+      },
+      "current": {
+        "date": "2026-12-18",
+        "time": null,
+        "type": "Floor",
+        "text": "Amendment SA 7143 proposed by Senator Hoeven for Senator Reed. In the nature of a substitute. (consideration: CR S6761)",
+        "code": null
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "0084489aa8d36d7b0c7dd72da7741340264d31f87e84025e8fad0b6b40041610",
+      "recordId": "bill/119/hr/9237",
+      "kind": "official-action",
+      "sourceDate": "2026-12-28",
+      "observedAt": "2026-12-28T22:25:17Z",
+      "title": "Major Richard Star Take Care of America’s Veterans Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9237",
+      "previous": {
+        "date": "2026-12-21",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-28",
+        "time": null,
+        "type": "BecameLaw",
+        "text": "Signed by President.",
+        "code": "36000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "f3f36a266ece7e8b27685f7be7f2f6210034fe637fe9072060e76de0ccd1e029",
       "recordId": "bill/119/hr/11400",
@@ -6777,26 +8493,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-28T11:25:53Z",
+    "checkedAt": "2026-12-28T22:25:17Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-27T04:09:01Z",
-      "through": "2026-12-28T11:25:53Z",
+      "from": "2026-12-28T09:25:53Z",
+      "through": "2026-12-28T22:25:17Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 69,
-        "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 53,
-        "recordsWithUnavailableText": 48,
-        "recordsMatched": 23,
+        "billRecordsScreened": 525,
+        "amendmentRecordsScreened": 9,
+        "textVersionsScreened": 1335,
+        "recordsWithUnavailableText": 50,
+        "recordsMatched": 33,
         "govInfoPackages": 0
       },
-      "requestCount": 221,
+      "requestCount": 2562,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -6811,7 +8527,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/1": {
       "unavailableText": [
@@ -6822,7 +8538,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -6833,7 +8549,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -6844,7 +8560,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -6855,7 +8571,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -6866,7 +8582,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -6877,7 +8593,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -6888,7 +8604,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -6899,7 +8615,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/sres/1011": {
       "unavailableText": [
@@ -6910,7 +8626,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/sres/1012": {
       "unavailableText": [
@@ -6921,7 +8637,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -6932,7 +8648,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11580": {
       "unavailableText": [
@@ -6943,7 +8659,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11581": {
       "unavailableText": [
@@ -6954,7 +8670,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11582": {
       "unavailableText": [
@@ -6965,7 +8681,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11583": {
       "unavailableText": [
@@ -6976,7 +8692,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11584": {
       "unavailableText": [
@@ -6987,7 +8703,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11585": {
       "unavailableText": [
@@ -6998,7 +8714,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11586": {
       "unavailableText": [
@@ -7009,7 +8725,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11587": {
       "unavailableText": [
@@ -7020,7 +8736,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11588": {
       "unavailableText": [
@@ -7031,7 +8747,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11589": {
       "unavailableText": [
@@ -7042,7 +8758,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -7053,7 +8769,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11591": {
       "unavailableText": [
@@ -7064,7 +8780,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11593": {
       "unavailableText": [
@@ -7075,7 +8791,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11594": {
       "unavailableText": [
@@ -7086,7 +8802,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11595": {
       "unavailableText": [
@@ -7097,7 +8813,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11596": {
       "unavailableText": [
@@ -7108,7 +8824,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11597": {
       "unavailableText": [
@@ -7119,7 +8835,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11601": {
       "unavailableText": [
@@ -7130,7 +8846,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11603": {
       "unavailableText": [
@@ -7141,7 +8857,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11604": {
       "unavailableText": [
@@ -7152,7 +8868,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11605": {
       "unavailableText": [
@@ -7163,7 +8879,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11606": {
       "unavailableText": [
@@ -7174,7 +8890,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11607": {
       "unavailableText": [
@@ -7185,7 +8901,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11608": {
       "unavailableText": [
@@ -7196,7 +8912,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11609": {
       "unavailableText": [
@@ -7207,7 +8923,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -7218,7 +8934,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11611": {
       "unavailableText": [
@@ -7229,7 +8945,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -7240,7 +8956,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -7251,7 +8967,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11612": {
       "unavailableText": [
@@ -7262,7 +8978,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11613": {
       "unavailableText": [
@@ -7273,7 +8989,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11614": {
       "unavailableText": [
@@ -7284,7 +9000,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11615": {
       "unavailableText": [
@@ -7295,7 +9011,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11620": {
       "unavailableText": [
@@ -7306,7 +9022,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11621": {
       "unavailableText": [
@@ -7317,7 +9033,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     },
     "bill/119/hr/11623": {
       "unavailableText": [
@@ -7328,7 +9044,29 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-28T11:25:53Z"
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
+    },
+    "bill/119/hr/2347": {
+      "unavailableText": [
+        {
+          "type": "Public Law",
+          "date": "2026-12-04",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
+    },
+    "bill/119/s/6069": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6069"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-28T22:25:17Z"
     }
   },
   "retryInventoryPending": false,
