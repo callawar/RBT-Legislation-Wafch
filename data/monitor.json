@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-29T07:02:15Z",
+  "lastSuccessfulCheck": "2026-12-29T17:14:51Z",
   "coverage": {
-    "from": "2026-12-28T20:25:17Z",
-    "through": "2026-12-29T07:02:15Z",
+    "from": "2026-12-29T05:02:15Z",
+    "through": "2026-12-29T17:14:51Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 422,
+      "billRecordsScreened": 441,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1078,
-      "recordsWithUnavailableText": 50,
+      "textVersionsScreened": 1148,
+      "recordsWithUnavailableText": 51,
       "recordsMatched": 30,
-      "govInfoPackages": 10
+      "govInfoPackages": 16
     },
-    "requestCount": 1967,
+    "requestCount": 2150,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -8493,26 +8493,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-29T07:02:15Z",
+    "checkedAt": "2026-12-29T17:14:51Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-28T20:25:17Z",
-      "through": "2026-12-29T07:02:15Z",
+      "from": "2026-12-29T05:02:15Z",
+      "through": "2026-12-29T17:14:51Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 422,
+        "billRecordsScreened": 441,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1078,
-        "recordsWithUnavailableText": 50,
+        "textVersionsScreened": 1148,
+        "recordsWithUnavailableText": 51,
         "recordsMatched": 30,
-        "govInfoPackages": 10
+        "govInfoPackages": 16
       },
-      "requestCount": 1967,
+      "requestCount": 2150,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -8527,7 +8527,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/1": {
       "unavailableText": [
@@ -8538,7 +8538,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -8549,7 +8549,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -8560,7 +8560,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -8571,7 +8571,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -8582,7 +8582,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -8593,7 +8593,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -8604,7 +8604,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -8615,7 +8615,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/sres/1011": {
       "unavailableText": [
@@ -8626,7 +8626,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/sres/1012": {
       "unavailableText": [
@@ -8637,7 +8637,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -8648,7 +8648,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11580": {
       "unavailableText": [
@@ -8659,7 +8659,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11581": {
       "unavailableText": [
@@ -8670,7 +8670,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11582": {
       "unavailableText": [
@@ -8681,7 +8681,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11583": {
       "unavailableText": [
@@ -8692,7 +8692,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11584": {
       "unavailableText": [
@@ -8703,7 +8703,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11585": {
       "unavailableText": [
@@ -8714,7 +8714,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11586": {
       "unavailableText": [
@@ -8725,7 +8725,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11587": {
       "unavailableText": [
@@ -8736,7 +8736,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11588": {
       "unavailableText": [
@@ -8747,7 +8747,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11589": {
       "unavailableText": [
@@ -8758,7 +8758,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -8769,7 +8769,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11591": {
       "unavailableText": [
@@ -8780,7 +8780,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11593": {
       "unavailableText": [
@@ -8791,7 +8791,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11594": {
       "unavailableText": [
@@ -8802,7 +8802,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11595": {
       "unavailableText": [
@@ -8813,7 +8813,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11596": {
       "unavailableText": [
@@ -8824,7 +8824,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11597": {
       "unavailableText": [
@@ -8835,7 +8835,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11601": {
       "unavailableText": [
@@ -8846,7 +8846,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11603": {
       "unavailableText": [
@@ -8857,7 +8857,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11604": {
       "unavailableText": [
@@ -8868,7 +8868,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11605": {
       "unavailableText": [
@@ -8879,7 +8879,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11606": {
       "unavailableText": [
@@ -8890,7 +8890,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11607": {
       "unavailableText": [
@@ -8901,7 +8901,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11608": {
       "unavailableText": [
@@ -8912,7 +8912,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11609": {
       "unavailableText": [
@@ -8923,7 +8923,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -8934,7 +8934,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11611": {
       "unavailableText": [
@@ -8945,7 +8945,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -8956,7 +8956,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -8967,7 +8967,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11612": {
       "unavailableText": [
@@ -8978,7 +8978,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11613": {
       "unavailableText": [
@@ -8989,7 +8989,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11614": {
       "unavailableText": [
@@ -9000,7 +9000,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11615": {
       "unavailableText": [
@@ -9011,7 +9011,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11620": {
       "unavailableText": [
@@ -9022,7 +9022,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11621": {
       "unavailableText": [
@@ -9033,7 +9033,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/11623": {
       "unavailableText": [
@@ -9044,7 +9044,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9055,7 +9055,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     },
     "bill/119/s/6069": {
       "unavailableText": [
@@ -9066,7 +9066,18 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-29T07:02:15Z"
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
+    },
+    "bill/119/hr/11624": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11624"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-29T17:14:51Z"
     }
   },
   "retryInventoryPending": false,
