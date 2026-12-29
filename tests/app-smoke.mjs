@@ -246,6 +246,29 @@ for(const country of countries){
   }
 }
 assert.equal(comparisons,381);
+const audit=JSON.parse(fs.readFileSync(new URL('../data/pension-audit.json',import.meta.url),'utf8'));
+assert.equal(audit.countries.length,127);
+assert.equal(audit.baselineLinks.length,651);
+assert.equal(unresolved,5);
+for(const jurisdiction of audit.countries){
+  for(const kind of ["private","government","occupational"]){
+    const record=pensionTypes[jurisdiction.country][kind], audited=jurisdiction.classes[kind];
+    assert.equal(audited.status,record.status);
+    assert.equal(audited.evidence,record.audit);
+    assert.equal(audited.note,record.note);
+    if(record.audit==="provisional")assert.match(foreignPensionComparison(jurisdiction.country,kind).local.note,/Independent audit: provisional/);
+  }
+}
+assert.equal(pensionTypes.Kenya.government.status,"relief");
+assert.equal(pensionTypes.Kenya.occupational.status,"relief");
+assert.equal(pensionTypes.Georgia.occupational.status,"relief");
+assert.equal(pensionTypes.Cambodia.occupational.status,"unknown");
+assert.match(pensionTypes.Zimbabwe.public?.note||pensionTypes.Zimbabwe.government.note,/before the assessment year began/);
+assert.match(pensionTypes.Oman.occupational.note,/2028/);
+assert.match(foreignPensionComparison("Oman","occupational").cbtRisk,/2028/);
+assert.match(pensionTypes.Singapore.occupational.note,/fully taxable/);
+assert.match(pensionTypes.Malaysia.government.note,/highest pension/);
+
 assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"private"}).length,1);
 assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"government"}).length,0);
 assert.equal((renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension").match(/<tr /g)||[]).length,3);
