@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html","legislation.html","assessment.html","retirees.html","issues.html","monitor.html","sources.html","privacy.html")
 ASSETS = ("app.js","favicon.svg","impact.css","impact.js","jurisdiction-treaties.js",
           "legacy-links.js","navigation.js","pension-rules.js","pension-types.js","styles.css","theme.css")
-PUBLIC = (*PAGES,"sitemap.xml",".nojekyll",*(f"assets/{x}" for x in ASSETS),"data/research.json","data/monitor.json")
+PUBLIC = (*PAGES,"sitemap.xml",".nojekyll",*(f"assets/{x}" for x in ASSETS),"data/research.json","data/monitor.json","data/pension-audit.json")
 
 def fingerprint(data):
     return sha256(data).hexdigest()[:16]
