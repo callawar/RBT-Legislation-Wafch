@@ -1940,17 +1940,17 @@ export const pensionTypes = {
   "Malaysia": {
     "private": {
       "status": "mixed",
-      "note": "Annuities and unapproved retirement scheme payments are generally taxable unless a specific exception applies. The approved-scheme pension exemption in Income Tax Act 1967, Schedule 6 para. 30 is conditional and not a blanket annuity exemption.",
+      "note": "Annuities and unapproved pensions generally taxable unless specifically exempt; approved relief is conditional.",
       "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Under Income Tax Act 1967, Schedule 6 para. 30, qualifying Malaysian pensions are exempt at age 55, the compulsory retirement age under written law, or qualifying ill-health retirement. Optional early retirement generally remains taxable until age 55; if multiple pensions are received, only the highest pension qualifies for this exemption. Separate survivor/disability rules apply.",
+      "note": "Sch. 6 para. 30: exempt at 55, statutory compulsory age or certified ill health; optional early retirement taxed until 55. Only highest pension exempt.",
       "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "A non-government pension scheme needs HASiL approval for the pension exemption. Schedule 6 para. 30 conditions include age 55, statutory compulsory retirement age or qualifying ill-health retirement; optional early retirement generally remains taxable until age 55, and only the highest of multiple pensions qualifies.",
+      "note": "HASiL approval required; same age, ill-health and multiple-pension rules. Nonqualifying payouts generally taxable.",
       "audit": "corroborated"
     },
     "sources": [
