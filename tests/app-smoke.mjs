@@ -17,7 +17,7 @@ await new Promise(resolve=>setTimeout(resolve,50));
 const $=selector=>document.querySelector(selector);
 const htmlFile=name=>fs.readFileSync(new URL("../"+name,import.meta.url),"utf8");
 for(const name of ["index.html","monitor.html"]){assert.match(htmlFile(name),/within ten days of presentment, excluding Sundays/);assert.match(htmlFile(name),/If adjournment prevents return/);assert.doesNotMatch(htmlFile(name),/Pending bills lapse/);}
-assert.match(htmlFile("assessment.html"),/Counted days in the United States and its possessions/);
+assert.match(htmlFile("assessment.html"),/Expected counted days in the United States and its possessions in the calendar year for which you are comparing CBT and RBT/);
 assert.match(htmlFile("assessment.html"),/medical-condition, exempt-individual and Canada\/Mexico commuter exclusions do not apply/);
 assert.match(htmlFile("retirees.html"),/actual local tax liability can differ/);
 assert.match(htmlFile("assessment.html"),/value="head">Head of household<\/option><option value="surviving">Qualifying surviving spouse/);
@@ -30,6 +30,8 @@ assert.equal(($("#topics").innerHTML.match(/class="topic-links"/g)||[]).length,d
 for(const topic of ["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"])assert.ok($("#topics").innerHTML.includes("monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records"));
 assert.match($("#topics").innerHTML,/ustaxcourt.gov\/find-an-opinion/);
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
+assert.equal(($("#issuesList").innerHTML.match(/Official introduced bill text/g)||[]).length,14);
+for(const issue of data.issues){const source=data.sources.find(x=>x.id===issue.sourceId);assert.ok($("#issuesList").innerHTML.includes(source.url));}
 assert.doesNotMatch($("#issuesList").innerHTML,/<dt>Revision<\/dt>/);
 assert.equal(($("#issuesList").innerHTML.match(/<details class="trend-card issue"/g)||[]).length,data.issues.length);
 assert.equal(($("#issuesList").innerHTML.match(/<p class="issue-overview">/g)||[]).length,data.issues.length);
@@ -37,6 +39,8 @@ for(const summary of $("#issuesList").innerHTML.matchAll(/<summary>([\s\S]*?)<\/
 
 impactPreset.click();
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
+assert.equal(($("#issuesList").innerHTML.match(/Official introduced bill text/g)||[]).length,14);
+for(const issue of data.issues){const source=data.sources.find(x=>x.id===issue.sourceId);assert.ok($("#issuesList").innerHTML.includes(source.url));}
 assert.equal(impactPreset.events.click,undefined);
 assert.equal(monitorMore.events.click,undefined);
 assert.match($("#issuesList").innerHTML,/<dt>Provision<\/dt>[\s\S]*<dt>Consequence<\/dt>/);
@@ -447,6 +451,21 @@ assert.equal(assessAdvantage({...basic,income:["investment"],foreignTax:"zero",n
 assert.equal(assessAdvantage({...basic,income:["investment"],foreignTax:"zero",niit:"below",niitPaid:"yes"}).code,"unknown");
 assert.equal(assessAdvantage({...basic,foreignTax:"positive",assets:["trust"]}).code,"mixed");
 assert.equal(assessAdvantage({...basic,foreignTax:"positive",history:"neither",transitionTax:"unknown",assets:["marketable"]}).code,"mixed");
+for(const history of ["three","long"]){
+  const unresolved=assessAdvantage({...basic,foreignTax:"positive",history,transitionTax:"unknown",assets:["marketable"]});
+  assert.equal(unresolved.code,"mixed");
+  assert.equal(unresolved.transitionUnresolved,true);
+  assert.match(renderDecision(unresolved),/Departure-tax exposure remains unresolved/);
+  const cost=compareEstimatedCosts({cbtTax:3000,cbtFees:500,rbtTax:1000,rbtFees:500,once:300});
+  assert.match(renderDecision(unresolved,cost),/decision-mixed/);
+}
+assert.equal(evaluateProfile({...basic,days:"low"}).blocked,false);
+assert.equal(evaluateProfile({...basic,days:"high"}).blocked,true);
+assert.equal(treatyStatus("Vietnam"),"none");
+assert.match(foreignPensionComparison("Vietnam","private").treatyNote,/Signed in 2015; not in force/);
+assert.match(foreignPensionComparison("Canada","private").treatyNote,/Art. XVIII\(2\)\(b\)/);
+assert.match(foreignPensionComparison("Canada","private").treatyNote,/15% of gross payment/);
+assert.match(assessment({...basic,family:"children"}).household.rbt,/termination test does not expressly disregard/);
 const costs=compareEstimatedCosts({cbtTax:"2000",cbtFees:"800",rbtTax:"1000",rbtFees:"200",once:"3000"});
 assert.equal(costs.complete,true);
 assert.equal(costs.annual,160000);
@@ -455,7 +474,7 @@ assert.equal(costs.five,500000);
 assert.equal(costs.firstPreference,"CBT");assert.equal(costs.fivePreference,"RBT");
 assert.equal(costs.breakEven,1.875);
 assert.match(renderCostEstimate(costs),/RBT costs \$5,000.00 less over five years/);
-assert.match(renderCostEstimate(costs),/CBT costs \$1,400.00 less in the first full election year/);
+assert.match(renderCostEstimate(costs),/CBT costs \$1,400.00 less in the initial comparison/);
 assert.match(renderDecision(assessAdvantage({...basic,days:"high"}),costs),/hypothetical only/);
 const reverse=compareEstimatedCosts({cbtTax:1,cbtFees:0,rbtTax:0,rbtFees:0,once:250});
 const reverseHTML=renderDecision(assessAdvantage({...basic,foreignTax:"positive"}),reverse);
@@ -495,7 +514,7 @@ console.log("PASS: preference outcomes, conditional Social Security and NIIT, tr
 const {jurisdictionContext,renderJurisdictionContext}=await import('../assets/impact.js');
 const {treatyDetail}=await import('../assets/jurisdiction-treaties.js');
 const statusCounts=Object.fromEntries(['treaty','none','partial','unknown'].map(k=>[k,countries.filter(c=>treatyStatus(c)===k).length]));
-assert.deepEqual(statusCounts,{treaty:64,none:59,partial:2,unknown:2});
+assert.deepEqual(statusCounts,{treaty:64,none:60,partial:2,unknown:1});
 for(const country of countries){
  const ctx=jurisdictionContext({country,income:['foreign-pension','us-pension','social-security','investment'],pensionOrigin:'local'});
  assert.equal(ctx.localRows.length,3);
@@ -559,7 +578,7 @@ for(const file of ['index','legislation','assessment','retirees','issues','monit
  assert.match(html,/<div class="page-banner"><div class="wrap"><div class="banner-copy">/);
  assert.doesNotMatch(html,/class="leg-feature/);
 }
-console.log("PASS: jurisdiction context for 127 jurisdictions, 59 non-treaty selections, treaty articles, source distinctions and fourteen detailed material legislative monitoring priorities");
+console.log("PASS: jurisdiction context for 127 jurisdictions, 60 non-treaty selections, treaty articles, source distinctions and fourteen detailed material legislative monitoring priorities");
 
 // All destinations use the same design system after their base component styles.
 for (const file of ['index','legislation','assessment','retirees','issues','monitor','sources']) {
