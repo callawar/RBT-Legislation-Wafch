@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-30T06:19:41Z",
+  "lastSuccessfulCheck": "2026-12-30T16:59:08Z",
   "coverage": {
-    "from": "2026-12-29T21:35:09Z",
-    "through": "2026-12-30T06:19:41Z",
+    "from": "2026-12-30T04:19:41Z",
+    "through": "2026-12-30T16:59:08Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 396,
+      "billRecordsScreened": 474,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1034,
-      "recordsWithUnavailableText": 51,
-      "recordsMatched": 30,
-      "govInfoPackages": 0
+      "textVersionsScreened": 1229,
+      "recordsWithUnavailableText": 40,
+      "recordsMatched": 33,
+      "govInfoPackages": 35
     },
-    "requestCount": 1885,
+    "requestCount": 2223,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -5721,7 +5721,7 @@
           "date": "2026-12-20",
           "time": null,
           "type": "Floor",
-          "text": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6840-6841)",
+          "text": "Passed Senate without amendment by Unanimous Consent.",
           "code": null
         },
         {
@@ -6606,8 +6606,8 @@
         {
           "type": "Reported in House",
           "date": "2026-04-09",
-          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334rh.htm",
-          "sha256": "d913f62bebaa071c47570b96cbcec3e245b10d19c53e7658993c6e23c5a5cca3",
+          "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334rh.xml",
+          "sha256": "7aac11ffd1c9301de17152214b9ddf484497f3ef7c6f0f2492d85e435e3f40c8",
           "matches": [],
           "packageId": null
         },
@@ -7505,9 +7505,136 @@
       ],
       "parentBill": null,
       "screeningVersion": 3
+    },
+    "bill/119/hr/11606": {
+      "id": "bill/119/hr/11606",
+      "identifier": "H.R. 11606 (119th Congress)",
+      "kind": "bill",
+      "title": "To amend the Internal Revenue Code of 1986 to exclude from gross income any gain from the involuntary conversion of a principal residence.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11606",
+      "introducedDate": "2026-12-21",
+      "latestAction": {
+        "date": "2026-12-21",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "Capital gains / asset transfers"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119hr11606ih",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11606ih/html/BILLS-119hr11606ih.htm",
+          "sha256": "8cda960ea5526f265b299856dfc1b8c4bd1f178ef7c4e80b2db221fd1c564a86",
+          "matches": [
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Section 121(d)(5) of the Internal Revenue Code of 1986",
+              "context": ", SECTION 1. EXCLUSION OF GAIN FROM INVOLUNTARY CONVERSION OF PRINCIPAL RESIDENCE. (a) In General.--Section 121(d)(5) of the Internal Revenue Code of 1986 is amended by adding at the end the following new subparagraph: ``(D) Exception from dollar limitat"
+            }
+          ],
+          "packageId": "BILLS-119hr11606ih"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-21",
+          "url": "https://www.congress.gov/119/bills/hr11606/BILLS-119hr11606ih.xml",
+          "sha256": "237c2468fa517ded474a5095509bc252be1162e6f58dc0ca013bbb449473c0cf",
+          "matches": [
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "principal residence. 1. Exclusion of gain",
+              "context": "nal Revenue Code of 1986 to exclude from gross income any gain from the involuntary conversion of a principal residence. 1. Exclusion of gain from involuntary conversion of principal residence (a) In general Section 121(d)(5) of the Internal"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "f8246068ac36cc490ec2b3ce66ed85dbc91ba0d092fecb870b25860c4129a828",
+      "recordId": "bill/119/hr/5334",
+      "kind": "text-version",
+      "sourceDate": "2026-04-09",
+      "observedAt": "2026-12-30T16:59:08Z",
+      "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334rh.xml",
+      "previous": null,
+      "current": {
+        "sha256": "7aac11ffd1c9301de17152214b9ddf484497f3ef7c6f0f2492d85e435e3f40c8",
+        "url": "https://www.congress.gov/119/bills/hr5334/BILLS-119hr5334rh.xml",
+        "type": "Reported in House",
+        "topics": []
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "8869e440b42433fbf50e1b9437cd556be2aed2fffeef450fa8ba367118edbfad",
+      "recordId": "bill/119/hr/4584",
+      "kind": "official-action",
+      "sourceDate": "2026-12-20",
+      "observedAt": "2026-12-30T16:59:08Z",
+      "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors.",
+      "description": "Passed Senate without amendment by Unanimous Consent.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4584",
+      "previous": {
+        "date": "2026-12-22",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-20",
+        "time": null,
+        "type": "Floor",
+        "text": "Passed Senate without amendment by Unanimous Consent.",
+        "code": null
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "68732807dc09dd56dd2a24fbca19ea1ca911a3b47d0eb8f417422fb34b7bd4ee",
+      "recordId": "bill/119/hr/11606",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-21",
+      "observedAt": "2026-12-30T16:59:08Z",
+      "title": "To amend the Internal Revenue Code of 1986 to exclude from gross income any gain from the involuntary conversion of a principal residence.",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11606",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11606"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "45ce9f776907516eac0e6f5f8e8dd9a7f79e1545a3d73e195117f592b0cb3581",
       "recordId": "bill/119/hr/5334",
@@ -8584,26 +8711,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-30T06:19:41Z",
+    "checkedAt": "2026-12-30T16:59:08Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-29T21:35:09Z",
-      "through": "2026-12-30T06:19:41Z",
+      "from": "2026-12-30T04:19:41Z",
+      "through": "2026-12-30T16:59:08Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 396,
+        "billRecordsScreened": 474,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1034,
-        "recordsWithUnavailableText": 51,
-        "recordsMatched": 30,
-        "govInfoPackages": 0
+        "textVersionsScreened": 1229,
+        "recordsWithUnavailableText": 40,
+        "recordsMatched": 33,
+        "govInfoPackages": 35
       },
-      "requestCount": 1885,
+      "requestCount": 2223,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -8618,7 +8745,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/1": {
       "unavailableText": [
@@ -8629,7 +8756,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -8640,7 +8767,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -8651,7 +8778,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -8662,7 +8789,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -8673,7 +8800,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -8684,7 +8811,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -8695,7 +8822,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -8706,7 +8833,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/sres/1011": {
       "unavailableText": [
@@ -8717,18 +8844,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/sres/1012": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/1012"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -8739,7 +8855,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11580": {
       "unavailableText": [
@@ -8750,7 +8866,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11581": {
       "unavailableText": [
@@ -8761,18 +8877,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11582": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11582"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11583": {
       "unavailableText": [
@@ -8783,18 +8888,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11584": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11584"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11585": {
       "unavailableText": [
@@ -8805,7 +8899,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11586": {
       "unavailableText": [
@@ -8816,7 +8910,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11587": {
       "unavailableText": [
@@ -8827,18 +8921,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11588": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11588"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11589": {
       "unavailableText": [
@@ -8849,7 +8932,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -8860,7 +8943,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11591": {
       "unavailableText": [
@@ -8871,7 +8954,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11593": {
       "unavailableText": [
@@ -8882,29 +8965,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11594": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11594"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11595": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11595"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11596": {
       "unavailableText": [
@@ -8915,18 +8976,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11597": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11597"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11601": {
       "unavailableText": [
@@ -8937,7 +8987,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11603": {
       "unavailableText": [
@@ -8948,7 +8998,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11604": {
       "unavailableText": [
@@ -8959,7 +9009,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11605": {
       "unavailableText": [
@@ -8970,40 +9020,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11606": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11606"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11607": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11607"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11608": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11608"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11609": {
       "unavailableText": [
@@ -9014,7 +9031,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9025,18 +9042,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
-    },
-    "bill/119/hr/11611": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11611"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9047,7 +9053,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9058,7 +9064,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11612": {
       "unavailableText": [
@@ -9069,7 +9075,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11613": {
       "unavailableText": [
@@ -9080,7 +9086,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11614": {
       "unavailableText": [
@@ -9091,7 +9097,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11615": {
       "unavailableText": [
@@ -9102,7 +9108,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11620": {
       "unavailableText": [
@@ -9113,7 +9119,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11621": {
       "unavailableText": [
@@ -9124,7 +9130,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11623": {
       "unavailableText": [
@@ -9135,7 +9141,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9146,7 +9152,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/s/6069": {
       "unavailableText": [
@@ -9157,7 +9163,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     },
     "bill/119/hr/11624": {
       "unavailableText": [
@@ -9168,7 +9174,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T06:19:41Z"
+      "lastAttemptAt": "2026-12-30T16:59:08Z"
     }
   },
   "retryInventoryPending": false,
