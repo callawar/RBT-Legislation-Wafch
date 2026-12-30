@@ -86,7 +86,7 @@
     {
       "id": "hr11373-enrolled",
       "title": "H.R. 11373 — SECURE 2.0 Technical Corrections Act of 2026, §§ 2115(d), 2201–2205",
-      "status": "Enrolled and presented to President Dec. 22; Dec. 28 House calendar still records presentment; enactment not independently verified as of Dec. 28",
+      "status": "Enrolled and presented to President Dec. 22; Dec. 28 House calendar records presentment; neither enactment nor veto independently verified as of Dec. 30, 2026 (MYT)",
       "citation": "H.R. 11373, 119th Cong. §§ 2115(d), 2201–2205 (enrolled Dec. 22, 2026).",
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm"
     },
@@ -341,6 +341,12 @@
       "date": "2026-12-29",
       "title": "Targeted accuracy audit corrections",
       "description": "Aligned assessment inputs with the intended election year, preserved unresolved departure-tax risk, clarified Canadian pension and annuity caps and Vietnam treaty status, flagged the specified-child statutory ambiguity, linked issue sources, and refined H.R. 11373 analysis. This is not a comprehensive revalidation of all local pension classifications.",
+      "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Targeted daily accuracy review",
+      "description": "Clarified U.S.-citizen assessment scope, UK and Belgian pension treatment, UK residence-tax treaty context, H.R. 11373 penalty-review exceptions and Ecuador employer-retirement evidence. The Dec. 29 inventory remains the comprehensive audit baseline.",
       "kind": "Research milestone"
     }
   ],
@@ -963,7 +969,7 @@
       "cbt": "CBT taxpayers generally retain applicable account, asset and information-reporting duties; penalties or compliance costs can arise despite little or no U.S. income tax. A change in enforcement procedure can affect access to independent review.",
       "rbt": "Draft relief covers specified reports and participating financial institutions, subject to certification; retained trust and other requirements need separate review. Broader reform might help both groups if it expressly extends to non-electors.",
       "financial": "Increased annual preparation costs, penalties and loss of affordable banking can erode household wealth; procedural protection is different from repeal of the underlying penalty.",
-      "example": "H.R. 11373 §§ 2115(d), 2201–2205 (enrolled) proposes document-management reports, studies, notice and appeal changes. Section 2201 studies combined information-return and FBAR reporting and duplicate requests; existing filing requirements remain. Section 2204 expands assessment authority subject to exceptions and provides pre-assessment appeal protections. The Dec. 28 House calendar records presentment on Dec. 22; enactment not independently verified as of Dec. 28.",
+      "example": "H.R. 11373 §§ 2115(d), 2201–2205 (enrolled) proposes document-management reports, studies, notice and appeal changes. Section 2201 studies combined information-return and FBAR reporting and duplicate requests; existing filing requirements remain. Section 2204 expands assessment authority subject to exceptions and provides pre-assessment appeal protections. The new review protections generally apply to covered penalties assessed after enactment, except where Treasury or its delegate sent the taxpayer written notice of intent to impose that penalty on or before enactment, even if it fails the new notice requirements. A separate jeopardy exception applies. The Dec. 28 House calendar records presentment on Dec. 22; neither enactment nor veto independently verified as of Dec. 30, 2026 (MYT).",
       "references": [
         {
           "label": "H.R. 11373, §§ 2115(d), 2201–2205 (enrolled 2026)",
