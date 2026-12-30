@@ -2,13 +2,13 @@
   "auditDate": "2026-12-29",
   "baselineCommit": "b0cd59769ce9606686c685d504d2f9ab055660ae",
   "scope": "All 127 jurisdictions, three local pension categories each, and all distinct external URL strings found in the eight public pages, public scripts and the baseline research and monitor datasets. Includes unused published legacy pension source data. The baseline is a point-in-time inventory; automatically generated monitoring URLs can subsequently change.",
-  "method": "Reviewed all 381 original classification statements against the cited material where retrievable, searched independently by jurisdiction, and checked specific legal and administrative provisions where possible. Evidence is conservative: corroborated means the general classification has support in reviewed legal text or administration guidance, not that every edge case, translation or amendment is established. Provisional means relevant evidence is incomplete, outdated, indexed only, indirect, or insufficient to independently establish the full classification; retain the prior rule with a warning unless an error is confirmed. Unresolved means the recipient-level payout rule is unverified. All initial external URL strings were submitted for retrieval; this is a research-service retrieval test, not a comprehensive browser/HTTP-status test. Not retrieved or interstitial does not establish a broken link. Retrieved or redirected does not prove substantive support. Additional sources are recorded separately.",
+  "method": "Reviewed all 381 original classification statements against the cited material where retrievable, searched independently by jurisdiction, and checked specific legal and administrative provisions where possible. Evidence is conservative: corroborated means the general classification has support in reviewed legal text or administration guidance, not that every edge case, translation or amendment is established. Provisional means relevant evidence is incomplete, outdated, indexed only, indirect, or insufficient to independently establish the full classification; retain the prior rule with a warning unless an error is confirmed. Unresolved means the recipient-level payout rule is unverified. All initial external URL strings were submitted for retrieval; this is a research-service retrieval test, not a comprehensive browser/HTTP-status test. Not retrieved or interstitial does not establish a broken link. Retrieved or redirected does not prove substantive support. Additional sources are recorded separately. The Dec. 29 counts of changed classifications/status and per-row changed flags describe the baseline audit. Current classification notes and evidence include separately documented targeted follow-ups. The Dec. 30 follow-up did not retest all 381 classifications or 651 baseline URLs.",
   "counts": {
     "jurisdictions": 127,
     "classifications": 381,
     "classificationEvidence": {
-      "corroborated": 157,
-      "provisional": 219,
+      "corroborated": 158,
+      "provisional": 218,
       "unresolved": 5
     },
     "changedClassifications": 25,
@@ -26,7 +26,14 @@
       "redirected": 7,
       "not_retrieved": 68,
       "interstitial": 4
-    }
+    },
+    "baselineClassificationEvidence": {
+      "corroborated": 157,
+      "provisional": 219,
+      "unresolved": 5
+    },
+    "targetedReviewChangedNotes": 4,
+    "targetedReviewEvidenceUpgrades": 1
   },
   "countries": [
     {
@@ -557,7 +564,12 @@
           "status": "mixed",
           "changed": false,
           "evidence": "provisional",
-          "note": "Tax-favored pension savings and individual life insurance have special exit/anticipatory taxes; previously taxed capital can be excluded."
+          "note": "Qualifying pension savings and long-term life insurance use separate anticipatory levies; tax depends on the product and payment conditions.",
+          "followUp": {
+            "date": "2026-12-30",
+            "previousNote": "Tax-favored pension savings and individual life insurance have special exit/anticipatory taxes; previously taxed capital can be excluded.",
+            "previousEvidence": "provisional"
+          }
         },
         "government": {
           "previousStatus": "taxable",
@@ -571,7 +583,12 @@
           "status": "mixed",
           "changed": false,
           "evidence": "provisional",
-          "note": "Supplementary group-insurance or pension funds can be taxed at payout, with differing lump-sum/annuity rules."
+          "note": "Lump-sum tax depends on age and payment conditions. Direct employer-plan annuities are subject to progressive income tax; conversion of already-taxed net capital into an annuity generally attracts a separate investment-income levy (30% on 3% of net capital annually).",
+          "followUp": {
+            "date": "2026-12-30",
+            "previousNote": "Supplementary group-insurance or pension funds can be taxed at payout, with differing lump-sum/annuity rules.",
+            "previousEvidence": "provisional"
+          }
         }
       },
       "sources": [
@@ -586,6 +603,18 @@
         {
           "label": "FPS Finance — pension income return instructions",
           "url": "https://finances.belgium.be/sites/default/files/downloads/111-explications-partie-1-rw-2024.pdf#page=47"
+        },
+        {
+          "label": "FSMA / Wikifin — pension-savings taxation",
+          "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/epargne-pension/comment-votre-epargne-pension-est-elle-taxee"
+        },
+        {
+          "label": "FSMA / Wikifin — long-term savings taxation",
+          "url": "https://www.wikifin.be/fr/impots-emploi-et-revenus/declaration-dimpots/reductions-fiscales/reduction-pour-lepargne-long-terme"
+        },
+        {
+          "label": "FSMA — supplementary pensions and annuity conversion",
+          "url": "https://www.fsma.be/fr/comment-les-pensions-complementaires-sont-elles-imposees"
         }
       ]
     },
@@ -1302,8 +1331,13 @@
           "previousStatus": "relief",
           "status": "relief",
           "changed": false,
-          "evidence": "provisional",
-          "note": "Qualifying employer retirement pensions under Labor Code exempt; distinguish voluntary private supplements."
+          "evidence": "corroborated",
+          "note": "Employer retirement pensions payable under the Labor Code are exempt under LRTI art. 9(7), corroborated by the SRI 2025 Tax Expenditure Manual (October 2026). Separate complementary-fund payouts require their own analysis.",
+          "followUp": {
+            "date": "2026-12-30",
+            "previousNote": "Qualifying employer retirement pensions under Labor Code exempt; distinguish voluntary private supplements.",
+            "previousEvidence": "provisional"
+          }
         }
       },
       "sources": [
@@ -1322,6 +1356,14 @@
         {
           "label": "SRI — Article 9 exemptions and regulation art. 22",
           "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/a6bc15a8-d663-45f6-ad47-d26660633b53/Art.%2B9%2BExenciones.pdf#page=2"
+        },
+        {
+          "label": "LRTI art. 9(7) — 2026 consolidated text, TCE-hosted",
+          "url": "https://www.tce.gob.ec/wp-content/uploads/2026/05/Ley-de-Regimen-Tributario-Interno.pdf#page=9"
+        },
+        {
+          "label": "SRI — 2025 Tax Expenditure Manual, p. 47 (October 2026)",
+          "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c7f9e295-50bf-4593-96b5-b293c9ec5a9e/Manual%20de%20Gasto%20Tributario%202025.pdf#page=47"
         }
       ]
     },
@@ -4412,7 +4454,12 @@
           "status": "mixed",
           "changed": false,
           "evidence": "corroborated",
-          "note": "Personal pension and annuity income taxable above allowance; qualifying tax-free cash subject to limits."
+          "note": "Personal pension and pension-annuity income is generally taxable above applicable allowances; qualifying pension lump sums can be partly tax-free. Qualifying purchased life annuities have a separate calculated capital-element exemption.",
+          "followUp": {
+            "date": "2026-12-30",
+            "previousNote": "Personal pension and annuity income taxable above allowance; qualifying tax-free cash subject to limits.",
+            "previousEvidence": "corroborated"
+          }
         },
         "government": {
           "previousStatus": "taxable",
@@ -4437,6 +4484,14 @@
         {
           "label": "HMRC — State Pension tax",
           "url": "https://www.gov.uk/guidance/how-your-state-pension-is-taxed"
+        },
+        {
+          "label": "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
+          "url": "https://www.legislation.gov.uk/ukpga/2005/5/section/717"
+        },
+        {
+          "label": "HMRC — purchased life annuities, exempt capital element",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual/iptm4300"
         }
       ]
     },
@@ -8007,6 +8062,76 @@
       "result": "retrieved",
       "added": true,
       "replaces": "https://uscode.house.gov/us/usc/119-142/t26/s871/"
+    }
+  ],
+  "lastTargetedReviewDate": "2026-12-30",
+  "targetedReviews": [
+    {
+      "date": "2026-12-30",
+      "scope": "Four local pension notes (UK private, Belgium private and occupational, Ecuador occupational), UK residence-tax treaty context; no repeat comprehensive link or classification audit.",
+      "evidenceChange": "Ecuador occupational: provisional to corroborated for the Labor Code employer retirement pension exemption only. Private annuities remain unresolved. All local status labels unchanged.",
+      "sources": [
+        {
+          "country": "United Kingdom",
+          "label": "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
+          "url": "https://www.legislation.gov.uk/ukpga/2005/5/section/717",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "United Kingdom",
+          "label": "HMRC — purchased life annuities, exempt capital element",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual/iptm4300",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "Belgium",
+          "label": "FSMA / Wikifin — pension-savings taxation",
+          "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/epargne-pension/comment-votre-epargne-pension-est-elle-taxee",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "Belgium",
+          "label": "FSMA / Wikifin — long-term savings taxation",
+          "url": "https://www.wikifin.be/fr/impots-emploi-et-revenus/declaration-dimpots/reductions-fiscales/reduction-pour-lepargne-long-terme",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "Belgium",
+          "label": "FSMA — supplementary pensions and annuity conversion",
+          "url": "https://www.fsma.be/fr/comment-les-pensions-complementaires-sont-elles-imposees",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "Ecuador",
+          "label": "LRTI art. 9(7) — 2026 consolidated text, TCE-hosted",
+          "url": "https://www.tce.gob.ec/wp-content/uploads/2026/05/Ley-de-Regimen-Tributario-Interno.pdf#page=9",
+          "reviewResult": "indexed consolidated legal text retrieved"
+        },
+        {
+          "country": "Ecuador",
+          "label": "SRI — 2025 Tax Expenditure Manual, p. 47 (October 2026)",
+          "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c7f9e295-50bf-4593-96b5-b293c9ec5a9e/Manual%20de%20Gasto%20Tributario%202025.pdf#page=47",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "United Kingdom",
+          "label": "Finance Act 2025, § 40 — foreign income and gains reform",
+          "url": "https://www.legislation.gov.uk/ukpga/2025/8/section/40",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "United Kingdom",
+          "label": "HMRC — four-year foreign income and gains regime",
+          "url": "https://www.gov.uk/guidance/check-if-you-can-claim-the-4-year-foreign-income-and-gains-regime",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        },
+        {
+          "country": "United Kingdom",
+          "label": "HMRC RFIG45100 — qualifying foreign income",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig45100",
+          "reviewResult": "retrieved and relevant to targeted correction"
+        }
+      ]
     }
   ]
 }

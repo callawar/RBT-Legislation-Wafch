@@ -2,6 +2,7 @@
 // Pension types: private = individually arranged; government = statutory/public service; occupational = employer-sponsored.
 // Status concerns residence jurisdiction taxation of a locally earned and paid pension; audit indicates strength of independent evidence.
 export const pensionSourceDate="December 29, 2026";
+export const pensionFollowUpDate="December 30, 2026";
 export const pensionTypes = {
   "Albania": {
     "private": {
@@ -400,7 +401,7 @@ export const pensionTypes = {
   "Belgium": {
     "private": {
       "status": "mixed",
-      "note": "Tax-favored pension savings and individual life insurance have special exit/anticipatory taxes; previously taxed capital can be excluded.",
+      "note": "Qualifying pension savings and long-term life insurance use separate anticipatory levies; tax depends on the product and payment conditions.",
       "audit": "provisional"
     },
     "government": {
@@ -410,7 +411,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Supplementary group-insurance or pension funds can be taxed at payout, with differing lump-sum/annuity rules.",
+      "note": "Lump-sum tax depends on age and payment conditions. Direct employer-plan annuities are subject to progressive income tax; conversion of already-taxed net capital into an annuity generally attracts a separate investment-income levy (30% on 3% of net capital annually).",
       "audit": "provisional"
     },
     "sources": [
@@ -425,6 +426,18 @@ export const pensionTypes = {
       [
         "FPS Finance — pension income return instructions",
         "https://finances.belgium.be/sites/default/files/downloads/111-explications-partie-1-rw-2024.pdf#page=47"
+      ],
+      [
+        "FSMA / Wikifin — pension-savings taxation",
+        "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/epargne-pension/comment-votre-epargne-pension-est-elle-taxee"
+      ],
+      [
+        "FSMA / Wikifin — long-term savings taxation",
+        "https://www.wikifin.be/fr/impots-emploi-et-revenus/declaration-dimpots/reductions-fiscales/reduction-pour-lepargne-long-terme"
+      ],
+      [
+        "FSMA — supplementary pensions and annuity conversion",
+        "https://www.fsma.be/fr/comment-les-pensions-complementaires-sont-elles-imposees"
       ]
     ]
   },
@@ -962,8 +975,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying employer retirement pensions under Labor Code exempt; distinguish voluntary private supplements.",
-      "audit": "provisional"
+      "note": "Employer retirement pensions payable under the Labor Code are exempt under LRTI art. 9(7), corroborated by the SRI 2025 Tax Expenditure Manual (October 2026). Separate complementary-fund payouts require their own analysis.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -981,6 +994,14 @@ export const pensionTypes = {
       [
         "SRI — Article 9 exemptions and regulation art. 22",
         "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/a6bc15a8-d663-45f6-ad47-d26660633b53/Art.%2B9%2BExenciones.pdf#page=2"
+      ],
+      [
+        "LRTI art. 9(7) — 2026 consolidated text, TCE-hosted",
+        "https://www.tce.gob.ec/wp-content/uploads/2026/05/Ley-de-Regimen-Tributario-Interno.pdf#page=9"
+      ],
+      [
+        "SRI — 2025 Tax Expenditure Manual, p. 47 (October 2026)",
+        "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c7f9e295-50bf-4593-96b5-b293c9ec5a9e/Manual%20de%20Gasto%20Tributario%202025.pdf#page=47"
       ]
     ]
   },
@@ -3298,7 +3319,7 @@ export const pensionTypes = {
   "United Kingdom": {
     "private": {
       "status": "mixed",
-      "note": "Personal pension and annuity income taxable above allowance; qualifying tax-free cash subject to limits.",
+      "note": "Personal pension and pension-annuity income is generally taxable above applicable allowances; qualifying pension lump sums can be partly tax-free. Qualifying purchased life annuities have a separate calculated capital-element exemption.",
       "audit": "corroborated"
     },
     "government": {
@@ -3319,6 +3340,14 @@ export const pensionTypes = {
       [
         "HMRC — State Pension tax",
         "https://www.gov.uk/guidance/how-your-state-pension-is-taxed"
+      ],
+      [
+        "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
+        "https://www.legislation.gov.uk/ukpga/2005/5/section/717"
+      ],
+      [
+        "HMRC — purchased life annuities, exempt capital element",
+        "https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual/iptm4300"
       ]
     ]
   },

@@ -249,6 +249,25 @@ assert.equal(comparisons,381);
 const audit=JSON.parse(fs.readFileSync(new URL('../data/pension-audit.json',import.meta.url),'utf8'));
 assert.equal(audit.countries.length,127);
 assert.equal(audit.baselineLinks.length,651);
+assert.deepEqual(audit.counts.baselineClassificationEvidence,{corroborated:157,provisional:219,unresolved:5});
+assert.deepEqual(audit.counts.classificationEvidence,{corroborated:158,provisional:218,unresolved:5});
+for(const [key,count] of Object.entries(audit.counts.classificationEvidence)){
+  assert.equal(audit.countries.flatMap(j=>Object.values(j.classes)).filter(x=>x.evidence===key).length,count);
+}
+assert.equal(audit.lastTargetedReviewDate,"2026-12-30");
+assert.equal(audit.counts.targetedReviewChangedNotes,4);
+assert.equal(pensionTypes["United Kingdom"].private.status,"mixed");
+assert.match(pensionTypes["United Kingdom"].private.note,/purchased life annuities.*capital-element exemption/);
+assert.ok(pensionTypes["United Kingdom"].sources.some(x=>x[1].endsWith("/section/717")));
+assert.equal(pensionTypes.Belgium.private.status,"mixed");
+assert.equal(pensionTypes.Belgium.occupational.status,"mixed");
+assert.match(pensionTypes.Belgium.private.note,/separate anticipatory levies/);
+assert.doesNotMatch(pensionTypes.Belgium.private.note,/exit/);
+assert.match(pensionTypes.Belgium.occupational.note,/progressive income tax.*already-taxed net capital/);
+assert.equal(pensionTypes.Ecuador.occupational.audit,"corroborated");
+assert.equal(pensionTypes.Ecuador.occupational.status,"relief");
+assert.match(pensionTypes.Ecuador.occupational.note,/Labor Code.*complementary-fund/);
+assert.equal(pensionTypes.Ecuador.private.audit,"unresolved");
 assert.equal(unresolved,5);
 for(const jurisdiction of audit.countries){
   for(const kind of ["private","government","occupational"]){
@@ -327,6 +346,11 @@ assert.doesNotMatch(legislationPage,/id="(?:bill-id|senateStatus|candidateStatus
 assert.equal((legislationPage.match(/class="leg-subject"/g)||[]).length,6);
 assert.match(legislationPage,/House–Senate sponsor-copy comparison/);
 assert.match(monitorPage,/id="legislativeEvents"/);
+assert.match(monitorPage,/written notice of intent to impose that penalty on or before the enactment date/);
+assert.match(monitorPage,/separate jeopardy exception/);
+assert.match(monitorPage,/neither enactment nor veto independently verified as of December 30, 2026/);
+assert.doesNotMatch(monitorPage,/unless prior notice was sent/);
+assert.match(data.legislativeTrends.find(x=>x.id==="banking-enforcement").example,/written notice of intent to impose that penalty on or before enactment/);
 console.log("PASS: concise homepage, legislation subject explanations and bill records, and reviewed actions on the monitor");
 
 
@@ -334,6 +358,9 @@ console.log("PASS: concise homepage, legislation subject explanations and bill r
 const assessmentPage=fs.readFileSync(new URL("../assessment.html",import.meta.url),"utf8");
 const retireePage=fs.readFileSync(new URL("../retirees.html",import.meta.url),"utf8");
 assert.doesNotMatch(assessmentPage,/Try an example:|data-impact-profile=/);
+assert.match(assessmentPage,/This assessment applies to U.S. citizens only/);
+assert.ok(assessmentPage.indexOf("This assessment applies to U.S. citizens only")<assessmentPage.indexOf('<form id="impactForm"'));
+assert.match(assessmentPage,/do not use this comparison/);
 assert.equal((assessmentPage.match(/data-assessment-panel="/g)||[]).length,4);
 assert.match(retireePage,/<select id="jurisdictionCountry">/);
 assert.doesNotMatch(retireePage,/Open assessment|<strong>Assess<\/strong>/);
@@ -558,6 +585,11 @@ assert.match(ctxMY,/Government \/ public/);
 assert.doesNotMatch(ctxMY,/pension-row-Malaysia-private|pension-row-Malaysia-occupational/);
 assert.doesNotMatch(ctxBR,/class="jurisdiction-table pension-view"/);
 assert.doesNotMatch(renderJurisdictionContext({country:"Malaysia",income:["foreign-pension"],pensionOrigin:"unknown"}),/class="jurisdiction-table pension-view"/);
+assert.equal(treatyDetail('United Kingdom','treaty').pensionRate,0);
+assert.match(treatyDetail('United Kingdom','treaty').note,/April 6, 2025.*four-year foreign income and gains.*certain pensions.*Article 1\(7\)/);
+assert.doesNotMatch(treatyDetail('United Kingdom','treaty').note,/footnote bbb/);
+assert.match(treatyDetail('Thailand','treaty').note,/footnote bbb/);
+assert.match(foreignPensionComparison("United Kingdom","private").treatyNote,/April 6, 2025/);
 assert.equal(treatyDetail('Chile','treaty').pensionRate,15);
 assert.match(treatyDetail('Chile','treaty').note,/18\(3\)/);
 assert.equal(treatyDetail('Russia','partial').pensionRate,null);
