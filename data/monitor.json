@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-30T23:37:05Z",
+  "lastSuccessfulCheck": "2026-12-31T06:16:15Z",
   "coverage": {
-    "from": "2026-12-30T14:59:08Z",
-    "through": "2026-12-30T23:37:05Z",
+    "from": "2026-12-30T21:37:05Z",
+    "through": "2026-12-31T06:16:15Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 666,
+      "billRecordsScreened": 498,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1699,
-      "recordsWithUnavailableText": 57,
-      "recordsMatched": 38,
-      "govInfoPackages": 35
+      "textVersionsScreened": 1199,
+      "recordsWithUnavailableText": 45,
+      "recordsMatched": 35,
+      "govInfoPackages": 0
     },
-    "requestCount": 3333,
+    "requestCount": 2315,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -5837,14 +5837,16 @@
         "date": "2026-12-22",
         "text": "Presented to President."
       },
-      "topics": [],
+      "topics": [
+        "Social Security / payroll"
+      ],
       "metadataMatches": [],
       "textVersions": [
         {
           "type": "Enrolled Bill",
           "date": null,
-          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.htm",
-          "sha256": "bcb5fa3032907d11c42ffd02633252163c68a6446278ed801da3b9142be8a753",
+          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.xml",
+          "sha256": "f73267160c911fc589b84361793cd481bc7e78613a938cd7a7fd2ff52c2989b7",
           "matches": [],
           "packageId": null
         },
@@ -5857,6 +5859,34 @@
           "packageId": "BILLS-119hr6703enr"
         },
         {
+          "type": "Introduced in House",
+          "date": "2025-12-15",
+          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.xml",
+          "sha256": "6d554901733fa2f54aa59899abad917ffdfab2fac79970870d8e783d9bb2ee61",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment income",
+              "context": "arsable-cite=\"usc/26/3121\">section 3121(a)</external-xref> of the Internal Revenue Code of 1986) or self-employment income (as defined in section 1402(b) of such Code) from such trade or business; and</text></subparagraph>"
+            }
+          ],
+          "packageId": null
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2025-12-17",
+          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm",
+          "sha256": "6bf5750aa60845031e80cf6c251dd267e3f189ec4e841b00f1f01e7357a4b976",
+          "matches": [
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "section 3121(a) of the Internal Revenue Code of 1986",
+              "context": "whether such trade or business is incorporated or unincorporated; ``(C) earns a wage (as defined in section 3121(a) of the Internal Revenue Code of 1986) or self- employment income (as defined in section 1402(b) of such Code) from such trade or busines"
+            }
+          ],
+          "packageId": null
+        },
+        {
           "type": "Engrossed Amendment Senate",
           "date": "2026-12-15",
           "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eas.xml",
@@ -5865,18 +5895,7 @@
           "packageId": null
         }
       ],
-      "unavailableText": [
-        {
-          "type": "Engrossed in House",
-          "date": "2025-12-17",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm"
-        },
-        {
-          "type": "Introduced in House",
-          "date": "2025-12-15",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.htm"
-        }
-      ],
+      "unavailableText": [],
       "actions": [
         {
           "date": "2025-12-15",
@@ -7735,9 +7754,157 @@
       ],
       "parentBill": null,
       "screeningVersion": 3
+    },
+    "bill/119/s/3931": {
+      "id": "bill/119/s/3931",
+      "identifier": "S. 3931 (119th Congress)",
+      "kind": "bill",
+      "title": "TAS Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3931",
+      "introducedDate": "2026-02-26",
+      "latestAction": {
+        "date": "2026-02-26",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "Capital gains / asset transfers",
+        "FATCA / FBAR",
+        "Foreign business / investments",
+        "Foreign tax / pensions",
+        "RBT / CBT"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-02-26",
+          "url": "https://www.congress.gov/119/bills/s3931/BILLS-119s3931is.xml",
+          "sha256": "d419e5b2d2526e42a8803ba89c8925e07e4f2ec8e5b35b288279f88e97fe1383",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "income tax for individuals",
+              "context": "agraph id=\"H5CF08397231E4B7DAFD62DD664D9F95E\"><enum>(3)</enum><header>No penalty for failure to pay income tax for individuals who timely pay 125 percent of income tax liability for prior year</header><subparagraph id=\"H6F516B"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "foreign bank and financial account reporting",
+              "context": "c. 115. Reports to Congress. TITLE II—American Citizens Abroad Sec. 201. Report on combined tax and foreign bank and financial account reporting. Sec. 202. Study and reports on simplification. Sec. 203. Simplification of currency exchanges rule"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "foreign tax credit",
+              "context": "ec. 203. Simplification of currency exchanges rules. Sec. 204. Increase in threshold for simplified foreign tax credit rules and reporting. Sec. 205. Extension of time for persons outside of the United States to reques"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency gains",
+              "context": "\" display-inline=\"no-display-inline\" id=\"idac7fb35324964ea0a6d366ef44f9e0b5\"><enum>(iv)</enum><text>foreign currency gains;</text></clause></subparagraph><subparagraph commented=\"no\" display-inline=\"no-display-inline\" id=\""
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "passive foreign investment companies",
+              "context": "0b\"><enum>(iii)</enum><text display-inline=\"yes-display-inline\">foreign retirement plans treated as passive foreign investment companies; and</text></clause><clause commented=\"no\" display-inline=\"no-display-inline\" id=\"idac7fb35324964ea"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-02-26",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-02-26",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "85d8e5bd9c719130204b188a5c252d9e01de5c70dad0474686f50bcc5c4bf801",
+      "recordId": "bill/119/s/3931",
+      "kind": "first-observed",
+      "sourceDate": "2026-02-26",
+      "observedAt": "2026-12-31T06:16:15Z",
+      "title": "TAS Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3931",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/3931"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "726bd344bf9ddc7329acb3f8acc3ed106bdb36d39e0963d3602d11770cc4d105",
+      "recordId": "bill/119/hr/6703",
+      "kind": "text-version",
+      "sourceDate": "2025-12-17",
+      "observedAt": "2026-12-31T06:16:15Z",
+      "title": "America the Beautiful Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm",
+      "previous": null,
+      "current": {
+        "sha256": "6bf5750aa60845031e80cf6c251dd267e3f189ec4e841b00f1f01e7357a4b976",
+        "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm",
+        "type": "Engrossed in House",
+        "topics": [
+          "Social Security / payroll"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "40558124502207e330c2d7a975fb2fea0757b014ef327ad1086c42e6a87a0f83",
+      "recordId": "bill/119/hr/6703",
+      "kind": "text-version",
+      "sourceDate": "2025-12-15",
+      "observedAt": "2026-12-31T06:16:15Z",
+      "title": "America the Beautiful Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.xml",
+      "previous": null,
+      "current": {
+        "sha256": "6d554901733fa2f54aa59899abad917ffdfab2fac79970870d8e783d9bb2ee61",
+        "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.xml",
+        "type": "Introduced in House",
+        "topics": [
+          "Social Security / payroll"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "1e53ed3794b109398fde651808d10fad1240217d95cef4013e96594f039c1a58",
+      "recordId": "bill/119/hr/6703",
+      "kind": "text-version",
+      "sourceDate": null,
+      "observedAt": "2026-12-31T06:16:15Z",
+      "title": "America the Beautiful Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.xml",
+      "previous": null,
+      "current": {
+        "sha256": "f73267160c911fc589b84361793cd481bc7e78613a938cd7a7fd2ff52c2989b7",
+        "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.xml",
+        "type": "Enrolled Bill",
+        "topics": []
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "e97b0df7382061d45d27249926dc1c116222513111e43723b9c0c55dc1a721f1",
       "recordId": "bill/119/hr/8463",
@@ -9093,26 +9260,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-30T23:37:05Z",
+    "checkedAt": "2026-12-31T06:16:15Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-30T14:59:08Z",
-      "through": "2026-12-30T23:37:05Z",
+      "from": "2026-12-30T21:37:05Z",
+      "through": "2026-12-31T06:16:15Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 666,
+        "billRecordsScreened": 498,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1699,
-        "recordsWithUnavailableText": 57,
-        "recordsMatched": 38,
-        "govInfoPackages": 35
+        "textVersionsScreened": 1199,
+        "recordsWithUnavailableText": 45,
+        "recordsMatched": 35,
+        "govInfoPackages": 0
       },
-      "requestCount": 3333,
+      "requestCount": 2315,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -9127,7 +9294,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/1": {
       "unavailableText": [
@@ -9138,7 +9305,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -9149,7 +9316,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -9160,7 +9327,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -9171,7 +9338,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -9182,7 +9349,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -9193,7 +9360,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -9204,7 +9371,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -9215,7 +9382,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/sres/1011": {
       "unavailableText": [
@@ -9226,7 +9393,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -9237,7 +9404,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11580": {
       "unavailableText": [
@@ -9248,7 +9415,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11581": {
       "unavailableText": [
@@ -9259,7 +9426,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11583": {
       "unavailableText": [
@@ -9270,7 +9437,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11585": {
       "unavailableText": [
@@ -9281,7 +9448,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11586": {
       "unavailableText": [
@@ -9292,7 +9459,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11587": {
       "unavailableText": [
@@ -9303,7 +9470,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11589": {
       "unavailableText": [
@@ -9314,7 +9481,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -9325,7 +9492,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11591": {
       "unavailableText": [
@@ -9336,7 +9503,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11593": {
       "unavailableText": [
@@ -9347,7 +9514,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11596": {
       "unavailableText": [
@@ -9358,7 +9525,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11601": {
       "unavailableText": [
@@ -9369,7 +9536,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11603": {
       "unavailableText": [
@@ -9380,7 +9547,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11604": {
       "unavailableText": [
@@ -9391,7 +9558,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11605": {
       "unavailableText": [
@@ -9402,7 +9569,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11609": {
       "unavailableText": [
@@ -9413,7 +9580,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9424,7 +9591,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9435,7 +9602,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9446,7 +9613,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11612": {
       "unavailableText": [
@@ -9457,7 +9624,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11613": {
       "unavailableText": [
@@ -9468,7 +9635,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11614": {
       "unavailableText": [
@@ -9479,7 +9646,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11615": {
       "unavailableText": [
@@ -9490,7 +9657,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11620": {
       "unavailableText": [
@@ -9501,7 +9668,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11621": {
       "unavailableText": [
@@ -9512,7 +9679,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11623": {
       "unavailableText": [
@@ -9523,7 +9690,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9534,7 +9701,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/s/6069": {
       "unavailableText": [
@@ -9545,7 +9712,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
     "bill/119/hr/11624": {
       "unavailableText": [
@@ -9556,254 +9723,107 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
-    "bill/119/hr/6317": {
-      "unavailableText": [
-        {
-          "type": "Engrossed in House",
-          "date": "2026-04-14",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6317/BILLS-119hr6317eh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/633": {
+    "bill/119/hr/7724": {
       "unavailableText": [
         {
           "type": "Reported in House",
-          "date": "2025-04-28",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr633/BILLS-119hr633rh.htm"
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7724/BILLS-119hr7724rh.htm"
         },
         {
           "type": "Introduced in House",
-          "date": "2025-01-22",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr633/BILLS-119hr633ih.htm"
+          "date": "2026-02-26",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7724/BILLS-119hr7724ih.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
-    "bill/119/hr/6392": {
+    "bill/119/hr/7725": {
       "unavailableText": [
         {
-          "type": "Engrossed in House",
-          "date": "2026-03-03",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6392/BILLS-119hr6392eh.htm"
+          "type": "Reported in House",
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7725/BILLS-119hr7725rh.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
-    "bill/119/hr/6431": {
+    "bill/119/hr/7726": {
       "unavailableText": [
         {
           "type": "Referred in Senate",
-          "date": "2026-04-28",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6431/BILLS-119hr6431rfs.htm"
+          "date": "2026-06-04",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7726/BILLS-119hr7726rfs.htm"
         },
-        {
-          "type": "Reported in House",
-          "date": "2026-02-20",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6431/BILLS-119hr6431rh.htm"
-        },
-        {
-          "type": "Introduced in House",
-          "date": "2025-12-04",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6431/BILLS-119hr6431ih.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/647": {
-      "unavailableText": [
-        {
-          "type": "Introduced in House",
-          "date": "2025-01-23",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr647/BILLS-119hr647ih.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6495": {
-      "unavailableText": [
         {
           "type": "Engrossed in House",
-          "date": "2026-04-27",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6495/BILLS-119hr6495eh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6498": {
-      "unavailableText": [
+          "date": "2026-06-03",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7726/BILLS-119hr7726eh.htm"
+        },
         {
           "type": "Reported in House",
-          "date": "2026-01-21",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6498/BILLS-119hr6498rh.htm"
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7726/BILLS-119hr7726rh.htm"
         },
         {
           "type": "Introduced in House",
-          "date": "2025-12-09",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6498/BILLS-119hr6498ih.htm"
+          "date": "2026-02-26",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7726/BILLS-119hr7726ih.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
-    "bill/119/hr/6502": {
-      "unavailableText": [
-        {
-          "type": "Reported in House",
-          "date": "2026-01-21",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6502/BILLS-119hr6502rh.htm"
-        },
-        {
-          "type": "Introduced in House",
-          "date": "2025-12-09",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6502/BILLS-119hr6502ih.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6506": {
-      "unavailableText": [
-        {
-          "type": "Introduced in House",
-          "date": "2025-12-09",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6506/BILLS-119hr6506ih.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6541": {
-      "unavailableText": [
-        {
-          "type": "Reported in House",
-          "date": "2026-02-25",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6541/BILLS-119hr6541rh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6703": {
-      "unavailableText": [
-        {
-          "type": "Engrossed in House",
-          "date": "2025-12-17",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm"
-        },
-        {
-          "type": "Introduced in House",
-          "date": "2025-12-15",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6719": {
+    "bill/119/hr/787": {
       "unavailableText": [
         {
           "type": "Referred in Senate",
-          "date": "2026-01-13",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6719/BILLS-119hr6719rfs.htm"
+          "date": "2025-06-04",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787rfs.htm"
         },
         {
-          "type": "Engrossed in House",
-          "date": "2026-01-12",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6719/BILLS-119hr6719eh.htm"
+          "type": "Reported in House",
+          "date": "2025-03-24",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-01-28",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787ih.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     },
-    "bill/119/hr/6808": {
+    "bill/119/hr/7889": {
       "unavailableText": [
-        {
-          "type": "Enrolled Bill",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6808/BILLS-119hr6808enr.htm"
-        },
         {
           "type": "Referred in Senate",
-          "date": "2026-04-15",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6808/BILLS-119hr6808rfs.htm"
+          "date": "2026-09-15",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7889/BILLS-119hr7889rfs.htm"
         },
         {
           "type": "Engrossed in House",
-          "date": "2026-04-14",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6808/BILLS-119hr6808eh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/681": {
-      "unavailableText": [
-        {
-          "type": "Reported to Senate",
           "date": "2026-09-14",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr681/BILLS-119hr681rs.htm"
-        },
-        {
-          "type": "Engrossed in House",
-          "date": "2026-03-03",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr681/BILLS-119hr681eh.htm"
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7889/BILLS-119hr7889eh.htm"
         },
         {
           "type": "Reported in House",
-          "date": "2026-01-14",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr681/BILLS-119hr681rh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6869": {
-      "unavailableText": [
-        {
-          "type": "Enrolled Bill",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6869/BILLS-119hr6869enr.htm"
+          "date": "2026-08-20",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7889/BILLS-119hr7889rh.htm"
         },
         {
-          "type": "Engrossed in House",
-          "date": "2026-12-08",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6869/BILLS-119hr6869eh.htm"
+          "type": "Introduced in House",
+          "date": "2026-03-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7889/BILLS-119hr7889ih.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6956": {
-      "unavailableText": [
-        {
-          "type": "Engrossed in House",
-          "date": "2026-04-27",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6956/BILLS-119hr6956eh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
-    },
-    "bill/119/hr/6978": {
-      "unavailableText": [
-        {
-          "type": "Reported in House",
-          "date": "2026-01-27",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr6978/BILLS-119hr6978rh.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-30T23:37:05Z"
+      "lastAttemptAt": "2026-12-31T06:16:15Z"
     }
   },
   "retryInventoryPending": false,
