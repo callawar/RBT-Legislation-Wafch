@@ -50,7 +50,7 @@ for item in data["legislativeTrends"]:
     assert set(item["relatedImpactIds"]) <= watch_ids
     assert len(item["references"]) >= 2
     for ref in item["references"]:
-        assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and not urlsplit(ref["url"]).username and not urlsplit(ref["url"]).password and urlsplit(ref["url"]).hostname in {"www.govinfo.gov","www.irs.gov","uscode.house.gov"}
+        assert ref["label"] and urlsplit(ref["url"]).scheme == "https" and not urlsplit(ref["url"]).username and not urlsplit(ref["url"]).password and urlsplit(ref["url"]).hostname in {"www.govinfo.gov","www.irs.gov","uscode.house.gov","www.whitehouse.gov","www.taxpayeradvocate.irs.gov"}
 assert trend_categories == set(PATTERNS) == set(CODE_SECTIONS)
 print(f"Validated {len(trend_ids)} comparative legislative-trend profiles and corresponding scanner categories.")
 for item in data["researchActivity"]:
@@ -60,7 +60,7 @@ for item in data["legislativeEvents"]:
     date.fromisoformat(item["date"])
     assert all(item.get(k) for k in ("title", "description", "status", "sourceUrl"))
     url = urlsplit(item["sourceUrl"])
-    assert url.scheme == "https" and url.hostname in {"www.congress.gov","www.govinfo.gov"} and not url.username and not url.password, "Official events require an allowlisted, uncredentialed HTTPS source"
+    assert url.scheme == "https" and url.hostname in {"www.congress.gov","www.govinfo.gov","www.whitehouse.gov"} and not url.username and not url.password, "Official events require an allowlisted, uncredentialed HTTPS source"
 print(f"Validated {len(ids)} issues, {len(data['topics'])} monitoring areas, and {len(data['legislativeEvents'])} verified event records.")
 monitor=json.loads((root/"data/monitor.json").read_text(encoding="utf-8"))
 assert monitor["schemaVersion"]==1
