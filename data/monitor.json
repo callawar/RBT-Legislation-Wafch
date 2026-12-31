@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-30T16:59:08Z",
+  "lastSuccessfulCheck": "2026-12-30T23:37:05Z",
   "coverage": {
-    "from": "2026-12-30T04:19:41Z",
-    "through": "2026-12-30T16:59:08Z",
+    "from": "2026-12-30T14:59:08Z",
+    "through": "2026-12-30T23:37:05Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 474,
+      "billRecordsScreened": 666,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1229,
-      "recordsWithUnavailableText": 40,
-      "recordsMatched": 33,
+      "textVersionsScreened": 1699,
+      "recordsWithUnavailableText": 57,
+      "recordsMatched": 38,
       "govInfoPackages": 35
     },
-    "requestCount": 2223,
+    "requestCount": 3333,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -1626,8 +1626,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8463",
       "introducedDate": "2026-04-23",
       "latestAction": {
-        "date": "2026-12-18",
-        "text": "Presented to President."
+        "date": "2026-12-30",
+        "text": "Signed by President."
       },
       "topics": [],
       "metadataMatches": [],
@@ -1878,6 +1878,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
         }
       ],
       "parentBill": null,
@@ -2105,8 +2119,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/380",
       "introducedDate": "2025-02-04",
       "latestAction": {
-        "date": "2026-12-18",
-        "text": "Presented to President."
+        "date": "2026-12-30",
+        "text": "Signed by President."
       },
       "topics": [],
       "metadataMatches": [],
@@ -2285,6 +2299,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
         }
       ],
       "parentBill": null,
@@ -2521,8 +2549,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4394",
       "introducedDate": "2026-04-27",
       "latestAction": {
-        "date": "2026-12-18",
-        "text": "Presented to President."
+        "date": "2026-12-30",
+        "text": "Signed by President."
       },
       "topics": [],
       "metadataMatches": [],
@@ -2708,6 +2736,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
         }
       ],
       "parentBill": null,
@@ -3179,8 +3221,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/921",
       "introducedDate": "2025-03-10",
       "latestAction": {
-        "date": "2026-12-18",
-        "text": "Presented to President."
+        "date": "2026-12-30",
+        "text": "Signed by President."
       },
       "topics": [],
       "metadataMatches": [],
@@ -3388,6 +3430,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "President",
+          "text": "Signed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "BecameLaw",
+          "text": "Signed by President.",
+          "code": "36000"
         }
       ],
       "parentBill": null,
@@ -5781,16 +5837,14 @@
         "date": "2026-12-22",
         "text": "Presented to President."
       },
-      "topics": [
-        "Social Security / payroll"
-      ],
+      "topics": [],
       "metadataMatches": [],
       "textVersions": [
         {
           "type": "Enrolled Bill",
           "date": null,
-          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.xml",
-          "sha256": "f73267160c911fc589b84361793cd481bc7e78613a938cd7a7fd2ff52c2989b7",
+          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.htm",
+          "sha256": "bcb5fa3032907d11c42ffd02633252163c68a6446278ed801da3b9142be8a753",
           "matches": [],
           "packageId": null
         },
@@ -5803,34 +5857,6 @@
           "packageId": "BILLS-119hr6703enr"
         },
         {
-          "type": "Introduced in House",
-          "date": "2025-12-15",
-          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.xml",
-          "sha256": "6d554901733fa2f54aa59899abad917ffdfab2fac79970870d8e783d9bb2ee61",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "self-employment income",
-              "context": "arsable-cite=\"usc/26/3121\">section 3121(a)</external-xref> of the Internal Revenue Code of 1986) or self-employment income (as defined in section 1402(b) of such Code) from such trade or business; and</text></subparagraph>"
-            }
-          ],
-          "packageId": null
-        },
-        {
-          "type": "Engrossed in House",
-          "date": "2025-12-17",
-          "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm",
-          "sha256": "6bf5750aa60845031e80cf6c251dd267e3f189ec4e841b00f1f01e7357a4b976",
-          "matches": [
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "section 3121(a) of the Internal Revenue Code of 1986",
-              "context": "whether such trade or business is incorporated or unincorporated; ``(C) earns a wage (as defined in section 3121(a) of the Internal Revenue Code of 1986) or self- employment income (as defined in section 1402(b) of such Code) from such trade or busines"
-            }
-          ],
-          "packageId": null
-        },
-        {
           "type": "Engrossed Amendment Senate",
           "date": "2026-12-15",
           "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eas.xml",
@@ -5839,7 +5865,18 @@
           "packageId": null
         }
       ],
-      "unavailableText": [],
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2025-12-17",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-15",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.htm"
+        }
+      ],
       "actions": [
         {
           "date": "2025-12-15",
@@ -7577,9 +7614,354 @@
       ],
       "parentBill": null,
       "screeningVersion": 3
+    },
+    "bill/119/hr/8085": {
+      "id": "bill/119/hr/8085",
+      "identifier": "H.R. 8085 (119th Congress)",
+      "kind": "bill",
+      "title": "Ultra-Millionaire Tax Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8085",
+      "introducedDate": "2026-03-25",
+      "latestAction": {
+        "date": "2026-03-25",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "FATCA / FBAR",
+        "RBT / CBT"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2026-03-25",
+          "url": "https://www.congress.gov/119/bills/hr8085/BILLS-119hr8085ih.xml",
+          "sha256": "9e4e95e5f8974e465ae73043167debb435e54114807754dcb194ffef246e4682",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "covered expatriate",
+              "context": " (determined under rules similar to the rules under subchapter B of chapter 11). (c) Application to covered expatriates In the case of an individual who is a covered expatriate (as defined in section 877A), section 290"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": " significant interest as the sole or principal owner or the sole or principal beneficial owner. (b) FATCA enforcement plan The Secretary of the Treasury (or the Secretary's delegate) shall develop a compre"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-03-25",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/s/4246": {
+      "id": "bill/119/s/4246",
+      "identifier": "S. 4246 (119th Congress)",
+      "kind": "bill",
+      "title": "Ultra-Millionaire Tax Act of 2026",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4246",
+      "introducedDate": "2026-03-26",
+      "latestAction": {
+        "date": "2026-03-26",
+        "text": "Read twice and referred to the Committee on Finance."
+      },
+      "topics": [
+        "FATCA / FBAR",
+        "RBT / CBT"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-03-26",
+          "url": "https://www.congress.gov/119/bills/s4246/BILLS-119s4246is.xml",
+          "sha256": "7a139df8aab635e2a2abbb4fef691e0f1de9d8155764baad6daf50605c7af437",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "covered expatriate",
+              "context": " (determined under rules similar to the rules under subchapter B of chapter 11). (c) Application to covered expatriates In the case of an individual who is a covered expatriate (as defined in section 877A), section 290"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": " significant interest as the sole or principal owner or the sole or principal beneficial owner. (b) FATCA enforcement plan The Secretary of the Treasury (or the Secretary's delegate) shall develop a compre"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-03-26",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-03-26",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance.",
+          "code": null
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "e97b0df7382061d45d27249926dc1c116222513111e43723b9c0c55dc1a721f1",
+      "recordId": "bill/119/hr/8463",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8463",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "President",
+        "text": "Signed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "e2744b982887fe2add7259b8f01f6a59c99d77faf1669f300a6c2bead5cc22aa",
+      "recordId": "bill/119/s/380",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Rural Obstetrics Readiness Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/380",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "President",
+        "text": "Signed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "ae7a2681974aad86662606c7594756a6721d3a69ccf683806b4a3aa8503b7595",
+      "recordId": "bill/119/s/4246",
+      "kind": "first-observed",
+      "sourceDate": "2026-03-26",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Ultra-Millionaire Tax Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4246",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/4246"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "ae0b584f7f9eda57fff7eeadbab87afc4b27a0cb4a43c20e17a6ea80cf49e45c",
+      "recordId": "bill/119/s/4394",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Promoting Police Leadership Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4394",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "President",
+        "text": "Signed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "900f236cc0ac3ac6de1253754a2a068eaa68f9e1bb746d1c4c44cfc958f35556",
+      "recordId": "bill/119/s/921",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Tyler’s Law",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/921",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "BecameLaw",
+        "text": "Signed by President.",
+        "code": "36000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "8cc54145115f95517d066516ae9eb6f8ccc2439e71f26d9879b4dea8e3002ecb",
+      "recordId": "bill/119/s/921",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Tyler’s Law",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/921",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "President",
+        "text": "Signed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "73df16ad72179e3f0948961faf320bf72f0409a1f2538c71383c816978866983",
+      "recordId": "bill/119/hr/8463",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8463",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "BecameLaw",
+        "text": "Signed by President.",
+        "code": "36000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "3366627faf232f8e20be665a18016d5589c518810390a5c00e7b566903fd81e6",
+      "recordId": "bill/119/hr/6703",
+      "kind": "text-version",
+      "sourceDate": null,
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "America the Beautiful Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.htm",
+      "previous": null,
+      "current": {
+        "sha256": "bcb5fa3032907d11c42ffd02633252163c68a6446278ed801da3b9142be8a753",
+        "url": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703enr.htm",
+        "type": "Enrolled Bill",
+        "topics": []
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "29d1f6f1b44d24404eb80349052719aa1bef42b617a8556b7512fa01613d897e",
+      "recordId": "bill/119/hr/8085",
+      "kind": "first-observed",
+      "sourceDate": "2026-03-25",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Ultra-Millionaire Tax Act of 2026",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8085",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/8085"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "25935c0b7f8f1ab52415376bfa888b0e2ee94be1228f951e6ae12c1ed8ca10d6",
+      "recordId": "bill/119/s/4394",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Promoting Police Leadership Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4394",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "BecameLaw",
+        "text": "Signed by President.",
+        "code": "36000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "0c16f2d9a04a61e67de7dc0596637eaa53df2548189c9f0106c7b076fd2033a7",
+      "recordId": "bill/119/s/380",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-30T23:37:05Z",
+      "title": "Rural Obstetrics Readiness Act",
+      "description": "Signed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/380",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "BecameLaw",
+        "text": "Signed by President.",
+        "code": "36000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "f8246068ac36cc490ec2b3ce66ed85dbc91ba0d092fecb870b25860c4129a828",
       "recordId": "bill/119/hr/5334",
@@ -8711,26 +9093,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-30T16:59:08Z",
+    "checkedAt": "2026-12-30T23:37:05Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-30T04:19:41Z",
-      "through": "2026-12-30T16:59:08Z",
+      "from": "2026-12-30T14:59:08Z",
+      "through": "2026-12-30T23:37:05Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 474,
+        "billRecordsScreened": 666,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1229,
-        "recordsWithUnavailableText": 40,
-        "recordsMatched": 33,
+        "textVersionsScreened": 1699,
+        "recordsWithUnavailableText": 57,
+        "recordsMatched": 38,
         "govInfoPackages": 35
       },
-      "requestCount": 2223,
+      "requestCount": 3333,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -8745,7 +9127,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/1": {
       "unavailableText": [
@@ -8756,7 +9138,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -8767,7 +9149,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -8778,7 +9160,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -8789,7 +9171,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -8800,7 +9182,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -8811,7 +9193,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -8822,7 +9204,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -8833,7 +9215,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/sres/1011": {
       "unavailableText": [
@@ -8844,7 +9226,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -8855,7 +9237,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11580": {
       "unavailableText": [
@@ -8866,7 +9248,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11581": {
       "unavailableText": [
@@ -8877,7 +9259,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11583": {
       "unavailableText": [
@@ -8888,7 +9270,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11585": {
       "unavailableText": [
@@ -8899,7 +9281,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11586": {
       "unavailableText": [
@@ -8910,7 +9292,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11587": {
       "unavailableText": [
@@ -8921,7 +9303,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11589": {
       "unavailableText": [
@@ -8932,7 +9314,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -8943,7 +9325,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11591": {
       "unavailableText": [
@@ -8954,7 +9336,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11593": {
       "unavailableText": [
@@ -8965,7 +9347,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11596": {
       "unavailableText": [
@@ -8976,7 +9358,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11601": {
       "unavailableText": [
@@ -8987,7 +9369,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11603": {
       "unavailableText": [
@@ -8998,7 +9380,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11604": {
       "unavailableText": [
@@ -9009,7 +9391,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11605": {
       "unavailableText": [
@@ -9020,7 +9402,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11609": {
       "unavailableText": [
@@ -9031,7 +9413,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9042,7 +9424,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9053,7 +9435,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9064,7 +9446,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11612": {
       "unavailableText": [
@@ -9075,7 +9457,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11613": {
       "unavailableText": [
@@ -9086,7 +9468,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11614": {
       "unavailableText": [
@@ -9097,7 +9479,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11615": {
       "unavailableText": [
@@ -9108,7 +9490,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11620": {
       "unavailableText": [
@@ -9119,7 +9501,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11621": {
       "unavailableText": [
@@ -9130,7 +9512,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11623": {
       "unavailableText": [
@@ -9141,7 +9523,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9152,7 +9534,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/s/6069": {
       "unavailableText": [
@@ -9163,7 +9545,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     },
     "bill/119/hr/11624": {
       "unavailableText": [
@@ -9174,7 +9556,254 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-30T16:59:08Z"
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6317": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-14",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6317/BILLS-119hr6317eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/633": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2025-04-28",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr633/BILLS-119hr633rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-01-22",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr633/BILLS-119hr633ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6392": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2026-03-03",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6392/BILLS-119hr6392eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6431": {
+      "unavailableText": [
+        {
+          "type": "Referred in Senate",
+          "date": "2026-04-28",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6431/BILLS-119hr6431rfs.htm"
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-02-20",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6431/BILLS-119hr6431rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-04",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6431/BILLS-119hr6431ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/647": {
+      "unavailableText": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-01-23",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr647/BILLS-119hr647ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6495": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-27",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6495/BILLS-119hr6495eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6498": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-01-21",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6498/BILLS-119hr6498rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6498/BILLS-119hr6498ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6502": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-01-21",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6502/BILLS-119hr6502rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6502/BILLS-119hr6502ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6506": {
+      "unavailableText": [
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6506/BILLS-119hr6506ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6541": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-02-25",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6541/BILLS-119hr6541rh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6703": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2025-12-17",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703eh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-12-15",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6703/BILLS-119hr6703ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6719": {
+      "unavailableText": [
+        {
+          "type": "Referred in Senate",
+          "date": "2026-01-13",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6719/BILLS-119hr6719rfs.htm"
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-01-12",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6719/BILLS-119hr6719eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6808": {
+      "unavailableText": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6808/BILLS-119hr6808enr.htm"
+        },
+        {
+          "type": "Referred in Senate",
+          "date": "2026-04-15",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6808/BILLS-119hr6808rfs.htm"
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-14",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6808/BILLS-119hr6808eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/681": {
+      "unavailableText": [
+        {
+          "type": "Reported to Senate",
+          "date": "2026-09-14",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr681/BILLS-119hr681rs.htm"
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-03-03",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr681/BILLS-119hr681eh.htm"
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-01-14",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr681/BILLS-119hr681rh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6869": {
+      "unavailableText": [
+        {
+          "type": "Enrolled Bill",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6869/BILLS-119hr6869enr.htm"
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-12-08",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6869/BILLS-119hr6869eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6956": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2026-04-27",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6956/BILLS-119hr6956eh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
+    },
+    "bill/119/hr/6978": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-01-27",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr6978/BILLS-119hr6978rh.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-30T23:37:05Z"
     }
   },
   "retryInventoryPending": false,
