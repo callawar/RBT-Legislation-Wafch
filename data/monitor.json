@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-31T06:16:15Z",
+  "lastSuccessfulCheck": "2026-12-31T14:39:15Z",
   "coverage": {
-    "from": "2026-12-30T21:37:05Z",
-    "through": "2026-12-31T06:16:15Z",
+    "from": "2026-12-31T04:16:15Z",
+    "through": "2026-12-31T14:39:15Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 498,
+      "billRecordsScreened": 495,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1199,
-      "recordsWithUnavailableText": 45,
-      "recordsMatched": 35,
-      "govInfoPackages": 0
+      "textVersionsScreened": 1245,
+      "recordsWithUnavailableText": 39,
+      "recordsMatched": 37,
+      "govInfoPackages": 48
     },
-    "requestCount": 2315,
+    "requestCount": 2485,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -2849,8 +2849,8 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
       "introducedDate": "2026-12-03",
       "latestAction": {
-        "date": "2026-12-18",
-        "text": "Presented to President."
+        "date": "2026-12-30",
+        "text": "Vetoed by President."
       },
       "topics": [],
       "metadataMatches": [],
@@ -2979,6 +2979,20 @@
           "type": "President",
           "text": "Presented to President.",
           "code": "28000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "President",
+          "text": "Vetoed by President.",
+          "code": "E30000"
+        },
+        {
+          "date": "2026-12-30",
+          "time": null,
+          "type": "President",
+          "text": "Vetoed by President.",
+          "code": "31000"
         }
       ],
       "parentBill": null,
@@ -3496,7 +3510,7 @@
       "id": "bill/119/s/5999",
       "identifier": "S. 5999 (119th Congress)",
       "kind": "bill",
-      "title": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes.",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999",
       "introducedDate": "2026-12-16",
       "latestAction": {
@@ -3504,23 +3518,130 @@
         "text": "Read twice and referred to the Committee on Finance."
       },
       "topics": [
-        "RBT / CBT"
+        "Capital gains / asset transfers",
+        "FATCA / FBAR",
+        "Foreign business / investments",
+        "Foreign tax / pensions",
+        "RBT / CBT",
+        "Social Security / payroll"
       ],
       "metadataMatches": [
         {
           "topic": "RBT / CBT",
-          "phrase": "residence-based income tax",
-          "context": "A bill to amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes."
+          "phrase": "Residence-Based Tax",
+          "context": "Residence-Based Taxation for Americans Abroad Act"
         }
       ],
-      "textVersions": [],
-      "unavailableText": [
+      "textVersions": [
         {
-          "type": "Official text has not been supplied",
+          "type": "GovInfo package BILLS-119s5999is",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm",
+          "sha256": "006bcdc8f60d2462c611add286e82c899f48cb13965f6860a9d94a0af5d21119",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "residence-based income tax",
+              "context": "9th CONGRESS 2d Session S. 5999 To amend the Internal Revenue Code of 1986 to establish an elective residence-based income tax for nonresident citizens of the United States, and for other purposes. ____________________________"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "fatca",
+              "context": "n 7874 shall be applied without regard to any election under this section. ``(10) Coordination with fatca withholding.--For rules preventing electing individuals from being treated as specified United Stat"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment income",
+              "context": "vi) that limits contributions to employer contributions or amounts attributable to earned income or self-employment income, in a manner consistent with the general contribution limitations (other than the amount of such an"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "treaty saving clause",
+              "context": "6039F, and 6046, and section 5314 of title 31, United States Code, shall not apply. ``(6) Waiver of treaty saving clause.--The United States waives the application of each saving clause in any United States income tax tr"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Deemed Sale",
+              "context": "00A(f)(5). ``SEC. 900A. IMPOSITION OF TAX ON DEFERRED INCOME OF CERTAIN ELECTING INDIVIDUALS. ``(a) Deemed Sale.--For purposes of this subtitle-- ``(1) In general.--All property of a specified electing individua"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "foreign trust",
+              "context": "ereof and by substituting `electing individual' for `specified electing individual') which is not a foreign trust shall be treated as received from sources within the United States and shall be subject to withhold"
+            }
+          ],
+          "packageId": "BILLS-119s5999is",
+          "houseBodyComparison": {
+            "status": "section-fingerprint-difference-review-required",
+            "sections": [
+              {
+                "section": 1,
+                "matches": true
+              },
+              {
+                "section": 2,
+                "matches": false
+              },
+              {
+                "section": 3,
+                "matches": false
+              },
+              {
+                "section": 4,
+                "matches": false
+              },
+              {
+                "section": 5,
+                "matches": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-16",
+          "url": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.xml",
+          "sha256": "3b94aa8d1f9c788525409ce3462a7572ac9b8b49e2e4b1bd0b0184e484293f26",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "Residence-Based Tax",
+              "context": "119 S5999 IS: Residence-Based Taxation for Americans Abroad Act U.S. Senate 2026-12-16 text/xml EN Pursuant to Title 17 Section 105 o"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": "ion 7874 shall be applied without regard to any election under this section. (10) Coordination with FATCA withholding For rules preventing electing individuals from being treated as specified United States"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment income",
+              "context": "vi) that limits contributions to employer contributions or amounts attributable to earned income or self-employment income, in a manner consistent with the general contribution limitations (other than the amount of such an"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "Treaty saving clause",
+              "context": ", 6039F, and 6046, and section 5314 of title 31, United States Code, shall not apply. (6) Waiver of Treaty saving clause The United States waives the application of each saving clause in any United States income tax trea"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Deemed sale",
+              "context": " section 900A(f)(5). 900A. Imposition of tax on deferred income of certain electing individuals (a) Deemed sale For purposes of this subtitle— (1) In general All property of a specified electing individual (incl"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "foreign trust",
+              "context": " thereof and by substituting electing individual for specified electing individual ) which is not a foreign trust shall be treated as received from sources within the United States and shall be subject to withhold"
+            }
+          ],
+          "packageId": null,
+          "houseBodyComparison": {
+            "status": "inconclusive-format-or-heading",
+            "sections": []
+          }
         }
       ],
+      "unavailableText": [],
       "actions": [
         {
           "date": "2026-12-16",
@@ -7645,33 +7766,16 @@
         "date": "2026-03-25",
         "text": "Referred to the House Committee on Ways and Means."
       },
-      "topics": [
-        "FATCA / FBAR",
-        "RBT / CBT"
-      ],
+      "topics": [],
       "metadataMatches": [],
-      "textVersions": [
+      "textVersions": [],
+      "unavailableText": [
         {
           "type": "Introduced in House",
           "date": "2026-03-25",
-          "url": "https://www.congress.gov/119/bills/hr8085/BILLS-119hr8085ih.xml",
-          "sha256": "9e4e95e5f8974e465ae73043167debb435e54114807754dcb194ffef246e4682",
-          "matches": [
-            {
-              "topic": "RBT / CBT",
-              "phrase": "covered expatriate",
-              "context": " (determined under rules similar to the rules under subchapter B of chapter 11). (c) Application to covered expatriates In the case of an individual who is a covered expatriate (as defined in section 877A), section 290"
-            },
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "FATCA",
-              "context": " significant interest as the sole or principal owner or the sole or principal beneficial owner. (b) FATCA enforcement plan The Secretary of the Treasury (or the Secretary's delegate) shall develop a compre"
-            }
-          ],
-          "packageId": null
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8085/BILLS-119hr8085ih.htm"
         }
       ],
-      "unavailableText": [],
       "actions": [
         {
           "date": "2026-03-25",
@@ -7829,9 +7933,281 @@
       ],
       "parentBill": null,
       "screeningVersion": 3
+    },
+    "bill/119/hr/11603": {
+      "id": "bill/119/hr/11603",
+      "identifier": "H.R. 11603 (119th Congress)",
+      "kind": "bill",
+      "title": "Fair BEAT Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11603",
+      "introducedDate": "2026-12-21",
+      "latestAction": {
+        "date": "2026-12-21",
+        "text": "Referred to the House Committee on Ways and Means."
+      },
+      "topics": [
+        "Foreign business / investments",
+        "Foreign tax / pensions"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119hr11603ih",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11603ih/html/BILLS-119hr11603ih.htm",
+          "sha256": "b9ce90f7f7d885a8799d2bb4f4168b607ce91f8f68e62d66ee0e6f4af076ff4a",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "foreign income tax",
+              "context": "18.9 percent, paragraph (1) shall not apply to 52.4 percent of such amount. ``(B) Effective rate of foreign income tax.--For purposes of this paragraph-- ``(i) In general.--Except as otherwise provided in this paragrap"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "subpart F income",
+              "context": "ning-- ``(i) a United States shareholder's pro rata share (within the meaning of section 951(a)) of subpart F income (within the meaning of section 952), or ``(ii) a United States shareholder's net CFC tested income "
+            }
+          ],
+          "packageId": "BILLS-119hr11603ih"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-12-21",
+          "url": "https://www.congress.gov/119/bills/hr11603/BILLS-119hr11603ih.xml",
+          "sha256": "609b065381cf15a87335acd33c318bd51090bc0dc4a3ddd649e02843efb7f991",
+          "matches": [
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "foreign income tax",
+              "context": "n 18.9 percent, paragraph (1) shall not apply to 52.4 percent of such amount. (B) Effective rate of foreign income tax For purposes of this paragraph— (i) In general Except as otherwise provided in this paragraph, the "
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "subpart F income",
+              "context": "rmining— (i) a United States shareholder’s pro rata share (within the meaning of section 951(a)) of subpart F income (within the meaning of section 952), or (ii) a United States shareholder’s net CFC tested income un"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-12-21",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
+    },
+    "bill/119/s/6069": {
+      "id": "bill/119/s/6069",
+      "identifier": "S. 6069 (119th Congress)",
+      "kind": "bill",
+      "title": "STOP Stock Trading Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6069",
+      "introducedDate": "2026-12-18",
+      "latestAction": {
+        "date": "2026-12-18",
+        "text": "Read twice and referred to the Committee on Finance. (Sponsor introductory remarks on measure: CR S6747-6748)"
+      },
+      "topics": [
+        "Households / estate and gift"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "GovInfo package BILLS-119s6069is",
+          "date": null,
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6069is/html/BILLS-119s6069is.htm",
+          "sha256": "f5c19932c700eb6ece345bcdc84c53776f12056ad13f1d2b715742636bd97887",
+          "matches": [
+            {
+              "topic": "Households / estate and gift",
+              "phrase": "section 152 of the Internal Revenue Code of 1986",
+              "context": " of an individual described in subparagraphs (A) through (G) of paragraph (3) within the meaning of section 152 of the Internal Revenue Code of 1986. ``(5) Digital asset.--The term `digital asset' means any digital representation of value that is r"
+            }
+          ],
+          "packageId": "BILLS-119s6069is"
+        },
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-18",
+          "url": "https://www.congress.gov/119/bills/s6069/BILLS-119s6069is.xml",
+          "sha256": "87f27ce225edd0f07e05a65728e41658375b48c077ae79a0e5dcb3fe57910831",
+          "matches": [
+            {
+              "topic": "Households / estate and gift",
+              "phrase": "section 152 of the Internal Revenue Code of 1986",
+              "context": " of an individual described in subparagraphs (A) through (G) of paragraph (3) within the meaning of section 152 of the Internal Revenue Code of 1986. (5) Digital asset The term digital asset means any digital representation of value that is recorde"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in Senate",
+          "code": "10000"
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Read twice and referred to the Committee on Finance. (Sponsor introductory remarks on measure: CR S6747-6748)",
+          "code": null
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "f96aaac07504c80e08be9b2cdd3bbc978c101788fac144257db9d2f494ce456c",
+      "recordId": "bill/119/hr/11603",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-21",
+      "observedAt": "2026-12-31T14:39:15Z",
+      "title": "Fair BEAT Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11603",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/11603"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "ed4f6f725e781d9b458398713722eafb5f0bfd0eac3f8cd88c8739ac7d7abf61",
+      "recordId": "bill/119/s/5848",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-31T14:39:15Z",
+      "title": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+      "description": "Vetoed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "President",
+        "text": "Vetoed by President.",
+        "code": "31000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "dd50c18b26d250d7561b94649af80b33e60087aec6d7353aa00195252b1a3bd0",
+      "recordId": "bill/119/s/5999",
+      "kind": "text-version",
+      "sourceDate": null,
+      "observedAt": "2026-12-31T14:39:15Z",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm",
+      "previous": null,
+      "current": {
+        "sha256": "006bcdc8f60d2462c611add286e82c899f48cb13965f6860a9d94a0af5d21119",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm",
+        "type": "GovInfo package BILLS-119s5999is",
+        "topics": [
+          "RBT / CBT",
+          "FATCA / FBAR",
+          "Social Security / payroll",
+          "Foreign tax / pensions",
+          "Capital gains / asset transfers",
+          "Foreign business / investments"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "c229eb5f6c231aa92a65ab9cf5830c3143d2d03d50c2fca19af3fc2a40a651f4",
+      "recordId": "bill/119/s/5848",
+      "kind": "official-action",
+      "sourceDate": "2026-12-30",
+      "observedAt": "2026-12-31T14:39:15Z",
+      "title": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+      "description": "Vetoed by President.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
+      "previous": {
+        "date": "2026-12-18",
+        "text": "Presented to President."
+      },
+      "current": {
+        "date": "2026-12-30",
+        "time": null,
+        "type": "President",
+        "text": "Vetoed by President.",
+        "code": "E30000"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "9a260d15b7e12367c30831081b8b5a69dd0dc1cfb90d79155681ad5acfcdbcfc",
+      "recordId": "bill/119/s/5999",
+      "kind": "text-version",
+      "sourceDate": "2026-12-16",
+      "observedAt": "2026-12-31T14:39:15Z",
+      "title": "Residence-Based Taxation for Americans Abroad Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.xml",
+      "previous": null,
+      "current": {
+        "sha256": "3b94aa8d1f9c788525409ce3462a7572ac9b8b49e2e4b1bd0b0184e484293f26",
+        "url": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.xml",
+        "type": "Introduced in Senate",
+        "topics": [
+          "RBT / CBT",
+          "FATCA / FBAR",
+          "Social Security / payroll",
+          "Foreign tax / pensions",
+          "Capital gains / asset transfers",
+          "Foreign business / investments"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "60a217d08a71e977baa2b34194b1f3d38e9e65ce078c9f9ee55e59e0e62dae8c",
+      "recordId": "bill/119/s/6069",
+      "kind": "first-observed",
+      "sourceDate": "2026-12-18",
+      "observedAt": "2026-12-31T14:39:15Z",
+      "title": "STOP Stock Trading Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6069",
+      "previous": null,
+      "current": {
+        "id": "bill/119/s/6069"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "85d8e5bd9c719130204b188a5c252d9e01de5c70dad0474686f50bcc5c4bf801",
       "recordId": "bill/119/s/3931",
@@ -9260,42 +9636,31 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-31T06:16:15Z",
+    "checkedAt": "2026-12-31T14:39:15Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-30T21:37:05Z",
-      "through": "2026-12-31T06:16:15Z",
+      "from": "2026-12-31T04:16:15Z",
+      "through": "2026-12-31T14:39:15Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 498,
+        "billRecordsScreened": 495,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1199,
-        "recordsWithUnavailableText": 45,
-        "recordsMatched": 35,
-        "govInfoPackages": 0
+        "textVersionsScreened": 1245,
+        "recordsWithUnavailableText": 39,
+        "recordsMatched": 37,
+        "govInfoPackages": 48
       },
-      "requestCount": 2315,
+      "requestCount": 2485,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
   },
   "pendingText": {
-    "bill/119/s/5999": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
     "bill/119/s/1": {
       "unavailableText": [
         {
@@ -9305,7 +9670,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -9316,7 +9681,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -9327,7 +9692,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -9338,7 +9703,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -9349,7 +9714,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -9360,7 +9725,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -9371,7 +9736,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -9382,18 +9747,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/sres/1011": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/1011"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -9404,84 +9758,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11580": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11580"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11581": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11581"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11583": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11583"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11585": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11585"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11586": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11586"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11587": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11587"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11589": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11589"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -9492,62 +9769,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11591": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11591"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11593": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11593"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11596": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11596"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11601": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11601"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11603": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11603"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11604": {
       "unavailableText": [
@@ -9558,7 +9780,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11605": {
       "unavailableText": [
@@ -9569,18 +9791,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/hr/11609": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11609"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9591,7 +9802,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9602,7 +9813,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9613,7 +9824,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11612": {
       "unavailableText": [
@@ -9624,7 +9835,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11613": {
       "unavailableText": [
@@ -9635,7 +9846,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11614": {
       "unavailableText": [
@@ -9646,7 +9857,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11615": {
       "unavailableText": [
@@ -9657,7 +9868,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11620": {
       "unavailableText": [
@@ -9668,7 +9879,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11621": {
       "unavailableText": [
@@ -9679,7 +9890,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11623": {
       "unavailableText": [
@@ -9690,7 +9901,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9701,18 +9912,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
-    },
-    "bill/119/s/6069": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6069"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/11624": {
       "unavailableText": [
@@ -9723,7 +9923,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/7724": {
       "unavailableText": [
@@ -9739,7 +9939,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/7725": {
       "unavailableText": [
@@ -9747,10 +9947,15 @@
           "type": "Reported in House",
           "date": "2026-04-06",
           "sourceUrl": "https://www.congress.gov/119/bills/hr7725/BILLS-119hr7725rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-02-26",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7725/BILLS-119hr7725ih.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/7726": {
       "unavailableText": [
@@ -9776,7 +9981,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/787": {
       "unavailableText": [
@@ -9786,18 +9991,13 @@
           "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787rfs.htm"
         },
         {
-          "type": "Reported in House",
-          "date": "2025-03-24",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787rh.htm"
-        },
-        {
-          "type": "Introduced in House",
-          "date": "2025-01-28",
-          "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787ih.htm"
+          "type": "Engrossed in House",
+          "date": "2025-06-03",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr787/BILLS-119hr787eh.htm"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     },
     "bill/119/hr/7889": {
       "unavailableText": [
@@ -9823,7 +10023,192 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T06:16:15Z"
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/7721": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7721/BILLS-119hr7721rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-02-26",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7721/BILLS-119hr7721ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/7722": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7722/BILLS-119hr7722rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-02-26",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7722/BILLS-119hr7722ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/7723": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7723/BILLS-119hr7723rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-02-26",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7723/BILLS-119hr7723ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/7882": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2026-12-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7882/BILLS-119hr7882eh.htm"
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-12-08",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7882/BILLS-119hr7882rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-03-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7882/BILLS-119hr7882ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/789": {
+      "unavailableText": [
+        {
+          "type": "Referred in Senate",
+          "date": "2025-06-04",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr789/BILLS-119hr789rfs.htm"
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2025-06-03",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr789/BILLS-119hr789eh.htm"
+        },
+        {
+          "type": "Reported in House",
+          "date": "2025-03-24",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr789/BILLS-119hr789rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-01-28",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr789/BILLS-119hr789ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/7894": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-07-02",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7894/BILLS-119hr7894rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-03-12",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr7894/BILLS-119hr7894ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/8085": {
+      "unavailableText": [
+        {
+          "type": "Introduced in House",
+          "date": "2026-03-25",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8085/BILLS-119hr8085ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/8141": {
+      "unavailableText": [
+        {
+          "type": "Reported in House",
+          "date": "2026-09-01",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8141/BILLS-119hr8141rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-03-27",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8141/BILLS-119hr8141ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/826": {
+      "unavailableText": [
+        {
+          "type": "Referred in Senate",
+          "date": "2026-06-24",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr826/BILLS-119hr826rfs.htm"
+        },
+        {
+          "type": "Engrossed in House",
+          "date": "2026-06-23",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr826/BILLS-119hr826eh.htm"
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-06-03",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr826/BILLS-119hr826rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2025-01-28",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr826/BILLS-119hr826ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
+    },
+    "bill/119/hr/8276": {
+      "unavailableText": [
+        {
+          "type": "Engrossed in House",
+          "date": "2026-12-09",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8276/BILLS-119hr8276eh.htm"
+        },
+        {
+          "type": "Reported in House",
+          "date": "2026-12-08",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8276/BILLS-119hr8276rh.htm"
+        },
+        {
+          "type": "Introduced in House",
+          "date": "2026-04-14",
+          "sourceUrl": "https://www.congress.gov/119/bills/hr8276/BILLS-119hr8276ih.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2026-12-31T14:39:15Z"
     }
   },
   "retryInventoryPending": false,
