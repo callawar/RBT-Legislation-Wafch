@@ -17,7 +17,7 @@ function timeline(items) {
     `<article class="event"><time datetime="${esc(item.date)}">${esc(fmtDate(item.date))}</time><h4>${esc(item.title)}</h4><p>${esc(item.description)}</p></article>`
   ).join("");
 }
-const researchSourceHosts=new Set(["www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov","www.govinfo.gov","www.congress.gov"]);
+const researchSourceHosts=new Set(["www.irs.gov","www.ssa.gov","uscode.house.gov","www.cafc.uscourts.gov","www.govinfo.gov","www.congress.gov","www.whitehouse.gov","www.taxpayeradvocate.irs.gov"]);
 function researchSourceLink(label,raw){
   try{
     const url=new URL(raw);
@@ -223,7 +223,7 @@ function loadMonitor(){
       $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
       const records=$("#monitorRecords");
       const offset=append?records.querySelectorAll(".monitor-record").length:0;
-      const markup=found.slice(offset,shown).map(r=>`<details class="monitor-record compact-disclosure"><summary><span class="compact-disclosure-label">${esc(r.identifier)} · ${esc(r.title)}</span></summary><div class="compact-disclosure-body"><p class="monitor-record-topics">${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p><p><strong>Latest official action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></div></details>`).join("");
+      const markup=found.slice(offset,shown).map(r=>`<details class="monitor-record compact-disclosure"><summary><span class="compact-disclosure-label">${esc(r.identifier)} · ${esc(r.title)}</span></summary><div class="compact-disclosure-body"><p class="monitor-record-topics">${r.topics.map(t=>`<span class="pill review">${esc(t)}</span>`).join("")}</p>${r.id==="bill/119/hr/11373"?'<p><strong>Reviewed legal status: Enacted.</strong> <a href="#review-overseas">Signing confirmation and effective dates ↑</a>. The collected congressional action below can lag the independent confirmation.</p>':""}<p><strong>Latest collected congressional action:</strong> ${esc(r.latestAction?.date||"Date unavailable")} · ${esc(r.latestAction?.text||"Action unavailable")}</p>${sourceLink(r.sourceUrl)}<p><strong>Screened text versions:</strong> ${r.textVersions.length}; ${r.unavailableText.length} unavailable.</p><ul>${r.textVersions.filter(v=>v.matches.length).slice(-5).reverse().map(v=>`<li>${esc(v.type)}${v.date?" · "+esc(v.date):""}: ${v.matches.map(x=>esc(x.phrase)).join("; ")} · ${sourceLink(v.url,"Read text ↗")}</li>`).join("")}</ul><p>Automated screening flags candidates; read reviewed developments above for confirmed statutory analysis. <a href="sources.html#trends">Compare potential CBT and RBT financial exposure →</a></p></div></details>`).join("");
       if(append&&markup){
         records.insertAdjacentHTML("beforeend",markup);
         const added=records.querySelectorAll(".monitor-record>summary")[offset];
