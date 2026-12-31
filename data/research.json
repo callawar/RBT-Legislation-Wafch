@@ -85,8 +85,8 @@
     },
     {
       "id": "hr11373-enrolled",
-      "title": "H.R. 11373 — SECURE 2.0 Technical Corrections Act of 2026, §§ 2115(d), 2201–2205",
-      "status": "Enrolled and presented to President Dec. 22; Dec. 28 House calendar records presentment; neither enactment nor veto independently verified as of Dec. 30, 2026 (MYT)",
+      "title": "H.R. 11373 — SECURE 2.0 Technical Corrections Act of 2026 and TAS Act, §§ 2115(d), 2201–2205",
+      "status": "Enacted; the White House confirmed signing on December 30, 2026. Individual provisions have separate effective dates. The National Taxpayer Advocate article retrieved December 31 reports a December 28 signing; its indexed version reports December 29. The exact signing date and authenticated public-law number remain unverified. Statutory deadlines below are measured from enactment.",
       "citation": "H.R. 11373, 119th Cong. §§ 2115(d), 2201–2205 (enrolled Dec. 22, 2026).",
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm"
     },
@@ -96,6 +96,22 @@
       "status": "Official House calendar; records presentment of H.R. 11373 on December 22",
       "citation": "119th Cong., Calendars of the United States House of Representatives and History of Legislation, Dec. 28, 2026, pt. 9.",
       "url": "https://www.govinfo.gov/content/pkg/CCAL-119hcal-2026-12-28/html/CCAL-119hcal-2026-12-28-pt9.htm"
+    },
+    {
+      "id": "hr11373-white-house-signing",
+      "title": "White House — H.R. 11373 signed into law",
+      "date": "2026-12-30",
+      "status": "Official enactment confirmation; announcement date, not necessarily signing date",
+      "citation": "The White House, President Trump Signed 65 Congressional Bills Into Law (Dec. 30, 2026).",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
+    },
+    {
+      "id": "hr11373-nta-signing",
+      "title": "National Taxpayer Advocate — TAS Act enacted",
+      "date": "2026-12-30",
+      "status": "Enactment confirmed; retrieved article reports Dec. 28, indexed version reports Dec. 29; precise date awaits authenticated record",
+      "citation": "Nat’l Taxpayer Advoc., A New Chapter for Taxpayers: The TAS Act Is Now Law (Dec. 30, 2026).",
+      "url": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
     }
   ],
   "issues": [
@@ -348,6 +364,12 @@
       "title": "Targeted daily accuracy review",
       "description": "Clarified U.S.-citizen assessment scope, UK and Belgian pension treatment, UK residence-tax treaty context, H.R. 11373 penalty-review exceptions and Ecuador employer-retirement evidence. The Dec. 29 inventory remains the comprehensive audit baseline.",
       "kind": "Research milestone"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "H.R. 11373 enactment verification",
+      "description": "White House announcement confirms enactment; National Taxpayer Advocate confirms the TAS Act is law. The retrieved article and indexed version disagree on the signing date; authenticated public-law number remains unverified. Updated mandatory study deadlines and penalty-review applicability; H.R. 11496 remains a proposal.",
+      "kind": "Research milestone"
     }
   ],
   "legislativeEvents": [
@@ -364,6 +386,13 @@
       "description": "S. 5999 read twice and referred to the Committee on Finance, as verified by the Congress.gov API. Official filed Senate text not retrieved.",
       "status": "Introduced; referred to Finance",
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "White House confirms enactment of H.R. 11373",
+      "description": "Announcement confirms signing of the SECURE 2.0 technical corrections and TAS Act package. The exact signing date awaits authenticated verification; the National Taxpayer Advocate article and indexed version report different dates. The announcement date is not the effective date of every provision.",
+      "status": "Enacted; public-law number unverified",
+      "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
     }
   ],
   "impactWatch": [
@@ -907,10 +936,10 @@
       "cbt": "Private and occupational pensions, government pensions and foreign social insurance can receive different treatment. Citizenship saving clauses and credit limitations can leave overlapping taxes; without an applicable treaty, domestic relief rules control.",
       "rbt": "Under the draft, the U.S. waives treaty saving clauses for electors. That does not create a treaty for non-treaty jurisdictions, guarantee local exemptions or eliminate retained trust rules. U.S.-source retirement income may remain subject to nonresident tax and withholding.",
       "financial": "Changes to pension taxation or creditability can reduce spendable pension income, create double taxation or trigger tax before distribution.",
-      "example": "H.R. 11373 § 2202 calls for studying non-treaty double taxation and foreign retirement plans treated as PFICs. A study is not immediate tax relief. Check operative law before assuming a new pension exemption.",
+      "example": "Enacted H.R. 11373 § 2202 requires GAO to study non-treaty double taxation, foreign retirement plans treated as PFICs and access to local retirement and banking products, including disproportionate burdens. GAO must report within one year of enactment; Treasury must respond within one year after GAO submits its report. These mandates do not confer a new pension exemption.",
       "references": [
         {
-          "label": "H.R. 11373, 119th Cong. § 2202 (enrolled 2026)",
+          "label": "H.R. 11373, 119th Cong. § 2202 (enacted; enrolled text)",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
         },
         {
@@ -924,6 +953,10 @@
         {
           "label": "H.R. 11496, proposed § 900(a)(6)–(8)",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        },
+        {
+          "label": "White House — enactment confirmation (Dec. 30, 2026)",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
         }
       ],
       "relatedImpactIds": [
@@ -969,10 +1002,10 @@
       "cbt": "CBT taxpayers generally retain applicable account, asset and information-reporting duties; penalties or compliance costs can arise despite little or no U.S. income tax. A change in enforcement procedure can affect access to independent review.",
       "rbt": "Draft relief covers specified reports and participating financial institutions, subject to certification; retained trust and other requirements need separate review. Broader reform might help both groups if it expressly extends to non-electors.",
       "financial": "Increased annual preparation costs, penalties and loss of affordable banking can erode household wealth; procedural protection is different from repeal of the underlying penalty.",
-      "example": "H.R. 11373 §§ 2115(d), 2201–2205 (enrolled) proposes document-management reports, studies, notice and appeal changes. Section 2201 studies combined information-return and FBAR reporting and duplicate requests; existing filing requirements remain. Section 2204 expands assessment authority subject to exceptions and provides pre-assessment appeal protections. The new review protections generally apply to covered penalties assessed after enactment, except where Treasury or its delegate sent the taxpayer written notice of intent to impose that penalty on or before enactment, even if it fails the new notice requirements. A separate jeopardy exception applies. The Dec. 28 House calendar records presentment on Dec. 22; neither enactment nor veto independently verified as of Dec. 30, 2026 (MYT).",
+      "example": "Enacted H.R. 11373 §§ 2115(d), 2201–2205 mandates document-management reports and overseas compliance studies and changes notice and appeal procedures. Section 2201 requires Treasury’s combined reporting and duplicate-request study; § 2202 requires GAO to study access to overseas financial products and disproportionate burdens. Treasury’s § 2201 and GAO’s § 2202 reports are due within one year of enactment; Treasury’s separate § 2202 response is due within one year after GAO submits its report. Existing FBAR and tax filing requirements remain. Section 2204 expands assessment authority subject to exceptions; new I.R.C. § 6752 provides pre-assessment appeal protections. The new review protections generally apply to covered penalties assessed after enactment, except where Treasury or its delegate sent the taxpayer written notice of intent to impose that penalty on or before enactment, even if it fails the new notice requirements. A separate jeopardy exception applies. The White House confirmed enactment December 30; exact signing date and authenticated public-law number remain unverified.",
       "references": [
         {
-          "label": "H.R. 11373, §§ 2115(d), 2201–2205 (enrolled 2026)",
+          "label": "H.R. 11373, §§ 2115(d), 2201–2205 (enacted; enrolled text)",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
         },
         {
@@ -986,6 +1019,14 @@
         {
           "label": "H.R. 11496, §§ 2–5",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"
+        },
+        {
+          "label": "White House — enactment confirmation (Dec. 30, 2026)",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
+        },
+        {
+          "label": "National Taxpayer Advocate — TAS Act now law",
+          "url": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
         }
       ],
       "relatedImpactIds": [
@@ -1014,6 +1055,10 @@
         {
           "label": "H.R. 11373, § 2202",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
+        },
+        {
+          "label": "White House — enactment confirmation (Dec. 30, 2026)",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
         }
       ],
       "relatedImpactIds": [
@@ -1042,6 +1087,10 @@
         {
           "label": "H.R. 11373, § 2202",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/xhtml/BILLS-119hr11373enr.html"
+        },
+        {
+          "label": "White House — enactment confirmation (Dec. 30, 2026)",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
         }
       ],
       "relatedImpactIds": [
