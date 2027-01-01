@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2026-12-31T21:23:42Z",
+  "lastSuccessfulCheck": "2027-01-01T06:50:41Z",
   "coverage": {
-    "from": "2026-12-31T12:39:15Z",
-    "through": "2026-12-31T21:23:42Z",
+    "from": "2026-12-31T19:23:42Z",
+    "through": "2027-01-01T06:50:41Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 398,
+      "billRecordsScreened": 400,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1107,
-      "recordsWithUnavailableText": 24,
+      "textVersionsScreened": 1133,
+      "recordsWithUnavailableText": 14,
       "recordsMatched": 36,
-      "govInfoPackages": 0
+      "govInfoPackages": 10
     },
-    "requestCount": 1952,
+    "requestCount": 1985,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -9683,26 +9683,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2026-12-31T21:23:42Z",
+    "checkedAt": "2027-01-01T06:50:41Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-31T12:39:15Z",
-      "through": "2026-12-31T21:23:42Z",
+      "from": "2026-12-31T19:23:42Z",
+      "through": "2027-01-01T06:50:41Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 398,
+        "billRecordsScreened": 400,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1107,
-        "recordsWithUnavailableText": 24,
+        "textVersionsScreened": 1133,
+        "recordsWithUnavailableText": 14,
         "recordsMatched": 36,
-        "govInfoPackages": 0
+        "govInfoPackages": 10
       },
-      "requestCount": 1952,
+      "requestCount": 1985,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -9717,7 +9717,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -9728,7 +9728,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -9739,7 +9739,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -9750,7 +9750,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -9761,7 +9761,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -9772,7 +9772,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -9783,7 +9783,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -9794,7 +9794,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -9805,7 +9805,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -9816,29 +9816,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11604": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11604"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11605": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11605"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9849,7 +9827,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9860,7 +9838,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9871,84 +9849,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11612": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11612"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11613": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11613"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11614": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11614"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11615": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11615"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11620": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11620"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11621": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11621"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11623": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11623"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9959,18 +9860,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
-    },
-    "bill/119/hr/11624": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11624"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2026-12-31T21:23:42Z"
+      "lastAttemptAt": "2027-01-01T06:50:41Z"
     }
   },
   "retryInventoryPending": false,
