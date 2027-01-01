@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2027-01-01T06:50:41Z",
+  "lastSuccessfulCheck": "2027-01-01T17:22:17Z",
   "coverage": {
-    "from": "2026-12-31T19:23:42Z",
-    "through": "2027-01-01T06:50:41Z",
+    "from": "2027-01-01T04:50:41Z",
+    "through": "2027-01-01T17:22:17Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 400,
+      "billRecordsScreened": 470,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1133,
-      "recordsWithUnavailableText": 14,
-      "recordsMatched": 36,
-      "govInfoPackages": 10
+      "textVersionsScreened": 1123,
+      "recordsWithUnavailableText": 45,
+      "recordsMatched": 37,
+      "govInfoPackages": 0
     },
-    "requestCount": 1985,
+    "requestCount": 2123,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -3605,52 +3605,15 @@
               }
             ]
           }
-        },
+        }
+      ],
+      "unavailableText": [
         {
           "type": "Introduced in Senate",
           "date": "2026-12-16",
-          "url": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.xml",
-          "sha256": "3b94aa8d1f9c788525409ce3462a7572ac9b8b49e2e4b1bd0b0184e484293f26",
-          "matches": [
-            {
-              "topic": "RBT / CBT",
-              "phrase": "Residence-Based Tax",
-              "context": "119 S5999 IS: Residence-Based Taxation for Americans Abroad Act U.S. Senate 2026-12-16 text/xml EN Pursuant to Title 17 Section 105 o"
-            },
-            {
-              "topic": "FATCA / FBAR",
-              "phrase": "FATCA",
-              "context": "ion 7874 shall be applied without regard to any election under this section. (10) Coordination with FATCA withholding For rules preventing electing individuals from being treated as specified United States"
-            },
-            {
-              "topic": "Social Security / payroll",
-              "phrase": "self-employment income",
-              "context": "vi) that limits contributions to employer contributions or amounts attributable to earned income or self-employment income, in a manner consistent with the general contribution limitations (other than the amount of such an"
-            },
-            {
-              "topic": "Foreign tax / pensions",
-              "phrase": "Treaty saving clause",
-              "context": ", 6039F, and 6046, and section 5314 of title 31, United States Code, shall not apply. (6) Waiver of Treaty saving clause The United States waives the application of each saving clause in any United States income tax trea"
-            },
-            {
-              "topic": "Capital gains / asset transfers",
-              "phrase": "Deemed sale",
-              "context": " section 900A(f)(5). 900A. Imposition of tax on deferred income of certain electing individuals (a) Deemed sale For purposes of this subtitle— (1) In general All property of a specified electing individual (incl"
-            },
-            {
-              "topic": "Foreign business / investments",
-              "phrase": "foreign trust",
-              "context": " thereof and by substituting electing individual for specified electing individual ) which is not a foreign trust shall be treated as received from sources within the United States and shall be subject to withhold"
-            }
-          ],
-          "packageId": null,
-          "houseBodyComparison": {
-            "status": "inconclusive-format-or-heading",
-            "sections": []
-          }
+          "sourceUrl": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.htm"
         }
       ],
-      "unavailableText": [],
       "actions": [
         {
           "date": "2026-12-16",
@@ -4253,13 +4216,13 @@
         {
           "type": "Engrossed Amendment Senate",
           "date": "2026-12-11",
-          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.xml",
-          "sha256": "9e424f0ffe73173af94e0e0e3de7e4ddccab719292f6deba9fa1aff759672243",
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.htm",
+          "sha256": "611739d57966e9dcbc91e6cf64879e96f3dfa0718a24301a7ab25df2eaca21f5",
           "matches": [
             {
               "topic": "Social Security / payroll",
               "phrase": "self-employment tax",
-              "context": "s-display-inline\">family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care;</text></subpara"
+              "context": "ngress that-- (A) family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care; (B) veterans sh"
             }
           ],
           "packageId": null
@@ -8107,9 +8070,143 @@
       ],
       "parentBill": null,
       "screeningVersion": 3
+    },
+    "bill/119/hr/10357": {
+      "id": "bill/119/hr/10357",
+      "identifier": "H.R. 10357 (119th Congress)",
+      "kind": "bill",
+      "title": "Digital Asset Tax Certainty Act",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10357",
+      "introducedDate": "2026-09-14",
+      "latestAction": {
+        "date": "2026-12-31",
+        "text": "Placed on the Union Calendar, Calendar No. 887."
+      },
+      "topics": [
+        "Capital gains / asset transfers",
+        "Foreign business / investments"
+      ],
+      "metadataMatches": [],
+      "textVersions": [
+        {
+          "type": "Introduced in House",
+          "date": "2026-09-14",
+          "url": "https://www.congress.gov/119/bills/hr10357/BILLS-119hr10357ih.xml",
+          "sha256": "e7136c8eb56b0824ac73723c961412a11139eb70a9ddf36dcf23b1090f2e12e0",
+          "matches": [
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "foreign currency transactions",
+              "context": "opriate application of subpart J of part III of subchapter N of chapter 1 of such Code (relating to foreign currency transactions) to digital assets,</text></paragraph> <paragraph id=\"H39162632C4A346C797BD1CD89DC45ABB\"><enum>(5)<"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "PFIC",
+              "context": "2. Application of constructive sale rules to digital assets. Sec. 303. Application of subpart F and PFIC rules. Sec. 304. Rules related to possessions for determining source of gain or loss on disposition"
+            }
+          ],
+          "packageId": null
+        }
+      ],
+      "unavailableText": [],
+      "actions": [
+        {
+          "date": "2026-09-14",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "Intro-H"
+        },
+        {
+          "date": "2026-09-14",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Introduced in House",
+          "code": "1000"
+        },
+        {
+          "date": "2026-09-14",
+          "time": null,
+          "type": "IntroReferral",
+          "text": "Referred to the House Committee on Ways and Means.",
+          "code": "H11100"
+        },
+        {
+          "date": "2026-09-16",
+          "time": null,
+          "type": "Committee",
+          "text": "Committee Consideration and Mark-up Session Held",
+          "code": "H15001"
+        },
+        {
+          "date": "2026-09-16",
+          "time": null,
+          "type": "Committee",
+          "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 38 - 5.",
+          "code": "H19000"
+        },
+        {
+          "date": "2026-12-31",
+          "time": null,
+          "type": "Calendars",
+          "text": "Placed on the Union Calendar, Calendar No. 887.",
+          "code": "H12410"
+        },
+        {
+          "date": "2026-12-31",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-1018.",
+          "code": "H12200"
+        },
+        {
+          "date": "2026-12-31",
+          "time": null,
+          "type": "Committee",
+          "text": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-1018.",
+          "code": "5000"
+        }
+      ],
+      "parentBill": null,
+      "screeningVersion": 3
     }
   },
   "events": [
+    {
+      "id": "e1767e698892b37491358798f03de34e5631d2ec01ec910b2b6d98088f477aa1",
+      "recordId": "bill/119/hr/9237",
+      "kind": "text-version",
+      "sourceDate": "2026-12-11",
+      "observedAt": "2027-01-01T17:22:17Z",
+      "title": "Major Richard Star Take Care of America’s Veterans Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.htm",
+      "previous": null,
+      "current": {
+        "sha256": "611739d57966e9dcbc91e6cf64879e96f3dfa0718a24301a7ab25df2eaca21f5",
+        "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.htm",
+        "type": "Engrossed Amendment Senate",
+        "topics": [
+          "Social Security / payroll"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
+      "id": "bb78da803b57b9e4a55e7f76eb910f20ca49532dced5267c66e1825882959e2b",
+      "recordId": "bill/119/hr/10357",
+      "kind": "first-observed",
+      "sourceDate": "2026-09-14",
+      "observedAt": "2027-01-01T17:22:17Z",
+      "title": "Digital Asset Tax Certainty Act",
+      "description": "Newly tracked official record (initial observation, not a claim of new introduction).",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10357",
+      "previous": null,
+      "current": {
+        "id": "bill/119/hr/10357"
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
     {
       "id": "33527a8ef5f578355ecebae5d1bc6336b240754b182ffbf9d61d41aa5298a38c",
       "recordId": "bill/119/hr/8085",
@@ -9683,26 +9780,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2027-01-01T06:50:41Z",
+    "checkedAt": "2027-01-01T17:22:17Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2026-12-31T19:23:42Z",
-      "through": "2027-01-01T06:50:41Z",
+      "from": "2027-01-01T04:50:41Z",
+      "through": "2027-01-01T17:22:17Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 400,
+        "billRecordsScreened": 470,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1133,
-        "recordsWithUnavailableText": 14,
-        "recordsMatched": 36,
-        "govInfoPackages": 10
+        "textVersionsScreened": 1123,
+        "recordsWithUnavailableText": 45,
+        "recordsMatched": 37,
+        "govInfoPackages": 0
       },
-      "requestCount": 1985,
+      "requestCount": 2123,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -9717,7 +9814,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -9728,7 +9825,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -9739,7 +9836,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -9750,7 +9847,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -9761,7 +9858,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -9772,7 +9869,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -9783,7 +9880,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -9794,7 +9891,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -9805,7 +9902,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -9816,7 +9913,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9827,7 +9924,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9838,7 +9935,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9849,7 +9946,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9860,7 +9957,348 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T06:50:41Z"
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/s/5999": {
+      "unavailableText": [
+        {
+          "type": "Introduced in Senate",
+          "date": "2026-12-16",
+          "sourceUrl": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.htm"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/10768": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10768"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11625": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11625"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11626": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11626"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11627": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11627"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11628": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11628"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11629": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11629"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11630": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11630"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11631": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11631"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11632": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11632"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11633": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11633"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11634": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11634"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11635": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11635"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11636": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11636"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11637": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11637"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11638": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11638"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11639": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11639"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11640": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11640"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11641": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11641"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11642": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11642"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11643": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11643"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11644": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11644"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11645": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11645"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11646": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11646"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11647": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11647"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11648": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11648"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11649": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11649"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11650": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11650"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hr/11651": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11651"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hres/1712": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1712"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
+    },
+    "bill/119/hres/1713": {
+      "unavailableText": [
+        {
+          "type": "Official text has not been supplied",
+          "date": null,
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1713"
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-01T17:22:17Z"
     }
   },
   "retryInventoryPending": false,
