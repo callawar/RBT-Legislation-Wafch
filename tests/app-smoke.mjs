@@ -225,7 +225,7 @@ for(const country of countries){
 assert.match(foreignPensionComparison("Australia","occupational").local.note,/tax-free/);
 assert.match(foreignPensionComparison("United Arab Emirates").cbtRisk,/U.S. tax alone/);
 assert.match(foreignPensionComparison("United Kingdom").cbtRisk,/foreign tax credits/);
-assert.match(foreignPensionComparison("Ecuador","private").cbtRisk,/unverified/);
+assert.match(foreignPensionComparison("Ecuador","private").cbtRisk,/local tax treatment remains unclear/);
 assert.equal(Object.keys(pensionTypes).length,countries.length);
 let comparisons=0, unresolved=0;
 for(const country of countries){
@@ -275,7 +275,7 @@ for(const jurisdiction of audit.countries){
     assert.equal(audited.status,record.status);
     assert.equal(audited.evidence,record.audit);
     assert.equal(audited.note,record.note);
-    if(record.audit==="provisional")assert.match(foreignPensionComparison(jurisdiction.country,kind).local.note,/Independent audit: provisional/);
+    assert.equal(foreignPensionComparison(jurisdiction.country,kind).local.note,record.note);
   }
 }
 assert.equal(pensionTypes.Kenya.government.status,"relief");
@@ -321,7 +321,7 @@ assert.doesNotMatch(compactSocial,/data-label="Income-tax treaty"/);
 console.log("PASS: compact disclosure retains every local rule, treaty note, double-tax and residual risk, and source for every pension type.");
 
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/HASiL/);
-assert.match(renderJurisdictionRows([getRetireeJurisdiction("Ecuador")],"pension"),/Local rule not verified/);
+assert.match(renderJurisdictionRows([getRetireeJurisdiction("Ecuador")],"pension"),/Tax treatment unclear/);
 for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){
   const html=fs.readFileSync(new URL("../"+file+".html",import.meta.url),"utf8");
   for(const dest of ["legislation","assessment","retirees","issues","monitor","sources"])assert.match(html,new RegExp('href="'+dest+'\.html"'));
@@ -437,7 +437,7 @@ assert.match(ap("#impactOverview").innerHTML,/Advantages/);
 assert.match(ap("#impactDecision").innerHTML,/More information needed/);
 assert.match(ap("#impactDecision").innerHTML,/Factors favoring CBT/);
 assert.match(ap("#impactOverview").innerHTML,/Disadvantages/);
-assert.match(ap("#impactOverview").innerHTML,/Risks to verify/);
+assert.match(ap("#impactOverview").innerHTML,/Tax risks/);
 assert.match(ap("#impactDoubleTax").innerHTML,/Government \/ public foreign pension/);
 assert.doesNotMatch(ap("#impactDoubleTax").innerHTML,/Occupational \/ employer foreign pension/);
 assert.match(ap("#impactSelectionSummary").innerHTML,/Malaysia/);
@@ -494,7 +494,7 @@ assert.match(renderOverview(investment),/possible transitional relief/);
 assert.match(renderDoubleTax(summarizeProfile(profiles.contractor)),/Social insurance/);
 const blank=summarizeProfile({});
 assert.match(renderDoubleTax(blank),/Income not selected/);
-assert.match(renderOverview(blank),/Complete or verify/);
+assert.match(renderOverview(blank),/Missing details/);
 assert.match(renderOverview(blank),/none selected/);
 const blockedProfile={...profiles.retiree,residence:"no"};
 const blockedResult=evaluateProfile(blockedProfile);
