@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2027-01-01T17:22:17Z",
+  "lastSuccessfulCheck": "2027-01-01T23:34:53Z",
   "coverage": {
-    "from": "2027-01-01T04:50:41Z",
-    "through": "2027-01-01T17:22:17Z",
+    "from": "2027-01-01T15:22:17Z",
+    "through": "2027-01-01T23:34:53Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 470,
+      "billRecordsScreened": 397,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1123,
-      "recordsWithUnavailableText": 45,
+      "textVersionsScreened": 1046,
+      "recordsWithUnavailableText": 44,
       "recordsMatched": 37,
       "govInfoPackages": 0
     },
-    "requestCount": 2123,
+    "requestCount": 1890,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -3605,15 +3605,52 @@
               }
             ]
           }
-        }
-      ],
-      "unavailableText": [
+        },
         {
           "type": "Introduced in Senate",
           "date": "2026-12-16",
-          "sourceUrl": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.htm"
+          "url": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.xml",
+          "sha256": "3b94aa8d1f9c788525409ce3462a7572ac9b8b49e2e4b1bd0b0184e484293f26",
+          "matches": [
+            {
+              "topic": "RBT / CBT",
+              "phrase": "Residence-Based Tax",
+              "context": "119 S5999 IS: Residence-Based Taxation for Americans Abroad Act U.S. Senate 2026-12-16 text/xml EN Pursuant to Title 17 Section 105 o"
+            },
+            {
+              "topic": "FATCA / FBAR",
+              "phrase": "FATCA",
+              "context": "ion 7874 shall be applied without regard to any election under this section. (10) Coordination with FATCA withholding For rules preventing electing individuals from being treated as specified United States"
+            },
+            {
+              "topic": "Social Security / payroll",
+              "phrase": "self-employment income",
+              "context": "vi) that limits contributions to employer contributions or amounts attributable to earned income or self-employment income, in a manner consistent with the general contribution limitations (other than the amount of such an"
+            },
+            {
+              "topic": "Foreign tax / pensions",
+              "phrase": "Treaty saving clause",
+              "context": ", 6039F, and 6046, and section 5314 of title 31, United States Code, shall not apply. (6) Waiver of Treaty saving clause The United States waives the application of each saving clause in any United States income tax trea"
+            },
+            {
+              "topic": "Capital gains / asset transfers",
+              "phrase": "Deemed sale",
+              "context": " section 900A(f)(5). 900A. Imposition of tax on deferred income of certain electing individuals (a) Deemed sale For purposes of this subtitle— (1) In general All property of a specified electing individual (incl"
+            },
+            {
+              "topic": "Foreign business / investments",
+              "phrase": "foreign trust",
+              "context": " thereof and by substituting electing individual for specified electing individual ) which is not a foreign trust shall be treated as received from sources within the United States and shall be subject to withhold"
+            }
+          ],
+          "packageId": null,
+          "houseBodyComparison": {
+            "status": "inconclusive-format-or-heading",
+            "sections": []
+          }
         }
       ],
+      "unavailableText": [],
       "actions": [
         {
           "date": "2026-12-16",
@@ -4216,13 +4253,13 @@
         {
           "type": "Engrossed Amendment Senate",
           "date": "2026-12-11",
-          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.htm",
-          "sha256": "611739d57966e9dcbc91e6cf64879e96f3dfa0718a24301a7ab25df2eaca21f5",
+          "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.xml",
+          "sha256": "9e424f0ffe73173af94e0e0e3de7e4ddccab719292f6deba9fa1aff759672243",
           "matches": [
             {
               "topic": "Social Security / payroll",
               "phrase": "self-employment tax",
-              "context": "ngress that-- (A) family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care; (B) veterans sh"
+              "context": "s-display-inline\">family caregivers and individually employed caregivers should not be subjected to self-employment taxes and treated as vendors or contractors for the veterans to whom they provide care;</text></subpara"
             }
           ],
           "packageId": null
@@ -8173,6 +8210,26 @@
   },
   "events": [
     {
+      "id": "06a222880b96f5250c225830c54c3e3387657653cc8ae4ab591c4908239bc56f",
+      "recordId": "bill/119/hr/9237",
+      "kind": "text-version",
+      "sourceDate": "2026-12-11",
+      "observedAt": "2027-01-01T23:34:53Z",
+      "title": "Major Richard Star Take Care of America’s Veterans Act",
+      "description": "Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",
+      "sourceUrl": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.xml",
+      "previous": null,
+      "current": {
+        "sha256": "9e424f0ffe73173af94e0e0e3de7e4ddccab719292f6deba9fa1aff759672243",
+        "url": "https://www.congress.gov/119/bills/hr9237/BILLS-119hr9237eas.xml",
+        "type": "Engrossed Amendment Senate",
+        "topics": [
+          "Social Security / payroll"
+        ]
+      },
+      "reviewStatus": "Official source record; legal relevance and practical effect require review."
+    },
+    {
       "id": "e1767e698892b37491358798f03de34e5631d2ec01ec910b2b6d98088f477aa1",
       "recordId": "bill/119/hr/9237",
       "kind": "text-version",
@@ -9780,26 +9837,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2027-01-01T17:22:17Z",
+    "checkedAt": "2027-01-01T23:34:53Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2027-01-01T04:50:41Z",
-      "through": "2027-01-01T17:22:17Z",
+      "from": "2027-01-01T15:22:17Z",
+      "through": "2027-01-01T23:34:53Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 470,
+        "billRecordsScreened": 397,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1123,
-        "recordsWithUnavailableText": 45,
+        "textVersionsScreened": 1046,
+        "recordsWithUnavailableText": 44,
         "recordsMatched": 37,
         "govInfoPackages": 0
       },
-      "requestCount": 2123,
+      "requestCount": 1890,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -9814,7 +9871,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/10": {
       "unavailableText": [
@@ -9825,7 +9882,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/3": {
       "unavailableText": [
@@ -9836,7 +9893,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/4": {
       "unavailableText": [
@@ -9847,7 +9904,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/6061": {
       "unavailableText": [
@@ -9858,7 +9915,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/6086": {
       "unavailableText": [
@@ -9869,7 +9926,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/6087": {
       "unavailableText": [
@@ -9880,7 +9937,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/s/7": {
       "unavailableText": [
@@ -9891,7 +9948,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "amendment/119/samdt/7114": {
       "unavailableText": [
@@ -9902,7 +9959,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11590": {
       "unavailableText": [
@@ -9913,7 +9970,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11610": {
       "unavailableText": [
@@ -9924,7 +9981,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/1520": {
       "unavailableText": [
@@ -9935,7 +9992,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/185": {
       "unavailableText": [
@@ -9946,7 +10003,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/2347": {
       "unavailableText": [
@@ -9957,18 +10014,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
-    },
-    "bill/119/s/5999": {
-      "unavailableText": [
-        {
-          "type": "Introduced in Senate",
-          "date": "2026-12-16",
-          "sourceUrl": "https://www.congress.gov/119/bills/s5999/BILLS-119s5999is.htm"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/10768": {
       "unavailableText": [
@@ -9979,7 +10025,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11625": {
       "unavailableText": [
@@ -9990,7 +10036,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11626": {
       "unavailableText": [
@@ -10001,7 +10047,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11627": {
       "unavailableText": [
@@ -10012,7 +10058,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11628": {
       "unavailableText": [
@@ -10023,7 +10069,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11629": {
       "unavailableText": [
@@ -10034,7 +10080,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11630": {
       "unavailableText": [
@@ -10045,7 +10091,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11631": {
       "unavailableText": [
@@ -10056,7 +10102,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11632": {
       "unavailableText": [
@@ -10067,7 +10113,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11633": {
       "unavailableText": [
@@ -10078,7 +10124,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11634": {
       "unavailableText": [
@@ -10089,7 +10135,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11635": {
       "unavailableText": [
@@ -10100,7 +10146,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11636": {
       "unavailableText": [
@@ -10111,7 +10157,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11637": {
       "unavailableText": [
@@ -10122,7 +10168,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11638": {
       "unavailableText": [
@@ -10133,7 +10179,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11639": {
       "unavailableText": [
@@ -10144,7 +10190,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11640": {
       "unavailableText": [
@@ -10155,7 +10201,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11641": {
       "unavailableText": [
@@ -10166,7 +10212,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11642": {
       "unavailableText": [
@@ -10177,7 +10223,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11643": {
       "unavailableText": [
@@ -10188,7 +10234,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11644": {
       "unavailableText": [
@@ -10199,7 +10245,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11645": {
       "unavailableText": [
@@ -10210,7 +10256,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11646": {
       "unavailableText": [
@@ -10221,7 +10267,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11647": {
       "unavailableText": [
@@ -10232,7 +10278,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11648": {
       "unavailableText": [
@@ -10243,7 +10289,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11649": {
       "unavailableText": [
@@ -10254,7 +10300,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11650": {
       "unavailableText": [
@@ -10265,7 +10311,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hr/11651": {
       "unavailableText": [
@@ -10276,7 +10322,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hres/1712": {
       "unavailableText": [
@@ -10287,7 +10333,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     },
     "bill/119/hres/1713": {
       "unavailableText": [
@@ -10298,7 +10344,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-01T17:22:17Z"
+      "lastAttemptAt": "2027-01-01T23:34:53Z"
     }
   },
   "retryInventoryPending": false,
