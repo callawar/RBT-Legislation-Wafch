@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-29",
+  "snapshot": "2027-01-01",
   "bill": "H.R. 11496 (119th Congress); S. 5999 (official Senate record confirmed)",
   "billTitle": "Residence-Based Taxation for Americans Abroad Act",
   "congress": 119,
-  "legislativeStatus": "House introduced Dec. 16, 2026; referred to Ways and Means. S. 5999 introduced Dec. 16 and referred to Senate Finance (official API verified); filed Senate text not retrieved. Not enacted.",
+  "legislativeStatus": "H.R. 11496 and S. 5999 remain proposals. Both chambers introduced their bills on Dec. 16, 2026, with referrals to House Ways and Means and Senate Finance, respectively. Compared both official texts Jan. 1, 2027.",
   "source": "H.R. 11496, 119th Cong. (as introduced Dec. 16, 2026). Official GPO House text compared with the supplied December 15 research copy: normalized statutory text identical.",
   "sources": [
     {
@@ -55,7 +55,7 @@
       "id": "senate-record",
       "title": "S. 5999 — official Senate companion record",
       "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5999",
-      "status": "Official API confirms Dec. 16 introduction and referral to Senate Finance; filed text pending"
+      "status": "Introduced Dec. 16 and referred to Senate Finance. Official text verified."
     },
     {
       "id": "senate-sponsor",
@@ -112,6 +112,14 @@
       "status": "Enactment confirmed; retrieved article reports Dec. 28, indexed version reports Dec. 29; precise date awaits authenticated record",
       "citation": "Nat’l Taxpayer Advoc., A New Chapter for Taxpayers: The TAS Act Is Now Law (Dec. 30, 2026).",
       "url": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
+    },
+    {
+      "id": "s5999-is",
+      "title": "S. 5999 — official introduced Senate text",
+      "date": "2026-12-16",
+      "status": "Compared with H.R. 11496 on Jan. 1, 2027",
+      "citation": "S. 5999, 119th Cong. §§ 1–5 (as introduced Dec. 16, 2026).",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm"
     }
   ],
   "issues": [
@@ -338,7 +346,7 @@
     {
       "date": "2026-12-26",
       "title": "Introduced House text verified",
-      "description": "Compared the full statutory text (sections 1–5) of the December 15 research copy against GPO H.R. 11496 (introduced December 16). All normalized letters and digits match; citations and statutory screening now use the official introduced House bill. Senate filed text remains separately subject to verification.",
+      "description": "Compared the full statutory text (sections 1–5) of the December 15 research copy against GPO H.R. 11496 (introduced December 16). All normalized letters and digits match; citations and statutory screening now use the official introduced House bill. That review covered the House text only.",
       "kind": "Research milestone"
     },
     {
@@ -370,6 +378,12 @@
       "title": "H.R. 11373 enactment verification",
       "description": "White House announcement confirms enactment; National Taxpayer Advocate confirms the TAS Act is law. The retrieved article and indexed version disagree on the signing date; authenticated public-law number remains unverified. Updated mandatory study deadlines and penalty-review applicability; H.R. 11496 remains a proposal.",
       "kind": "Research milestone"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Official House and Senate texts compared",
+      "description": "The bills differ in the dependency test, punctuation, delegate wording and singular or plural wording in § 4(b). Updated the filing, banking and Belgian pension explanations and linked the monitor to the White House enactment confirmation.",
+      "kind": "Research milestone"
     }
   ],
   "legislativeEvents": [
@@ -383,9 +397,9 @@
     {
       "date": "2026-12-16",
       "title": "Senate companion introduced",
-      "description": "S. 5999 read twice and referred to the Committee on Finance, as verified by the Congress.gov API. Official filed Senate text not retrieved.",
+      "description": "The Senate read S. 5999 twice and referred it to the Committee on Finance. GovInfo publishes the introduced text.",
       "status": "Introduced; referred to Finance",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5999"
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm"
     },
     {
       "date": "2026-12-30",

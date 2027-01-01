@@ -91,6 +91,12 @@ for key,record in monitor["records"].items():
     assert all(isinstance(record[field],list) for field in ("actions","textVersions","unavailableText","topics"))
     for version in record["textVersions"]:
         assert len(version["sha256"])==64 and urlsplit(version["url"]).hostname in {"www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov"}
+for review in monitor.get("reviewedEvents", []):
+    assert review["kind"] == "verified-enactment"
+    status = monitor["records"][review["recordId"]]["verifiedEnactment"]
+    assert status["status"] == "Enacted" and all(review[k] == v for k, v in status.items())
+    assert status["sourceUrl"].startswith("https://www.whitehouse.gov/")
+    date.fromisoformat(status["sourceDate"])
 for item in monitor["events"]:
     assert item["id"] not in eventids and item["recordId"] in monitor["records"]
     assert item["kind"] in {"first-observed","official-action","text-version"}

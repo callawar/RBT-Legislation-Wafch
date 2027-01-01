@@ -418,6 +418,9 @@ def run(client,old,config,now,*,allow_partial=False):
                 before=prior_text.get((v["url"],v["type"]))
                 if before and before["sha256"]==v["sha256"]:continue
                 change=event(key,"text-version",v["date"],title,"Newly observed or changed official text version. Compare the linked text and prior version; legal effect requires review.",v["url"],{"sha256":before["sha256"],"url":before["url"]} if before else None,{"sha256":v["sha256"],"url":v["url"],"type":v["type"],"topics":[m["topic"] for m in v["matches"]]},now);events.setdefault(change["id"],change)
+        # Keep independently reviewed status separate from the congressional feed.
+        if previous and "verifiedEnactment" in previous:
+            rec["verifiedEnactment"]=previous["verifiedEnactment"]
         records[key]=rec
     state["screeningVersion"]=SCREENING_VERSION
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)

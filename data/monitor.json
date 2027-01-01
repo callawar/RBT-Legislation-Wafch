@@ -1047,7 +1047,16 @@
         }
       ],
       "parentBill": null,
-      "screeningVersion": 3
+      "screeningVersion": 3,
+      "verifiedEnactment": {
+        "status": "Enacted",
+        "sourceDate": "2026-12-30",
+        "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/",
+        "signingDate": null,
+        "publicLawNumber": null,
+        "description": "The White House confirmed enactment on December 30. The National Taxpayer Advocate reports December 28 in the current article and December 29 in an earlier index. The signing date and authenticated public-law number remain unverified. Effective dates vary by provision.",
+        "additionalSourceUrl": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
+      }
     },
     "bill/119/hr/6644": {
       "id": "bill/119/hr/6644",
@@ -9965,5 +9974,19 @@
     }
   },
   "retryInventoryPending": false,
-  "screeningVersion": 3
+  "screeningVersion": 3,
+  "reviewedEvents": [
+    {
+      "recordId": "bill/119/hr/11373",
+      "kind": "verified-enactment",
+      "title": "H.R. 11373 enacted",
+      "status": "Enacted",
+      "sourceDate": "2026-12-30",
+      "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/",
+      "signingDate": null,
+      "publicLawNumber": null,
+      "description": "The White House confirmed enactment on December 30. The National Taxpayer Advocate reports December 28 in the current article and December 29 in an earlier index. The signing date and authenticated public-law number remain unverified. Effective dates vary by provision.",
+      "additionalSourceUrl": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
+    }
+  ]
 }
