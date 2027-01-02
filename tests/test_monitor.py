@@ -40,6 +40,7 @@ class Fake:
         return [{"packageId":"BILLS-119hr88ih"}]
     def json(self,path,params=None,gov=False,allow_missing=False):
         self.requests+=1
+        if gov:raise m.Missing("No GovInfo listing")
         if path=="bill/119/hr/11496":
             if self.candidate_missing:raise m.Missing("record unavailable")
             return {"bill":self.candidate}
@@ -52,6 +53,33 @@ class Fake:
         return (b"<bill><text>Amend section 1411 and net investment income. Social Security benefits.</text></bill>" if not self.change else b"<bill><text>Amend section 1411 and raise net investment income tax. Social Security benefits.</text></bill>")
 
 class Tests(unittest.TestCase):
+    def test_empty_list_and_failed_lookup_are_distinct(self):
+        f=Fake();f.no_text=True
+        self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"no-version-listed")
+        with patch.object(f,"json",side_effect=m.MonitorError("timeout")):
+            self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"lookup-failed")
+    def test_prior_package_outside_discovery_window(self):
+        f=Fake();f.no_text=True
+        with patch.object(f,"json",return_value={"results":[{"packageId":"BILLS-119hr88ih"},{"packageId":"BILLS-119hr889ih"}]}):
+            versions,gaps=m.scan_text(f,"bill/119/hr/88",set())
+        self.assertFalse(gaps)
+        self.assertEqual([v["packageId"] for v in versions],["BILLS-119hr88ih"])
+    def test_public_law_recovery(self):
+        f=Fake()
+        row={"type":"Public Law","formats":[{"type":"PDF","url":"https://www.congress.gov/119/plaws/publ10/PLAW-119publ10.pdf"}]}
+        with patch.object(f,"list",return_value=[row]):
+            with patch.object(f,"read",return_value=b"Public Law 119-10 Test provision"):
+                versions,gaps=m.scan_text(f,"bill/119/hr/88",set())
+                self.assertFalse(gaps)
+                self.assertIn("PLAW-119publ10/html",versions[0]["url"])
+            with patch.object(f,"read",return_value=b"Public Law 119-100 Wrong document"):
+                self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"retrieval-failed")
+            with patch.object(f,"read",side_effect=m.Missing()):
+                self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"pdf-only")
+    def test_congressional_record_boundaries(self):
+        passage="SA 7114. amendment to bill S. 2440 Proceeds From Sale or report by the Secretary."
+        self.assertEqual(m.amendment_excerpt("Other "+passage+" ______ SA 7115. unrelated"),passage)
+        self.assertFalse(m.amendment_excerpt(passage))
     def test_strict_relevance_and_comparison(self):
         for unrelated in ("section 1473 of the farm bill", "section 901 of the Omnibus Crime Control Act", "Section 3101 of title 40", "Title XVIII of the Social Security Act"):
             self.assertFalse(m.matches(unrelated), unrelated)

@@ -230,10 +230,76 @@ def current_congress(now):
     return (yr-1789)//2+1
 def row_title(kind,detail):
     return norm(detail.get("title") or detail.get("description") or detail.get("purpose") or display_id(rid(kind,detail)))
-def scan_text(client,key,gpackages):
+# For a missing version list, the incremental BILLS feed alone cannot tell
+# whether GovInfo already published a package outside the discovery window.
+def bill_packages(client,key,checks):
+    _,c,t,n=key.split("/")
+    stem=c+t+n
+    status="BILLSTATUS-"+stem
+    found=set()
+    try:
+        data=client.json("related/"+status+"/BILLS",gov=True,allow_missing=True)
+        if not isinstance(data.get("results"),list): raise SourceUnavailable()
+        for item in data["results"]:
+            pkg=item.get("packageId","")
+            if re.fullmatch("BILLS-"+stem+"[a-z]+",pkg):found.add(pkg)
+        checks["govInfoRelated"]=sorted(found)
+    except Missing: checks["govInfoRelated"]="not-listed"
+    except ScanLimit:raise
+    except MonitorError as exc:
+        if "authentication" in str(exc):raise
+        checks["govInfoRelated"]="lookup-failed"
+    if not found:
+        pkg="BILLS-"+stem+("ih" if t.startswith("h") else "is")
+        if package_exists(client,pkg,checks):found.add(pkg)
+    return found
+
+def package_exists(client,pkg,checks):
+    try:
+        data=client.json("packages/"+pkg+"/summary",gov=True,allow_missing=True)
+        if data.get("packageId")!=pkg:raise SourceUnavailable()
+        checks[pkg]="listed"
+        return True
+    except Missing:checks[pkg]="not-listed"
+    except ScanLimit:raise
+    except MonitorError as exc:
+        if "authentication" in str(exc):raise
+        checks[pkg]="lookup-failed"
+    return False
+
+def law_package(detail,c,formats):
+    # Never infer a public-law number from a related bill or publication date.
+    numbers={str(x["number"]) for x in detail.get("laws") or [] if str(x.get("type","")).lower() in ("public","public law") and str(x.get("number","")).isdigit()}
+    for f in formats:
+        try:u=safeurl(f.get("url",""),SOURCE_HOSTS)
+        except (MonitorError,ValueError,TypeError):continue
+        numbers.update(re.findall(r"PLAW-"+c+r"publ(\d+)\.",u))
+    m=re.search(r"became public law no:\s*"+c+r"-(\d+)",(detail.get("latestAction") or {}).get("text") or "",re.I)
+    if m:numbers.add(m[1])
+    return "PLAW-"+c+"publ"+numbers.pop() if len(numbers)==1 else None
+
+# Only the bounded amendment, never the surrounding day's proceedings.
+CREC_7114="https://www.govinfo.gov/content/pkg/CREC-2026-12-16/html/CREC-2026-12-16-pt1-PgS6619.htm"
+def amendment_excerpt(content):
+    start=content.rfind("SA 7114.")
+    end=content.find("SA 7115.",start)
+    part=content[start:end].rstrip("_ ") if 0<=start<end else ""
+    return part if "bill S. 2440" in part and "Proceeds From Sale" in part and part.endswith("or report by the Secretary.") else ""
+
+def scan_text(client,key,gpackages,detail=None,checks=None):
+    checks={} if checks is None else checks
+    detail=detail or {}
+    kind,c,t,n=key.split("/")
     versions=[]; unavailable=[]
     try: raw=list(client.list(key+"/text","textVersions",allow_missing=True))
-    except Missing: raw=[]
+    except Missing:
+        raw=[]
+        checks["congress"]="endpoint-not-found"
+    checks.setdefault("congress","listed" if raw else "empty")
+    if not raw and kind=="bill" and not gpackages and key!="bill/119/hr/11496":
+        gpackages=bill_packages(client,key,checks)
+    if not raw and key=="amendment/119/samdt/7114":
+        raw.append({"type":"Congressional Record, Dec. 16, 2026","date":"2026-12-16","formats":[{"type":"Formatted Text","url":CREC_7114}],"packageId":"CREC-2026-12-16"})
     # Pin the independently reviewed authoritative rendering for the House
     # reference self-check; API XML and GPO HTML can differ in structure.
     if key=="bill/119/hr/11496":
@@ -243,24 +309,49 @@ def scan_text(client,key,gpackages):
         base=f"https://www.govinfo.gov/content/pkg/{pkg}"
         raw.append({"type":"GovInfo package "+pkg,"date":None,"formats":[{"type":"Formatted Text","url":f"{base}/html/{pkg}.htm"},{"type":"Formatted XML","url":f"{base}/xml/{pkg}.xml"},{"type":"Formatted Text","url":f"{base}/xhtml/{pkg}.html"}],"packageId":pkg})
     for v in raw:
-        formats=v.get("formats") or []; options=[]
+        formats=v.get("formats") or []; options=[]; pdf=[]
         for f in formats:
             t=str(f.get("type","")).lower()
             try: u=safeurl(f.get("url",""),SOURCE_HOSTS)
             except (MonitorError,ValueError,TypeError): continue
-            if "pdf" not in t and not u.lower().endswith(".pdf"):
+            if "pdf" in t or u.lower().endswith(".pdf"):pdf.append(u)
+            else:
                 priority=(0 if "/html/" in u else 1 if "xml" in t else 2) if v.get("packageId") and str(v.get("type","")).startswith("GovInfo package") else (0 if "xml" in t else 1)
                 options.append((priority,u))
         label=norm(v.get("type") or "Text version"); d=str(v.get("date") or "")[:10] or None
         found=False
-        for _,url in sorted(options):
+        law=law_package(detail,c,formats) if label.lower()=="public law" else None
+        listed=False
+        if law and not options:
+            listed=package_exists(client,law,checks)
+        if law:
+            base=f"https://www.govinfo.gov/content/pkg/{law}"
+            options.extend([(3,f"{base}/html/{law}.htm"),(4,f"{base}/xml/{law}.xml")])
+        failures=[]
+        for _,url in sorted(set(options)):
             try: content=parse_document(client.read(url,allow_missing=True))
-            except (Missing,SourceUnavailable): continue
-            if not content: continue
+            except Missing:
+                failures.append("not-found");continue
+            except SourceUnavailable:
+                failures.append("fetch-failed");continue
+            if url==CREC_7114:content=amendment_excerpt(content)
+            if law and "/content/pkg/PLAW-" in url:
+                number=law.split("publ")[1]
+                if not re.search(r"Public\s+Law\s+"+c+r"\s*[-–—]\s*"+number+r"\b",content,re.I):content=""
+            if not content or re.match(r"^(?:access denied|just a moment|page not found|request rejected|robot check)\b",content,re.I):
+                failures.append("invalid-text");continue
             versions.append({"type":label,"date":d,"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),"matches":matches(content),"packageId":v.get("packageId"),**({"houseBodyComparison":house_body_comparison(content)} if key in {"bill/119/hr/11496","bill/119/s/5999"} else {})})
             found=True;break
-        if not found: unavailable.append({"type":label,"date":d,"sourceUrl":options[0][1] if options else record_url(key)})
-    if not raw: unavailable.append({"type":"Official text has not been supplied","date":None,"sourceUrl":record_url(key)})
+        if not found:
+            reason="retrieval-failed"
+            if not options:reason="pdf-only" if pdf else "no-supported-format"
+            elif law and not listed and not any(i<3 for i,_ in options) and set(failures)=={"not-found"}:
+                reason="pdf-only" if pdf else "law-text-pending"
+            if "lookup-failed" in checks.values() and reason=="law-text-pending":reason="lookup-failed"
+            unavailable.append({"type":label,"date":d,"sourceUrl":(pdf or [u for _,u in options] or [record_url(key)])[0],"reason":reason,"formats":[norm(f.get("type")) for f in formats],"attempts":failures})
+    if not raw:
+        reason="lookup-failed" if "lookup-failed" in checks.values() or checks["congress"]=="endpoint-not-found" else "no-version-listed"
+        unavailable.append({"type":"No text version located","date":None,"sourceUrl":record_url(key),"reason":reason})
     return sorted(versions,key=lambda v:(v["date"] or "",v["type"],v["url"])),unavailable
 def action_rows(client,key):
     result=[]
@@ -371,8 +462,9 @@ def run(client,old,config,now,*,allow_partial=False):
         if is_candidate:state["candidate"]={"status":"title-confirmed" if named_match else "title-mismatch","identifier":key,"officialTitle":title,"sourceUrl":record_url(key)}
         previous=records.get(key)
         client.stage=f"screening text for {key}"
+        checks={}
         try:
-            versions,unavailable=scan_text(client,key,packages.get(key,set()))
+            versions,unavailable=scan_text(client,key,packages.get(key,set()),detail,checks)
         except (MonitorError,ValueError,KeyError,TypeError,OSError) as exc:
             failed(exc)
             versions=[dict(v,matches=retained_matches(v["matches"])) for v in previous["textVersions"]] if previous else []
@@ -381,8 +473,11 @@ def run(client,old,config,now,*,allow_partial=False):
         stats["textVersionsScreened"]+=len(versions)
         stats["recordsWithUnavailableText"]+=bool(unavailable)
         if unavailable:
-            pending[key]={"unavailableText":unavailable,"packageIds":sorted(packages.get(key,set())),"lastAttemptAt":utc(now)}
+            state.get("recoveredTexts",{}).pop(key,None)
+            pending[key]={"checks":checks,"unavailableText":unavailable,"packageIds":sorted(packages.get(key,set())),"lastAttemptAt":utc(now)}
         else:
+            if key in pending:
+                state.setdefault("recoveredTexts",{})[key]={"checkedAt":utc(now),"checks":checks,"sources":[v["url"] for v in versions]}
             pending.pop(key,None)
         topics=sorted(set(PINS_EXTRA.get(key,[]))|{m["topic"] for m in metadata_match}|{m["topic"] for v in versions for m in v["matches"]})
         parent=None
