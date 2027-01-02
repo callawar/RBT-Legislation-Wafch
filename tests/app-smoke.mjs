@@ -338,10 +338,14 @@ for(const country of countries){
         assert.ok(compact.includes(escapeHtml(statement)),country+" "+k+" must preserve "+statement);
       }
       const overlap=renderJurisdictionDisclosures([j],"double",type);
-      assert.ok(overlap.includes(escapeHtml(comp.cbtRisk)));
-      assert.doesNotMatch(overlap,/Foreign domestic law remains in force/);
-      assert.ok(overlap.includes(comp.local.status==="exempt"?"If your country exempts the pension":"RBT would generally remove ordinary U.S. income tax"));
-      assert.ok(overlap.includes(comp.local.status==="exempt"?"no further income tax savings":"offset some or all of the U.S. savings"));
+      assert.ok(overlap.includes(escapeHtml(comp.local.note)));
+      assert.match(overlap,/Treaty position/);
+      assert.doesNotMatch(overlap,/Foreign domestic law remains in force|losing that credit|offset some or all/);
+      assert.ok(overlap.includes(comp.local.status==="exempt"?"establish foreign tax residence":"after "));
+      if(country==="Belgium"&&k==="government")assert.match(overlap,/17\(2\), 1\(5\)\(a\)/);
+      if(country==="France")assert.match(overlap,/French treaty resident/);
+      if(country==="Malaysia")assert.match(overlap,/No comprehensive U.S. income tax treaty/);
+      if(country==="Russia")assert.match(overlap,/suspended the pension article/);
       assert.doesNotMatch(compact,/Double taxation:/);
       for(const [label,url] of comp.sources){
         assert.ok(compact.includes(escapeHtml(label))&&compact.includes(escapeHtml(url)),country+" "+k+" must preserve source "+label);

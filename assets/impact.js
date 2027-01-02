@@ -206,25 +206,45 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
     '<td role="cell" headers="'+head("social-agreement")+rowHeader+'" data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>';}).join("");
 }
 // One table renderer serves both the retiree directory and a personalized local pension assessment.
-function pensionOverlapOutcome(status){
-  const benefit=status==="exempt"
-    ?"If your country exempts the pension, RBT could also eliminate ordinary U.S. income tax on the eligible foreign-source payment."
-    :"RBT would generally remove ordinary U.S. income tax on eligible foreign-source pension payments. If you now pay tax to both countries on the same payment, you would pay only the local tax.";
-  const limit=status==="exempt"
-    ?"If you already owe no U.S. income tax on the payment, the election would bring no further income tax savings on it."
-    :"If your country gives you credit for U.S. tax paid, losing that credit could raise your local tax bill and offset some or all of the U.S. savings.";
-  return '<p><b>Benefit</b> '+benefit+'</p><p><b>Limit</b> '+limit+'</p>';
+function localPensionTreaty(country,k,status,d){
+  const publicPlan=k==="government", personal=k==="private";
+  if(country==="Russia")return "The United States and Russia suspended the pension article effective August 16, 2024. RBT would not restore it.";
+  if(country==="Belarus")return "The 1973 treaty has no general pension exemption. The suspension involving trade-finance interest does not concern pensions.";
+  if(country==="Hungary")return "The former U.S.–Hungary income tax treaty ceased to apply for tax years beginning in 2024. No pension relief under that treaty applies here.";
+  if(country==="Vietnam")return "The signed U.S.–Vietnam treaty is not in force. Its pension provisions provide no current relief.";
+  if(status==="none")return "No comprehensive U.S. income tax treaty applies here. U.S. foreign tax credits do not require a treaty.";
+  if(status!=="treaty")return "Treaty relief for this payment remains unverified. The comparison assumes no treaty exemption.";
+  if(d.label.includes("1973"))return "The limited 1973 U.S.–USSR treaty has no general pension article. The comparison assumes no pension exemption.";
+  if(country==="Belgium"){
+    if(publicPlan)return "Belgian statutory social security paid to a U.S. citizen is taxable only in Belgium (Arts. 17(2), 1(5)(a)). RBT adds no U.S. tax saving on that benefit. A civil-service pension falls under different rules (Arts. 18(2)–(3), 1(5)(b)).";
+    return (personal?"Article 17(3) assigns qualifying annuities to Belgium. Other pensions generally fall under Article 17(1)(a).":"Article 17(1)(a) assigns ordinary pensions to Belgium for Belgian treaty residents.")+" Article 1(4)–(5) preserves U.S. citizenship taxation of those payments, subject to the exemption in Article 17(1)(b) where applicable.";
+  }
+  if(country==="France")return (publicPlan?"French statutory social security paid to a U.S. citizen is taxable only in France. RBT adds no U.S. tax saving on that benefit. ":"")+"Article 18(1) covers past-employment pensions paid to residents of the other country. A French pension paid to a French treaty resident does not qualify on that basis alone (2009 Protocol, Art. VI).";
+  if(country==="United Kingdom"){
+    if(publicPlan)return "Article 17(3) concerns social security paid to a resident of the other country. For a U.K. civil-service pension, Articles 19(2)–(3) and 1(4)–(5) preserve potential U.S. tax on a U.S. citizen.";
+    return "Article 17(1)(a) assigns ordinary pensions"+(personal?" and Article 17(4) assigns qualifying annuities":"")+" to the U.K. for U.K. treaty residents. Article 1(4)–(5) preserves U.S. citizenship taxation. The cross-border lump-sum rule in Article 17(2) does not apply here.";
+  }
+  if(country==="Canada")return "Article XVIII(1)–(2) covers payments between the two countries. Its 15% ceiling for periodic pensions does not apply to a Canadian pension paid to a Canadian treaty resident.";
+  if(publicPlan)return (d.governmentNote||"A pension for government service and a statutory social insurance benefit can follow different treaty rules.")+(d.ssArticle?" Social insurance reference: Article "+d.ssArticle+".":"")+" A rule limited to payments to residents of the other country does not cover this local payment.";
+  if(!d.article)return "The treaty has no general pension article listed for this payment. No exemption is assumed.";
+  return (personal?"A personal annuity can fall outside the pension rule. ":"")+"Pension reference for "+country+" (Art. "+d.article+"). Relief requires a provision covering this local payment that also protects U.S. citizens. A cross-border withholding rate does not establish an exemption.";
 }
 function renderTaxOverlap(j,type,localFilter){
   const kinds=pensionDirectoryKinds(j.country,type,localFilter);
-  const sources=new Map();
+  const status=treatyStatus(j.country),d=treatyDetail(j.country,status);
+  const sources=new Map((d.sources||[]).map(item=>[item[1],item]));
   const cards=kinds.map(k=>{
     const p=foreignPensionComparison(j.country,k);
     for(const item of p.sources)sources.set(item[1],item);
+    const exempt=p.local.status==="exempt",treaty=status==="treaty"&&!d.label.includes("1973");
+    const current=j.country==="Oman"?"Through 2027, U.S. tax alone can remain. From 2028, any qualifying Omani income tax can reduce U.S. tax within credit limits.":exempt?"With no local income tax on this payment, any U.S. tax is a single tax. There is no local income tax on it to credit.":
+      (p.local.status==="taxable"?"Eligible local income tax can reduce U.S. tax on this pension, subject to U.S. credit limits.":"If local law exempts the payment, only U.S. tax can remain. Otherwise, eligible local income tax can reduce U.S. tax within credit limits.");
+    const benefit=j.country==="Oman"?"If you qualify for RBT, it would generally remove U.S. tax on this eligible payment. You must still establish foreign tax residence. Any Omani tax due from 2028 remains.":exempt?"If you qualify for RBT, it would generally remove the only income tax on an eligible payment. You must still establish foreign tax residence under local law.":
+      "For an eligible pension, RBT would generally remove any ordinary U.S. tax remaining after "+(treaty?"applicable treaty relief and ":"")+"credits. "+(treaty?"If you already owe no U.S. tax on the payment, RBT adds no income tax savings.":"No treaty is required. If credits already eliminate U.S. tax, there is no further saving.");
     return '<article class="tax-overlap"><h4>'+esc(pensionKinds[k])+'</h4><p>'+esc(p.local.note)+'</p>'+
-      '<div class="jurisdiction-basis-pair"><div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(p.cbtRisk)+'</p></div>'+
-      '<div class="jurisdiction-basis-rbt"><strong>Elect RBT (proposed)</strong>'+pensionOverlapOutcome(p.local.status)+'</div></div>'+
-      '<p><strong>Treaty and credit considerations</strong> '+esc(p.treatyNote)+'</p></article>';
+      '<p><strong>Treaty position</strong> '+esc(localPensionTreaty(j.country,k,status,d))+'</p>'+
+      '<div class="jurisdiction-basis-pair"><div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(current)+'</p></div>'+
+      '<div class="jurisdiction-basis-rbt"><strong>Elect RBT (proposed)</strong><p>'+esc(benefit)+'</p></div></div></article>';
   });
   return '<div class="jurisdiction-pension-basis double-tax-comparison">'+cards.join("")+pensionSourceDisclosure([...sources.values()])+'</div>';
 }
