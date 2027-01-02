@@ -176,7 +176,8 @@ function pensionElectionEffect(country,type,status,treaty,d){
 }
 // Share only identical country-wide text; differing pension-specific risks stay in their own rows.
 function jurisdictionPensionBasis(j,type,localFilter,directory=false){
-  const pensions=pensionDirectoryKinds(j.country,type,localFilter).map(k=>foreignPensionComparison(j.country,k));
+  const kinds=pensionDirectoryKinds(j.country,type,localFilter);
+  const pensions=kinds.map(k=>foreignPensionComparison(j.country,k));
   const identical=key=>pensions.length>0&&pensions.every(p=>p[key]===pensions[0][key])?pensions[0][key]:"";
   const treatyNote=directory?"":identical("treatyNote"),rbtRisk=directory?"":identical("rbtRisk");
   const sources=[...new Map(pensions.flatMap(p=>p.sources).map(source=>[source[0]+"|"+source[1],source])).values()];
@@ -184,7 +185,7 @@ function jurisdictionPensionBasis(j,type,localFilter,directory=false){
     '<div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(pensionCBTBasis)+'</p>'+(treatyNote?'<p>'+esc(treatyNote)+'</p>':'')+'</div>'+
     '<div class="jurisdiction-basis-rbt"><strong>Elect RBT (proposed)</strong><p>'+esc(pensionRBTBasis)+'</p>'+(rbtRisk?'<p>'+esc(rbtRisk)+'</p>':'')+'</div></div>'+
     '</div>';
-  const footer='<div class="pension-end"><p class="jurisdiction-transition-note"><strong>At the time of election</strong> '+esc(pensionTransitionRisk)+'</p>'+pensionSourceDisclosure(sources)+'</div>';
+  const footer='<div class="pension-end"><details class="jurisdiction-transition-note"><summary>Departure tax and plan requirements at election</summary><p>'+esc(pensionTransitionRisk)+'</p>'+pensions.map((p,i)=>'<p><strong>'+esc(pensionKinds[kinds[i]])+'</strong>'+esc(p.qualification)+'</p>').join("")+'</details>'+pensionSourceDisclosure(sources)+'</div>';
   return {treatyNote,rbtRisk,html,footer};
 }
 export function renderJurisdictionRows(rows,view="social",type="all",localFilter="all",headerSuffix="",shared=null){
@@ -200,7 +201,7 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
     return '<tr role="row" class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th id="'+esc(rowId)+'" scope="row" role="rowheader">'+rowHeading+'<span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
       '<td role="cell" headers="'+head("pension-local")+' '+esc(rowId)+'" data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p><small>Evidence · '+esc(local.audit)+'</small>'+sourceList+'</td>'+
       '<td role="cell" headers="'+head("pension-cbt")+' '+esc(rowId)+'" data-label="Remain on CBT">'+cbt+'</td>'+
-      '<td role="cell" headers="'+head("pension-rbt")+' '+esc(rowId)+'" data-label="Elect RBT (proposed)">'+rbt+(shared?.directory?'<p class="pension-condition"><b>Departure tax</b> '+esc(p.qualification)+'</p>':'')+'</td></tr>';
+      '<td role="cell" headers="'+head("pension-rbt")+' '+esc(rowId)+'" data-label="Elect RBT (proposed)">'+rbt+'</td></tr>';
   }).join("")).join("");
   return rows.map(j=>{
     const rowId='social-row-'+encodeURIComponent(j.country), rowHeader=shared?"":' '+esc(rowId);
