@@ -262,7 +262,9 @@ for(const country of countries){
     assert.ok(["taxable","relief","mixed","exempt","unknown"].includes(c.local.status));
     assert.ok(c.sources.length>0);
     assert.ok(c.sources.every(([label,url])=>label && url.startsWith("https://")));
-    assert.match(c.rbt,/elect RBT and qualify as a nonresident/);
+    assert.match(c.rbt,/^RBT would eliminate ordinary U\.S\. income tax on your qualifying foreign-source pension\./);
+    assert.match(c.rbt,/Exceptions apply to U\.S\. business income and certain pension trusts/);
+    assert.doesNotMatch(c.rbt,/elect RBT and qualify as a nonresident/i);
     assert.doesNotMatch(c.rbt,/\bvalid\b|only reason the United States can tax/i);
     assert.match(c.residual,/Trustor\/beneficiary/);
     if(c.local.status==="unknown")unresolved++;
