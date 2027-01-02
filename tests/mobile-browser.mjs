@@ -61,10 +61,15 @@ try {
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
      if(slug==='legislation'){
+       const incomeCard=page.locator('.leg-subject').filter({hasText:'Income, treaties and retirement'});
+       assert.equal(await incomeCard.locator('a[href="retirees.html"]').count(),1);
+       assert.match(await incomeCard.innerText(),/Social Security/);
        const guide=page.locator('#income-guide');
        await page.locator('a[href="#income-guide"]').click();
        await visible(page,'#income-guide[open] .compact-disclosure-body');
        assert.match(await guide.innerText(),/\$8,000/);
+       assert.match(await guide.innerText(),/Pensions and annuities/);
+       assert.match(await guide.innerText(),/Social Security/);
        await noOverflow(page,`${width}px income guide`);
        await guide.locator('summary').click();
        const comparison=page.locator('.text-review-details');
