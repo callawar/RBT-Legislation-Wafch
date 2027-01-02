@@ -386,9 +386,7 @@ def scan_text(client,key,gpackages,detail=None,checks=None):
             if "lookup-failed" in checks.values() and reason=="law-text-pending":reason="lookup-failed"
             if law:
                 checks["lawAttempts"]=dict(zip(dict.fromkeys(u for _,u in sorted(options)),failures))
-                if checks.get(law)=="not-listed" and not formats and not any(x in failures for x in ("invalid-text","PDF extraction failed.")):
-                    reason="law-text-pending"
-            unavailable.append({"type":label,"date":d,"sourceUrl":(pdf or [u for _,u in options] or [record_url(key)])[0],"reason":reason,"formats":[norm(f.get("type")) for f in formats],"attempts":failures})
+            unavailable.append({"type":label,"date":d,"sourceUrl":record_url(key) if law else (pdf or [u for _,u in options] or [record_url(key)])[0],"reason":reason,"formats":[norm(f.get("type")) for f in formats],"attempts":failures})
     if not raw:
         reason="lookup-failed" if "lookup-failed" in checks.values() or checks["congress"]=="endpoint-not-found" else "no-version-listed"
         unavailable.append({"type":"No text version located","date":None,"sourceUrl":record_url(key),"reason":reason})

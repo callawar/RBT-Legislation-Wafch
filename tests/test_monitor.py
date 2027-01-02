@@ -93,6 +93,12 @@ class Tests(unittest.TestCase):
             self.assertIn("congress.gov",result["recoveredTexts"][key]["checks"]["lawSource"])
         with patch.object(f,"list",return_value=[row]),patch.object(f,"read",side_effect=m.Missing()):
             self.assertEqual(m.scan_text(f,key,set(),f.bill)[1][0]["reason"],"law-text-pending")
+        with patch.object(f,"list",return_value=[row]),patch.object(f,"read",side_effect=m.SourceUnavailable("http-503")):
+            self.assertEqual(m.scan_text(f,key,set(),f.bill)[1][0]["reason"],"retrieval-failed")
+    def test_law_pdf_identity(self):
+        with patch.object(m.subprocess,"run",return_value=MagicMock(stdout=b"Public Law 119-10 Be it enacted by the Senate and House of Representatives")):
+            self.assertIn("119-10",m.law_content(b"%PDF","PLAW-119publ10"))
+            self.assertFalse(m.law_content(b"%PDF","PLAW-119publ1"))
     def test_congressional_record_boundaries(self):
         passage="SA 7114. amendment to bill S. 2440 Proceeds From Sale or report by the Secretary."
         self.assertEqual(m.amendment_excerpt("Other "+passage+" ______ SA 7115. unrelated"),passage)

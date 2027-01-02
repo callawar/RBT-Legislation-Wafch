@@ -72,6 +72,11 @@ console.log('PASS: data load, counts, category filters, search, empty state, exp
 
 assert.match($("#monitorState").innerHTML,monitor.lastAttempt?.status==="incomplete"?/Latest source check incomplete/:monitor.coverage?/Screening incomplete|Screening catching up|Screening current|Source window screening current/:/Awaiting first successful API check/);
 if(monitor.coverage)assert.match($("#monitorState").innerHTML,/Last completed screening pass, including date-window discoveries, tracked records and retries/);
+for(const gap of Object.values(monitor.pendingText||{})){
+  if(gap.checks?.enrolledTexts?.length && gap.unavailableText.some(v=>v.reason==="law-text-pending") && monitor.coverage){
+    assert.ok($("#monitorState").innerHTML.includes(gap.checks.enrolledTexts[0].url));
+  }
+}
 console.log("PASS: monitoring panel loads separately");
 
 monitor.lastAttempt={status:"incomplete",checkedAt:"2026-12-26T00:00:00Z",errorCount:1,errors:["Fixture upstream error <unsafe>"]};
