@@ -1473,5 +1473,5 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
   }
   #retirees .pension-view tbody tr>th>.pension-kind,
   #retirees .pension-view tbody tr>th>small { margin-top:0; }
-  #retirees .pension-view tbody tr>td { padding-block:8px; }
+  #retirees .pension-view tbody { gap:8px; }
 }
