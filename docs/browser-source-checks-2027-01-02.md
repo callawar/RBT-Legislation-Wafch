@@ -8,13 +8,17 @@ Chrome navigated to all 180 addresses from the [original inventory](external-sou
 - Egypt’s former link redirected to a 404. The [Egyptian Tax Authority](https://www.eta.gov.eg/en/content/income-tax-laws) supplies the replacement PDF. The Czech and Kenyan authorities serve their documents on hosts with valid certificates. The Turkmenistan entry retains the official Mejlis text and drops the duplicate with an invalid certificate.
 - The [additional browser run](https://github.com/callawar/RBT-Legislation-Wafch/actions/runs/53246781691) tested replacement documents and other candidates. In all, 123 flagged addresses have browser-tested alternatives, including the 105 congressional links. Alternatives include corresponding records and guidance on the same subject. Lawphil reproduces the Philippine statute. Serbia’s ministry describes its consolidation as unofficial.
 
+## Independent retrieval
+
+A separate web reader returned the original content or publication record for 10 of the 27 entries without a browser-tested alternative or related reference. Those ten include the State Department report, Angola’s legislative reproduction, four Malaysian sources, three ISO listings and the Maldives tax authority. That check confirms the destinations, not universal browser access. The other 17 remain unresolved. Eleven additional entries have related reading only, and one has accompanying HMRC guidance.
+
 ## Limits
 
 A browser response reflects the test network. Security checks count as restrictions even with HTTP 200. Transport errors and maintenance pages do not establish removal. Links marked “Related source” came from the earlier inventory and address part of the topic. They do not establish that the original opened. Unresolved links remain where no reliable substitute emerged. The audit preserved historical evidence and pension classifications.
 
 | # | Original source | Chrome | Repeat | Alternative or outcome |
 | ---: | --- | --- | --- | --- |
-| 1 | [2021-2025.state.gov](<https://2021-2025.state.gov/reports/2024-investment-climate-statements/bahrain/>) | Restricted 403 | Restricted 403 | Access unresolved |
+| 1 | [2021-2025.state.gov](<https://2021-2025.state.gov/reports/2024-investment-climate-statements/bahrain/>) | Restricted 403 | Restricted 403 | Separate web reader returned the source |
 | 2 | [andoz.tj](<https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf>) | Connection timeout | Connection timeout | Access unresolved |
 | 3 | [apnews.com](<https://apnews.com/article/1d16b9eb2c1456307225510a0a7ea600>) | Restricted 403 | Restricted 403 | Access unresolved |
 | 4 | [asa.gov.eg](<https://asa.gov.eg/attach/665_law_91-2005.pdf>) | Missing 404 | Missing 404 | [Egyptian Tax Authority — Income Tax Law No. 91 of 2005, art. 12](<https://eta.gov.eg/sites/default/files/2024-03/law_no.91-2005.pdf>) |
@@ -23,7 +27,7 @@ A browser response reflects the test network. Security checks count as restricti
 | 7 | [dgii.gov.do](<https://dgii.gov.do/legislacion/consultas/Consultas%20Tecnicas%202024/Septiembre/Consulta%203-Retenci%C3%B3n%20ISR%20pensi%C3%B3n%20otorgada%20por%20el%20estado.pdf>) | Restricted 403 | Restricted 403 | [Related source · Superintendency of Pensions — pension exemption](<https://sipen.gob.do/index.php/noticias/las-pensiones-son-inembargables-y-exentas-de-impuestos>) |
 | 8 | [directoryofngos.org](<https://directoryofngos.org/wp-content/uploads/2023/07/Tax-Law_English.pdf>) | Restricted 200 | Restricted 200 | [Related source · National Assembly — current Income Tax Law 88/NA, arts. 33–34, PDF pp. 16–18](<https://na.gov.la/wp-content/uploads/2021/11/70.-%E0%BA%81%E0%BA%BB%E0%BA%94%E0%BB%9D%E0%BA%B2%E0%BA%8D%E0%BA%A7%E0%BB%88%E0%BA%B2%E0%BA%94%E0%BB%89%E0%BA%A7%E0%BA%8D%E0%BA%AD%E0%BA%B2%E0%BA%81%E0%BA%AD%E0%BA%99%E0%BA%A5%E0%BA%B2%E0%BA%8D%E0%BB%84%E0%BA%94%E0%BB%89-2025.pdf#page=18>) |
 | 9 | [e-seimas.lrs.lt](<https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.315889/>) | Restricted 403 | Restricted 403 | [Related source · VMI — 2026 funded pension payout taxation](<https://www.vmi.lt/evmi/web/guest/del-ismoku-pagal-pensiju-kaupimo-istatyma-apmokestinimo-nuo-2026-m>) |
-| 10 | [ef.hasil.gov.my](<https://ef.hasil.gov.my/eBE2026/Pdf/Nota_BE_e.pdf>) | Connection timeout | Connection timeout | Access unresolved |
+| 10 | [ef.hasil.gov.my](<https://ef.hasil.gov.my/eBE2026/Pdf/Nota_BE_e.pdf>) | Connection timeout | Connection timeout | Separate web reader returned the source |
 | 11 | [eli.gov.pl](<https://eli.gov.pl/api/acts/DU/2026/91/text/T/D20260091L.pdf>) | Opened 200 | Opened 200 | Original opened |
 | 12 | [elibrary.judiciary.gov.ph](<https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/20729>) | Restricted 500 | Restricted 500 | [Republic Act No. 4917 — Lawphil reproduction](<https://lawphil.net/statutes/repacts/ra1967/ra_4917_1967.html>) |
 | 13 | [ems.nts.go.kr](<https://ems.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&mi=6453>) | Opened 200 | Opened 200 | Original opened |
@@ -31,12 +35,12 @@ A browser response reflects the test network. Security checks count as restricti
 | 15 | [ikesra.kra.go.ke](<https://ikesra.kra.go.ke/server/api/core/bitstreams/0264ad93-9f95-4850-9c2c-2bfed0663a94/content>) | Connection ERR_CONNECTION_RESET | Connection ERR_CONNECTION_RESET | [KRA — Income Tax Act 2026, § 8](<https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=35>) |
 | 16 | [ird.gov.tt](<https://ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf>) | Connection ERR_ABORTED | Connection ERR_ABORTED | [Inland Revenue Division — Income Tax Act, ch. 75:01](<https://www.ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf#page=25>) |
 | 17 | [kanuntm.com](<https://kanuntm.com/en/docs/salgytlar-hakynda-turkmenistanyn-bitewi-kanuny/ed/019fe07c-eb87-7ab2-aede-9e88abede3b2/?lang=ru>) | Certificate ERR_CERT_DATE_INVALID | Certificate ERR_CERT_DATE_INVALID | [Related source · Mejlis — Tax Code, official consolidated text, art. 187](<https://www.mejlis.gov.tm/single-code/10?lang=ru>) |
-| 18 | [legislangola.ao](<https://legislangola.ao/public/en/codigo-irt/artigo/2>) | Restricted 403 | Restricted 403 | Access unresolved |
+| 18 | [legislangola.ao](<https://legislangola.ao/public/en/codigo-irt/artigo/2>) | Restricted 403 | Restricted 403 | Separate web reader returned the source |
 | 19 | [lex.uz](<https://lex.uz/ru/acts/112312?ONDATE=19.03.2024+00>) | Opened 200 | Opened 200 | Original opened |
 | 20 | [mfdgi.gov.dz](<https://mfdgi.gov.dz/particuliers/irg-traitements-salaires>) | Connection timeout | Connection timeout | Access unresolved |
 | 21 | [mtca.gov.mt](<https://mtca.gov.mt/docs/default-source/documents/manual-on-taxation-of-pension-income---dec-20243eadc2cf-34f0-49f7-b30d-382e9f51515c.pdf>) | Opened 200 | Opened 200 | Original opened |
 | 22 | [mtca.gov.mt](<https://mtca.gov.mt/personal-tax/pensioners/tax-exemption-on-pension-income-received-after-61-years-of-age>) | Opened 200 | Opened 200 | Original opened |
-| 23 | [mytax.hasil.gov.my](<https://mytax.hasil.gov.my/assets/pdf/Navigasi%20HASiL%202026%20%28updated%20as%2028.04.2026%29%28latest18.5.26%29.pdf>) | Connection timeout | Connection timeout | Access unresolved |
+| 23 | [mytax.hasil.gov.my](<https://mytax.hasil.gov.my/assets/pdf/Navigasi%20HASiL%202026%20%28updated%20as%2028.04.2026%29%28latest18.5.26%29.pdf>) | Connection timeout | Connection timeout | Separate web reader returned the source |
 | 24 | [namiblii.org](<https://namiblii.org/akn/na/act/1981/24/eng%402024-09-16/source.pdf>) | Restricted 403 | Restricted 403 | [Related source · NamRA — Schedule 20 exempt income](<https://www.namra.org.na/tax-schedules/schedule/schedule-20>) |
 | 25 | [nra.bg](<https://nra.bg/wps/portal/nra/taxes/godishen-danak-varhu-dohdite/pensii>) | Connection timeout | Connection timeout | Access unresolved |
 | 26 | [portaldocontribuinte.minfin.gov.ao](<https://portaldocontribuinte.minfin.gov.ao/impostos-e-taxas/imposto-sobre-rendimentos-do-trabalho>) | Opened 200 | Opened 200 | Original opened |
@@ -169,18 +173,18 @@ A browser response reflects the test network. Security checks count as restricti
 | 153 | [www.financnasprava.sk](<https://www.financnasprava.sk/sk/obcania/dane/dan-z-prijmov/obcania-sr-v-zahranici/_1>) | Connection timeout | Connection timeout | [Slov-Lex — Income Tax Act 595/2003, § 9](<https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/>) |
 | 154 | [www.gov.cy](<https://www.gov.cy/media/sites/167/2026/06/Guide-for-completion-of-tax-return-2025.pdf>) | Opened 200 | Opened 200 | Original opened |
 | 155 | [www.gov.pl](<https://www.gov.pl/web/rodzina/ike-najczesciej-zadawane-pytania>) | Connection timeout | Connection timeout | [Related source · Ministry of Finance — pension income](<https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-emerytury-lub-renty>) |
-| 156 | [www.hasil.gov.my](<https://www.hasil.gov.my/en/individu/soalan-lazim-individu/>) | Connection timeout | Connection timeout | Access unresolved |
-| 157 | [www.hasil.gov.my](<https://www.hasil.gov.my/en/syarikat/pengecualian-cukai/>) | Connection timeout | Connection timeout | Access unresolved |
+| 156 | [www.hasil.gov.my](<https://www.hasil.gov.my/en/individu/soalan-lazim-individu/>) | Connection timeout | Connection timeout | Separate web reader returned the source |
+| 157 | [www.hasil.gov.my](<https://www.hasil.gov.my/en/syarikat/pengecualian-cukai/>) | Connection timeout | Connection timeout | Separate web reader returned the source |
 | 158 | [www.impots.gouv.fr](<https://www.impots.gouv.fr/particulier/pensions-de-retraite>) | Service 200 | Service 200 | [Service Public — declaring retirement pensions](<https://www.service-public.gouv.fr/particuliers/vosdroits/F415>) |
-| 159 | [www.iso.org](<https://www.iso.org/standard/27001>) | Restricted 403 | Restricted 403 | Access unresolved |
-| 160 | [www.iso.org](<https://www.iso.org/standard/27701>) | Restricted 403 | Restricted 403 | Access unresolved |
-| 161 | [www.iso.org](<https://www.iso.org/standard/91029.html>) | Restricted 403 | Restricted 403 | Access unresolved |
+| 159 | [www.iso.org](<https://www.iso.org/standard/27001>) | Restricted 403 | Restricted 403 | Separate web reader returned the source |
+| 160 | [www.iso.org](<https://www.iso.org/standard/27701>) | Restricted 403 | Restricted 403 | Separate web reader returned the source |
+| 161 | [www.iso.org](<https://www.iso.org/standard/91029.html>) | Restricted 403 | Restricted 403 | Separate web reader returned the source |
 | 162 | [www.legis.md](<https://www.legis.md/cautare/downloadpdf/131025>) | Restricted 403 | Restricted 403 | Access unresolved |
 | 163 | [www.legislation.gov.uk](<https://www.legislation.gov.uk/ukpga/2005/5/section/717>) | Service 503 | Service 503 | [HMRC — purchased life annuities, exempt capital element](<https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual/iptm4300>) |
 | 164 | [www.legislation.gov.uk](<https://www.legislation.gov.uk/ukpga/2025/8/section/40>) | Service 503 | Service 503 | HMRC guidance appears alongside the statute. |
 | 165 | [www.lexenegal.sn](<https://www.lexenegal.sn/code/code-general-impots/cgi-article-164>) | Restricted 403 | Restricted 403 | [Related source · Vie publique Sénégal — General Tax Code, Law 2012-31](<https://www.vie-publique.sn/docs/1d058251-97a1-4900-bade-27fe3af62dab/loi-2012-31-31-decembre-2012-portant-code-general-impots-republique-senegal.pdf>) |
 | 166 | [www.mfdgi.gov.dz](<https://www.mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires>) | Connection timeout | Connection timeout | Access unresolved |
-| 167 | [www.mira.gov.mv](<https://www.mira.gov.mv/Pages/View/ictindividualsexempt>) | Restricted 403 | Restricted 403 | Access unresolved |
+| 167 | [www.mira.gov.mv](<https://www.mira.gov.mv/Pages/View/ictindividualsexempt>) | Restricted 403 | Restricted 403 | Separate web reader returned the source |
 | 168 | [www.nts.go.kr](<https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7885&mi=6605>) | Opened 200 | Opened 200 | Original opened |
 | 169 | [www.pajak.go.id](<https://www.pajak.go.id/sites/default/files/2024-01/Buku%20Cermat%20Pemotongan%20PPh%20Pasal%2021_0.pdf>) | Connection timeout | Connection timeout | [Ministry of Finance — Regulation 168/2023 on Article 21 withholding](<https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf>) |
 | 170 | [www.purs.gov.rs](<https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf>) | Connection timeout | Connection timeout | [Serbian Ministry of Finance — Personal Income Tax Law (unofficial consolidation)](<https://mfin.gov.rs/sr/propisi-1/zakon-o-porezu-na-dohodak-gradjana-1>) |
