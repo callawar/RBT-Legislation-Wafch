@@ -338,7 +338,10 @@ for(const country of countries){
         assert.ok(compact.includes(escapeHtml(statement)),country+" "+k+" must preserve "+statement);
       }
       const overlap=renderJurisdictionDisclosures([j],"double",type);
-      assert.ok(overlap.includes(escapeHtml(comp.cbtRisk))&&overlap.includes(escapeHtml(comp.rbtRisk)));
+      assert.ok(overlap.includes(escapeHtml(comp.cbtRisk)));
+      assert.doesNotMatch(overlap,/Foreign domestic law remains in force/);
+      assert.ok(overlap.includes(comp.local.status==="exempt"?"If your country exempts the pension":"RBT would generally remove ordinary U.S. income tax"));
+      assert.ok(overlap.includes(comp.local.status==="exempt"?"no further income tax savings":"offset some or all of the U.S. savings"));
       assert.doesNotMatch(compact,/Double taxation:/);
       for(const [label,url] of comp.sources){
         assert.ok(compact.includes(escapeHtml(label))&&compact.includes(escapeHtml(url)),country+" "+k+" must preserve source "+label);
