@@ -39,7 +39,7 @@ assert.equal(($("#topics").innerHTML.match(/class="topic-links"/g)||[]).length,d
 for(const topic of ["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"])assert.ok($("#topics").innerHTML.includes("monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records"));
 assert.match($("#topics").innerHTML,/ustaxcourt.gov\/find-an-opinion/);
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
-assert.equal(($("#issuesList").innerHTML.match(/Official introduced bill text/g)||[]).length,14);
+assert.equal(($("#issuesList").innerHTML.match(/Official introduced bill text/g)||[]).length,15);
 for(const issue of data.issues){const source=data.sources.find(x=>x.id===issue.sourceId);assert.ok($("#issuesList").innerHTML.includes(source.url));}
 assert.doesNotMatch($("#issuesList").innerHTML,/<dt>Revision<\/dt>/);
 assert.equal(($("#issuesList").innerHTML.match(/<details class="trend-card issue"/g)||[]).length,data.issues.length);
@@ -48,7 +48,7 @@ for(const summary of $("#issuesList").innerHTML.matchAll(/<summary>([\s\S]*?)<\/
 
 impactPreset.click();
 assert.equal(($("#issuesList").innerHTML.match(/<details /g)||[]).length,data.issues.length);
-assert.equal(($("#issuesList").innerHTML.match(/Official introduced bill text/g)||[]).length,14);
+assert.equal(($("#issuesList").innerHTML.match(/Official introduced bill text/g)||[]).length,15);
 for(const issue of data.issues){const source=data.sources.find(x=>x.id===issue.sourceId);assert.ok($("#issuesList").innerHTML.includes(source.url));}
 assert.equal(impactPreset.events.click,undefined);
 assert.equal(monitorMore.events.click,undefined);
@@ -105,6 +105,12 @@ assert.equal(($("#legislativeTrends").innerHTML.match(/Remain on CBT/g)||[]).len
 assert.equal(($("#legislativeTrends").innerHTML.match(/Elect RBT \(proposed\)/g)||[]).length,8);
 assert.match($("#legislativeTrends").innerHTML,/\$6,200/);
 assert.match($("#trendSignals").innerHTML,/Counts indicate review candidates/);
+assert.match($("#trendSignals").innerHTML,/Latest text/);
+assert.match($("#monitorEvents").innerHTML,/H\.R\. 4584 enacted/);
+$("#monitorSearch").value="H.R. 6703"; $("#monitorSearch").events.input();
+assert.match($("#monitorRecords").innerHTML,/Historical only/);
+if(monitor.records["bill/119/hr/6703"].reportedSigning)assert.match($("#monitorRecords").innerHTML,/Associated Press/);
+$("#monitorSearch").value=""; $("#monitorSearch").events.input();
 for(const t of data.legislativeTrends) {
   const url="monitor.html?topic="+encodeURIComponent(t.category)+"#tracked-records";
   assert.ok($("#legislativeTrends").innerHTML.includes(url));
@@ -419,6 +425,15 @@ form.reset=()=>{for(const n of selectNames)form.elements[n].value=n==="pensionTy
 const assessmentDoc={defaultView:{location:{search:"?retiree=Malaysia&focus=pension&pensionType=occupational"}},createElement:()=>el(),querySelectorAll:()=>steps,querySelector:selector=>{if(selector==="#impactForm")return form;if(!apNodes.has(selector))apNodes.set(selector,el());return apNodes.get(selector);}};
 const ap=selector=>assessmentDoc.querySelector(selector);
 mountImpact(assessmentDoc);
+for(const answer of ["","no","unsure"]){
+  ap("#impactCitizen").value=answer;
+  ap("#impactCitizen").events.change();
+  form.events.submit({preventDefault(){}});
+  assert.ok(ap("#impactEligible").hidden && ap("#impactComparison").hidden);
+}
+ap("#impactCitizen").value="yes";
+ap("#impactCitizen").events.change();
+assert.equal(ap("#impactEligible").hidden,false);
 assert.equal(form.elements.country.value,"Malaysia");
 assert.equal(form.elements.pensionType.value,"occupational");
 assert.ok(incomeBoxes.find(x=>x.value==="foreign-pension").checked);
@@ -455,6 +470,7 @@ assert.equal(ap("#impactQuestionnaire").hidden,false);
 assert.equal(ap("#impactComparison").hidden,true);
 assert.equal(form.elements.pensionType.value,"government");
 ap("#impactReset").click();
+assert.ok(ap("#impactEligible").hidden);
 assert.deepEqual(panels.map(p=>p.hidden),[false,true,true,true]);
 assert.equal(form.elements.country.value,"unknown");
 assert.ok([...incomeBoxes,...assetBoxes].every(x=>!x.checked));

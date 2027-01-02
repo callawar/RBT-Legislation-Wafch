@@ -37,7 +37,7 @@ async function audit(page,label){
  for (const item of result.incomplete) console.log('AXE MANUAL REVIEW',label,item.id,JSON.stringify(item.nodes.slice(0,3).map(node=>node.target)));
 }
 async function ready(page,slug){
- const selectors={assessment:'#impactForm fieldset:not([disabled]) #impactCountry',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
+ const selectors={assessment:'#impactCitizen',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
  if(selectors[slug])await page.locator(selectors[slug]).first().waitFor({state:'visible'});
 }
 try{
@@ -101,7 +101,8 @@ try{
   // Audit dynamic, potentially sensitive assessment content and clearing without navigation.
   await page.goto(base+'/assessment.html');await ready(page,'assessment');await page.waitForLoadState('networkidle');
   const start=seen.length;
-  await page.locator('#impactCountry').selectOption('Malaysia');
+  await page.locator('#impactCitizen').selectOption('yes');
+    await page.locator('#impactCountry').selectOption('Malaysia');
   await page.locator('#impactResidence').selectOption('yes');
   await page.locator('#impactDays').selectOption('low');
   await page.locator('#impactEmployment').selectOption('none');

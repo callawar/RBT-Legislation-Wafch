@@ -421,6 +421,8 @@ def run(client,old,config,now,*,allow_partial=False):
         # Keep independently reviewed status separate from the congressional feed.
         if previous and "verifiedEnactment" in previous:
             rec["verifiedEnactment"]=previous["verifiedEnactment"]
+        if previous and "reportedSigning" in previous and "verifiedEnactment" not in rec and "public law" not in rec["latestAction"]["text"].lower():
+            rec["reportedSigning"]=previous["reportedSigning"]
         records[key]=rec
     state["screeningVersion"]=SCREENING_VERSION
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)

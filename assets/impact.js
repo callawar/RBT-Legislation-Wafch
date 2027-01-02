@@ -409,7 +409,7 @@ export function evaluateProfile(p={}) {
   add("election","check","Filing, certification and change of status",
     "No RBT election, certificate fee, election-specific notifications or early-termination recapture. Worldwide-income returns and applicable foreign-asset reports continue. H.R. 11496 § 3 would authorize a voluntary compliance program for certain nonresident citizens who previously failed to comply, independent of election.",
     "Ordinary election requires five preceding tax years of certified compliance, specified financial-institution notifications, and a $250 tax on each certificate issuance, indexed after 2027 (specified children excepted). Automatic termination takes effect at the close of the year before the first disqualifying year. If the election ends before year four begins, the first year outside RBT generally recaptures the sum of positive annual Chapter 1 tax savings. The § 900A(f)(1)(A)–(B) transition exception and Treasury’s reasonable-cause determination can prevent recapture.",
-    "Calendar-year example (§ 900(c)(4), (d)): Elect in 2028 and reach 120 counted U.S. days in 2031. The election ends December 31, 2030. Even a fourth-year return can therefore add 2028–2030 savings to 2031 tax ($1,000 each year adds $3,000). For automatic termination, notify Treasury within 60 days after the first year outside RBT ends (here, 2031). Day 60 falls on Sunday, February 29, 2032, so § 7503 ordinarily permits notice Monday, March 1.",
+    "Calendar-year example (§ 900(c)(4), (d)): Your election first applies to tax year 2028, and you reach 120 counted U.S. days in 2031. The election ends December 31, 2030. Even a fourth-year return can therefore add 2028–2030 savings to 2031 tax ($1,000 each year adds $3,000). For automatic termination, notify Treasury within 60 days after the first year outside RBT ends (here, 2031). Day 60 falls on Sunday, February 29, 2032, so § 7503 ordinarily permits notice Monday, March 1.",
     "I.R.C. §§ 6012, 6038D; 31 U.S.C. § 5314.","H.R. 11496 §§ 2(a), 3, proposed I.R.C. §§ 900(c)–(d), 900A(f), 900B(d).",[links.current,links.filing,["I.R.C. § 7503","https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap77-sec7503.htm"]]);
   add("household","check","Household, dependents and filing status",
     "Normal citizen filing-status, deduction and dependent rules apply, subject to existing statutory conditions.",
@@ -812,15 +812,25 @@ export function mountImpact(doc=document){
     doc.querySelector("#impactSelectionSummary").innerHTML=summary();
   };
   const set=(p)=>{form.reset();for(const n of ["country","residence","days","employment","history","niit","ssTax","foreignTax","niitPaid","transitionTax","filingStatus","family","spouse","investmentOrigin"])form.elements[n].value=p[n]||"unknown";form.elements.pensionType.value=p.pensionType||"all";form.elements.pensionOrigin.value=p.pensionOrigin||"unknown";for(const n of ["income","assets"])form.querySelectorAll('[name="'+n+'"]').forEach(x=>{x.checked=(p[n]||[]).includes(x.value)});conditionals();};
+  const citizen=doc.querySelector("#impactCitizen"), eligible=doc.querySelector("#impactEligible");
+  const syncScope=()=>{
+    eligible.hidden=citizen.value!=="yes";
+    if(eligible.hidden){comparison.hidden=true;questionnaire.hidden=false;decision=null;}
+    doc.querySelector("#impactScope").textContent=citizen.value==="no"
+      ?"Outside the scope of this assessment. The proposed election applies only to U.S. citizens. Other U.S. tax rules can still apply."
+      :citizen.value==="unsure"?"Confirm your citizenship status before using this comparison."
+      :eligible.hidden?"Confirm U.S. citizenship to start the assessment.":"Continue with your residence and employment details.";
+  };
+  citizen.addEventListener("change",syncScope);
   const clearAll=()=>{
     form.reset();decision=null;resetEstimates();closeSections();
     scenarioBase.value="100000";drawScenario();
     for(const id of ["impactOverview","impactDoubleTax","impactJurisdiction","impactResults","impactSelectionSummary","impactDecision"])doc.querySelector("#"+id).innerHTML="";
     for(const id of ["impactSummary","impactRbtCondition","impactCount","impactJurisdictionLabel","impactTopicTotal"])doc.querySelector("#"+id).textContent="";
-    comparison.hidden=true;questionnaire.hidden=false;showStep(0,true);
+    comparison.hidden=true;questionnaire.hidden=false;showStep(0);citizen.value="";syncScope();citizen.focus();
   };
   const edit=()=>{comparison.hidden=true;questionnaire.hidden=false;showStep(activeStep,true);};
-  const compare=()=>{render();questionnaire.hidden=true;comparison.hidden=false;const title=doc.querySelector("#impactResultsTitle");title.focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
+  const compare=()=>{if(citizen.value!=="yes"){syncScope();citizen.focus();return;}render();questionnaire.hidden=true;comparison.hidden=false;const title=doc.querySelector("#impactResultsTitle");title.focus({preventScroll:true});comparison.scrollIntoView({block:"start"});};
   const calcEstimate=()=>{
     if(!decision)return;
     const invalid=[];
@@ -857,6 +867,7 @@ export function mountImpact(doc=document){
   const preset=retireeScenario(params.get("retiree"));
   if(preset){if(params.get("focus")==="pension"){preset.income=["foreign-pension"];preset.pensionOrigin="local";preset.pensionType=pensionKeys.includes(params.get("pensionType"))?params.get("pensionType"):"all";}set(preset)}
   showStep(0);
+  syncScope();
   // Only enable assessment controls once the local submit guard and all listeners are installed.
   panels.forEach(panel=>{panel.disabled=false;});
   for(const control of [next,back,quick,final,doc.querySelector("#impactReset")])control.disabled=false;

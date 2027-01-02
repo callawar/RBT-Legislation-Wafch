@@ -5954,7 +5954,14 @@
         }
       ],
       "parentBill": null,
-      "screeningVersion": 3
+      "screeningVersion": 3,
+      "verifiedEnactment": {
+        "status": "Enacted",
+        "sourceDate": "2026-12-30",
+        "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/",
+        "additionalSourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4584enr/html/BILLS-119hr4584enr.htm",
+        "description": "The White House confirmed enactment. Section 16 adds the citation to 25 U.S.C. § 5323(e)(2) in I.R.C. § 3121(b)(5)(B)(i)(V). It creates no general change to payroll taxes for Americans abroad."
+      }
     },
     "bill/119/hr/6703": {
       "id": "bill/119/hr/6703",
@@ -6232,7 +6239,11 @@
         }
       ],
       "parentBill": null,
-      "screeningVersion": 3
+      "screeningVersion": 3,
+      "reportedSigning": {
+        "sourceUrl": "https://apnews.com/article/1d16b9eb2c1456307225510a0a7ea600",
+        "description": "The Associated Press reported signing on December 26, 2026. Primary confirmation remains pending. The 2025 health-care matches are historical. The enrolled America the Beautiful Act returned no screening matches."
+      }
     },
     "bill/119/hr/227": {
       "id": "bill/119/hr/227",
@@ -10361,6 +10372,16 @@
       "publicLawNumber": null,
       "description": "The White House confirmed enactment on December 30. The National Taxpayer Advocate reports December 28 in the current article and December 29 in an earlier index. The signing date and authenticated public-law number remain unverified. Effective dates vary by provision.",
       "additionalSourceUrl": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
+    },
+    {
+      "recordId": "bill/119/hr/4584",
+      "kind": "verified-enactment",
+      "title": "H.R. 4584 enacted",
+      "status": "Enacted",
+      "sourceDate": "2026-12-30",
+      "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/",
+      "additionalSourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4584enr/html/BILLS-119hr4584enr.htm",
+      "description": "The White House confirmed enactment. Section 16 adds the citation to 25 U.S.C. § 5323(e)(2) in I.R.C. § 3121(b)(5)(B)(i)(V). It creates no general change to payroll taxes for Americans abroad."
     }
   ]
 }

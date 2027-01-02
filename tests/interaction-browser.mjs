@@ -23,7 +23,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await browserType.launch(engine==='chromium'?{...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']}:{});
 const pages=['index','legislation','assessment','retirees','issues','monitor','sources','privacy'];
-const dynamic={assessment:'#impactCountry',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
+const dynamic={assessment:'#impactCitizen',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
 const visible=(page,selector)=>page.locator(selector).first().waitFor({state:'visible'});
 async function ready(page,slug,hash=''){
   await page.goto(base+'/'+slug+'.html'+hash);
@@ -103,6 +103,7 @@ try {
       if(width===1366&&slug==='retirees')await snapshot(page,engine+'-retirees-desktop');
     }
     await ready(page,'assessment');
+    await page.locator('#impactCitizen').selectOption('yes');
     await page.locator('#impactCountry').selectOption('Malaysia');
     await page.locator('#impactResidence').selectOption('yes');
     await page.locator('#impactDays').selectOption('low');
@@ -141,7 +142,8 @@ try {
     await keyboardActivate(page,'#compare-jurisdiction>summary');
     if(width===390) await snapshot(page,engine+'-assessment-jurisdiction');
     await keyboardActivate(page,'#impactClearResults');
-    await focusIs(page,'fieldset[data-assessment-panel="0"] .assessment-step-heading');
+    await focusIs(page,'#impactCitizen');
+    assert.equal(await page.locator('#impactCitizen').inputValue(),'');
     assert.equal(await page.locator('#impactCountry').inputValue(),'unknown');
 
     await ready(page,'retirees');

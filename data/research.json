@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2027-01-01",
+  "snapshot": "2027-01-02",
   "bill": "H.R. 11496 (119th Congress); S. 5999 (official Senate record confirmed)",
   "billTitle": "Residence-Based Taxation for Americans Abroad Act",
   "congress": 119,
@@ -290,6 +290,28 @@
       "id": "RBT-014",
       "status": "Confirmed introduced text; effects conditional on family circumstances",
       "sourceId": "hr11496-ih"
+    },
+    {
+      "id": "RBT-015",
+      "category": "Retirement",
+      "priority": "high",
+      "title": "Tax residence and pension eligibility in zero-income-tax jurisdictions",
+      "summary": "Absence of general personal income tax does not establish or preclude foreign tax residence. The introduced bills require residence under the foreign country’s tax laws.",
+      "section": "Proposed §§ 900(a)(3), 900A(d)(2)(A)(v), (f)(2)",
+      "impact": "Qualification of a foreign retirement plan also depends on the statutory local tax-treatment criteria and other plan conditions; residence in a zero-tax jurisdiction alone establishes neither qualification nor disqualification. The plan test looks at tax benefits for contributions or investment income. In the UAE, Article 4 of Cabinet Decision No. 85 of 2022 separately defines tax residence for individuals.",
+      "recommendation": "Examine the residence and plan tests separately.",
+      "sourceId": "hr11496-ih",
+      "status": "Open analytical question",
+      "references": [
+        [
+          "Senate text",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm"
+        ],
+        [
+          "UAE Cabinet Decision No. 85 of 2022, art. 4",
+          "https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/Cabinet%20Decision%2085%20of%202022%20-%20For%20publishing.pdf?fm=pdf#page=2"
+        ]
+      ]
     }
   ],
   "topics": [
@@ -406,6 +428,13 @@
       "title": "White House confirms enactment of H.R. 11373",
       "description": "Announcement confirms signing of the SECURE 2.0 technical corrections and TAS Act package. The exact signing date awaits authenticated verification; the National Taxpayer Advocate article and indexed version report different dates. The announcement date is not the effective date of every provision.",
       "status": "Enacted; public-law number unverified",
+      "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "White House confirms enactment of H.R. 4584",
+      "description": "The White House confirmed enactment. Section 16 adds the citation to 25 U.S.C. § 5323(e)(2) in I.R.C. § 3121(b)(5)(B)(i)(V). It creates no general change to payroll taxes for Americans abroad.",
+      "status": "Enacted",
       "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/"
     }
   ],

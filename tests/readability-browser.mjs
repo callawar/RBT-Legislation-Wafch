@@ -22,7 +22,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({...(process.env.CHROMIUM_CHANNEL?{channel:process.env.CHROMIUM_CHANNEL}:{}),args:['--no-sandbox']});
 const pages=['index','legislation','assessment','retirees','issues','monitor','sources','privacy'];
-const dynamic={assessment:'#impactCountry',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
+const dynamic={assessment:'#impactCitizen',retirees:'#jurisdictionRows .jurisdiction-country>summary',issues:'#issuesList .issue',monitor:'#monitorRecords .monitor-record',sources:'#legislativeTrends .trend-card'};
 const scenarios=[
   {name:'reflow-400',width:320,height:256},
   {name:'reflow-200',width:640,height:512},
@@ -124,6 +124,7 @@ try{
       }
     }
     await ready('assessment');
+    await page.locator('#impactCitizen').selectOption('yes');
     await page.locator('#impactCountry').selectOption('Malaysia');
     await page.locator('#impactResidence').selectOption('yes');
     await page.locator('#impactDays').selectOption('low');

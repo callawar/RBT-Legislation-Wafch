@@ -68,8 +68,8 @@ try {
        await comparison.locator('summary').press('Space');
        await compactDisclosure(comparison,width,true);
        assert.equal(await body.isVisible(),true);
-       assert.equal(await body.locator('li').count(),3);
-       assert.equal(await body.locator('a[href="https://www.young.senate.gov/wp-content/uploads/Tax-bill.pdf"]').count(),1);
+       assert.equal(await body.locator('li').count(),4);
+       assert.equal(await page.locator('a[href="https://www.govinfo.gov/content/pkg/BILLS-119s5999is/html/BILLS-119s5999is.htm"]').count(),1);
        await noOverflow(page,`${width}px expanded legislative text comparison`);
        if(width===390) await visualShot(page,'legislation-comparison-expanded-390');
        await comparison.locator('summary').click();
@@ -181,7 +181,7 @@ try {
      if(slug==='issues'){
        const cards=page.locator('#issuesList .issue');
        const first=cards.first(), second=cards.nth(1), summary=first.locator('summary');
-       assert.equal(await cards.count(),14);
+       assert.equal(await cards.count(),15);
        assert.equal(await page.locator('#issuesList .issue[open]').count(),0);
        assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"+"');
        assert.ok((await summary.boundingBox()).height>=48);
@@ -189,7 +189,7 @@ try {
        await summary.click();
        assert.equal(await summary.evaluate(el=>getComputedStyle(el,'::after').content),'"−"');
        assert.equal(await first.locator('.issue-overview').isVisible(),true);
-       assert.equal(await first.locator('dt').count(),3);
+       assert.equal(await first.locator('dt').count(),2);
        await second.locator('summary').press('Space');
        assert.equal(await page.locator('#issuesList .issue[open]').count(),2);
        await noOverflow(page,`${width}px expanded issue cards`);
@@ -277,6 +277,12 @@ try {
    assert.equal(await page.locator('.home-tile').count(),6);
    if(width<=1000) await page.locator('.mobile-menu-toggle').click();
    await page.locator('#main-navigation a[href="assessment.html"]').click();
+   await visible(page,'#impactCitizen');
+   assert.ok(await page.locator('#impactCountry').isHidden());
+   await page.locator('#impactCitizen').selectOption('no');
+   assert.match(await page.locator('#impactScope').innerText(),/Outside the scope/);
+   assert.ok(await page.locator('#impactCompareNow').isHidden());
+   await page.locator('#impactCitizen').selectOption('yes');
    await visible(page,'#impactCountry');
    await page.locator('#impactCountry').selectOption('Malaysia');
    await page.locator('#impactResidence').selectOption('yes');
