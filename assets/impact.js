@@ -166,7 +166,7 @@ export function retireeScenario(country){
 const pensionDirectoryKinds=(country,type,localFilter)=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[country]?.[k]?.status||"unknown")===localFilter);
 const pensionSourceDisclosure=sources=>sources.length?'<details class="pension-source-list"><summary>Local and treaty sources ('+sources.length+')</summary><ul>'+sources.map(([label,url])=>'<li>'+externalSourceLink(label,url,'pension-source')+'</li>').join("")+'</ul></details>':"";
 const pensionCBTBasis="Worldwide tax, subject to treaty and statutory relief.";
-const pensionRBTBasis="If you qualify as a nonresident under RBT, the United States would generally stop taxing your wholly foreign-source pension unless it is effectively connected with a U.S. business.";
+const pensionRBTBasis="With a valid election, RBT would generally remove ordinary U.S. income tax on your wholly foreign-source pension unless it is effectively connected with a U.S. business.";
 const pensionSavingClause="If the treaty’s saving clause is the only reason the United States can tax your pension as a citizen, electing RBT would let you claim the treaty exemption from double taxation.";
 function pensionElectionEffect(country,type,status,treaty,d){
   const noTax="If you already owe zero U.S. tax on this payment, RBT adds no savings.";
