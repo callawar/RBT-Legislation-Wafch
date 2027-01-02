@@ -262,7 +262,13 @@ for(const country of countries){
     assert.ok(["taxable","relief","mixed","exempt","unknown"].includes(c.local.status));
     assert.ok(c.sources.length>0);
     assert.ok(c.sources.every(([label,url])=>label && url.startsWith("https://")));
-    assert.match(c.rbt,/^RBT would eliminate ordinary U\.S\. income tax on your qualifying foreign-source pension\./);
+    assert.match(c.rbt,/^(No benefit |Benefit only if |Benefit undetermined\.)/);
+    assert.ok(c.rbt.startsWith(c.rbtRisk));
+    assert.match(c.rbtRisk,/no benefit/i);
+    assert.match(c.rbtRisk,/credits/);
+    assert.equal(c.rbtRisk.startsWith("Benefit undetermined"),c.local.status==="unknown");
+    if(c.local.status==="exempt")assert.match(c.rbtRisk,/Benefit only if/);
+    if(type==="government" && c.cbtRisk.startsWith("The treaty already"))assert.match(c.rbtRisk,/^No benefit on .*civil-service/);
     assert.match(c.rbt,/Exceptions apply to U\.S\. business income and certain pension trusts/);
     assert.doesNotMatch(c.rbt,/elect RBT and qualify as a nonresident/i);
     assert.doesNotMatch(c.rbt,/\bvalid\b|only reason the United States can tax/i);
@@ -273,9 +279,16 @@ for(const country of countries){
     assert.equal((html.match(/<tr /g)||[]).length,1);
     assert.doesNotMatch(html,/pensionType=|>Assess /);
     assert.match(html,/class="pension-kind"/);
+    assert.ok(html.includes(c.benefitLabel) && html.indexOf(c.benefitLabel)<html.indexOf('data-label="Local pension tax"'));
   }
 }
 assert.equal(comparisons,381);
+assert.equal(countries.filter(country=>foreignPensionComparison(country,"government").rbtRisk.startsWith("No benefit on")).length,36);
+assert.match(foreignPensionComparison("Chile","occupational").rbtRisk,/DL 3500/);
+assert.match(foreignPensionComparison("France","occupational").rbtRisk,/Article 18/);
+assert.match(foreignPensionComparison("Belgium","private").rbtRisk,/anticipatory levy/);
+assert.match(foreignPensionComparison("United Kingdom","government").rbtRisk,/cross-border/);
+assert.match(foreignPensionComparison("Ecuador","private").rbtRisk,/Benefit undetermined/);
 const audit=JSON.parse(fs.readFileSync(new URL('../data/pension-audit.json',import.meta.url),'utf8'));
 assert.equal(audit.countries.length,127);
 assert.equal(audit.baselineLinks.length,651);
@@ -306,7 +319,9 @@ for(const jurisdiction of audit.countries){
     assert.equal(audited.status,record.status);
     assert.equal(audited.evidence,record.audit);
     assert.equal(audited.note,record.note);
-    assert.equal(foreignPensionComparison(jurisdiction.country,kind).local.note,record.note);
+    const displayed=foreignPensionComparison(jurisdiction.country,kind).local.note;
+    const normalized=t=>t.toLowerCase().replace(/pensions qualifying under/g,"pensions covered by").replace(/\bqualifying\b/g,"eligible").replace(/a eligible/g,"an eligible");
+    assert.equal(normalized(displayed),normalized(record.note));
   }
 }
 assert.equal(pensionTypes.Kenya.government.status,"relief");
@@ -342,6 +357,9 @@ for(const country of countries){
       }
       const overlap=renderJurisdictionDisclosures([j],"double",type);
       assert.ok(overlap.includes(escapeHtml(comp.local.note)));
+      const card=overlap.split('<article class="tax-overlap">').slice(1)[type==="all"?["private","government","occupational"].indexOf(k):0];
+      assert.ok(card.includes(escapeHtml(comp.rbtRisk)) && card.indexOf(escapeHtml(comp.rbtRisk))<card.indexOf(escapeHtml(comp.local.note)),country+" "+k);
+      assert.doesNotMatch(compact+overlap,/\bqualifying\b/i,country+" "+k);
       assert.match(overlap,/Treaty position/);
       assert.doesNotMatch(overlap,/Foreign domestic law remains in force|losing that credit|offset some or all/);
       assert.match(overlap,/establish foreign tax residence|after |§ 900\(a\)\(6\)/);
