@@ -1,6 +1,6 @@
 import {usPension,usPensionSummary,primaryPensionSources,localRule,limited} from "./pension-rules.js?v=2";
 import {treatyDetail,crossBorderPensions,treatyPensionGuide} from "./jurisdiction-treaties.js?v=pensions-5";
-import {pensionTypes} from "./pension-types.js?v=pensions-5";
+import {pensionTypes} from "./pension-types.js?v=pensions-6";
 export const pensionKinds={private:"Private / personal",government:"Government / public",occupational:"Occupational / employer"};
 const pensionKeys=Object.keys(pensionKinds);
 const selectedKinds=type=>pensionKeys.includes(type)?[type]:pensionKeys;
@@ -203,7 +203,7 @@ function pensionElectionEffect(country,type,local,treatment,treaty){
     "Switzerland/private":"Compute the credit separately for the year of a third-pillar capital withdrawal.",
     "Switzerland/occupational":"Use the Swiss tax on the second-pillar payout, distinguishing lump sums from monthly benefits.",
     "Spain/occupational":"Use Spanish tax on pension plan benefits, including any payment-specific relief.",
-    "Israel/government":"Absence of withholding on National Insurance does not establish a U.S. exemption.",
+    "Israel/government":"Israel exempts National Insurance old-age payments. That exemption creates no Israeli tax credit.",
     "Russia/government":"The suspended pension article provides no current relief. A local exemption creates no Russian tax credit.",
     "United Kingdom/private":"Separate the capital element of a purchased life annuity from income. U.S. basis rules determine the taxable amount.",
     "Belgium/private":"Check whether the anticipatory levy is creditable in the U.S. tax year of the payout.",
@@ -212,6 +212,8 @@ function pensionElectionEffect(country,type,local,treatment,treaty){
     "France/occupational":"No benefit on payments covered as social security by Article 18(1).",
     "Chile/occupational":"No benefit on social security payments under Article 18(3), including covered DL 3500 benefits.",
     "Chile/private":"Check Article 18(3) before treating voluntary savings as a separate annuity.",
+    "Ecuador/private":"Use Ecuadorian tax on the annuity after the capital deduction. Calculate U.S. basis separately.",
+    "Kyrgyzstan/private":"Check the statutory pension and insurance exclusions before counting Kyrgyz tax.",
     "Ecuador/occupational":"An exempt employer retirement pension generates no Ecuadorian tax credit. Check complementary funds separately.",
     "Malaysia/government":"Check age, retirement grounds and which pension receives the exemption.",
     "Malaysia/occupational":"Check HASiL approval and the retirement conditions before counting any Malaysian tax.",

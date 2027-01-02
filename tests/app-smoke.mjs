@@ -252,7 +252,7 @@ for(const country of countries){
 assert.match(foreignPensionComparison("Australia","occupational").local.note,/tax-free/);
 assert.match(foreignPensionComparison("United Arab Emirates").cbtRisk,/U.S. tax alone/);
 assert.match(foreignPensionComparison("United Kingdom").cbtRisk,/foreign tax credits/);
-assert.match(foreignPensionComparison("Ecuador","private").cbtRisk,/local tax treatment remains unclear/);
+assert.match(foreignPensionComparison("Cambodia","private").cbtRisk,/local tax treatment remains unclear/);
 assert.equal(Object.keys(pensionTypes).length,countries.length);
 let comparisons=0, unresolved=0;
 for(const country of countries){
@@ -288,16 +288,16 @@ assert.match(foreignPensionComparison("Chile","occupational").rbtRisk,/DL 3500/)
 assert.match(foreignPensionComparison("France","occupational").rbtRisk,/Article 18/);
 assert.match(foreignPensionComparison("Belgium","private").rbtRisk,/anticipatory levy/);
 assert.match(foreignPensionComparison("United Kingdom","government").rbtRisk,/cross-border/);
-assert.match(foreignPensionComparison("Ecuador","private").rbtRisk,/Benefit undetermined/);
+assert.match(foreignPensionComparison("Ecuador","private").rbtRisk,/capital deduction/);
 const audit=JSON.parse(fs.readFileSync(new URL('../data/pension-audit.json',import.meta.url),'utf8'));
 assert.equal(audit.countries.length,127);
 assert.equal(audit.baselineLinks.length,651);
 assert.deepEqual(audit.counts.baselineClassificationEvidence,{corroborated:157,provisional:219,unresolved:5});
-assert.deepEqual(audit.counts.classificationEvidence,{corroborated:158,provisional:218,unresolved:5});
+assert.deepEqual(audit.counts.classificationEvidence,{"corroborated": 376, "unresolved": 3, "provisional": 2});
 for(const [key,count] of Object.entries(audit.counts.classificationEvidence)){
   assert.equal(audit.countries.flatMap(j=>Object.values(j.classes)).filter(x=>x.evidence===key).length,count);
 }
-assert.equal(audit.lastTargetedReviewDate,"2026-12-30");
+assert.equal(audit.lastTargetedReviewDate,"2027-01-02");
 assert.equal(audit.counts.targetedReviewChangedNotes,4);
 assert.equal(pensionTypes["United Kingdom"].private.status,"mixed");
 assert.match(pensionTypes["United Kingdom"].private.note,/purchased life annuities.*capital-element exemption/);
@@ -310,12 +310,25 @@ assert.match(pensionTypes.Belgium.occupational.note,/progressive income tax.*alr
 assert.equal(pensionTypes.Ecuador.occupational.audit,"corroborated");
 assert.equal(pensionTypes.Ecuador.occupational.status,"relief");
 assert.match(pensionTypes.Ecuador.occupational.note,/Labor Code.*complementary-fund/);
-assert.equal(pensionTypes.Ecuador.private.audit,"unresolved");
-assert.equal(unresolved,5);
+assert.equal(pensionTypes.Ecuador.private.audit,"corroborated");
+assert.equal(unresolved,3);
+assert.match(pensionTypes.Ecuador.private.note,/purchase capital/);
+assert.match(pensionTypes.Kyrgyzstan.private.note,/Article 191/);
+assert.equal(pensionTypes.Cambodia.government.audit,"unresolved");
+assert.equal(pensionTypes.Cambodia.private.audit,"unresolved");
+const reviewed=audit.countries.flatMap(j=>Object.values(j.classes).filter(x=>x.beforeReview));
+assert.equal(reviewed.filter(x=>x.beforeReview.evidence==="provisional").length,218);
+assert.equal(reviewed.filter(x=>x.beforeReview.evidence==="unresolved").length,5);
+assert.equal(reviewed.length,223);
+assert.equal(reviewed.filter(x=>x.evidence==="corroborated").length,audit.targetedReviews.at(-1).nowCorroborated);
 for(const jurisdiction of audit.countries){
   assert.deepEqual(pensionTypes[jurisdiction.country].sources,jurisdiction.sources.map(s=>[s.label,s.url]),jurisdiction.country+" source mismatch");
   for(const kind of ["private","government","occupational"]){
     const record=pensionTypes[jurisdiction.country][kind], audited=jurisdiction.classes[kind];
+    if(audited.beforeReview){
+      assert.ok(jurisdiction.payoutSources.length>0);
+      for(const id of jurisdiction.payoutSources)assert.ok(jurisdiction.sources[id-1].url.startsWith("https://"));
+    }
     assert.equal(audited.status,record.status);
     assert.equal(audited.evidence,record.audit);
     assert.equal(audited.note,record.note);
@@ -327,14 +340,14 @@ for(const jurisdiction of audit.countries){
 assert.equal(pensionTypes.Kenya.government.status,"relief");
 assert.equal(pensionTypes.Kenya.occupational.status,"relief");
 assert.equal(pensionTypes.Georgia.occupational.status,"relief");
-assert.equal(pensionTypes.Cambodia.occupational.status,"unknown");
+assert.equal(pensionTypes.Cambodia.occupational.audit,"unresolved");
 assert.match(pensionTypes.Zimbabwe.public?.note||pensionTypes.Zimbabwe.government.note,/before the assessment year began/);
 assert.match(pensionTypes.Oman.occupational.note,/2028/);
 assert.match(foreignPensionComparison("Oman","occupational").cbtRisk,/2028/);
 assert.match(pensionTypes.Singapore.occupational.note,/fully taxable/);
 assert.match(pensionTypes.Malaysia.government.note,/highest pension/);
 
-assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"private"}).length,1);
+assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"private"}).length,0);
 assert.equal(matchRetireeJurisdictions({query:"Ecuador",local:"unknown",type:"government"}).length,0);
 assert.equal((renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension").match(/<tr /g)||[]).length,3);
 assert.equal(assessment({...profiles.retiree,pensionType:"government"})["foreign-pension"].title,"Government / public foreign pension — double taxation");
@@ -384,7 +397,7 @@ assert.doesNotMatch(compactSocial,/data-label="Income-tax treaty"/);
 console.log("PASS: compact disclosure retains every local rule, treaty note, double-tax and residual risk, and source for every pension type.");
 
 assert.match(renderJurisdictionRows([getRetireeJurisdiction("Malaysia")],"pension"),/HASiL/);
-assert.match(renderJurisdictionRows([getRetireeJurisdiction("Ecuador")],"pension"),/Tax treatment unclear/);
+assert.match(renderJurisdictionRows([getRetireeJurisdiction("Cambodia")],"pension"),/Tax treatment unclear/);
 for(const file of ["index","legislation","assessment","retirees","issues","monitor","sources"]){
   const html=fs.readFileSync(new URL("../"+file+".html",import.meta.url),"utf8");
   for(const dest of ["legislation","assessment","retirees","issues","monitor","sources"])assert.match(html,new RegExp('href="'+dest+'\.html"'));

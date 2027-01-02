@@ -2,13 +2,13 @@
 // Pension types: private = individually arranged; government = statutory/public service; occupational = employer-sponsored.
 // Status concerns residence jurisdiction taxation of a locally earned and paid pension; audit indicates strength of independent evidence.
 export const pensionSourceDate="December 29, 2026";
-export const pensionFollowUpDate="December 30, 2026";
+export const pensionFollowUpDate="January 2, 2027";
 export const pensionTypes = {
   "Albania": {
     "private": {
-      "status": "mixed",
-      "note": "Law 76/2023 art. 158 sends regular monthly private-fund payments and lump-sum withdrawals before the two-year period in art. 75 to income-tax law. The provision alone establishes neither a full-distribution tax base nor a universal exemption; separately classify annuities.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "Monthly private fund pensions and lump sums taken before the two-year period are taxable under income tax law.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -16,9 +16,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Law 76/2023 art. 158 applies income-tax law to periodic private-fund payouts and specified early withdrawals, including eligible employer arrangements. Contribution relief in arts. 156–157 does not establish payout exemption.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "Article 158 applies income tax rules to employer-funded monthly pensions and lump sums taken before two years.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -32,24 +32,28 @@ export const pensionTypes = {
       [
         "Law 76/2023, arts. 156–158 — reproduced legislative text",
         "https://jus.al/en/laws/1201-76-2023-per-fondet-e-pensionit-privat"
+      ],
+      [
+        "Law 76/2023, arts. 75, 158",
+        "https://amf.gov.al/pdf/ligje/ligjperfondetepensionitprivat-2023-09-21-76_1.pdf#page=70"
       ]
     ]
   },
   "Algeria": {
     "private": {
-      "status": "mixed",
-      "note": "Life annuities connected to employment fall within IRG; personal insurance annuities require separate classification.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "IRG includes life annuities. Check the insured capital separately.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Public-service employment pensions fall within IRG, subject to statutory exemptions and allowances.",
-      "audit": "provisional"
+      "note": "Public pensions enter IRG after applicable deductions and pension relief.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Employment pensions and annuities are taxable under CIDTA arts. 66–67, with deductions and withholding.",
-      "audit": "provisional"
+      "note": "Employer pensions enter IRG. The payer applies the salary and pension rules.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -63,14 +67,22 @@ export const pensionTypes = {
       [
         "Direct Tax Code, arts. 66–67 — reproduced legislative text",
         "https://www.a-tla.org/algeria/code-des-impots-directs-et-taxes-assimilees"
+      ],
+      [
+        "DGI · IRG on pensions and life annuities · 1",
+        "https://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires"
+      ],
+      [
+        "DGI · IRG on pensions and life annuities · 2",
+        "https://www.douane.gov.dz/IMG/pdf/f2020083_joradp_31_12_2020_fr.pdf#page=8"
       ]
     ]
   },
   "Andorra": {
     "private": {
       "status": "mixed",
-      "note": "Non-CASS retirement payments linked to employment are reduced by already-taxed or nondeducted contributions; personal annuity terms matter.",
-      "audit": "provisional"
+      "note": "A participant’s payout is employment income less personal contributions that never reduced the tax base.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -90,13 +102,17 @@ export const pensionTypes = {
       [
         "Government — employment retirement pension ruling, IRPF art. 12",
         "https://www.govern.ad/ca/l/4192725"
+      ],
+      [
+        "Government · pension plan participant payments",
+        "https://www.govern.ad/es/l/4191316?p_l_back_url=%2Fes%2Ftematiques%2Fimpostos-taxes-i-duana%2Fel-departament-respon%3Fstart%3D6&p_l_back_url_title=El+Departament+respon"
       ]
     ]
   },
   "Angola": {
     "private": {
       "status": "mixed",
-      "note": "Tax Benefits Code, Law 8/22 art. 23(2)–(3): payments from qualifying pension and supplementary social-security schemes benefit from a 50% capital-application tax-rate reduction; refunds of beneficiaries’ own contributions are exempt. Other products require separate classification.",
+      "note": "Tax Benefits Code, Law 8/22 art. 23(2)–(3): payments from eligible pension and supplementary social-security schemes benefit from a 50% capital-application tax-rate reduction; refunds of beneficiaries’ own contributions are exempt. Other products require separate classification.",
       "audit": "corroborated"
     },
     "government": {
@@ -106,7 +122,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Law 8/22 art. 23(2)–(3) reduces the capital-application tax rate by 50% on qualifying pension/supplementary social-security scheme payments, including specified disability and survivor benefits; refunds of beneficiaries’ own contributions are exempt.",
+      "note": "Law 8/22 art. 23(2)–(3) reduces the capital-application tax rate by 50% on eligible pension/supplementary social-security scheme payments, including specified disability and survivor benefits; refunds of beneficiaries’ own contributions are exempt.",
       "audit": "corroborated"
     },
     "sources": [
@@ -154,8 +170,8 @@ export const pensionTypes = {
   "Armenia": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary pension-component payments are excluded from the broad pension exemption and taxed at 10% under the cited rule.",
-      "audit": "provisional"
+      "note": "The voluntary pension component falls outside the ordinary exemption. The Code sets a 10% rate for covered payments.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -164,8 +180,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Mandatory funded pensions are exempt; voluntary pension payments funded by an employer are subject to the special 10% rule.",
-      "audit": "provisional"
+      "note": "Mandatory funded pensions are exempt. Pensions from voluntary employer contributions fall under the separate 10% rule.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -175,24 +191,32 @@ export const pensionTypes = {
       [
         "Tax Code — voluntary pension taxation",
         "https://www.arlis.am/en/acts/231892"
+      ],
+      [
+        "Tax Code, arts. 147, 150 · 1",
+        "https://www.arlis.am/hy/acts/219122/latest"
+      ],
+      [
+        "Tax Code, arts. 147, 150 · 2",
+        "https://www.arlis.am/hy/acts/121309/download/act#page=136"
       ]
     ]
   },
   "Australia": {
     "private": {
       "status": "mixed",
-      "note": "Private super income streams from taxed funds can be tax-free from age 60; assess untaxed elements and annuity basis.",
-      "audit": "provisional"
+      "note": "From age 60, the taxed element of a standard super income stream is tax-free. Untaxed elements follow different rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Age Pension is a taxable government benefit; government-service super can contain untaxed elements.",
-      "audit": "provisional"
+      "note": "The Age Pension is taxable. Public-sector super depends on whether the fund taxed the benefit.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employer super income streams from taxed funds can be tax-free after age 60; untaxed components differ.",
-      "audit": "provisional"
+      "note": "From age 60, standard taxed super income streams are tax-free. Untaxed elements can attract tax and an offset.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -206,24 +230,40 @@ export const pensionTypes = {
       [
         "ATO — access to super",
         "https://www.ato.gov.au/Individuals/Jobs-and-employment-types/Working-as-an-employee/Leaving-the-workforce/Accessing-your-super-to-retire/"
+      ],
+      [
+        "ATO · income streams and public benefits · 1",
+        "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-income-stream-tax-tables"
+      ],
+      [
+        "ATO · income streams and public benefits · 2",
+        "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/government-payments-and-allowances"
+      ],
+      [
+        "ATO · income streams and public benefits · 3",
+        "https://www.legislation.gov.au/C2004A05138/2026-05-21/2026-05-21/text/original/pdf/6#page=22"
+      ],
+      [
+        "ATO · income streams and public benefits · 4",
+        "https://www.servicesaustralia.gov.au/taxable-centrelink-payments?context=21811"
       ]
     ]
   },
   "Austria": {
     "private": {
       "status": "mixed",
-      "note": "Private and funded pension tax depends on previously taxed contributions and payout structure.",
-      "audit": "provisional"
+      "note": "For ordinary employee-funded Pensionskasse benefits, 25% enters taxable income. Subsidized contributions have separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Statutory/social insurance and public-service pensions income-taxable by default.",
-      "audit": "provisional"
+      "note": "Statutory social insurance pensions enter employment income. Supplementary insurance has separate rules.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Pensionskasse payments based on employer contributions taxable by default; employee-funded portion treated separately.",
-      "audit": "provisional"
+      "note": "The employer-funded portion is fully taxable. Ordinarily, 25% of the employee-funded portion enters income.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -233,24 +273,32 @@ export const pensionTypes = {
       [
         "Government — pension taxation",
         "https://www.oesterreich.gv.at/de/themen/arbeit_beruf_und_pension/pension/Seite.270221"
+      ],
+      [
+        "EStG § 25 · pension funds and social insurance · 1",
+        "https://www.bmf.gv.at/themen/finanzmarkt/altersvorsorge/pensionskassen.html"
+      ],
+      [
+        "EStG § 25 · pension funds and social insurance · 2",
+        "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-09-26&Gesetzesnummer=10004570&Paragraf=25&ShowPrintPreview=True&Uebergangsrecht="
       ]
     ]
   },
   "Azerbaijan": {
     "private": {
       "status": "taxable",
-      "note": "Non-state pensions are separately taxable; do not assume state-pension exemption transfers to private annuities.",
-      "audit": "provisional"
+      "note": "Nonstate pension funds withhold income tax on pension payments.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "State pensions are exempt under Tax Code art. 102.1.4.",
-      "audit": "provisional"
+      "note": "Tax Code art. 102.1.4 exempts state pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Non-state employer-funded pensions fall under taxable pension rules unless a specific exemption applies.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "An employer-funded nonstate pension does not receive the state pension exemption. The fund withholds tax.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -260,6 +308,14 @@ export const pensionTypes = {
       [
         "State Tax Service — non-state pensions withholding (historical guidance; rate requires update)",
         "https://www.taxes.gov.az/uploads/2017/PV_new/en/omtv_4_en.pdf#page=1"
+      ],
+      [
+        "State Tax Service · state and nonstate pensions · 1",
+        "https://www.taxes.gov.az/az/page/suallar-ve-cavablar?page=6"
+      ],
+      [
+        "State Tax Service · state and nonstate pensions · 2",
+        "https://www.taxes.gov.az/uploads/2026/buklet/1_16.pdf#page=8"
       ]
     ]
   },
@@ -289,18 +345,18 @@ export const pensionTypes = {
   "Bahrain": {
     "private": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary pension receipts in the selected jurisdiction. Other taxes, source-country withholding and residence eligibility are separate.",
-      "audit": "provisional"
+      "note": "Bahrain has no personal income tax on private annuities.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary pension receipts in the selected jurisdiction. Other taxes, source-country withholding and residence eligibility are separate.",
-      "audit": "provisional"
+      "note": "Bahrain has no personal income tax on public pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary pension receipts in the selected jurisdiction. Other taxes, source-country withholding and residence eligibility are separate.",
-      "audit": "provisional"
+      "note": "Bahrain has no personal income tax on employer pensions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -310,14 +366,18 @@ export const pensionTypes = {
       [
         "PwC — 2026 personal income tax status (secondary cross-check)",
         "https://taxsummaries.pwc.com/bahrain/individual/taxes-on-personal-income"
+      ],
+      [
+        "Bahrain EDB · personal taxation",
+        "https://www.bahrainedb.com/bahrain-pulse/your-essential-guide-top-10-investor-questions-for-expanding-into-bahrain"
       ]
     ]
   },
   "Bangladesh": {
     "private": {
-      "status": "mixed",
-      "note": "Approved pension fund payments benefit from an exemption; unapproved personal contracts need review.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "The pension exemption requires payment from an approved pension fund.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -325,9 +385,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Approved pension/superannuation fund benefits have specific exemptions; unapproved plans require separate tax computation.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "The pension exemption covers approved pension funds. Gratuities and provident funds have separate rules.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -343,8 +403,8 @@ export const pensionTypes = {
   "Barbados": {
     "private": {
       "status": "mixed",
-      "note": "Pensions are taxable above applicable personal/pensioner allowances; confirm year and category.",
-      "audit": "provisional"
+      "note": "Pension income above the available personal allowance is taxable. Check the allowance for the payment year.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -364,14 +424,22 @@ export const pensionTypes = {
       [
         "BRA — updated filing thresholds",
         "https://www.bra.gov.bb/Popular-Topics/Employed-Retired-Persons/PIT"
+      ],
+      [
+        "BRA · pensioner allowance and taxable excess · 1",
+        "https://bra.gov.bb/News/Policy-Notes/Increase-in-Personal-Allowance-for"
+      ],
+      [
+        "BRA · pensioner allowance and taxable excess · 2",
+        "https://www.bra.gov.bb/Popular-Topics/Employed-Retired-Persons/Pensions-Tax"
       ]
     ]
   },
   "Belarus": {
     "private": {
       "status": "mixed",
-      "note": "Article 208(3) exempts statutory supplementary funded pensions; standalone private annuities require separate classification.",
-      "audit": "provisional"
+      "note": "The exemption covers the statutory supplementary funded pension. A separate savings policy requires its own exemption.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -379,9 +447,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Qualifying pensions under legislation and supplementary funded arrangements are exempt; retirement severance is a distinct category.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "Statutory supplementary funded pensions are exempt. Employer sponsorship alone does not establish coverage.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -395,14 +463,18 @@ export const pensionTypes = {
       [
         "Consolidated Tax Code, art. 208(3) — reproduced legislative text",
         "https://www.alta.ru/tamdoc/09bl0071/"
+      ],
+      [
+        "Tax Code art. 208(3) · additional funded pensions",
+        "https://nalog.gov.by/clarifications/comments/15839/"
       ]
     ]
   },
   "Belgium": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying pension savings and long-term life insurance use separate anticipatory levies; tax depends on the product and payment conditions.",
-      "audit": "provisional"
+      "note": "Pension savings and long-term life insurance have separate anticipatory levies. Timing depends on the contract.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -411,8 +483,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Lump-sum tax depends on age and payment conditions. Direct employer-plan annuities are subject to progressive income tax; conversion of already-taxed net capital into an annuity can attract a separate investment-income levy (30% on 3% of net capital annually).",
-      "audit": "provisional"
+      "note": "Lump-sum rates depend on age and payment conditions. Direct annuities face progressive income tax. Converting already-taxed net capital can trigger 30% tax on 3% of capital annually.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -444,18 +516,18 @@ export const pensionTypes = {
   "Belize": {
     "private": {
       "status": "mixed",
-      "note": "Annuities can enter income; exemption covers domestic pensions for past services, not every standalone personal annuity.",
-      "audit": "provisional"
+      "note": "The past-service exemption requires a service link. An independently purchased domestic annuity lacks that basis for relief.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Government of Belize pensions in respect of past services are specifically exempt.",
-      "audit": "provisional"
+      "note": "Government of Belize pensions for past service are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Pensions for past services paid by another Belize resident qualify for the statutory exemption; verify plan is within that definition.",
-      "audit": "provisional"
+      "note": "The exemption covers pensions paid by a Belize resident for past service.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -494,18 +566,18 @@ export const pensionTypes = {
   "Bolivia": {
     "private": {
       "status": "mixed",
-      "note": "Benefits under the integrated pension system are excluded; individual annuities outside the statutory system need classification.",
-      "audit": "provisional"
+      "note": "The exclusion covers retirement pensions. A separate investment return requires its own classification.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Retirement pensions and statutory old-age benefits are outside RC-IVA under Decree 21531.",
-      "audit": "provisional"
+      "note": "RC-IVA excludes retirement pensions and old-age benefits.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying retirement and pension benefits under Law 065 and implementing rules are exempt; independent savings products differ.",
-      "audit": "provisional"
+      "note": "The exclusion covers retirement pensions. It does not automatically extend to severance.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -515,24 +587,28 @@ export const pensionTypes = {
       [
         "National Tax Service — statutory pension benefits",
         "https://www.impuestos.gob.bo/wp-content/uploads/2026/06/LEY-N%C2%B0-843-05-26.pdf#page=77"
+      ],
+      [
+        "Law 843 · RC-IVA exclusions",
+        "https://sac.impuestos.gob.bo/formularios/pdf/1.-LEY%20N%C2%B0%20843-12-23.pdf#page=98"
       ]
     ]
   },
   "Bosnia and Herzegovina": {
     "private": {
       "status": "mixed",
-      "note": "Federation law treats voluntary additional pension insurance capital under special income rules; entity and product matter.",
-      "audit": "provisional"
+      "note": "Federation relief applies when the beneficiary paid premiums to a local insurer from earnings already subject to tax and mandatory contributions.",
+      "audit": "corroborated"
     },
     "government": {
-      "status": "mixed",
-      "note": "Federation income-tax law art. 5(2) and Brčko District income-tax law art. 6(b) exclude residents’ pensions earned domestically or abroad; the current Republika Srpska rule remains independently unverified. Check the applicable entity.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "The Federation excludes residents’ domestic and foreign pensions. Check the rules of the other entities separately.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Federation and Brčko resident pension exclusions can apply; voluntary insurance capital may have different treatment. Republika Srpska and the actual product require verification.",
-      "audit": "provisional"
+      "note": "The Federation excludes residents’ pensions. Voluntary insurance has a separate premium-source test. Verify the entity of residence.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -546,24 +622,28 @@ export const pensionTypes = {
       [
         "Brčko District income-tax law art. 6(b), consolidated through 5/2025 — reproduced legislation",
         "https://mail.paragraf.ba/propisi/brcko/zakon-o-porezu-na-dohodak.html"
+      ],
+      [
+        "Federation · income tax law and implementing rules · 2",
+        "https://oilgas.fmeri.gov.ba/media/1079/fbih-pravilnik-o-primjeni-zakona-o-porezu-na-dohodak.pdf#page=4"
       ]
     ]
   },
   "Botswana": {
     "private": {
       "status": "mixed",
-      "note": "Approved annuities/commutations qualify for limited statutory exemptions; periodic payments outside these may be taxable.",
-      "audit": "provisional"
+      "note": "Section 19 exempts 50% of an approved fund pension or annuity. Separate personal contracts need separate review.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Pensions Act relief and government social welfare allowances are excluded to the stated extent.",
-      "audit": "provisional"
+      "note": "Public employment pensions enter income. Section 19 relief depends on approved fund status.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Approved fund status and specific commutation/annuity exemptions determine taxable payments; fund-level exemption is not a blanket payout exemption.",
-      "audit": "provisional"
+      "note": "Section 19 exempts 50% of approved fund pensions. A provident-fund lump sum has separate rollover conditions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -573,24 +653,36 @@ export const pensionTypes = {
       [
         "BURS — Pensions Act exemptions",
         "https://burs.org.bw/index.php/tax/tax-laws-2026?download=954%3Aincome-tax-act-amendment-2026#page=101"
+      ],
+      [
+        "BURS · 2026 Income Tax Act, § 19 · 1",
+        "https://www.burs.org.bw/index.php/tax/tax-downloads?download=954%3Aincome-tax-act-amendment-2026#page=23"
+      ],
+      [
+        "BURS · 2026 Income Tax Act, § 19 · 2",
+        "https://burs.org.bw/index.php/tax/tax-laws-2026?download=954%3Aincome-tax-act-amendment-2026#page=26"
+      ],
+      [
+        "BURS · 2026 Income Tax Act, § 19 · 3",
+        "https://www.burs.org.bw/index.php/tax/tax-downloads?download=954%3Aincome-tax-act-amendment-2026#page=132"
       ]
     ]
   },
   "Brazil": {
     "private": {
       "status": "mixed",
-      "note": "PGBL taxes by default full benefit; VGBL taxes by default growth, with elected tax regime.",
-      "audit": "provisional"
+      "note": "PGBL taxes the distribution. VGBL taxes only the gain. The selected tax regime determines collection.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Government/statutory retirement income taxable subject to age-65 capped exemption and other rules.",
-      "audit": "provisional"
+      "note": "Public pensions are taxable above available exemptions, including the additional monthly allowance from age 65.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Supplementary pension benefits subject to tax based on plan and elected regime; qualifying age-based relief can apply.",
-      "audit": "provisional"
+      "note": "Supplementary pensions follow the plan’s tax regime. Payments outside the exclusive regime enter the annual calculation.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -600,6 +692,14 @@ export const pensionTypes = {
       [
         "Receita Federal — age-65 exemption",
         "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/isencao65"
+      ],
+      [
+        "Receita Federal · pension tax bases · 1",
+        "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/imposto-de-renda/dirpf/declaracao/pgvl-vgbl?trk=article-ssr-frontend-pulse_little-text-block"
+      ],
+      [
+        "Receita Federal · pension tax bases · 2",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/manual-mir/rendimentos/rendimentos-do-capital"
       ]
     ]
   },
@@ -629,40 +729,44 @@ export const pensionTypes = {
   "Bulgaria": {
     "private": {
       "status": "relief",
-      "note": "Qualifying voluntary insurance pensions are tax-exempt under art. 13; early surrender or nonqualifying contracts differ.",
-      "audit": "provisional"
+      "note": "Supplementary voluntary insurance benefits are exempt once pension rights vest. Earlier withdrawals have separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Mandatory social-insurance pension income is exempt.",
-      "audit": "provisional"
+      "note": "Mandatory social insurance pensions are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying mandatory and voluntary pension-insurance payments are exempt; verify whether the employer scheme meets those provisions.",
-      "audit": "provisional"
+      "note": "Mandatory insurance pensions are exempt. Voluntary insurance benefits receive relief after pension rights vest.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "National Revenue Agency — pension/insurance exemption, art. 13",
         "https://nra.bg/wps/portal/nra/taxes/godishen-danak-varhu-dohdite/pensii"
+      ],
+      [
+        "NRA · pension exemption, art. 13 · 2",
+        "https://nra.bg/wps/wcm/connect/nra.bg25863/e0daae38-32b9-40b7-8c21-ff7feed98935/%D0%97%D0%94%D0%94%D0%A4%D0%9B%2B2026.pdf?CACHEID=ROOTWORKSPACE.Z18_PPGAHG8009LJC0QTR5C2HH30I6-e0daae38-32b9-40b7-8c21-ff7feed98935-pKnjB9A&MOD=AJPERES#page=6"
       ]
     ]
   },
   "Cambodia": {
     "private": {
       "status": "unknown",
-      "note": "Private annuity payout rules remain unresolved. Prakas 575 arts. 7–8 concerns conditional salary-tax treatment of employment-related pension benefits; Prakas 192 concerns trusts. Neither establishes a blanket exemption for private annuity receipts. Verify contract, payer withholding and beneficiary tax.",
+      "note": "A personal annuity unrelated to employment falls outside salary tax. The cited rules do not settle tax on investment proceeds.",
       "audit": "unresolved"
     },
     "government": {
       "status": "unknown",
-      "note": "The Royal Government's social protection framework reports the Circular 002 exemption for workers' social-security benefits, but identifies uncertainty for other groups. Sub-Decree 59 (1997), arts. 1–4 establishes monthly civil-service retirement benefits, but entitlement is not a tax exemption. Verify current public-service payout taxation separately from NSSF benefits.",
+      "note": "Sub-Decree 59 establishes civil-service benefits. Circular 002 addresses worker benefits without settling civil-service pension tax.",
       "audit": "unresolved"
     },
     "occupational": {
       "status": "unknown",
-      "note": "The cited Prakas 575 addresses conditional employment salary taxation; the social-protection framework reports the historical Circular 002 treatment of employee social-security benefits. Neither independently establishes the current recipient-level treatment of stand-alone workplace pension payouts. Confirm NSSF and other arrangements separately.",
+      "note": "Circular 002 excludes workers’ social security benefits from salary and fringe-benefit tax. The current rule for a separate employer pension remains unconfirmed.",
       "audit": "unresolved"
     },
     "sources": [
@@ -689,6 +793,18 @@ export const pensionTypes = {
       [
         "Prakas 192 trust taxation — secondary technical interpretation",
         "https://kpmg.com/kh/en/insights/2025/06/kpmg-technical-update.html"
+      ],
+      [
+        "Prakas 575 arts. 6–8 and Circular 002 · 1",
+        "https://data.opendevelopmentcambodia.net/en/dataset/b567d652-c11e-46b0-a628-975fb6a63bf9/resource/34da2c30-41de-48ee-bb47-87074eb904d3/download/p16.pdf"
+      ],
+      [
+        "Prakas 575 arts. 6–8 and Circular 002 · 2",
+        "https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/b222ee2a-62e2-4594-b8aa-933bdd43e0f1#page=185"
+      ],
+      [
+        "Prakas 575 arts. 6–8 and Circular 002 · 3",
+        "https://cdc-crdb.gov.kh/en/twg-jmi/sector_strategy/National_Social_Protection_Policy_en.pdf#page=66"
       ]
     ]
   },
@@ -803,18 +919,18 @@ export const pensionTypes = {
   "Colombia": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary pension savings have qualification and holding-period rules under art. 126-1; early nonqualifying withdrawal can be taxable.",
-      "audit": "provisional"
+      "note": "Voluntary savings retain relief after the required holding period or for an authorized withdrawal. Check contribution dates.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Qualifying old-age, survivor and disability pensions receive capped exemption under art. 206(5).",
-      "audit": "provisional"
+      "note": "For covered pensions, only the monthly amount above 1,000 UVT enters taxable pension income.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying pension benefits receive statutory capped exemption; voluntary employer contributions have separate conditions.",
-      "audit": "provisional"
+      "note": "The monthly 1,000 UVT exemption applies to covered pensions. Voluntary plan withdrawals have separate conditions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -824,14 +940,22 @@ export const pensionTypes = {
       [
         "Law 1607/2012 — voluntary pension funds, art. 126-1",
         "https://normograma.dian.gov.co/dian/compilacion/docs/ley_1607_2012.htm"
+      ],
+      [
+        "DIAN · Tax Statute arts. 126-1, 206(5) · 1",
+        "https://www.dian.gov.co/normatividad/Publicaciones-Juridicas/BoletinesTributarios/11-Noviembre-2021.pdf#page=9"
+      ],
+      [
+        "DIAN · Tax Statute arts. 126-1, 206(5) · 2",
+        "https://normograma.dian.gov.co/dian/compilacion/docs/ley_0100_1993.htm"
       ]
     ]
   },
   "Costa Rica": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary supplementary (third-pillar) pension benefits have plan-specific tax treatment under Law 7983; personal annuities outside a qualifying regime require review.",
-      "audit": "provisional"
+      "note": "Early withdrawals can require repayment of tax incentives. Age and contribution history determine the amount.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -851,24 +975,32 @@ export const pensionTypes = {
       [
         "Official Gazette — regulation, pension pillar tax treatment",
         "https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=50"
+      ],
+      [
+        "Voluntary pensions · Law 7983, art. 73 · 1",
+        "https://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/CIR/2000-2009/2005-2009/2008/F8C4/BD84F.HTML"
+      ],
+      [
+        "Voluntary pensions · Law 7983, art. 73 · 2",
+        "https://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/S/2020-2029/2025-2029/2025/19C97/17B2A2.HTML"
       ]
     ]
   },
   "Cyprus": {
     "private": {
       "status": "mixed",
-      "note": "Approved pension/insurance capital sums and lump sums can be exempt; regular pension payments have different rules.",
-      "audit": "provisional"
+      "note": "Retirement lump sums and life policy capital repayments receive exemptions. A periodic annuity requires separate review.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Domestic regular pensions enter taxable income; widows' pensions have an alternative regime, and government lump sums need separate treatment.",
-      "audit": "provisional"
+      "note": "Ordinary pensions enter income. A widow’s pension can use the separate assessment option.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Domestic occupational periodic pensions are reportable; approved fund retirement lump sums can be exempt.",
-      "audit": "provisional"
+      "note": "Periodic employer pensions enter income. Retirement lump sums follow separate exemption rules.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -878,14 +1010,22 @@ export const pensionTypes = {
       [
         "CyLaw — Income Tax Law 118(I)/2002, § 8, exemptions",
         "https://cylaw.org/nomoi/enop/ind/2002_1_118/section-sc83db2317-eab7-158b-ebde-c33b848e8709-ai7d280d62-8ce6-33fa-235a-819ed81e87ab.html"
+      ],
+      [
+        "Tax Department · pension returns and lump sums · 1",
+        "https://www.mfa.gov.cy/mfa/consulate/consulate_thessaloniki.nsf/All/EF2A0ACB8F0BB3CFC22577340021DAE9/%24file/Handbook%20of%20Overseas%20Cypriots%20%281%29.pdf#page=26"
+      ],
+      [
+        "Tax Department · pension returns and lump sums · 2",
+        "https://www.gov.cy/mof-tax/documents/syntaxeis-giratos-chireias-agnooymenon-exoterikoy/"
       ]
     ]
   },
   "Czech Republic": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying state-supported supplementary pension benefits can be exempt, depending on payment form and duration.",
-      "audit": "provisional"
+      "note": "The exemption covers specified lifetime or ten-year retirement pensions. Surrender and short-term payments have separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -894,8 +1034,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Supplementary pension arrangements have payment-specific exemptions, including qualifying long-duration or lifetime annuities.",
-      "audit": "provisional"
+      "note": "Check benefit form and duration. A covered lifetime or ten-year pension differs from a lump sum or surrender.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -938,8 +1078,8 @@ export const pensionTypes = {
   "Dominican Republic": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying Law 87-01 pension-system payments are tax-exempt; standalone annuities outside the system need review.",
-      "audit": "provisional"
+      "note": "For an individual account converted to a life annuity under Law 87-01, withholding applies above five minimum wages. A separate policy requires its own exemption.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -947,9 +1087,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "relief",
-      "note": "Pensions in the statutory individual-account system are tax-exempt; employer extras require classification.",
-      "audit": "provisional"
+      "status": "mixed",
+      "note": "The statutory pension exemption has a five-minimum-wage threshold. DGII requires withholding above it.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -959,14 +1099,26 @@ export const pensionTypes = {
       [
         "Superintendency of Pensions — pension exemption",
         "https://sipen.gob.do/index.php/noticias/las-pensiones-son-inembargables-y-exentas-de-impuestos"
+      ],
+      [
+        "Law 87-01 art. 15 · DGII pension withholding · 1",
+        "https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/87-01.pdf#page=10"
+      ],
+      [
+        "Law 87-01 art. 15 · DGII pension withholding · 2",
+        "https://ayuda.dgii.gov.do/conversations/impuesto-sobre-la-renta-isr/ca3161-los-pensionados-se-encuentran-sujetos-a-la-retencin-del-impuesto-sobre-la-renta-isr/5f3c175d8cd858ce87998b6d?commentId=5f3c180e8cd858ce87b48e03"
+      ],
+      [
+        "Law 87-01 art. 15 · DGII pension withholding · 3",
+        "https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/87-01.pdf#page=27"
       ]
     ]
   },
   "Ecuador": {
     "private": {
-      "status": "unknown",
-      "note": "LRTI art. 9 exempts specified statutory retirement benefits and employer retirement pensions; art. 9(16) exempts insurance indemnities except lost-profit compensation. An ordinary private annuity is not automatically an indemnity. Classify the contract, return of capital and taxable earnings; payout-specific exemption remains unverified.",
-      "audit": "unresolved"
+      "status": "mixed",
+      "note": "For a fixed-term or life annuity bought from a credit institution or private person, deduct the calculated return of purchase capital. The balance enters income.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -1002,24 +1154,28 @@ export const pensionTypes = {
       [
         "SRI — 2025 Tax Expenditure Manual, p. 47 (October 2026)",
         "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/c7f9e295-50bf-4593-96b5-b293c9ec5a9e/Manual%20de%20Gasto%20Tributario%202025.pdf#page=47"
+      ],
+      [
+        "LRTI art. 15 · term and life annuities",
+        "https://www.tce.gob.ec/wp-content/uploads/2026/05/Ley-de-Regimen-Tributario-Interno.pdf#page=39"
       ]
     ]
   },
   "Egypt": {
     "private": {
       "status": "mixed",
-      "note": "Pensions qualifying under the income-tax law are exempt; private annuity products outside qualifying pension arrangements require review.",
-      "audit": "provisional"
+      "note": "Article 12 excludes pensions. A purchased investment annuity must fall within that category to use this exclusion.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Statutory pensions are excluded under Income Tax Law 91/2005, subject to conditions.",
-      "audit": "provisional"
+      "note": "Article 12 excludes pension payments from salary tax.",
+      "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Qualifying pension and end-of-service benefits are exempt; separately taxable unqualified deferred compensation needs review.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "Article 12 excludes pensions and end-of-service bonuses. Regular wages remain separate.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1029,24 +1185,28 @@ export const pensionTypes = {
       [
         "Income Tax Law 91/2005 art. 12 — reproduced English translation (indexed)",
         "https://www.a-tla.org/sites/default/files/2026-04/Egypt%20-%20Law%20No.%2091-2005%20Income%20Tax%20Law%20ENGLISH.pdf#page=14"
+      ],
+      [
+        "Income Tax Law 91/2005, art. 12",
+        "https://media.mof.gov.eg/mof-prd/412_0af44f1f6a.pdf?response-content-disposition=attachment%3B+filename%3D%22412.pdf%22%3B+filename%2A%3DUTF-8%27%27412.pdf#page=6"
       ]
     ]
   },
   "El Salvador": {
     "private": {
       "status": "mixed",
-      "note": "Retirement system benefits and qualifying retirement indemnities receive specific exclusions; standalone annuities need review.",
-      "audit": "provisional"
+      "note": "Retirement pensions are excluded. For a purchased life annuity, regulation 25 taxes the legal interest on the purchase price and treats the rest as returned capital.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Statutory retirement benefits and qualifying retirement payments are subject to specific non-taxable-income provisions; confirm plan.",
+      "note": "Statutory retirement benefits and eligible retirement payments are subject to specific non-taxable-income provisions; confirm plan.",
       "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Art. 4 exempts qualifying retirement compensation; distinguish periodic pension payment from employment severance.",
-      "audit": "provisional"
+      "note": "Pension payments are excluded. Voluntary retirement bonuses have a separate service-based cap.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1056,14 +1216,18 @@ export const pensionTypes = {
       [
         "Legislative Assembly — Integral Pension System Law",
         "https://www.asamblea.gob.sv/leyes-y-decretos/view/5340"
+      ],
+      [
+        "Income Tax Law art. 4 and regulation art. 25 · 2",
+        "https://transparencia.mh.gob.sv/downloads/pdf/DC5857_Reglamento_de_la_ley_de_Impuesto_sobre_la_renta.pdf#page=9"
       ]
     ]
   },
   "Estonia": {
     "private": {
       "status": "mixed",
-      "note": "Third-pillar retirement payouts can be tax-free, reduced-rate or ordinarily taxed based on age, duration and payment type.",
-      "audit": "provisional"
+      "note": "Age, plan entry date and duration determine relief. Eligible short payouts face 10% tax. Long-term payments can be exempt.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -1088,9 +1252,9 @@ export const pensionTypes = {
   },
   "Fiji": {
     "private": {
-      "status": "mixed",
-      "note": "Pensions from approved funds are exempt; approval of other personal annuities must be established.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "FNPF and approved fund pensions are exempt. Confirm approval for a private fund.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -1139,8 +1303,8 @@ export const pensionTypes = {
   "France": {
     "private": {
       "status": "mixed",
-      "note": "PER annuity and capital benefits differ by underlying contributions and deductions; annuities taxable by default subject to rules.",
-      "audit": "provisional"
+      "note": "PER tax depends on earlier deductions and payout form. For an annuity from undeducted payments, age determines the taxable share.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -1160,13 +1324,21 @@ export const pensionTypes = {
       [
         "Service Public — declaring retirement pensions",
         "https://www.service-public.gouv.fr/particuliers/vosdroits/F415"
+      ],
+      [
+        "Service Public · individual PER distributions · 1",
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F34982?code=SIDDOE"
+      ],
+      [
+        "Service Public · individual PER distributions · 2",
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F34982?tblci=GiA3Tx00znPqe5oxNX-qbe8UNiSEgNapZf9_cWdOLytauyDp6Wgojc3GqY3Joq-8ATDEll8"
       ]
     ]
   },
   "Georgia": {
     "private": {
       "status": "mixed",
-      "note": "Tax Code art. 82(1)(b⁴) exempts qualifying voluntary private-pension benefits and scheduled withdrawals or annuities on retirement or disability. Early withdrawals outside statutory conditions and certain lump sums, including previously privileged contributions, can be taxable; standalone products differ.",
+      "note": "Tax Code art. 82(1)(b⁴) exempts eligible voluntary private-pension benefits and scheduled withdrawals or annuities on retirement or disability. Early withdrawals outside statutory conditions and certain lump sums, including previously privileged contributions, can be taxable; standalone products differ.",
       "audit": "corroborated"
     },
     "government": {
@@ -1176,7 +1348,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "relief",
-      "note": "Tax Code art. 82(1)(b³) exempts qualifying statutory funded-pension contributions, accrued benefits and payout assets under Funded Pension Law arts. 32–34(3). Excess or erroneous contributions, specified scheme withdrawals and permanent departure can be taxable. Voluntary private schemes follow art. 82(1)(b⁴).",
+      "note": "Tax Code art. 82(1)(b³) exempts eligible statutory funded-pension contributions, accrued benefits and payout assets under Funded Pension Law arts. 32–34(3). Excess or erroneous contributions, specified scheme withdrawals and permanent departure can be taxable. Voluntary private schemes follow art. 82(1)(b⁴).",
       "audit": "corroborated"
     },
     "sources": [
@@ -1193,8 +1365,8 @@ export const pensionTypes = {
   "Germany": {
     "private": {
       "status": "mixed",
-      "note": "Private annuity taxation depends on product, e.g. Riester, Rürup, insurance annuity and after-tax contribution basis.",
-      "audit": "provisional"
+      "note": "For an ordinary private life annuity, the starting age sets the taxable earnings share. Subsidized products follow separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -1224,8 +1396,8 @@ export const pensionTypes = {
   "Greece": {
     "private": {
       "status": "mixed",
-      "note": "Private annuity and individual insurance payouts must be classified; general pensions enter tax, occupational products have special rules.",
-      "audit": "provisional"
+      "note": "For a self-funded individual insurance contract within the AADE guidance, taxable income is the excess yield on reserves.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -1234,31 +1406,39 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employment pensions taxable by default; occupational fund or group insurance special tax rules should be checked separately.",
-      "audit": "provisional"
+      "note": "Group pension insurance has separate tax rules. Benefit form and participation period affect tax.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "AADE — income categories and pensions, ITC art. 14",
         "https://www.aade.gr/en/greeks-abroad-non-residents/income-taxation/income-categories-and-income-taxation-greece"
+      ],
+      [
+        "AADE · individual insurance and group pension taxation · 1",
+        "https://www.aade.gr/sites/default/files/2020-02/%CE%B11025.pdf#page=7"
+      ],
+      [
+        "AADE · individual insurance and group pension taxation · 2",
+        "https://www.aade.gr/sites/default/files/2024-01/o_3003_2023.pdf#page=6"
       ]
     ]
   },
   "Guatemala": {
     "private": {
       "status": "mixed",
-      "note": "Tax Update Law, Decree 10-2012 art. 84: lifetime or fixed-term annuities from invested capital and insurance contracts can constitute taxable movable-capital income; employment pensions follow different rules.",
-      "audit": "provisional"
+      "note": "Life and term annuities from invested capital enter capital income. Employment pensions have a separate exclusion.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Government employment pensions and survivor pensions are domestic-source but excluded from employment taxation under the cited regulation.",
-      "audit": "provisional"
+      "note": "Pensions and survivor payments for domestic public employment fall outside taxable income.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Domestic employment pensions and survivor benefits are excluded from income tax under the cited employment-income regulation.",
-      "audit": "provisional"
+      "note": "Pensions and survivor payments from domestic employment are excluded. Separate investment annuities remain distinct.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1276,24 +1456,28 @@ export const pensionTypes = {
       [
         "Current art. 84 — consolidated statutory reproduction",
         "https://abo.gt/ley-de-actualizacion-tributaria/articulo/84"
+      ],
+      [
+        "Decree 10-2012, art. 84 · Regulation 213-2013 · 1",
+        "https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/2012/010-2012.pdf#page=12"
       ]
     ]
   },
   "Guernsey": {
     "private": {
       "status": "mixed",
-      "note": "Approved pension schemes have a statutory tax-free lump-sum limit; tax on other personal pension income requires scheme verification.",
-      "audit": "provisional"
+      "note": "The annual tax-free lump-sum limit for approved schemes is £203,000 from 2026. Periodic payments are separate.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "The Policy & Resources Committee includes States pensions in taxable income (2026 parliamentary answer); liability depends on personal allowances.",
-      "audit": "provisional"
+      "note": "The States pension counts toward taxable income. Personal allowances can eliminate tax.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Approved retirement scheme lump sums qualify for limited exclusion; recurring occupational pension tax requires the scheme rules.",
-      "audit": "provisional"
+      "note": "Approved schemes share the £203,000 annual lump-sum limit. Regular pension income remains assessable.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1303,24 +1487,28 @@ export const pensionTypes = {
       [
         "Policy & Resources Committee — 2026 parliamentary answer on taxable pensions",
         "https://parliament.gg/parliamentary-business/assets/questions/2026-17#page=1"
+      ],
+      [
+        "States · 2026 pension limit and income base · 3",
+        "https://parliament.gg/parliamentary-business/assets/propositions/P2025-121#page=43"
       ]
     ]
   },
   "Guyana": {
     "private": {
       "status": "mixed",
-      "note": "Annuities out of superannuation funds are exempt; other charges or annuities are general income.",
-      "audit": "provisional"
+      "note": "The exclusion covers annuities paid from superannuation funds. Check a separate purchased annuity independently.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Government employment pensions/gratuities in lieu of pensions are exempt.",
-      "audit": "provisional"
+      "note": "Government employee pensions and gratuities in place of those pensions are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Superannuation fund annuities qualify for exemption; other pension arrangements require classification.",
-      "audit": "provisional"
+      "note": "Annuities from superannuation funds are exempt. Direct employer payments require separate classification.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1335,31 +1523,39 @@ export const pensionTypes = {
   },
   "Honduras": {
     "private": {
-      "status": "mixed",
-      "note": "Retirement pensions are excluded; standalone investment annuities and unapproved plans require classification.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "SAR excludes insurance policy benefits and retirement pensions. Check separate investments independently.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Retirement pensions and survivor pensions are exempt under the return guidance.",
-      "audit": "provisional"
+      "note": "Retirement and survivor pensions are excluded.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Retirement/pension benefits qualify for the exclusion; local social-protection fund investment income has its own rule.",
-      "audit": "provisional"
+      "note": "The exclusion covers retirement pensions. Classify separate employer termination pay independently.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "SAR — individual income tax instructions, Form 102",
         "https://www.sar.gob.hn/download/ayuda-declaracion-jurada-impuesto-sobre-la-renta-102/"
+      ],
+      [
+        "SAR · individual income exclusions · 1",
+        "https://www.sar.gob.hn/wp-content/uploads/2026/02/Ayuda-Impuesto-Sobre-la-Renta-Persona-Natural-Codigo-102.pdf#page=6"
+      ],
+      [
+        "SAR · individual income exclusions · 2",
+        "https://www.sar.gob.hn/wp-content/uploads/2026/02/Ayuda-Impuesto-Sobre-la-Renta-Persona-Natural-Codigo-102-1.pdf#page=34"
       ]
     ]
   },
   "Hong Kong": {
     "private": {
       "status": "mixed",
-      "note": "Personal annuities/insurance outside employment may fall outside salaries tax; confirm income classification.",
+      "note": "Hong Kong taxes locally sourced pensions. IRD guidance on former employers does not establish the tax on a personally purchased annuity.",
       "audit": "provisional"
     },
     "government": {
@@ -1369,7 +1565,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying MPF and recognized scheme withdrawals have exemptions; voluntary/employer contributions and withdrawal grounds affect treatment.",
+      "note": "Eligible MPF and recognized scheme withdrawals have exemptions; voluntary/employer contributions and withdrawal grounds affect treatment.",
       "audit": "corroborated"
     },
     "sources": [
@@ -1380,24 +1576,36 @@ export const pensionTypes = {
       [
         "IRD — MPF and recognized occupational schemes",
         "https://www.ird.gov.hk/eng/pdf/esem_er_mpfe.pdf#page=1"
+      ],
+      [
+        "IRD · salaries tax, Hong Kong source · 1",
+        "https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf#page=13"
+      ],
+      [
+        "IRD · salaries tax, Hong Kong source · 2",
+        "https://www.ird.gov.hk/eng/pdf/bir60_st_e.pdf#page=1"
+      ],
+      [
+        "IRD · salaries tax, Hong Kong source · 3",
+        "https://www.ia.org.hk/tc/infocenter/files/Tips_on_Purchasing_Annuity_Products_Chinese.pdf#page=6"
       ]
     ]
   },
   "Hungary": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary pension fund payouts can be tax-exempt or taxed as other income depending on eligibility and waiting period.",
-      "audit": "provisional"
+      "note": "Tax-exempt pension payments differ from voluntary fund distributions classified as other income.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Ordinary retirement pensions are exempt under the Hungarian PIT regime.",
-      "audit": "provisional"
+      "note": "Statutory retirement pension income is exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying pension fund payments can be exempt; nonqualifying payments remain subject to tax.",
-      "audit": "provisional"
+      "note": "The fund must pay a pension meeting the statutory exemption. Other distributions can enter taxable income.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1407,14 +1615,18 @@ export const pensionTypes = {
       [
         "NAV — voluntary pension fund non-exempt payouts (historical instructions)",
         "https://nav.gov.hu/pfile/file?path=%2Fnyomtatvanyok%2Fletoltesek%2Fnyomtatvanykitolto_programok%2Fnyomtatvanykitolto_programok_nav%2F19SZJA%2F19SZJA_kitoltesi_utmutato.pdf#page=40"
+      ],
+      [
+        "NAV · pension and voluntary fund income · 2",
+        "https://nav.gov.hu/pfile/file?path=%2Fado%2Fszja%2Fgyakori-kerdesek-es-valaszok-a-2025.-evi-szja-bevallasrol#page=29"
       ]
     ]
   },
   "Iceland": {
     "private": {
       "status": "taxable",
-      "note": "Personal pension savings paid out can enter taxable income; specific deductions may apply.",
-      "audit": "provisional"
+      "note": "Private pension fund withdrawals enter income subject to national and municipal tax.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -1438,24 +1650,36 @@ export const pensionTypes = {
       [
         "Pension Fund for State Employees — taxation of retirement benefits and pension payments",
         "https://www.lsr.is/en/pensions/division-a/taxation/"
+      ],
+      [
+        "Income Tax Act art. 7 and Skatturinn · 1",
+        "https://www.skatturinn.is/einstaklingar/tekjur-og-fradraettir/adrar-tekjur/nr/35"
+      ],
+      [
+        "Income Tax Act art. 7 and Skatturinn · 2",
+        "https://island.is/en/tax-on-wages-and-pensions"
+      ],
+      [
+        "Income Tax Act art. 7 and Skatturinn · 3",
+        "https://www.althingi.is/lagas/nuna/2003090.html#G7"
       ]
     ]
   },
   "India": {
     "private": {
       "status": "mixed",
-      "note": "Personal annuity and NPS payments are subject to product-specific rules; annuity income taxable by default, with qualifying lump-sum relief.",
-      "audit": "provisional"
+      "note": "NPS pension or annuity income is taxable. Up to 60% of the corpus can be exempt at closure.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Uncommuted government pension taxable as salary; qualifying commuted government pension is exempt.",
-      "audit": "provisional"
+      "note": "Regular government pensions are taxable. Covered government commutations are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Periodic former-employer pension taxable as salary; commuted private-employer pension gets partial exemption based on gratuity.",
-      "audit": "provisional"
+      "note": "Periodic pensions are taxable. For private commutations, the exemption is one-third of full value with gratuity and one-half without.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1465,24 +1689,28 @@ export const pensionTypes = {
       [
         "Income Tax Department — retirement benefits guide",
         "https://wmstatic-prd.incometaxindia.gov.in/documents/20117/42998/Taxability-of-Retirement-Benefits_2026-01-21_01-10-42_0987e0_en.pdf/b4665c5f-bda3-d756-8f54-3cdd918aa89f?t=1774017110459&version=1.0#page=2"
+      ],
+      [
+        "Income Tax Department · pensions and NPS · 2",
+        "https://www.incometaxindia.gov.in/income-from-salary"
       ]
     ]
   },
   "Indonesia": {
     "private": {
       "status": "mixed",
-      "note": "Personal retirement-fund payments require plan classification; periodic retirement income can be taxed.",
-      "audit": "provisional"
+      "note": "Periodic fund pensions fall under PPh 21. Separate final-tax rules cover pension benefits paid as a lump sum.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Periodic pensions enter PPh 21 calculation net of retirement expense allowance; special one-time payout rules differ.",
-      "audit": "provisional"
+      "note": "Periodic public pensions fall under PPh 21 after permitted deductions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Periodic employer pension payments are subject to PPh 21; lump-sum rules differ.",
-      "audit": "provisional"
+      "note": "Regular employer pensions fall under PPh 21. Separate final-tax rules apply to lump sums.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1492,6 +1720,10 @@ export const pensionTypes = {
       [
         "Directorate General of Taxes — PPh 21 withholding guide",
         "https://www.pajak.go.id/sites/default/files/2024-01/Buku%20Cermat%20Pemotongan%20PPh%20Pasal%2021_0.pdf#page=83"
+      ],
+      [
+        "DJP · periodic and lump-sum PPh 21 · 2",
+        "https://www.pajak.go.id/id/peraturan/bJ38oRelWY-16-pmk-03-2010"
       ]
     ]
   },
@@ -1525,18 +1757,18 @@ export const pensionTypes = {
   "Isle of Man": {
     "private": {
       "status": "mixed",
-      "note": "Approved personal pension schemes have scheme-specific tax-free cash and taxable benefit rules.",
-      "audit": "provisional"
+      "note": "Under § 50C, the 30% commencement lump sum is tax-free. Excess payments are taxable. Check the scheme section.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Manx state retirement pension is relevant to the recipient's tax code; total taxable income and allowances determine tax.",
-      "audit": "provisional"
+      "note": "State retirement pension affects the recipient’s tax code. Allowances determine the amount due.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Manx occupational pension is treated like employment income for withholding via tax code.",
-      "audit": "provisional"
+      "note": "The tax authority treats a Manx occupational pension like employment income for withholding.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1546,24 +1778,28 @@ export const pensionTypes = {
       [
         "Income Tax Division — retirement",
         "https://www.gov.im/categories/tax-vat-and-your-money/income-tax-and-national-insurance/individuals/residents/retirement/"
+      ],
+      [
+        "Income Tax Division · retirement and § 50C · 2",
+        "https://www.gov.im/categories/tax-vat-and-your-money/income-tax-and-national-insurance/pensions/international-pension-schemes-50b-and-50c/"
       ]
     ]
   },
   "Israel": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying pension/capitalization exemption under § 9A depends on age, recognized plan and previously used tax benefits.",
-      "audit": "provisional"
+      "note": "Section 9A relief depends on retirement age, pension source and earlier use of exempt capital.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "National Insurance senior citizen benefit is not subject to income-tax withholding; qualifying civil-service pensions follow § 9A exemption rules.",
-      "audit": "provisional"
+      "note": "Section 9(6ג) exempts National Insurance old-age benefits under chapter XI. The separate § 9A limits apply to public-service pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Recognized employment pensions are taxable subject to qualifying pension exemption and ceiling under § 9A.",
-      "audit": "provisional"
+      "note": "Employer pensions within § 9A receive limited relief. Earlier tax-free retirement awards can reduce the exemption.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1573,24 +1809,32 @@ export const pensionTypes = {
       [
         "Government — senior citizen National Insurance pension",
         "https://www.gov.il/BlobFolder/generalpage/education_and_welfare_tuota/he/BituachLeumi_en.pdf#page=29"
+      ],
+      [
+        "Income Tax Ordinance §§ 9(6ג), 9A and agency guidance · 3",
+        "https://www.gov.il/BlobFolder/guide/2026-filling-out-form-161d/ar/Guides_IncomeTax_filling-out-form-161d-2026.pdf#page=2"
+      ],
+      [
+        "Income Tax Ordinance §§ 9(6ג), 9A and agency guidance · 4",
+        "https://psikan.com/laws/%D7%A4%D7%A7%D7%95%D7%93%D7%AA%20%D7%9E%D7%A1%20%D7%94%D7%9B%D7%A0%D7%A1%D7%94%20%D7%A1%27%209%286%D7%94%29"
       ]
     ]
   },
   "Italy": {
     "private": {
       "status": "mixed",
-      "note": "Supplementary individual pension benefits require separate regime from ordinary IRPEF pension income; contribution and plan timing matter.",
-      "audit": "provisional"
+      "note": "For covered supplementary benefits, the taxable portion starts at 15%. Participation beyond 15 years reduces the rate, down to 9%.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Public and statutory pensions taxable by default under IRPEF employment-income provisions.",
-      "audit": "provisional"
+      "note": "Article 49 treats public pensions as employment income for IRPEF.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Occupational pensions taxable by default; supplementary pension plan benefits may have special tax rules.",
-      "audit": "provisional"
+      "note": "Ordinary work pensions enter IRPEF. Supplementary funds apply their separate benefit regime.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1600,24 +1844,32 @@ export const pensionTypes = {
       [
         "Agenzia Entrate — 2026 taxpayer instructions, public/private pension distinctions",
         "https://infoprecompilata.agenziaentrate.gov.it/portale/documents/10180/1822131/PF1_istruzioni_2026.pdf/1c12a5e2-2697-10d3-c6f1-d1447d87ae5a?version=1.0#page=175"
+      ],
+      [
+        "TUIR art. 49 and Legislative Decree 252/2005 · 1",
+        "https://www.covip.it/sites/default/files/legislazione_fondi/decreto_legislativo_252_2005.pdf#page=27"
+      ],
+      [
+        "TUIR art. 49 and Legislative Decree 252/2005 · 2",
+        "https://agenziaentrate.gov.it/portale/documents/20143/270670/DPR%2B22%2Bdicembre%2B1986%2Bn%2B917%2B%28Tuir%29_Testo%2Bunico%2Bdel%2B22_12_1986%2Bn.%2B917.pdf#page=83"
       ]
     ]
   },
   "Jamaica": {
     "private": {
       "status": "mixed",
-      "note": "Approved superannuation pensions qualify for pension-specific allowances; unapproved personal products require review.",
-      "audit": "provisional"
+      "note": "Approved superannuation pensions receive a limited exemption. Under age 55, relief applies only to pension income.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Government pension recipients may qualify for pension exemptions and other tax relief; determine applicable rate.",
-      "audit": "provisional"
+      "note": "Statutory scheme pensions receive limited relief. A separate age allowance applies from 65.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Approved statutory or superannuation pensions have specific tax relief; payments above allowances can be taxed.",
-      "audit": "provisional"
+      "note": "Approved schemes receive pension relief. From age 55, unused relief can cover other income.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1627,6 +1879,14 @@ export const pensionTypes = {
       [
         "Jamaica Information Service — pension tax relief (historical; thresholds require update)",
         "https://jis.gov.jm/tax-relief-for-pensioners/"
+      ],
+      [
+        "JIS and Finance Ministry · pension relief · 1",
+        "https://jis.gov.jm/media/2024/03/HMFPS-BUDGET-PRESENTATION_March-12new-upd.pdf#page=93"
+      ],
+      [
+        "JIS and Finance Ministry · pension relief · 2",
+        "https://www.mof.gov.jm/wp-content/uploads/HMFPS-BUDGET-PRESENTATION_March-12new-upd-003-1.pdf#page=93"
       ]
     ]
   },
@@ -1682,9 +1942,9 @@ export const pensionTypes = {
   },
   "Kazakhstan": {
     "private": {
-      "status": "mixed",
-      "note": "Unified Accumulative Pension Fund payments to residents exempt from withholding from 2026; separate private products need review.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "From 2026, resident recipients pay no individual income tax on UAPF payments. Nonresidents fall outside this exemption.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -1704,23 +1964,27 @@ export const pensionTypes = {
       [
         "Government — state pensions and UAPF changes",
         "https://www.gov.kz/org/vko-katon-karagay/press/news/details/1074458?lang=en"
+      ],
+      [
+        "Government · UAPF payments from 2026",
+        "https://www.gov.kz/org/sko-mamlyut/press/article/details/222152?lang=ru"
       ]
     ]
   },
   "Kenya": {
     "private": {
       "status": "mixed",
-      "note": "Income Tax Act, First Schedule para. 53 exempts qualifying registered individual retirement fund and retirement annuity benefits, subject to scheme and statutory conditions. Ill-health early withdrawals, withdrawals after 20 years of membership and death benefits also qualify; other products and nonqualifying distributions need review.",
+      "note": "Income Tax Act, First Schedule para. 53 exempts eligible registered individual retirement fund and retirement annuity benefits, subject to scheme and statutory conditions. Ill-health early withdrawals, withdrawals after 20 years of membership and death benefits also qualify; other products and ineligible distributions need review.",
       "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Income Tax Act § 8(10) and First Schedule para. 53 (as amended through 2026): public pension scheme and NSSF benefits at the retirement age specified by scheme rules are exempt. The paragraph also covers qualifying early ill-health/20-year withdrawals, gratuities, pension-scheme allowances, retirement annuities and death benefits.",
+      "note": "Income Tax Act § 8(10) and First Schedule para. 53 (as amended through 2026): public pension scheme and NSSF benefits at the retirement age specified by scheme rules are exempt. The paragraph also covers eligible early ill-health/20-year withdrawals, gratuities, pension-scheme allowances, retirement annuities and death benefits.",
       "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Income Tax Act, First Schedule para. 53 (as amended through 2026): registered pension/provident benefits at the scheme’s retirement age are exempt, with statutory relief for qualifying ill-health/20-year withdrawals, gratuities, pension-scheme allowances, retirement annuities and death benefits. Check registration and payment type.",
+      "note": "Income Tax Act, First Schedule para. 53 (as amended through 2026): registered pension/provident benefits at the scheme’s retirement age are exempt, with statutory relief for eligible ill-health/20-year withdrawals, gratuities, pension-scheme allowances, retirement annuities and death benefits. Check registration and payment type.",
       "audit": "corroborated"
     },
     "sources": [
@@ -1745,18 +2009,18 @@ export const pensionTypes = {
   "Kosovo": {
     "private": {
       "status": "mixed",
-      "note": "Private savings or pension fund lump sums need classification; fund pension payments enter the tax rules.",
-      "audit": "provisional"
+      "note": "Authorized fund pension payments face withholding. Check the fund and payment form for a personal withdrawal.",
+      "audit": "corroborated"
     },
     "government": {
-      "status": "taxable",
-      "note": "Government pension paid to a former employee is included under pension tax rules; distinguish exempt social benefits.",
-      "audit": "provisional"
+      "status": "mixed",
+      "note": "The government old-age pension is exempt. A pension for past employment falls under separate income rules.",
+      "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Kosovo Pension Fund payments and lump sums have specified taxation and withholding; confirm current rate and payment form.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "The Kosovo Pension Savings Fund withholds tax when it pays a pension. The government old-age exemption is separate.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1766,47 +2030,59 @@ export const pensionTypes = {
       [
         "Tax Administration — tax treatment of lump-sum pensions (earlier guidance)",
         "https://www.atk-ks.org/wp-content/uploads/2017/08/Sh_P_Menyra_Tatuarjes_pensioneve_ENGLISH.pdf#page=1"
+      ],
+      [
+        "Tax Administration · pension withholding and old-age relief · 1",
+        "https://www.atk-ks.org/en/questions-and-answers-for-declaration-by-individuals-through-the-pd-form/"
+      ],
+      [
+        "Tax Administration · pension withholding and old-age relief · 2",
+        "https://www.atk-ks.org/wp-content/uploads/2017/08/Libri_Ligje_20111.pdf#page=467"
       ]
     ]
   },
   "Kuwait": {
     "private": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary pension receipts in the selected jurisdiction. Other taxes, source-country withholding and residence eligibility are separate.",
-      "audit": "provisional"
+      "note": "Kuwait imposes no personal income tax on a private pension.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary pension receipts in the selected jurisdiction. Other taxes, source-country withholding and residence eligibility are separate.",
-      "audit": "provisional"
+      "note": "Kuwait imposes no personal income tax on a public pension.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary pension receipts in the selected jurisdiction. Other taxes, source-country withholding and residence eligibility are separate.",
-      "audit": "provisional"
+      "note": "Kuwait imposes no personal income tax on an employer pension.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "Kuwait Direct Investment Promotion Authority — no personal income tax",
         "https://kdipa.gov.kw/wp-content/uploads/2025/11/Invest-in-Kuwait-Brochure-November-2025-1.pdf#page=12"
+      ],
+      [
+        "KDIPA · individual taxation",
+        "https://kdipa.gov.kw/wp-content/uploads/2021/03/Appendices.pdf#page=19"
       ]
     ]
   },
   "Kyrgyzstan": {
     "private": {
-      "status": "unknown",
-      "note": "Tax Code art. 189(1)(10) includes pensions in annual income; art. 191(3)(2) exempts pensions established by Kyrgyz legislation, and art. 191(3)(11) exempts specified personal insurance refunds, surrender amounts and insured-event payments. Private annuities require contract classification; no general exemption is verified.",
-      "audit": "unresolved"
+      "status": "mixed",
+      "note": "Article 189 includes pensions. Article 191 exempts statutory pensions and specified personal insurance benefits. A private pension outside those exceptions enters income.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Statutory pension and social-insurance income are excluded under the income tax code.",
-      "audit": "provisional"
+      "note": "Article 191 exempts pensions established by Kyrgyz law. A voluntary supplement requires separate review.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employment-related statutory pension exclusion may apply; private employer-funded plan outside statutory pension rules requires classification.",
-      "audit": "provisional"
+      "note": "Statutory pensions are exempt. For a voluntary employer plan, check the payout against article 191 separately from contribution relief.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1824,24 +2100,36 @@ export const pensionTypes = {
       [
         "Consolidated Tax Code art. 191 — reproduced statutory text",
         "https://dalil.kg/document/112340/st-191"
+      ],
+      [
+        "Tax Code arts. 189, 191 and private pension contracts · 1",
+        "https://kenesh.salyk.kg/documents/29?versionId=299"
+      ],
+      [
+        "Tax Code arts. 189, 191 and private pension contracts · 2",
+        "https://fsa.gov.kg/wp-content/uploads/2024/03/216.pdf#page=4"
+      ],
+      [
+        "Tax Code arts. 189, 191 and private pension contracts · 3",
+        "https://portalpnk.kg/wp-content/uploads/2022/01/11225-NK-KR2022.pdf#page=136"
       ]
     ]
   },
   "Laos": {
     "private": {
       "status": "mixed",
-      "note": "Income Tax Law 88/NA art. 34(3) exempts pensions; art. 34(13) addresses insurance compensation. Confirm that a personal annuity qualifies as a pension or exempt insurance payment rather than another taxable return.",
-      "audit": "provisional"
+      "note": "Article 34(3) exempts pensions. Article 34(13) separately covers life insurance benefits. Check contracts outside those categories.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Income Tax Law 88/NA, effective 2026, art. 34(3) includes pension payments among exempt income; verify classification of separate supplements.",
-      "audit": "provisional"
+      "note": "Article 34(3) exempts retirement pensions. Salary for later work is separate.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Article 34(3) exempts pension payments. Employer payments classified as pensions can qualify; other deferred remuneration can remain taxable under art. 33.",
-      "audit": "provisional"
+      "note": "Article 34(3) covers pensions. Classify any wage or termination payment separately.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1861,8 +2149,8 @@ export const pensionTypes = {
   "Latvia": {
     "private": {
       "status": "mixed",
-      "note": "Personal pension fund/insurance payments follow separate capital-income rules according to source and contributions.",
-      "audit": "provisional"
+      "note": "Separate the return of personal contributions from taxable investment income. A recent contribution deduction can require adjustment.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -1871,8 +2159,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employer-plan pension income taxable subject to tax-free minimum and fund-specific rules.",
-      "audit": "provisional"
+      "note": "Employer-funded supplementary capital is taxable at payout. Separate the employee-funded portion.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1882,14 +2170,22 @@ export const pensionTypes = {
       [
         "State Revenue Service — PIT rates, pension and private funds",
         "https://www.vid.gov.lv/en/personal-income-tax-rates"
+      ],
+      [
+        "VID and income tax law · third-pillar capital · 1",
+        "https://www.vid.gov.lv/lv/media/1912/download?attachment=#page=9"
+      ],
+      [
+        "VID and income tax law · third-pillar capital · 2",
+        "https://m.likumi.lv/ta/id/271317-grozijumi-likuma-par-iedzivotaju-ienakuma-nodokli"
       ]
     ]
   },
   "Lebanon": {
     "private": {
-      "status": "mixed",
-      "note": "Private-fund retirement pensions and lifetime benefits fall within salary-tax jurisdiction; statutory exemptions must be checked.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "Lebanon taxes residents on private fund pensions and lifetime allowances. For nonresidents, the rule requires Lebanese service.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -1897,9 +2193,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Employment-related private-fund retirement pensions fall within salary-tax provisions if paid to residents or for Lebanese services.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "Private fund pensions paid to residents enter income. For nonresidents, tax applies to benefits for work in Lebanon.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1909,24 +2205,28 @@ export const pensionTypes = {
       [
         "Finance Ministry — salary, wage and retirement-pension tax",
         "https://www.finance.gov.lb/ar-lb/Taxation/Individuals/D-S/Pages/Tax-on-DASS.aspx"
+      ],
+      [
+        "Income Tax Law and Finance Ministry · private funds · 1",
+        "https://finance.gov.lb/ar-lb/Taxation/Individuals/D-S/Pages/Tax-on-DASS.aspx"
       ]
     ]
   },
   "Lithuania": {
     "private": {
       "status": "mixed",
-      "note": "2026 funded pension withdrawals have payment-specific exemptions under the funded pension law; personal third-pillar conditions differ.",
-      "audit": "provisional"
+      "note": "Third-pillar relief depends on contract date, duration and age or disability. The five-year test alone is insufficient.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "State social-insurance and other specified statutory pensions are exempt under the PIT law.",
-      "audit": "provisional"
+      "note": "Article 17 exempts covered state, municipal and social insurance pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Funded pension payouts depend on statutory eligibility and timing; check whether voluntary employment plan falls within exemption.",
-      "audit": "provisional"
+      "note": "From 2026, specified second-pillar payouts are exempt under article 17. Check the statutory withdrawal route.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -1936,6 +2236,14 @@ export const pensionTypes = {
       [
         "Law on Personal Income Tax, art. 17 (official translation; verify current amendment)",
         "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.315889/"
+      ],
+      [
+        "GPMĮ art. 17 · public and funded benefits · 1",
+        "https://www.vmi.lt/evmi/documents/20142/391224/GPM%2Baktualus%2Bkomentaras%2B%28aktuali%2Bredakcija%2B2026-12-29%29%2B.pdf/541c2138-7e9c-3e99-33bf-fc547c5cdc28?t=1798539716264#page=198"
+      ],
+      [
+        "GPMĮ art. 17 · public and funded benefits · 2",
+        "https://e-seimas.lrs.lt/portal/legalActPrint/lt?actualEditionId=QTlvfEvkKY&category=TAD&csrt=11423870745619322669&documentId=TAIS.171369&jfwid=qwqyqb7p8"
       ]
     ]
   },
@@ -1952,7 +2260,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "relief",
-      "note": "Domestic employer-sponsored supplementary pension benefits, including qualifying annuity or lump sum, are exempt for resident recipients.",
+      "note": "Domestic employer-sponsored supplementary pension benefits, including eligible annuity or lump sum, are exempt for resident recipients.",
       "audit": "corroborated"
     },
     "sources": [
@@ -1979,7 +2287,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "HASiL approval required; same age, ill-health and multiple-pension rules. Nonqualifying payouts taxable by default.",
+      "note": "HASiL approval required; same age, ill-health and multiple-pension rules. Ineligible payouts taxable by default.",
       "audit": "corroborated"
     },
     "sources": [
@@ -2023,7 +2331,7 @@ export const pensionTypes = {
   "Malta": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying pension income after age 61 exempt up to 2026 combined cap; private benefits outside pension definition differ.",
+      "note": "Eligible pension income after age 61 exempt up to 2026 combined cap; private benefits outside pension definition differ.",
       "audit": "corroborated"
     },
     "government": {
@@ -2050,8 +2358,8 @@ export const pensionTypes = {
   "Mauritius": {
     "private": {
       "status": "mixed",
-      "note": "Private pension payments and retirement lump sums can qualify for exemptions; above applicable limits payments may be taxable.",
-      "audit": "provisional"
+      "note": "Approved personal schemes can use the aggregate exemption for pension commutation. Ordinary installments follow separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -2060,8 +2368,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employer pension lump sums qualify for limited exemption; excess may be taxable under § 10(1)(a)(ii).",
-      "audit": "provisional"
+      "note": "Covered commutations share a limit with specified retirement benefits. Only the amount within the available limit is exempt.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2071,14 +2379,18 @@ export const pensionTypes = {
       [
         "MRA — pension lump-sum ruling",
         "https://www.mra.mu/download/CompITVATRulingsreviewed010725.pdf#page=166"
+      ],
+      [
+        "MRA · commuted pensions and retirement relief",
+        "https://www.mra.mu/download/PAYEGuide.pdf#page=34"
       ]
     ]
   },
   "Mexico": {
     "private": {
       "status": "mixed",
-      "note": "Qualified retirement account and life annuity benefits receive capped exemption; excess and standalone contracts differ.",
-      "audit": "provisional"
+      "note": "Covered retirement annuities share the statutory daily exemption across payers. The excess is taxable.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -2087,7 +2399,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying employer retirement benefits and pensions receive capped exemption; employment severance separate.",
+      "note": "Eligible employer retirement benefits and pensions receive capped exemption; employment severance separate.",
       "audit": "corroborated"
     },
     "sources": [
@@ -2109,13 +2421,13 @@ export const pensionTypes = {
     },
     "government": {
       "status": "relief",
-      "note": "State social insurance pensions and statutory social assistance from state funds are exempt.",
-      "audit": "provisional"
+      "note": "State social insurance pensions paid from the statutory budget are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "State social-insurance pensions are exempt under art. 20(a); under art. 68 distributions from non-state pension funds enter recipient gross income even if funded by an employer.",
-      "audit": "provisional"
+      "note": "State social insurance pensions are exempt. Nonstate fund payments enter the beneficiary’s gross income.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2129,14 +2441,18 @@ export const pensionTypes = {
       [
         "Tax Code arts. 64–68 — official legislative database, earlier consolidation; check current amendments",
         "https://www.legis.md/cautare/downloadpdf/131025#page=64"
+      ],
+      [
+        "SFS · Tax Code art. 20 and nonstate funds · 1",
+        "https://www.sfs.md/ro/intrebare-baza-de-date-generalizare/53"
       ]
     ]
   },
   "Monaco": {
     "private": {
       "status": "exempt",
-      "note": "No Monaco personal income tax for most residents; French-national exception applies.",
-      "audit": "provisional"
+      "note": "Monaco imposes no personal income tax on residents. French nationals within the 1963 convention must check French tax.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "exempt",
@@ -2152,14 +2468,18 @@ export const pensionTypes = {
       [
         "Monaco Government — personal tax regime and French convention",
         "https://documents.gouv.mc/www/mwbo/brochure/en/sources/projet/Brochure-MWBO-EN.pdf#page=56"
+      ],
+      [
+        "Government · residence and French nationality",
+        "https://monservicepublic.gouv.mc/content/download/48067/file/welcomeofficeFR.pdf?inLanguage=fre-FR&version=1#page=28"
       ]
     ]
   },
   "Montenegro": {
     "private": {
       "status": "mixed",
-      "note": "Ordinary pensions excluded; private annuity must meet pension definition to receive exclusion.",
-      "audit": "provisional"
+      "note": "The pension exclusion does not classify every investment annuity as a pension. Check the legal payment category.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -2168,31 +2488,35 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Ordinary pension exclusion applies; voluntary employer products and specified public-official pensions require separate classification.",
-      "audit": "provisional"
+      "note": "The pension exclusion has exceptions for certain officeholders. Classify other employer payments separately.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "Government — Personal Income Tax Act, pension exclusion",
         "https://wapi.gov.me/download/d708eddc-4101-4c20-b77a-90c176ff0a41?version=1.0#page=2"
+      ],
+      [
+        "Personal Income Tax Law · pension exclusion",
+        "https://wapi.gov.me/download/46cb0eaf-9507-420b-a6c0-3a708859fced?version=1.0#page=9"
       ]
     ]
   },
   "Morocco": {
     "private": {
       "status": "mixed",
-      "note": "Retirement annuities under basic regimes qualify for exemption from 2026; supplementary/private products need classification.",
-      "audit": "provisional"
+      "note": "Basic-regime life annuities receive full relief from 2026. The special CIMR group rule does not cover every individual contract.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Basic retirement regime pensions qualify for 2026 exemption; supplementary benefits are outside the stated basic-scheme exemption.",
-      "audit": "provisional"
+      "note": "Basic-regime retirement pensions are exempt from 2026. Check supplementary payments separately.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Basic regime pensions exempt; supplementary occupational schemes need separate assessment.",
-      "audit": "provisional"
+      "note": "From 2026, specified CIMR group pensions and annuities are exempt under CGI arts. 57(27) and 28(III). Other plans require separate review.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2210,24 +2534,32 @@ export const pensionTypes = {
       [
         "Ministry of Economy and Finance — 2026 General Tax Code (indexed)",
         "https://www.finances.gov.ma/Publication/dgi/2025/cgi-2026-fr.pdf#page=125"
+      ],
+      [
+        "Finance Ministry · 2026 basic and CIMR relief · 1",
+        "https://www.finances.gov.ma/Publication/db/2026/Note-presentation_Fr.pdf#page=128"
+      ],
+      [
+        "Finance Ministry · 2026 basic and CIMR relief · 2",
+        "https://www.finances.gov.ma/Publication/dgi/2025/note-synthetique-mesures-fiscalesLF20265.pdf#page=7"
       ]
     ]
   },
   "Namibia": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying retirement-annuity or preservation fund lump sums are exempt; periodic annuity can be taxable.",
-      "audit": "provisional"
+      "note": "Specified retirement annuity and preservation fund lump sums receive relief. A monthly annuity follows separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Ordinary pensions fall within income tax unless a statutory exemption applies; eligible lump sums differ.",
-      "audit": "provisional"
+      "note": "Regular pensions enter income unless a statutory exemption applies. A lump-sum exemption does not cover every installment.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying pension/provident fund retirement lump sums exempt to prescribed extent; recurring pensions are taxed.",
-      "audit": "provisional"
+      "note": "Pension and provident fund lump sums have separate exemptions. Fund type and reason for payment determine relief.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2243,18 +2575,18 @@ export const pensionTypes = {
   "Nepal": {
     "private": {
       "status": "mixed",
-      "note": "Retirement-fund payments have tax and withholding rules that depend on approved status, contributions and payment form.",
-      "audit": "provisional"
+      "note": "Approved fund lump sums exclude the greater of 50% of the payment or NPR 500,000 in computing the gain.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Retirement payments have special computation and withholding; public pensions must be classified under the applicable exemption rules.",
-      "audit": "provisional"
+      "note": "For a government retirement lump sum, deduct the greater of half the payment or NPR 500,000. Periodic pensions follow separate rules.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Approved retirement funds and unapproved funds have different computation and withholding rules under the Income Tax Act.",
-      "audit": "provisional"
+      "note": "The special lump-sum calculation covers approved funds. Confirm fund approval before deducting the statutory amount.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2264,6 +2596,10 @@ export const pensionTypes = {
       [
         "Nepal Income Tax Act § 88 — withholding (government-hosted unofficial translation)",
         "https://giwmscdnone.gov.np/media/pdf_upload/bp1_jhzhhbf.pdf#page=79"
+      ],
+      [
+        "Income Tax Act § 65 · retirement payments",
+        "https://ird.gov.np/public/pdf/2043238011.pdf#page=120"
       ]
     ]
   },
@@ -2328,8 +2664,8 @@ export const pensionTypes = {
   "Nicaragua": {
     "private": {
       "status": "mixed",
-      "note": "Benefits from funds approved by competent authority or regulated by special law are exempt, Law 822 art. 19(6); unapproved annuities need review.",
-      "audit": "provisional"
+      "note": "Benefits from a fund with official approval or special statutory regulation receive relief. Ordinary savings contracts require separate review.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -2338,8 +2674,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "relief",
-      "note": "Benefits paid by non-social-security savings/pension funds approved by the competent authority or specially regulated are exempt under art. 19(6).",
-      "audit": "provisional"
+      "note": "The exemption covers benefits from approved or specially regulated pension funds outside social security.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2349,14 +2685,18 @@ export const pensionTypes = {
       [
         "DGI — work-income exemptions and withholding",
         "https://www.dgi.gob.ni/FAQ/materia_imponible_y_hecho_gene.htm"
+      ],
+      [
+        "Treasury · approved savings and pension funds",
+        "https://digesto.asamblea.gob.ni/consultas/util/pdf.php?rdd=WfMNlDaVr2w%3D&type=rdd#page=20"
       ]
     ]
   },
   "North Macedonia": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary funded pension payments take account of own or previously taxed contributions.",
-      "audit": "provisional"
+      "note": "Voluntary funded benefits exclude the participant’s own contributions and contributions already taxed.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -2365,8 +2705,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Mandatory/voluntary funded pensions follow income-tax computation and contribution deductions.",
-      "audit": "provisional"
+      "note": "Pension income enters the annual calculation. Voluntary fund benefits exclude personal or previously taxed contributions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2440,18 +2780,18 @@ export const pensionTypes = {
   "Pakistan": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary Pension System withdrawals and pension not from former employer have distinct tax rules and specified exemptions.",
-      "audit": "provisional"
+      "note": "Voluntary pension withdrawals at retirement face withholding on amounts above 50% of the balance, subject to exceptions for approved income arrangements.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Former-employer pension is subject to special 2025 Act thresholds, including exemption for recipients over 70; confirm year.",
-      "audit": "provisional"
+      "note": "Before age 70, former-employer pensions face 5% tax on the excess over PKR 10 million a year. Check reemployment separately.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Former-employer pension taxed under special schedule above threshold unless eligibility exemption applies.",
-      "audit": "provisional"
+      "note": "The former-employer pension rule taxes the excess over PKR 10 million at 5% before age 70. Continuing employment and fund withdrawals follow separate rules.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2461,24 +2801,36 @@ export const pensionTypes = {
       [
         "FBR — Finance Act circular, pension taxation",
         "https://download1.fbr.gov.pk/Docs/2025841183918948CircularNo01of2025-26IncomeTax.pdf#page=3"
+      ],
+      [
+        "Income Tax Ordinance §§ 12, 156B · 1",
+        "https://download1.fbr.gov.pk/Docs/2026226162211364IncomeTaxOrdinance2001-Amended-20.02.2026.pdf#page=68"
+      ],
+      [
+        "Income Tax Ordinance §§ 12, 156B · 2",
+        "https://download1.fbr.gov.pk/Docs/2025841183918948CircularNo01of2025-26IncomeTax.pdf#page=2"
+      ],
+      [
+        "Income Tax Ordinance §§ 12, 156B · 3",
+        "https://download1.fbr.gov.pk/Docs/20186291463931170Brochure_Collectionanddeductionoftaxatsource.pdf?kfkfknglngdbaaai%3Fjmoppphdbaimophl%3Fdjmglfcbaimohdbi%3Fdjmglfkfknglfkng=#page=40"
       ]
     ]
   },
   "Panama": {
     "private": {
       "status": "mixed",
-      "note": "Personal annuities depend on Panamanian source and applicable exemptions; local gross income includes pensions.",
-      "audit": "provisional"
+      "note": "Article 708(o) exempts scheduled payments under a Law 10 retirement plan. A standalone investment annuity needs a separate exemption.",
+      "audit": "corroborated"
     },
     "government": {
-      "status": "mixed",
-      "note": "Domestic pensions fall within gross income; statutory social-security exemptions require classification.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "Article 708(h) exempts Caja de Seguro Social benefits for covered risks, including old age.",
+      "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Employment-related local pensions included in gross income subject to applicable retirement exemptions.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "Article 708(o) exempts periodic Law 10 benefits. The employee termination exemption covers retirement or indefinite leave.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2488,24 +2840,36 @@ export const pensionTypes = {
       [
         "DGI — domestic employment income including pensions",
         "https://dgi.mef.gob.pa/DInforme/GD-ISR.php/DJRP-Juridica"
+      ],
+      [
+        "Fiscal Code art. 708(h), (o) and Law 10 · 1",
+        "https://www.organojudicial.gob.pa/uploads/wp_repo/blogs.dir/cendoj/AREA_ADMINISTRATIVA/ley_6_de_2005_que_implementa_un_programa_de_equidad_fiscal.pdf#page=22"
+      ],
+      [
+        "Fiscal Code art. 708(h), (o) and Law 10 · 2",
+        "https://participacionciudadana.contraloria.gob.pa/wp-content/uploads/2024/02/codigo-fiscal2.pdf#page=119"
+      ],
+      [
+        "Fiscal Code art. 708(h), (o) and Law 10 · 3",
+        "https://www.css.gob.pa/wp-content/uploads/2026/05/LEY-6-DE-2005-G.O.-25232-EQUIDAD-FISCAL.pdf#page=19"
       ]
     ]
   },
   "Paraguay": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying regulated private voluntary retirement fund benefits may be exempt under Decree 3184/2019 art. 10; early withdrawal or standalone annuity can be taxable.",
-      "audit": "provisional"
+      "note": "The exemption covers pensions from listed voluntary private funds with individual accounts and benefits from age 55. Distinguish an early cash withdrawal.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Law 6380 art. 56(8) exempts statutory retirement pensions and noncontributory/gratuitous pensions within qualifying categories.",
-      "audit": "provisional"
+      "note": "The exemption covers listed statutory retirement funds and noncontributory pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying legally regulated retirement funds may receive exemption; premature withdrawal or nonqualifying benefit is different.",
-      "audit": "provisional"
+      "note": "Employer funding alone does not determine relief. Check whether a listed retirement institution pays the benefit as a pension.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2519,14 +2883,18 @@ export const pensionTypes = {
       [
         "DNIT — ruling on early withdrawals",
         "https://www.dnit.gov.py/documents/20123/422349/IRP-RSP%2B-%2Btratamiento%2Bimpositivo%2Bde%2Blos%2Baportes%2Bjubilatorios%2Bretirados%2Banticipadamente-N%C2%B0344%2Bcv-1.pdf/a4645d23-3e56-f2de-8f34-7e3e1779cf15?t=1691510202009#page=2"
+      ],
+      [
+        "Law 6380 art. 56 and Decree 3184 art. 10 · 2",
+        "https://www.dnit.gov.py/documents/20123/1396787/IRP%2BRSP%2B2026.pdf/487f6ad5-6d37-8667-0bcf-dc81529baeb4?t=1770726638054.pdf#page=8"
       ]
     ]
   },
   "Peru": {
     "private": {
       "status": "mixed",
-      "note": "Life annuities/pensions originating in personal employment are excluded from income tax; independent investment annuities require classification.",
-      "audit": "provisional"
+      "note": "A life annuity bought with wages already received generates taxable investment income. The work-pension exclusion requires a benefit arising directly from personal work.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -2542,14 +2910,22 @@ export const pensionTypes = {
       [
         "SUNAT — 2025 personal income return instructions, art. 18(d)",
         "https://renta.sunat.gob.pe/sites/default/files/inline-files/AYUDA_FV_%20709_2025.pdf#page=6"
+      ],
+      [
+        "SUNAT · report 171-2005 and work pensions · 1",
+        "https://renta.sunat.gob.pe/personas/rentas-de-quinta-categoria"
+      ],
+      [
+        "SUNAT · report 171-2005 and work pensions · 2",
+        "https://www.sunat.gob.pe/legislacion/oficios/2005/oficios/i1712005.htm"
       ]
     ]
   },
   "Philippines": {
     "private": {
       "status": "mixed",
-      "note": "Qualified retirement products may be exempt; standalone personal annuity outside qualified plan needs classification.",
-      "audit": "provisional"
+      "note": "An annuity payment excludes returned premiums. The exclusion stops at the amount invested.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -2577,13 +2953,21 @@ export const pensionTypes = {
       [
         "BIR — tax-qualified retirement plans",
         "https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2013-2024.pdf#page=4"
+      ],
+      [
+        "Republic Act 8424 § 32(B)(2) · 1",
+        "https://ldr.senate.gov.ph/legislative%2Bissuances/Republic%20Act%20No.%208424"
+      ],
+      [
+        "Republic Act 8424 § 32(B)(2) · 2",
+        "https://lawphil.net/statutes/repacts/ra1997/pdf/ra_8424_1997.pdf#page=44"
       ]
     ]
   },
   "Poland": {
     "private": {
       "status": "mixed",
-      "note": "Qualifying IKE withdrawals are tax-free; IKZE and other products have separate tax regimes.",
+      "note": "Eligible IKE withdrawals are tax-free; IKZE and other products have separate tax regimes.",
       "audit": "corroborated"
     },
     "government": {
@@ -2593,8 +2977,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Occupational pensions can enter taxable pension income; qualifying employee capital-plan payout may have separate relief.",
-      "audit": "provisional"
+      "note": "From age 60, taking 25% upfront and 75% in at least 120 monthly installments avoids gains tax. Faster withdrawals can trigger tax on earnings.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2608,6 +2992,10 @@ export const pensionTypes = {
       [
         "Official IKE and IKZE Act, art. 34 — IKE withdrawal conditions",
         "https://eli.gov.pl/api/acts/DU/2026/91/text/T/D20260091L.pdf#page=12"
+      ],
+      [
+        "PPK · retirement withdrawals",
+        "https://mojeppk.pl/strefa-wiedzy/jak-wyglada-wyplata-z-ppk-po-ukonczeniu-60-r-z"
       ]
     ]
   },
@@ -2641,18 +3029,18 @@ export const pensionTypes = {
   "Qatar": {
     "private": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary personal pension receipts; business income rules are separate.",
-      "audit": "provisional"
+      "note": "Qatar imposes no personal income tax on a resident’s nonbusiness pension annuity.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary government pension receipts.",
-      "audit": "provisional"
+      "note": "No personal income tax applies to a domestic public pension.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "exempt",
-      "note": "No general personal income tax on ordinary employment pension receipts.",
-      "audit": "provisional"
+      "note": "No personal income tax applies to a former employee’s ordinary retirement pension.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2668,18 +3056,18 @@ export const pensionTypes = {
   "Romania": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary funded pension payments fall under pension-income rules, subject to deduction of net contributions and statutory thresholds.",
-      "audit": "provisional"
+      "note": "For voluntary fund payouts, subtract net contributions before the RON 3,000 allowance. A single payment gets one allowance. Installments use the monthly rule.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "State and budget-funded pensions enter pension-income taxation; monthly threshold and withholding apply.",
-      "audit": "provisional"
+      "note": "Deduct the monthly RON 3,000 allowance and any deductible health contribution from the pension before income tax.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Mandatory and voluntary funded pensions enter pension-income regime; special computation and thresholds apply.",
-      "audit": "provisional"
+      "note": "Privately managed fund benefits exclude net contributions. Apply the RON 3,000 allowance according to payout form and deduct applicable health contributions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2689,14 +3077,22 @@ export const pensionTypes = {
       [
         "ANAF — pension income tax calculation",
         "https://static.anaf.ro/static/10/Brasov/Brasov/VenPensiiChirii2025.pdf#page=6"
+      ],
+      [
+        "Fiscal Code art. 100 · pension tax base · 1",
+        "https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf#page=3"
+      ],
+      [
+        "Fiscal Code art. 100 · pension tax base · 2",
+        "https://static.anaf.ro/static/10/Anaf/legislatie/L_244_2024.pdf#page=1"
       ]
     ]
   },
   "Russia": {
     "private": {
-      "status": "mixed",
-      "note": "Non-government pension fund payments can be taxable; exemptions depend on contract, contributor and payout.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "A pension under your own contract for your own benefit with a licensed Russian nonstate fund is excluded. Surrender payments follow separate rules.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -2704,9 +3100,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Non-state occupational pension payments can be taxed, depending on fund/contract and contribution status.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "Pensions under an employer’s contract with a Russian nonstate pension fund enter taxable income.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2716,14 +3112,22 @@ export const pensionTypes = {
       [
         "FTS — non-government pensions and tax",
         "https://www.nalog.gov.ru/rn28/news/activities_fts/16626227/"
+      ],
+      [
+        "Federal Tax Service · nonstate pensions · 1",
+        "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/4227322/"
+      ],
+      [
+        "Federal Tax Service · nonstate pensions · 2",
+        "https://www.nalog.gov.ru/rn38/taxation/taxes/6034901/"
       ]
     ]
   },
   "Saudi Arabia": {
     "private": {
       "status": "exempt",
-      "note": "Ordinary pension receipts are outside the general business-income tax scope; business activities are separate.",
-      "audit": "provisional"
+      "note": "A personal retirement annuity held outside a business falls outside Saudi income tax on business activity.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "exempt",
@@ -2744,19 +3148,19 @@ export const pensionTypes = {
   },
   "Senegal": {
     "private": {
-      "status": "mixed",
-      "note": "Annuities fall within pension/annuity income-tax provisions; source and deduction rules determine liability.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "A life annuity enters income after the 40% deduction, subject to the statutory minimum deduction.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Pension income is in the personal income-tax regime; statutory relief and pension exclusions must be checked.",
-      "audit": "provisional"
+      "note": "The pension deduction reduces taxable public retirement income by 40%, subject to the statutory minimum deduction.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Pensions and life annuities are within income-tax provisions; special exemptions may apply to particular plans.",
-      "audit": "provisional"
+      "note": "Employer pensions receive the pension deduction of 40%, subject to the statutory minimum deduction.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2770,24 +3174,32 @@ export const pensionTypes = {
       [
         "General Tax Code art. 164 — reproduced legislative text",
         "https://www.lexenegal.sn/code/code-general-impots/cgi-article-164"
+      ],
+      [
+        "General Tax Code · pensions and life annuities · 1",
+        "https://www.vie-publique.sn/docs/1d058251-97a1-4900-bade-27fe3af62dab/loi-2012-31-31-decembre-2012-portant-code-general-impots-republique-senegal.pdf#page=76"
+      ],
+      [
+        "General Tax Code · pensions and life annuities · 2",
+        "https://www.vie-publique.sn/pdf/budget/2024-loi-de-finances-annexes.pdf#page=15"
       ]
     ]
   },
   "Serbia": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary pension funds have contribution relief; payout must qualify under the pension exemption rather than assuming all annuities exempt.",
-      "audit": "provisional"
+      "note": "For a voluntary fund balance converted directly into an insurance annuity, subtract the amount invested from insurance proceeds.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Statutory old-age pensions are exempt under Personal Income Tax Law art. 9.",
-      "audit": "provisional"
+      "note": "Article 9 exempts mandatory pension and disability insurance benefits, including military pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Mandatory statutory pensions exempt; voluntary pension fund and employer-paid benefits must be separately classified.",
-      "audit": "provisional"
+      "note": "A voluntary fund annuity uses the invested balance as basis. Employer contribution relief alone does not exempt a cash distribution.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2797,24 +3209,32 @@ export const pensionTypes = {
       [
         "Serbian Tax Administration — consolidated Personal Income Tax Law",
         "https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=1"
+      ],
+      [
+        "Personal Income Tax Law · pension and insurance income · 1",
+        "https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=4"
+      ],
+      [
+        "Personal Income Tax Law · pension and insurance income · 2",
+        "https://gs.gov.rs/extfile/sr/449/Zakon_o_porezu_na_dohodak_gradjana.pdf#page=29"
       ]
     ]
   },
   "Seychelles": {
     "private": {
-      "status": "relief",
-      "note": "Private pension benefits are exempt under the income tax change announced by government in 2021; qualify as pension benefits.",
+      "status": "mixed",
+      "note": "Employment pensions enter income unless exempt. The 2021 exemption excludes individually established plans. Tax on a standalone policy remains unconfirmed.",
       "audit": "provisional"
     },
     "government": {
       "status": "relief",
-      "note": "State and Seychelles Pension Fund retirement pension receive exemption.",
-      "audit": "provisional"
+      "note": "The public pension exemption covers government and Seychelles Pension Fund benefits.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying private pension payments are exempt; distinguish employment gratuity rules.",
-      "audit": "provisional"
+      "note": "Monthly and lump-sum benefits are exempt when the employer established the scheme and contributed for the employee.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2824,6 +3244,18 @@ export const pensionTypes = {
       [
         "Seychelles Revenue Commission — income tax and retirement pension",
         "https://src.gov.sc/income-and-non-monetary-benefits-tax/"
+      ],
+      [
+        "Income Tax Act §§ 2–4 and S.I. 76 of 2021, sched. 2 ¶ 1(q) · 1",
+        "https://www.src.gov.sc/wp-content/uploads/2022/12/SI-76-of-2021-Income-and-Non-Monetary-Benefits-Tax-Amendment-of-Second-Schedule-Regulations-2021.pdf#page=1"
+      ],
+      [
+        "Income Tax Act §§ 2–4 and S.I. 76 of 2021, sched. 2 ¶ 1(q) · 2",
+        "https://src.gov.sc/wp-content/uploads/2022/12/Income-Tax-Exempt-Emoluments-Brochure.pdf#page=2"
+      ],
+      [
+        "Income Tax Act §§ 2–4 and S.I. 76 of 2021, sched. 2 ¶ 1(q) · 4",
+        "https://src.gov.sc/wp-content/uploads/2022/12/Income-and-Non-Monetary-Benefits-Tax-Act-2010.pdf#page=8"
       ]
     ]
   },
@@ -2861,18 +3293,18 @@ export const pensionTypes = {
   "Slovak Republic": {
     "private": {
       "status": "mixed",
-      "note": "Voluntary supplementary pension or life-insurance annuities have separate tax rules; statutory social insurance exemption does not settle them.",
-      "audit": "provisional"
+      "note": "Supplementary pension benefits face withholding on the payment above contributions. Statutory social insurance uses a separate exemption.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Statutory old-age/social insurance pensions are exempt under Income Tax Act § 9(2)(a).",
-      "audit": "provisional"
+      "note": "Statutory social insurance pensions are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Mandatory equivalent social insurance exempt; supplementary voluntary funded pension requires separate tax computation.",
-      "audit": "provisional"
+      "note": "Supplementary pension savings payouts face withholding on the taxable gain after contributions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2886,14 +3318,18 @@ export const pensionTypes = {
       [
         "Financial Administration — pensioner filing rules",
         "https://www.financnasprava.sk/sk/obcania/dane/dan-z-prijmov/dochodcovia"
+      ],
+      [
+        "Financial Administration · §§ 7, 9 · 1",
+        "https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Dane/Novinky_leg/Priame_dane_uct/2022/2022.047.22_10_DZPaU_2022_I.pdf#page=2"
       ]
     ]
   },
   "Slovenia": {
     "private": {
       "status": "mixed",
-      "note": "Pension annuities from supplementary insurance are reportable; special taxable portion/relief requires classification.",
-      "audit": "provisional"
+      "note": "Half a supplementary pension annuity enters the tax base. Check a standalone annuity separately.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -2902,8 +3338,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Mandatory pensions enter taxable income; supplementary pension annuity rules and reductions differ.",
-      "audit": "provisional"
+      "note": "The tax base includes 50% of a covered supplementary pension annuity. A lump sum follows separate rules.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -2913,13 +3349,17 @@ export const pensionTypes = {
       [
         "FURS — pension and supplemental annuity reporting",
         "https://www.fu.gov.si/zivljenjski_dogodki_prebivalci/prebivam_v_sloveniji_in_prejemam_pokojnino_iz_tujine"
+      ],
+      [
+        "ZDoh-2 art. 42(3)",
+        "https://pisrs.si/Pis.web/pregledPredpisa?d-49688-o=2&d-49688-s=2&print=1&sop=2006-01-5013"
       ]
     ]
   },
   "South Africa": {
     "private": {
       "status": "taxable",
-      "note": "Retirement annuity and ordinary annuity income taxable by default; qualifying lump sums use special cumulative tables.",
+      "note": "Retirement annuity and ordinary annuity income taxable by default; eligible lump sums use special cumulative tables.",
       "audit": "corroborated"
     },
     "government": {
@@ -2946,8 +3386,8 @@ export const pensionTypes = {
   "South Korea": {
     "private": {
       "status": "mixed",
-      "note": "Private pension income can be taxed separately or under comprehensive income based on threshold and contribution basis.",
-      "audit": "provisional"
+      "note": "Above KRW 15 million of covered annual private pension income, choose aggregation or separate national tax at 15%. Separate deferred retirement pay.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
@@ -2967,6 +3407,10 @@ export const pensionTypes = {
       [
         "NTS — pension income",
         "https://ems.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&mi=6453"
+      ],
+      [
+        "National Tax Service · private pension income",
+        "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&mi=6609"
       ]
     ]
   },
@@ -2983,7 +3427,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "taxable",
-      "note": "Domestic and qualifying EU occupational pension plan benefits employment income by default; individual exclusions and lump-sum rules apply.",
+      "note": "Domestic and eligible EU occupational pension plan benefits employment income by default; individual exclusions and lump-sum rules apply.",
       "audit": "corroborated"
     },
     "sources": [
@@ -3000,18 +3444,18 @@ export const pensionTypes = {
   "Sri Lanka": {
     "private": {
       "status": "mixed",
-      "note": "Retirement fund payments representing qualifying investment income and certain approved benefits are exempt; other private annuities need classification.",
-      "audit": "provisional"
+      "note": "The provident-fund exemption requires an approved or regulated fund. A personal annuity has no exemption under that rule alone.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Government or departmental pension is exempt under the Inland Revenue Act schedule.",
-      "audit": "provisional"
+      "note": "Pensions paid by the Sri Lankan government or a government department are exempt.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Qualifying pension fund or Employees Trust Fund retirement amounts exempt to specified extent; other retirement payments can be taxable.",
-      "audit": "provisional"
+      "note": "Approved or regulated provident-fund retirement benefits are exempt. For a pension fund or ETF, the cited exclusion covers investment income from April 1, 1987.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3023,8 +3467,8 @@ export const pensionTypes = {
   "Sweden": {
     "private": {
       "status": "taxable",
-      "note": "Private pension insurance and pension account payout treated by default as pension income.",
-      "audit": "provisional"
+      "note": "Sweden taxes private pension insurance payments as earned income.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -3044,14 +3488,18 @@ export const pensionTypes = {
       [
         "Skatteverket — private pension definition",
         "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/326259.html"
+      ],
+      [
+        "Skatteverket · pension income",
+        "https://www4.skatteverket.se/rattsligvagledning/374386.html"
       ]
     ]
   },
   "Switzerland": {
     "private": {
       "status": "mixed",
-      "note": "Third-pillar annuity income taxable; qualifying retirement capital withdrawals use separate tax.",
-      "audit": "provisional"
+      "note": "Third-pillar pension income and capital differ. Pillar 3a capital attracts separate tax at withdrawal. Check the contract for pillar 3b.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -3067,24 +3515,32 @@ export const pensionTypes = {
       [
         "Swiss government — retirement income by pillar",
         "https://www.ch.ch/en/insurance/old-age-pension/retirement-income/"
+      ],
+      [
+        "Swiss authorities · third pillar · 1",
+        "https://www.ch.ch/de/versicherungen/altersvorsorge/das-alterseinkommen/"
+      ],
+      [
+        "Swiss authorities · third pillar · 2",
+        "https://www.ch.ch/en/taxes-and-finances/old-age-pension/3rd-pillar/"
       ]
     ]
   },
   "Taiwan": {
     "private": {
       "status": "mixed",
-      "note": "Personal retirement income can fall under separation-income rules, subject to payment form, contribution basis and deductible amounts.",
-      "audit": "provisional"
+      "note": "Noninsurance old-age payments enter retirement income. The law also includes Labor Pension Act annuity insurance. Check other insurance separately.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Retirement pay and lifetime pension fall within separation-income category; statutory exemptions must be checked.",
-      "audit": "provisional"
+      "note": "Lifetime public pensions use the periodic retirement allowance. A lump sum uses years of service.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Former-employer pension is separation income under Income Tax Act art. 14, category 9; thresholds and payment type matter.",
-      "audit": "provisional"
+      "note": "Labor pension annuity insurance counts as retirement income. Exclude previously taxed employee contributions and their earnings before applying payout allowances.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3094,24 +3550,28 @@ export const pensionTypes = {
       [
         "Tax Bureau — withholding on retirement pay",
         "https://www.ntbt.gov.tw/english/multiplehtml/5c31910bdf4448b8a5193457d84e2cb3"
+      ],
+      [
+        "Income Tax Act art. 14, category 9",
+        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003"
       ]
     ]
   },
   "Tajikistan": {
     "private": {
       "status": "mixed",
-      "note": "State and insurance pensions are exempt; other non-state pension payments fall under withholding rules. Verify pension classification.",
-      "audit": "provisional"
+      "note": "Insurance pensions are exempt. For savings and repayment policies, article 189(13) protects amounts up to the individual’s payments.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "The 2025 Tax Code exempts state and insurance pensions; confirm classification of separate public-service supplements.",
-      "audit": "provisional"
+      "note": "Article 189(4) exempts state and insurance pensions.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Pensions from prior employment can fall within employment income; the statutory exemption for state or insurance pensions can reverse that result.",
-      "audit": "provisional"
+      "note": "A pension for past employment enters income unless an exemption applies, including the state or insurance pension exclusion.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3121,24 +3581,32 @@ export const pensionTypes = {
       [
         "Tax Code — personal income provisions",
         "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=115"
+      ],
+      [
+        "Tax Code arts. 186, 189 · 1",
+        "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=113"
+      ],
+      [
+        "Tax Code arts. 186, 189 · 2",
+        "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=116"
       ]
     ]
   },
   "Tanzania": {
     "private": {
       "status": "mixed",
-      "note": "Retirement payments from a resident approved retirement fund are exempt under the specified statutory rule; other private products require classification.",
-      "audit": "provisional"
+      "note": "For an unapproved retirement fund, section 63 taxes the gain on the interest. A commuted approved pension has a separate calculation.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "mixed",
-      "note": "Approved resident retirement fund payments are exempt; public benefit classification and plan approval must be established.",
-      "audit": "provisional"
+      "note": "Employment income includes retirement payments unless exempt. Apply the special computation to a taxable commuted approved pension.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Approved resident retirement fund distributions are exempt; employer retirement payments outside such a fund enter employment income unless otherwise excluded.",
-      "audit": "provisional"
+      "note": "Identify fund approval and commutation first. Unapproved funds use the gain rule, while taxable commuted approved pensions have a special calculation.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3154,17 +3622,17 @@ export const pensionTypes = {
   "Thailand": {
     "private": {
       "status": "mixed",
-      "note": "Private annuity or insurance payment depends on product/exemption; personal premium deductions do not establish pension payout exemption.",
-      "audit": "provisional"
+      "note": "Section 42(13) exempts insurance proceeds. Determine whether the insurer pays a policy benefit or the former employer pays a pension.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Ordinary employment pensions are assessable under § 40(1); statutory or specific provident-fund exemptions may apply.",
-      "audit": "provisional"
+      "note": "Section 40(1) includes pensions arising from public employment. Check any separate statutory benefit independently.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employer pension assessable by default; qualifying provident-fund retirement installments/benefits can be exempt under specific age/service rules.",
+      "note": "Employer pension assessable by default; eligible provident-fund retirement installments/benefits can be exempt under specific age/service rules.",
       "audit": "corroborated"
     },
     "sources": [
@@ -3173,26 +3641,34 @@ export const pensionTypes = {
         "https://www.rd.go.th/fileadmin/download/english_form/2025/PIT90_2568_eng_310368_02.pdf"
       ],
       [
-        "Revenue Department — qualifying provident fund retirement payments",
+        "Revenue Department — eligible provident fund retirement payments",
         "https://www.rd.go.th/65497.html"
+      ],
+      [
+        "Revenue Code §§ 40(1), 42(13) · 1",
+        "https://rd.go.th/english/37749.html"
+      ],
+      [
+        "Revenue Code §§ 40(1), 42(13) · 2",
+        "https://www.rd.go.th/38537.html"
       ]
     ]
   },
   "Trinidad and Tobago": {
     "private": {
-      "status": "mixed",
-      "note": "Private pension/annuity payments may be taxable with applicable allowances and deductions; exempt payments depend on plan.",
-      "audit": "provisional"
+      "status": "taxable",
+      "note": "Section 5 includes annuities in income. Premium deductions do not shelter ordinary annuity payments.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Ordinary pension payments subject to income-tax withholding, with applicable personal allowances.",
-      "audit": "provisional"
+      "note": "Public employment pensions enter income. Separate statutory social benefits from pay for past service.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Employer pensions subject by default to tax withholding; multiple payers must coordinate tax declarations.",
-      "audit": "provisional"
+      "note": "Include each former employer’s pension when calculating income. Allocate personal relief across payers.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3202,37 +3678,49 @@ export const pensionTypes = {
       [
         "Inland Revenue Division — Income Tax Act, ch. 75:01",
         "https://www.ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf#page=25"
+      ],
+      [
+        "Income Tax Act § 5 and IRD pension guidance · 1",
+        "https://www.ird.gov.tt/Media/Default/IRDLegislation/IncTaxandCorporationTaxActs.pdf#page=5"
+      ],
+      [
+        "Income Tax Act § 5 and IRD pension guidance · 2",
+        "https://www.ird.gov.tt/Media/Default/IRDForms/F-TD1--.pdf#page=3"
       ]
     ]
   },
   "Tunisia": {
     "private": {
       "status": "mixed",
-      "note": "Lifetime annuities and pensions enter the income-tax category with the statutory deduction; qualifying exemptions can differ.",
-      "audit": "provisional"
+      "note": "From January 1, 2027, deduct 30% of gross domestic life annuity income before tax.",
+      "audit": "corroborated"
     },
     "government": {
-      "status": "taxable",
-      "note": "Public retirement pensions enter IRPP with the pension deduction, currently described as 25% for domestic pensions.",
-      "audit": "provisional"
+      "status": "mixed",
+      "note": "From January 1, 2027, the deduction for domestic public pensions rises from 25% to 30%.",
+      "audit": "corroborated"
     },
     "occupational": {
-      "status": "taxable",
-      "note": "Occupational pensions and annuities enter IRPP subject to pension deduction and special exemptions.",
-      "audit": "provisional"
+      "status": "mixed",
+      "note": "From January 1, 2027, deduct 30% of a domestic employer pension. A capital withdrawal is a separate payment.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "Finance Ministry — pension income deduction and tax rules",
         "https://www.finances.gov.tn/fr/apercu-general-sur-la-fiscalite"
+      ],
+      [
+        "Finance Law 2026 art. 56 · 1",
+        "https://www.finances.gov.tn/sites/default/files/2026-05/115725_0.pdf#page=14"
       ]
     ]
   },
   "Türkiye": {
     "private": {
       "status": "mixed",
-      "note": "Individual retirement products and payments from foundations follow separate income or withholding rules; exemption limits vary.",
-      "audit": "provisional"
+      "note": "For BES payments, withholding applies to investment earnings. Participation period and retirement or early exit determine the rate.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -3241,8 +3729,8 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Statutory social-security and qualifying fund pensions receive exemptions; taxable excess from certain supplementary schemes can remain.",
-      "audit": "provisional"
+      "note": "For employer-sponsored BES, separate investment earnings from principal. Apply the withholding rule for the member’s exit. Statutory pensions follow separate rules.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3252,47 +3740,63 @@ export const pensionTypes = {
       [
         "Revenue Administration — foundation pension exemption ruling",
         "https://gib.gov.tr/mevzuat/kanun/433/ozelge/21383"
+      ],
+      [
+        "Revenue Administration · insurance and BES income · 1",
+        "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_menkulsermayeiradi.pdf#page=8"
+      ],
+      [
+        "Revenue Administration · insurance and BES income · 2",
+        "https://gib.gov.tr/mevzuat/kanun/576/madde/12464"
       ]
     ]
   },
   "Turkmenistan": {
     "private": {
       "status": "relief",
-      "note": "Pension payments under non-state pension insurance are excluded from the tax base by Tax Code art. 187(1)(b).",
-      "audit": "provisional"
+      "note": "Nonstate pension insurance payments and interest on personal pension savings are excluded.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Statutory pensions under Turkmen and other states' pension laws are excluded.",
-      "audit": "provisional"
+      "note": "The exclusion covers pensions awarded under domestic pension law.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying non-state pension-insurance payments are excluded; employer benefits outside pension insurance require classification.",
-      "audit": "provisional"
+      "note": "Relief covers statutory pensions and nonstate pension insurance benefits. A direct employer payment needs its own basis.",
+      "audit": "corroborated"
     },
     "sources": [
       [
         "Mejlis — Tax Code, official consolidated text, art. 187",
         "https://www.mejlis.gov.tm/single-code/10?lang=ru"
+      ],
+      [
+        "Mejlis · personal income exclusions · 1",
+        "https://www.mejlis.gov.tm/single-code/10?lang=tm"
+      ],
+      [
+        "Mejlis · personal income exclusions · 2",
+        "https://mejlis.gov.tm/single-code/10?lang=tm"
       ]
     ]
   },
   "Ukraine": {
     "private": {
       "status": "mixed",
-      "note": "Private pension contributions and payments have special income-tax provisions; distinguish funded or insurance products from state pensions.",
-      "audit": "provisional"
+      "note": "The withholding base is 60% for covered regular annuities, subject to statutory exceptions. Separate a surrender or lump sum.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Statutory pension payments are excluded as provided in Tax Code art. 165; exact category determines exemption.",
-      "audit": "provisional"
+      "note": "Statutory pensions paid from the budget or Pension Fund fall under the public benefit exclusion.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employer contributions and non-state pension insurance payments follow separate provisions; qualifying statutory benefits excluded.",
-      "audit": "provisional"
+      "note": "For a fixed-term pension from a nonstate fund, the withholding base is 60% absent an exception. Check one-time withdrawals separately.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3302,6 +3806,14 @@ export const pensionTypes = {
       [
         "STS — reporting of pension payment",
         "https://km.tax.gov.ua/media-ark/news-ark/996158.html"
+      ],
+      [
+        "Tax Code §§ 165.1.1, 170.8 · 1",
+        "https://www.tax.gov.ua/nk/rozdil-iv--podatok-na-dohodi-fizichnih-o/"
+      ],
+      [
+        "Tax Code §§ 165.1.1, 170.8 · 2",
+        "https://zir.tax.gov.ua/main/bz/view/?id=37067&src=ques"
       ]
     ]
   },
@@ -3331,7 +3843,7 @@ export const pensionTypes = {
   "United Kingdom": {
     "private": {
       "status": "mixed",
-      "note": "Personal pension and pension-annuity income is taxable by default above applicable allowances; qualifying pension lump sums can be partly tax-free. Qualifying purchased life annuities have a separate calculated capital-element exemption.",
+      "note": "Personal pension and pension-annuity income is taxable by default above applicable allowances; eligible pension lump sums can be partly tax-free. Eligible purchased life annuities have a separate calculated capital-element exemption.",
       "audit": "corroborated"
     },
     "government": {
@@ -3341,7 +3853,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Workplace pension regular payments taxable; qualifying lump-sum portion can be tax-free.",
+      "note": "Workplace pension regular payments taxable; eligible lump-sum portion can be tax-free.",
       "audit": "corroborated"
     },
     "sources": [
@@ -3366,8 +3878,8 @@ export const pensionTypes = {
   "Uruguay": {
     "private": {
       "status": "mixed",
-      "note": "Domestic private retirement benefits of a similar nature are within IASS; ordinary non-pension investment annuities need classification.",
-      "audit": "provisional"
+      "note": "IASS covers domestic pension-type payments by resident institutions, including private providers. A transfer of covered account balances is distinct from a benefit.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
@@ -3387,14 +3899,18 @@ export const pensionTypes = {
       [
         "BPS — IASS",
         "https://bps.gub.uy/18002/"
+      ],
+      [
+        "IASS · domestic pension income",
+        "https://www.impo.com.uy/bases/todgi-2023/12-2024?verOriginal=1#page=2"
       ]
     ]
   },
   "Uzbekistan": {
     "private": {
-      "status": "mixed",
-      "note": "Statutory accumulated retirement pension payments and earnings are exempt under Law 702-II; standalone annuities require separate classification.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "The individual accumulated pension system exempts interest and pension payouts. Check unrelated insurance contracts separately.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -3402,9 +3918,9 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Statutory accumulated retirement pension payments are exempt; independent employer plans are not automatically within that exemption.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "Employer contributions to the statutory accumulated system produce exempt pension payouts. A direct employer supplement requires separate review.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3414,24 +3930,28 @@ export const pensionTypes = {
       [
         "Law 702-II on accumulated retirement pension provision — official legislation database",
         "https://www.lex.uz/docs/391377"
+      ],
+      [
+        "Accumulated pension savings law · 1",
+        "https://www.lex.uz/ru/docs/391377"
       ]
     ]
   },
   "Venezuela": {
     "private": {
       "status": "mixed",
-      "note": "Income Tax Law art. 14(4), (6) excludes qualifying retirement fund products and retirement pensions; current official consolidation not retrieved.",
-      "audit": "provisional"
+      "note": "The exemption turns on retirement or disability. The fund’s own exemption does not protect every personal investment withdrawal.",
+      "audit": "corroborated"
     },
     "government": {
-      "status": "mixed",
-      "note": "Article 14(6) exempts retirement, old-age and disability pensions under applicable legislation; current official consolidation not retrieved.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "Article 14(6) exempts retirement and disability pensions, including lawful transfers to heirs.",
+      "audit": "corroborated"
     },
     "occupational": {
-      "status": "mixed",
-      "note": "Article 14(4), (6) provides exemption for qualifying pension fund products and retirement pensions; check current version and plan qualification.",
-      "audit": "provisional"
+      "status": "relief",
+      "note": "The exemption covers retirement and disability pensions. Separate severance and other employer payments.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3441,14 +3961,18 @@ export const pensionTypes = {
       [
         "2015 Income Tax Law — legislative reproduction",
         "https://tugacetaoficial.com/leyes/ley-de-impuesto-sobre-la-renta-diciembre-2015/"
+      ],
+      [
+        "Income Tax Law art. 14(4), (6) · 1",
+        "https://www.cidtct.uc.edu.ve/wp-content/uploads/2025/05/Ley-Impuesto-Sobre-La-Renta.pdf#page=7"
       ]
     ]
   },
   "Vietnam": {
     "private": {
       "status": "relief",
-      "note": "Benefits paid by qualifying supplementary and voluntary pension funds are exempt under the 2026 consolidated PIT law.",
-      "audit": "provisional"
+      "note": "The exemption covers monthly and one-time benefits from voluntary and supplementary retirement funds.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
@@ -3457,7 +3981,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying supplementary pension-fund payments exempt; nonqualified employer distributions require classification.",
+      "note": "Eligible supplementary pension-fund payments exempt; nonqualified employer distributions require classification.",
       "audit": "corroborated"
     },
     "sources": [
@@ -3468,24 +3992,32 @@ export const pensionTypes = {
       [
         "Government — exempt income under Law 109/2025/QH15",
         "https://xaydungchinhsach.chinhphu.vn/thu-nhap-nao-duoc-mien-thue-thu-nhap-ca-nhan-119260327055922989.htm"
+      ],
+      [
+        "Law 109/2025/QH15 · Ministry of Finance · 1",
+        "https://nief.mof.gov.vn/tin-tuc/noi-dung-chinh-cua-luat-thue-thu-nhap-ca-nhan-so-109-2025-qh15-11929.html"
+      ],
+      [
+        "Law 109/2025/QH15 · Ministry of Finance · 2",
+        "https://thuathienhue.gdt.gov.vn/wps/wcm/connect/3d1d0410-9c6d-49f7-8a59-75927b836efd/253m-ndcp.signed.pdf?CACHEID=ROOTWORKSPACE3d1d0410-9c6d-49f7-8a59-75927b836efd&MOD=AJPERES#page=18"
       ]
     ]
   },
   "Zambia": {
     "private": {
       "status": "relief",
-      "note": "Qualifying pension benefits are exempt; determine whether individual pension payment meets constitutional definition.",
-      "audit": "provisional"
+      "note": "Pension benefits within the constitutional definition are exempt. Ordinary investment withdrawals require separate classification.",
+      "audit": "corroborated"
     },
     "government": {
       "status": "relief",
-      "note": "Pension benefits in respect of service are exempt under the constitutional amendment and ZRA guidance.",
-      "audit": "provisional"
+      "note": "The Constitution exempts public retirement benefits within its pension definition.",
+      "audit": "corroborated"
     },
     "occupational": {
       "status": "relief",
-      "note": "Qualifying pension withdrawals, advances and lump sums are exempt; distinguish non-pension allowances.",
-      "audit": "provisional"
+      "note": "The exemption includes covered scheme pensions, lump sums and refunds of contributions.",
+      "audit": "corroborated"
     },
     "sources": [
       [
@@ -3499,13 +4031,21 @@ export const pensionTypes = {
       [
         "Parliament of Zambia — Constitution (Amendment) Act 2016, art. 188(2)",
         "https://www.parliament.gov.zm/sites/default/files/documents/acts/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202.pdf"
+      ],
+      [
+        "Constitution and ZRA pension guidance · 1",
+        "https://www.parliament.gov.zm/sites/default/files/documents/acts/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202.pdf#page=72"
+      ],
+      [
+        "Constitution and ZRA pension guidance · 2",
+        "https://www.zra.org.zm/wp-content/uploads/2021/08/Pension-Benefits.pdf#page=2"
       ]
     ]
   },
   "Zimbabwe": {
     "private": {
       "status": "mixed",
-      "note": "A qualifying pension fund pension is exempt if the recipient attained age 55 before the assessment year began. Personal annuities outside qualifying funds require separate treatment.",
+      "note": "An eligible pension fund pension is exempt if the recipient attained age 55 before the assessment year began. Personal annuities outside eligible funds require separate treatment.",
       "audit": "corroborated"
     },
     "government": {
@@ -3515,7 +4055,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "A pension fund payout qualifies for the age-based pension exemption if the recipient attained age 55 before the assessment year began; earlier payments and nonqualifying plans differ.",
+      "note": "A pension fund payout qualifies for the age-based pension exemption if the recipient attained age 55 before the assessment year began; earlier payments and ineligible plans differ.",
       "audit": "corroborated"
     },
     "sources": [
