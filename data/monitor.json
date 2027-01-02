@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2027-01-02T02:38:45Z",
+  "lastSuccessfulCheck": "2027-01-02T06:06:54Z",
   "coverage": {
-    "from": "2027-01-01T22:36:07Z",
-    "through": "2027-01-02T02:38:45Z",
+    "from": "2027-01-02T00:38:45Z",
+    "through": "2027-01-02T06:06:54Z",
     "congresses": [
       118,
       119
     ],
     "statistics": {
-      "billRecordsScreened": 395,
-      "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1041,
-      "recordsWithUnavailableText": 43,
+      "billRecordsScreened": 428,
+      "amendmentRecordsScreened": 0,
+      "textVersionsScreened": 1074,
+      "recordsWithUnavailableText": 44,
       "recordsMatched": 37,
       "govInfoPackages": 0
     },
-    "requestCount": 1965,
+    "requestCount": 2362,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -9848,26 +9848,26 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2027-01-02T02:38:45Z",
+    "checkedAt": "2027-01-02T06:06:54Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2027-01-01T22:36:07Z",
-      "through": "2027-01-02T02:38:45Z",
+      "from": "2027-01-02T00:38:45Z",
+      "through": "2027-01-02T06:06:54Z",
       "congresses": [
         118,
         119
       ],
       "statistics": {
-        "billRecordsScreened": 395,
-        "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1041,
-        "recordsWithUnavailableText": 43,
+        "billRecordsScreened": 428,
+        "amendmentRecordsScreened": 0,
+        "textVersionsScreened": 1074,
+        "recordsWithUnavailableText": 44,
         "recordsMatched": 37,
         "govInfoPackages": 0
       },
-      "requestCount": 1965,
+      "requestCount": 2362,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
@@ -9900,7 +9900,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/10": {
       "checks": {
@@ -9929,7 +9929,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/3": {
       "checks": {
@@ -9958,7 +9958,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/4": {
       "checks": {
@@ -9987,7 +9987,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/6061": {
       "checks": {
@@ -10016,7 +10016,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/6086": {
       "checks": {
@@ -10045,7 +10045,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/6087": {
       "checks": {
@@ -10074,7 +10074,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/s/7": {
       "checks": {
@@ -10103,7 +10103,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11590": {
       "checks": {
@@ -10132,7 +10132,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11610": {
       "checks": {
@@ -10161,12 +10161,14 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/1520": {
       "checks": {
         "congress": "listed",
         "billTitle": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+        "introducedDate": "2025-02-24",
+        "action": "Became Public Law No: 119-163.",
         "PLAW-119publ163": "not-listed",
         "lawPackage": "PLAW-119publ163",
         "lawAttempts": {
@@ -10204,12 +10206,14 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:00:52Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/185": {
       "checks": {
         "congress": "listed",
         "billTitle": "Epstein Files Transparency Act II",
+        "introducedDate": "2025-01-03",
+        "action": "Became Public Law No: 119-164.",
         "PLAW-119publ164": "not-listed",
         "lawPackage": "PLAW-119publ164",
         "lawAttempts": {
@@ -10247,12 +10251,14 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:00:52Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/2347": {
       "checks": {
         "congress": "listed",
         "billTitle": "Bipartisan American Affordability and Jobs Act of 2026",
+        "introducedDate": "2025-03-25",
+        "action": "Became Public Law No: 119-155.",
         "PLAW-119publ155": "not-listed",
         "lawPackage": "PLAW-119publ155",
         "lawAttempts": {
@@ -10290,7 +10296,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:00:52Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/10768": {
       "checks": {
@@ -10319,7 +10325,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11625": {
       "checks": {
@@ -10348,7 +10354,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11626": {
       "checks": {
@@ -10377,7 +10383,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11627": {
       "checks": {
@@ -10406,7 +10412,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11628": {
       "checks": {
@@ -10435,7 +10441,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11629": {
       "checks": {
@@ -10464,7 +10470,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11630": {
       "checks": {
@@ -10493,7 +10499,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11631": {
       "checks": {
@@ -10522,7 +10528,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11632": {
       "checks": {
@@ -10551,7 +10557,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11633": {
       "checks": {
@@ -10580,7 +10586,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11634": {
       "checks": {
@@ -10609,7 +10615,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11635": {
       "checks": {
@@ -10638,7 +10644,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11636": {
       "checks": {
@@ -10667,7 +10673,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11637": {
       "checks": {
@@ -10696,7 +10702,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11638": {
       "checks": {
@@ -10725,7 +10731,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11639": {
       "checks": {
@@ -10754,7 +10760,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11640": {
       "checks": {
@@ -10783,7 +10789,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11641": {
       "checks": {
@@ -10812,7 +10818,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11642": {
       "checks": {
@@ -10841,7 +10847,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11643": {
       "checks": {
@@ -10870,7 +10876,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11644": {
       "checks": {
@@ -10899,7 +10905,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11645": {
       "checks": {
@@ -10928,7 +10934,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11646": {
       "checks": {
@@ -10957,7 +10963,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11647": {
       "checks": {
@@ -10986,7 +10992,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11648": {
       "checks": {
@@ -11015,7 +11021,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11649": {
       "checks": {
@@ -11044,7 +11050,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11650": {
       "checks": {
@@ -11073,7 +11079,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hr/11651": {
       "checks": {
@@ -11102,7 +11108,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hres/1712": {
       "checks": {
@@ -11131,7 +11137,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     },
     "bill/119/hres/1713": {
       "checks": {
@@ -11160,7 +11166,57 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T03:06:34Z"
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
+    },
+    "bill/119/hjres/25": {
+      "checks": {
+        "congress": "listed",
+        "billTitle": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\".",
+        "introducedDate": "2025-01-21",
+        "action": "Became Public Law No: 119-5.",
+        "lawPackage": "PLAW-119publ5",
+        "lawAttempts": {
+          "https://www.congress.gov/119/plaws/publ5/PLAW-119publ5.htm": "invalid-text",
+          "https://www.congress.gov/119/plaws/publ5/PLAW-119publ5_uslm.xml": "invalid-text",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ5/html/PLAW-119publ5.htm": "invalid-text",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ5/uslm/PLAW-119publ5.xml": "invalid-text",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ5/xml/PLAW-119publ5.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ5/pdf/PLAW-119publ5.pdf": "PDF extraction failed.",
+          "https://www.congress.gov/119/plaws/publ5/PLAW-119publ5.pdf": "PDF extraction failed."
+        },
+        "enrolledTexts": [
+          {
+            "type": "Enrolled Bill",
+            "date": null,
+            "url": "https://www.congress.gov/119/bills/hjres25/BILLS-119hjres25enr.xml",
+            "sha256": "6bbcf4a6714db58f917e64ae4f9ee96b093c74a8a790de3a500877cb07e0fa65"
+          }
+        ]
+      },
+      "unavailableText": [
+        {
+          "type": "Public Law",
+          "date": "2025-04-11",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/25",
+          "reason": "retrieval-failed",
+          "formats": [
+            "Formatted Text",
+            "PDF",
+            "United States Legislative Markup"
+          ],
+          "attempts": [
+            "invalid-text",
+            "invalid-text",
+            "invalid-text",
+            "invalid-text",
+            "missing-redirect",
+            "PDF extraction failed.",
+            "PDF extraction failed."
+          ]
+        }
+      ],
+      "packageIds": [],
+      "lastAttemptAt": "2027-01-02T06:06:54Z"
     }
   },
   "retryInventoryPending": false,
