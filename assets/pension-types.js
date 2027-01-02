@@ -903,8 +903,8 @@ export const pensionTypes = {
         "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/ostatni"
       ],
       [
-        "Social Security Administration — 2026 retiree guide",
-        "https://www-in.cssz.cz/documents/20143/1045831/2026_P%C5%99%C3%ADru%C4%8Dka%20budouc%C3%ADho%20d%C5%AFchodce%20%282026%29_web.pdf/fb6f23b0-fdbd-4373-9a01-9d890865cfb9#page=36"
+        "Czech Social Security Administration — 2026 retirement guide",
+        "https://www.cssz.cz/documents/20143/1045831/2026_P%C5%99%C3%ADru%C4%8Dka%20budouc%C3%ADho%20d%C5%AFchodce%20%282026%29_web.pdf/fb6f23b0-fdbd-4373-9a01-9d890865cfb9"
       ]
     ]
   },
@@ -1023,8 +1023,8 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "Official Gazette — Income Tax Law 91/2005, art. 12 pension and end-of-service exclusion",
-        "https://asa.gov.eg/attach/665_law_91-2005.pdf#page=6"
+        "Egyptian Tax Authority — Income Tax Law No. 91 of 2005, art. 12",
+        "https://eta.gov.eg/sites/default/files/2024-03/law_no.91-2005.pdf"
       ],
       [
         "Income Tax Law 91/2005 art. 12 — reproduced English translation (indexed)",
@@ -1158,8 +1158,8 @@ export const pensionTypes = {
         "https://bofip.impots.gouv.fr/bofip/374-PGP.html/identifiant%3DBOI-RSA-PENS-10-20-20-20260810"
       ],
       [
-        "Tax Administration — retirement pensions",
-        "https://www.impots.gouv.fr/particulier/pensions-de-retraite"
+        "Service Public — declaring retirement pensions",
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F415"
       ]
     ]
   },
@@ -1207,6 +1207,10 @@ export const pensionTypes = {
       "audit": "corroborated"
     },
     "sources": [
+      [
+        "German Income Tax Act, § 22 — pension and retirement plan income",
+        "https://www.gesetze-im-internet.de/estg/__22.html"
+      ],
       [
         "Federal Finance Ministry — private and occupational retirement income",
         "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/wie-alterseinkuenfte-besteuert-werden.pdf?__blob=publicationFile&v=12#page=8"
@@ -1482,6 +1486,10 @@ export const pensionTypes = {
     },
     "sources": [
       [
+        "Ministry of Finance — Regulation 168/2023 on Article 21 withholding",
+        "https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf"
+      ],
+      [
         "Directorate General of Taxes — PPh 21 withholding guide",
         "https://www.pajak.go.id/sites/default/files/2024-01/Buku%20Cermat%20Pemotongan%20PPh%20Pasal%2021_0.pdf#page=83"
       ]
@@ -1717,16 +1725,16 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "KRA — Income Tax Act, pension provisions",
-        "https://ikesra.kra.go.ke/server/api/core/bitstreams/0264ad93-9f95-4850-9c2c-2bfed0663a94/content#page=41"
+        "KRA — Income Tax Act 2026, § 8",
+        "https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=35"
       ],
       [
         "KRA — 2025 gratuity exemption guidance",
         "https://www.kra.go.ke/news-center/public-notices/2246-guidance-on-tax-exemption-on-payment-of-gratuity"
       ],
       [
-        "KRA — consolidated Income Tax Act 2026, First Schedule para. 53 and § 8(10)",
-        "https://www.zd.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=100"
+        "KRA — Income Tax Act 2026, First Schedule, para. 53",
+        "https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=100"
       ],
       [
         "Retirement Benefits Authority — 2024 amendments",
@@ -2559,6 +2567,10 @@ export const pensionTypes = {
         "https://lawphil.net/judjuris/juri2019/sep2019/gr_217910_2019.html"
       ],
       [
+        "Republic Act No. 4917 — Lawphil reproduction",
+        "https://lawphil.net/statutes/repacts/ra1967/ra_4917_1967.html"
+      ],
+      [
         "Republic Act 4917 — private retirement plan",
         "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/20729"
       ],
@@ -2779,12 +2791,12 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "Serbian Tax Administration — consolidated Personal Income Tax Law",
-        "https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=1"
+        "Serbian Ministry of Finance — Personal Income Tax Law (unofficial consolidation)",
+        "https://mfin.gov.rs/sr/propisi-1/zakon-o-porezu-na-dohodak-gradjana-1"
       ],
       [
-        "Personal Income Tax Law art. 21a — voluntary pension contributions",
-        "https://purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=14"
+        "Serbian Tax Administration — consolidated Personal Income Tax Law",
+        "https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=1"
       ]
     ]
   },
@@ -2863,6 +2875,10 @@ export const pensionTypes = {
       "audit": "provisional"
     },
     "sources": [
+      [
+        "Slov-Lex — Income Tax Act 595/2003, § 9",
+        "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/"
+      ],
       [
         "Financial Administration — social-insurance pension exemption",
         "https://www.financnasprava.sk/sk/obcania/dane/dan-z-prijmov/obcania-sr-v-zahranici/_1"
@@ -3105,10 +3121,6 @@ export const pensionTypes = {
       [
         "Tax Code — personal income provisions",
         "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=115"
-      ],
-      [
-        "Tax Committee — 2025 Tax Code, personal income exemptions",
-        "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=115"
       ]
     ]
   },
@@ -3188,8 +3200,8 @@ export const pensionTypes = {
         "https://www.ird.gov.tt/pensioner"
       ],
       [
-        "Income Tax Act — employment and pension computation",
-        "https://ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf#page=25"
+        "Inland Revenue Division — Income Tax Act, ch. 75:01",
+        "https://www.ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf#page=25"
       ]
     ]
   },
@@ -3263,10 +3275,6 @@ export const pensionTypes = {
       [
         "Mejlis — Tax Code, official consolidated text, art. 187",
         "https://www.mejlis.gov.tm/single-code/10?lang=ru"
-      ],
-      [
-        "Tax Code art. 187(1)(b) — legislative reproduction",
-        "https://kanuntm.com/en/docs/salgytlar-hakynda-turkmenistanyn-bitewi-kanuny/ed/019fe07c-eb87-7ab2-aede-9e88abede3b2/?lang=ru"
       ]
     ]
   },
@@ -3346,12 +3354,12 @@ export const pensionTypes = {
         "https://www.gov.uk/guidance/how-your-state-pension-is-taxed"
       ],
       [
-        "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
-        "https://www.legislation.gov.uk/ukpga/2005/5/section/717"
-      ],
-      [
         "HMRC — purchased life annuities, exempt capital element",
         "https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual/iptm4300"
+      ],
+      [
+        "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
+        "https://www.legislation.gov.uk/ukpga/2005/5/section/717"
       ]
     ]
   },
@@ -3489,8 +3497,8 @@ export const pensionTypes = {
         "https://www.zra.org.zm/wp-content/uploads/2020/06/Practice-Note-Number-1-of-2020.pdf#page=65"
       ],
       [
-        "Constitution art. 188(2) — Cabinet Office publication (indexed; direct retrieval unavailable)",
-        "https://www.cabinet.gov.zm/newsite/wp-content/uploads/2024/01/THE-CONSTITUTION-OF-ZAMBIA.pdf#page=72"
+        "Parliament of Zambia — Constitution (Amendment) Act 2016, art. 188(2)",
+        "https://www.parliament.gov.zm/sites/default/files/documents/acts/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202.pdf"
       ]
     ]
   },

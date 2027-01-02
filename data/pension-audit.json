@@ -1233,8 +1233,8 @@
           "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/ostatni"
         },
         {
-          "label": "Social Security Administration — 2026 retiree guide",
-          "url": "https://www-in.cssz.cz/documents/20143/1045831/2026_P%C5%99%C3%ADru%C4%8Dka%20budouc%C3%ADho%20d%C5%AFchodce%20%282026%29_web.pdf/fb6f23b0-fdbd-4373-9a01-9d890865cfb9#page=36"
+          "label": "Czech Social Security Administration — 2026 retirement guide",
+          "url": "https://www.cssz.cz/documents/20143/1045831/2026_P%C5%99%C3%ADru%C4%8Dka%20budouc%C3%ADho%20d%C5%AFchodce%20%282026%29_web.pdf/fb6f23b0-fdbd-4373-9a01-9d890865cfb9"
         }
       ]
     },
@@ -1394,8 +1394,8 @@
       },
       "sources": [
         {
-          "label": "Official Gazette — Income Tax Law 91/2005, art. 12 pension and end-of-service exclusion",
-          "url": "https://asa.gov.eg/attach/665_law_91-2005.pdf#page=6"
+          "label": "Egyptian Tax Authority — Income Tax Law No. 91 of 2005, art. 12",
+          "url": "https://eta.gov.eg/sites/default/files/2024-03/law_no.91-2005.pdf"
         },
         {
           "label": "Income Tax Law 91/2005 art. 12 — reproduced English translation (indexed)",
@@ -1574,8 +1574,8 @@
           "url": "https://bofip.impots.gouv.fr/bofip/374-PGP.html/identifiant%3DBOI-RSA-PENS-10-20-20-20260810"
         },
         {
-          "label": "Tax Administration — retirement pensions",
-          "url": "https://www.impots.gouv.fr/particulier/pensions-de-retraite"
+          "label": "Service Public — declaring retirement pensions",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F415"
         }
       ]
     },
@@ -1641,6 +1641,10 @@
         }
       },
       "sources": [
+        {
+          "label": "German Income Tax Act, § 22 — pension and retirement plan income",
+          "url": "https://www.gesetze-im-internet.de/estg/__22.html"
+        },
         {
           "label": "Federal Finance Ministry — private and occupational retirement income",
           "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/wie-alterseinkuenfte-besteuert-werden.pdf?__blob=publicationFile&v=12#page=8"
@@ -2006,6 +2010,10 @@
       },
       "sources": [
         {
+          "label": "Ministry of Finance — Regulation 168/2023 on Article 21 withholding",
+          "url": "https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf"
+        },
+        {
           "label": "Directorate General of Taxes — PPh 21 withholding guide",
           "url": "https://www.pajak.go.id/sites/default/files/2024-01/Buku%20Cermat%20Pemotongan%20PPh%20Pasal%2021_0.pdf#page=83"
         }
@@ -2322,16 +2330,16 @@
       },
       "sources": [
         {
-          "label": "KRA — Income Tax Act, pension provisions",
-          "url": "https://ikesra.kra.go.ke/server/api/core/bitstreams/0264ad93-9f95-4850-9c2c-2bfed0663a94/content#page=41"
+          "label": "KRA — Income Tax Act 2026, § 8",
+          "url": "https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=35"
         },
         {
           "label": "KRA — 2025 gratuity exemption guidance",
           "url": "https://www.kra.go.ke/news-center/public-notices/2246-guidance-on-tax-exemption-on-payment-of-gratuity"
         },
         {
-          "label": "KRA — consolidated Income Tax Act 2026, First Schedule para. 53 and § 8(10)",
-          "url": "https://www.zd.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=100"
+          "label": "KRA — Income Tax Act 2026, First Schedule, para. 53",
+          "url": "https://www.kra.go.ke/images/publications/Income-Tax-Act-2026.pdf#page=100"
         },
         {
           "label": "Retirement Benefits Authority — 2024 amendments",
@@ -3437,6 +3445,10 @@
           "url": "https://lawphil.net/judjuris/juri2019/sep2019/gr_217910_2019.html"
         },
         {
+          "label": "Republic Act No. 4917 — Lawphil reproduction",
+          "url": "https://lawphil.net/statutes/repacts/ra1967/ra_4917_1967.html"
+        },
+        {
           "label": "Republic Act 4917 — private retirement plan",
           "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/20729"
         },
@@ -3729,12 +3741,12 @@
       },
       "sources": [
         {
-          "label": "Serbian Tax Administration — consolidated Personal Income Tax Law",
-          "url": "https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=1"
+          "label": "Serbian Ministry of Finance — Personal Income Tax Law (unofficial consolidation)",
+          "url": "https://mfin.gov.rs/sr/propisi-1/zakon-o-porezu-na-dohodak-gradjana-1"
         },
         {
-          "label": "Personal Income Tax Law art. 21a — voluntary pension contributions",
-          "url": "https://purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=14"
+          "label": "Serbian Tax Administration — consolidated Personal Income Tax Law",
+          "url": "https://www.purs.gov.rs/upload/media/2025/11/24/760462/Law_on_personal_income_tax.pdf#page=1"
         }
       ]
     },
@@ -3840,6 +3852,10 @@
         }
       },
       "sources": [
+        {
+          "label": "Slov-Lex — Income Tax Act 595/2003, § 9",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/"
+        },
         {
           "label": "Financial Administration — social-insurance pension exemption",
           "url": "https://www.financnasprava.sk/sk/obcania/dane/dan-z-prijmov/obcania-sr-v-zahranici/_1"
@@ -4163,10 +4179,6 @@
         {
           "label": "Tax Code — personal income provisions",
           "url": "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=115"
-        },
-        {
-          "label": "Tax Committee — 2025 Tax Code, personal income exemptions",
-          "url": "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf#page=115"
         }
       ]
     },
@@ -4273,8 +4285,8 @@
           "url": "https://www.ird.gov.tt/pensioner"
         },
         {
-          "label": "Income Tax Act — employment and pension computation",
-          "url": "https://ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf#page=25"
+          "label": "Inland Revenue Division — Income Tax Act, ch. 75:01",
+          "url": "https://www.ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.01-Income-Tax-Act--2024.pdf#page=25"
         }
       ]
     },
@@ -4375,10 +4387,6 @@
         {
           "label": "Mejlis — Tax Code, official consolidated text, art. 187",
           "url": "https://www.mejlis.gov.tm/single-code/10?lang=ru"
-        },
-        {
-          "label": "Tax Code art. 187(1)(b) — legislative reproduction",
-          "url": "https://kanuntm.com/en/docs/salgytlar-hakynda-turkmenistanyn-bitewi-kanuny/ed/019fe07c-eb87-7ab2-aede-9e88abede3b2/?lang=ru"
         }
       ]
     },
@@ -4490,12 +4498,12 @@
           "url": "https://www.gov.uk/guidance/how-your-state-pension-is-taxed"
         },
         {
-          "label": "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
-          "url": "https://www.legislation.gov.uk/ukpga/2005/5/section/717"
-        },
-        {
           "label": "HMRC — purchased life annuities, exempt capital element",
           "url": "https://www.gov.uk/hmrc-internal-manuals/insurance-policyholder-taxation-manual/iptm4300"
+        },
+        {
+          "label": "ITTOIA 2005, § 717 — purchased life annuity capital exemption",
+          "url": "https://www.legislation.gov.uk/ukpga/2005/5/section/717"
         }
       ]
     },
@@ -4678,8 +4686,8 @@
           "url": "https://www.zra.org.zm/wp-content/uploads/2020/06/Practice-Note-Number-1-of-2020.pdf#page=65"
         },
         {
-          "label": "Constitution art. 188(2) — Cabinet Office publication (indexed; direct retrieval unavailable)",
-          "url": "https://www.cabinet.gov.zm/newsite/wp-content/uploads/2024/01/THE-CONSTITUTION-OF-ZAMBIA.pdf#page=72"
+          "label": "Parliament of Zambia — Constitution (Amendment) Act 2016, art. 188(2)",
+          "url": "https://www.parliament.gov.zm/sites/default/files/documents/acts/Constitution%20of%20Zambia%20%20%28Amendment%29%2C%202016-Act%20No.%202.pdf"
         }
       ]
     },

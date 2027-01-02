@@ -25,7 +25,7 @@ const researchSourceHosts=new Set(["tax.gov.ae","www.irs.gov","www.ssa.gov","usc
 function researchSourceLink(label,raw){
   try{
     const url=new URL(raw);
-    if(url.protocol==="https:"&&!url.username&&!url.password&&researchSourceHosts.has(url.hostname))return '<a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+    if(url.protocol==="https:"&&!url.username&&!url.password&&researchSourceHosts.has(url.hostname))return '<a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'+alternateRecord(url);
   }catch{}
   return esc(label)+' (source URL unavailable)';
 }
@@ -41,7 +41,7 @@ const topicLinks={
   "Investment income":[["View NIIT records",monitorTopicUrl("NIIT / investment income")],["Social Security and payroll records",monitorTopicUrl("Social Security / payroll")],["IRS NIIT guidance","https://www.irs.gov/taxtopics/tc559"]],
   "Retirement and pensions":[["View foreign-tax/pension records",monitorTopicUrl("Foreign tax / pensions")],["Retirees by jurisdiction","retirees.html"]],
   "International agreements":[["View foreign-tax/treaty records",monitorTopicUrl("Foreign tax / pensions")],["IRS treaty texts","https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z"],["SSA agreements","https://secure.ssa.gov/poms.NSF/lnx/0201701005"]],
-  "Judicial and policy developments":[["View legislative records","monitor.html#tracked-records"],["U.S. Tax Court opinions","https://ustaxcourt.gov/find-an-opinion/"],["Federal Register","https://www.federalregister.gov/"]]
+  "Judicial and policy developments":[["View legislative records","monitor.html#tracked-records"],["U.S. Tax Court opinions","https://ustaxcourt.gov/find-an-opinion/"],["Federal Register","https://www.govinfo.gov/app/collection/FR"]]
 };
 const renderTopicLinks=t=>(topicLinks[t.title]||[["View monitoring records","monitor.html#tracked-records"]]).map(([label,url])=>'<a href="'+esc(url)+'"'+(url.startsWith("https:")?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+' →</a>').join("");
 // Trend profiles are editorial explanations, separate from automated record screening.
@@ -185,11 +185,28 @@ const officialPrint=new Map([
     "https://www.govinfo.gov/content/pkg/BILLS-119hr8463rds/html/BILLS-119hr8463rds.htm"
   ]
 ]);
+// Keep Congress.gov as the canonical record. Offer GPO's public copy alongside it.
+function alternateRecord(url){
+  if(url.hostname!=="www.congress.gov")return "";
+  const bill=url.pathname.match(/^\/bill\/(11[89])th-congress\/(house-bill|senate-bill|house-resolution)\/(\d+)$/);
+  const amendment=url.pathname.match(/^\/amendment\/119th-congress\/senate-amendment\/(709[5-9]|7143)$/);
+  let href,label;
+  if(bill){
+    const [,congress,kind,number]=bill;
+    const type={"house-bill":"hr","senate-bill":"s","house-resolution":"hres"}[kind];
+    href="https://www.govinfo.gov/bulkdata/BILLSTATUS/"+congress+"/"+type+"/BILLSTATUS-"+congress+type+number+".xml";
+    label="GovInfo status (XML)";
+  }else if(amendment){
+    href=amendment[1]==="7143"?"https://www.govinfo.gov/content/pkg/CREC-2026-12-18/pdf/CREC-2026-12-18-senate.pdf#page=55":"https://www.govinfo.gov/content/pkg/CREC-2026-12-15/html/CREC-2026-12-15-pt1-PgS6552-2.htm";
+    label=amendment[1]==="7143"?"Congressional Record (PDF, p. S6755)":"Congressional Record (pp. S6552–59)";
+  }else return "";
+  return ' · <a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
+}
 function sourceLink(raw,label="Official source ↗") {
   raw=officialPrint.get(raw)||raw;
   try {
     const u=new URL(raw);
-    if(u.protocol==="https:"&&allowedHosts.has(u.hostname)&&!u.username&&!u.password) return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+    if(u.protocol==="https:"&&allowedHosts.has(u.hostname)&&!u.username&&!u.password) return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`+alternateRecord(u);
   } catch {}
   return "";
 }
