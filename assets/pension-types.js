@@ -872,8 +872,8 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "Tax Department — individual tax return, pension categories",
-        "https://www.mof.gov.cy/mof/TAX/taxdep.nsf/All/C8DD43DCCF567503C2258DCE0045BFBD/%24file/TD_2023%20Income%20Tax%20Return%20for%20Individuals.pdf?OpenElement=#page=7"
+        "Tax Department — 2025 individual tax return guide, pensions and approved funds",
+        "https://www.gov.cy/media/sites/167/2026/06/Guide-for-completion-of-tax-return-2025.pdf"
       ],
       [
         "CyLaw — Income Tax Law 118(I)/2002, § 8, exemptions",
@@ -2250,12 +2250,12 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "Inland Revenue Department — Income Tax Act § 65, retirement payments (English translation)",
-        "https://ird.gov.np/public/pdf/255574382.pdf#page=62"
+        "Nepal Income Tax Act § 65 — retirement payments (government-hosted unofficial translation)",
+        "https://giwmscdnone.gov.np/media/pdf_upload/bp1_jhzhhbf.pdf#page=62"
       ],
       [
-        "Inland Revenue Department — Income Tax Act § 88, withholding (English translation)",
-        "https://ird.gov.np/public/pdf/255574382.pdf#page=79"
+        "Nepal Income Tax Act § 88 — withholding (government-hosted unofficial translation)",
+        "https://giwmscdnone.gov.np/media/pdf_upload/bp1_jhzhhbf.pdf#page=79"
       ]
     ]
   },
@@ -2592,6 +2592,10 @@ export const pensionTypes = {
       [
         "Ministry of Family, Labour and Social Policy — IKE withdrawals and tax relief",
         "https://www.gov.pl/web/rodzina/ike-najczesciej-zadawane-pytania"
+      ],
+      [
+        "Official IKE and IKZE Act, art. 34 — IKE withdrawal conditions",
+        "https://eli.gov.pl/api/acts/DU/2026/91/text/T/D20260091L.pdf#page=12"
       ]
     ]
   },

@@ -1193,8 +1193,8 @@
       },
       "sources": [
         {
-          "label": "Tax Department — individual tax return, pension categories",
-          "url": "https://www.mof.gov.cy/mof/TAX/taxdep.nsf/All/C8DD43DCCF567503C2258DCE0045BFBD/%24file/TD_2023%20Income%20Tax%20Return%20for%20Individuals.pdf?OpenElement=#page=7"
+          "label": "Tax Department — 2025 individual tax return guide, pensions and approved funds",
+          "url": "https://www.gov.cy/media/sites/167/2026/06/Guide-for-completion-of-tax-return-2025.pdf"
         },
         {
           "label": "CyLaw — Income Tax Law 118(I)/2002, § 8, exemptions",
@@ -3029,12 +3029,12 @@
       },
       "sources": [
         {
-          "label": "Inland Revenue Department — Income Tax Act § 65, retirement payments (English translation)",
-          "url": "https://ird.gov.np/public/pdf/255574382.pdf#page=62"
+          "label": "Nepal Income Tax Act § 65 — retirement payments (government-hosted unofficial translation)",
+          "url": "https://giwmscdnone.gov.np/media/pdf_upload/bp1_jhzhhbf.pdf#page=62"
         },
         {
-          "label": "Inland Revenue Department — Income Tax Act § 88, withholding (English translation)",
-          "url": "https://ird.gov.np/public/pdf/255574382.pdf#page=79"
+          "label": "Nepal Income Tax Act § 88 — withholding (government-hosted unofficial translation)",
+          "url": "https://giwmscdnone.gov.np/media/pdf_upload/bp1_jhzhhbf.pdf#page=79"
         }
       ]
     },
@@ -3479,6 +3479,10 @@
         {
           "label": "Ministry of Family, Labour and Social Policy — IKE withdrawals and tax relief",
           "url": "https://www.gov.pl/web/rodzina/ike-najczesciej-zadawane-pytania"
+        },
+        {
+          "label": "Official IKE and IKZE Act, art. 34 — IKE withdrawal conditions",
+          "url": "https://eli.gov.pl/api/acts/DU/2026/91/text/T/D20260091L.pdf#page=12"
         }
       ]
     },

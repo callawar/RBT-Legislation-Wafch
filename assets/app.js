@@ -169,7 +169,24 @@ boot().catch(error=>{
   if($("#impactWatch")) $("#impactWatch").innerHTML='<p class="empty">Potential legislative impacts could not load. <a href="data/research.json">Open the research dataset directly.</a></p>';
 });
 const allowedHosts = new Set(["apnews.com","www.congress.gov","congress.gov","www.govinfo.gov","govinfo.gov","www.whitehouse.gov","www.taxpayeradvocate.irs.gov"]);
+// These Congress.gov XML titles cite earlier Congresses. Preserve the raw
+// observations in monitor.json and show the equivalent 119th Congress print.
+const officialPrint=new Map([
+  [
+    "https://www.congress.gov/119/bills/hr4346/BILLS-119hr4346rh.xml",
+    "https://www.govinfo.gov/content/pkg/BILLS-119hr4346rh/html/BILLS-119hr4346rh.htm"
+  ],
+  [
+    "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463rh.xml",
+    "https://www.govinfo.gov/content/pkg/BILLS-119hr8463rh/html/BILLS-119hr8463rh.htm"
+  ],
+  [
+    "https://www.congress.gov/119/bills/hr8463/BILLS-119hr8463rds.xml",
+    "https://www.govinfo.gov/content/pkg/BILLS-119hr8463rds/html/BILLS-119hr8463rds.htm"
+  ]
+]);
 function sourceLink(raw,label="Official source ↗") {
+  raw=officialPrint.get(raw)||raw;
   try {
     const u=new URL(raw);
     if(u.protocol==="https:"&&allowedHosts.has(u.hostname)&&!u.username&&!u.password) return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;

@@ -804,7 +804,7 @@
         },
         {
           "label": "IRS — U.S. rental property",
-          "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens-real-property-located-in-the-us"
+          "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens-income-from-real-property-located-in-the-us"
         }
       ]
     },
@@ -1056,8 +1056,8 @@
           "url": "https://www.govinfo.gov/content/pkg/CCAL-119hcal-2026-12-28/html/CCAL-119hcal-2026-12-28-pt9.htm"
         },
         {
-          "label": "IRS — foreign account reporting",
-          "url": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"
+          "label": "IRS — Form 8938 and FBAR reporting requirements",
+          "url": "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
         },
         {
           "label": "H.R. 11496, §§ 2–5",

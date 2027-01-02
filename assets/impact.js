@@ -1,5 +1,5 @@
 import {treatyDetail,crossBorderPensions,treatyPensionGuide} from "./jurisdiction-treaties.js?v=20270101";
-import {pensionTypes} from "./pension-types.js?v=20270102-links";
+import {pensionTypes} from "./pension-types.js?v=20270102-audit";
 export const pensionKinds={private:"Private / personal",government:"Government / public",occupational:"Occupational / employer"};
 const pensionKeys=Object.keys(pensionKinds);
 const selectedKinds=type=>pensionKeys.includes(type)?[type]:pensionKeys;
@@ -37,7 +37,10 @@ const links = {
   pensionRates: ["IRS treaty tables: pensions and annuities",IRS+"individuals/international-taxpayers/tax-treaty-tables"],
   irelandTE: ["Treasury: Ireland treaty technical explanation",IRS+"pub/irs-trty/iretech.pdf"],
   withholding: ["IRS: nonresident withholding",IRS+"individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens"],
-  nonresident: ["IRS: nonresident income rules",IRS+"individuals/international-taxpayers/nonresident-aliens-exclusions-from-income"],
+  nonresident: ["IRS: taxation of nonresident aliens",IRS+"individuals/international-taxpayers/taxation-of-nonresident-aliens"],
+  exclusions: ["IRS: nonresident income exclusions",IRS+"individuals/international-taxpayers/nonresident-aliens-exclusions-from-income"],
+  sourcing: ["IRS: sources of income",IRS+"individuals/international-taxpayers/nonresident-aliens-sourcing-of-income"],
+  realty: ["IRS: U.S. rental property",IRS+"individuals/international-taxpayers/nonresident-aliens-income-from-real-property-located-in-the-us"],
   niit: ["IRS: NIIT rules",IRS+"newsroom/questions-and-answers-on-the-net-investment-income-tax"],
   niitCode: ["26 U.S.C. § 1411","https://uscode.house.gov/us/usc/119-120/t26/s1411/"],
 };
@@ -330,7 +333,7 @@ export function evaluateProfile(p={}) {
     "Foreign earnings are within the U.S. worldwide tax base. Eligible taxpayers can use the foreign earned income exclusion, foreign housing relief, and/or limited foreign tax credits. Filing can remain necessary even when no federal income tax is due.",
     "Foreign-source earnings generally fall outside federal income taxation after an effective nonresident election, except income subject to special rules or effectively connected with a U.S. trade or business. Foreign income tax still applies under local law.",
     "Compare actual residual U.S. tax after existing relief, work location and income source. U.S. payroll and self-employment taxes are a separate question.",
-    "I.R.C. §§ 61, 901, 911.","H.R. 11496 § 2(a), proposed I.R.C. § 900(a)(1), (4); I.R.C. §§ 871–872.",[links.current,links.pub54,links.nonresident]);
+    "I.R.C. §§ 61, 901, 911.","H.R. 11496 § 2(a), proposed I.R.C. § 900(a)(1), (4); I.R.C. §§ 871–872.",[links.current,links.pub54,links.sourcing,links.nonresident]);
   if(p.employment==="self"||income.has("foreign-work")) {
     const agreement=country&&country!=="unknown"&&country!=="other-no-treaty"?(totalization.includes(country)?tName+" has a Social Security totalization agreement. ":"The referenced SSA list does not show an agreement with "+tName+". "):"Check the SSA agreement list. ";
     add("social-insurance","check","Payroll and self-employment taxes",
@@ -343,7 +346,7 @@ export function evaluateProfile(p={}) {
     "U.S.-source income remains part of worldwide taxable income, with normal individual tax rules, deductions and any applicable treaty relief. Rental and investment gains generally require reporting.",
     "U.S.-source or effectively connected income can remain taxable under nonresident rules. Some passive payments face gross-income withholding unless reduced by treaty or statute. U.S. real estate is exempt from the proposed deemed sale, not automatically from later taxes.",
     "Identify dividends, interest, business income, rent and real-estate gains separately; check withholding and filing requirements.",
-    "I.R.C. §§ 1, 61, 1001.","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(a)(1), 900A(d)(1)(E); I.R.C. §§ 871–872, 897.",[links.current,links.nonresident,links.withholding]);
+    "I.R.C. §§ 1, 61, 1001.","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(a)(1), 900A(d)(1)(E); I.R.C. §§ 871–872, 897.",[links.current,links.nonresident,links.realty,links.withholding]);
   if(income.has("social-security")) {
     const ssText=socialSecurityExempt.includes(country)?tName+" is among the jurisdictions IRS Publication 915 identifies for treaty exemption of nonresident recipients' U.S. Social Security. If treaty conditions and the proposed waiver apply, U.S. tax on benefits could be eliminated.":
     country==="Switzerland"?"IRS Publication 915 identifies a 15% rate on total U.S. Social Security benefits for nonresident recipients who qualify as Swiss residents under the treaty. Confirm its application to an elector.":
@@ -382,13 +385,13 @@ export function evaluateProfile(p={}) {
       "Worldwide interest, dividends, gains and rents generally enter U.S. taxable income. "+niitText+" IRS guidance generally does not allow foreign tax credits against NIIT; the proposal leaves the NIIT credit question unresolved for citizens remaining on CBT.",
       "Foreign-source investment income generally falls outside the nonresident income-tax base; U.S.-source income and special asset rules can remain taxable. I.R.C. § 1411(e)(1) excludes ordinary nonresident aliens; the introduced bill's classification points toward NIIT relief for qualifying electors, subject to exceptions and implementation. The proposed deemed sale may separately recognize gains.",
       "Compare actual regular tax, NIIT, foreign tax credits, asset sourcing and transition gains. Do not infer relief from all investment tax or from local taxation.",
-      "I.R.C. §§ 61, 901, 1411.","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(a)(1), (4), (7), 900A; I.R.C. § 1411(e)(1).",[links.niit,links.niitCode,links.niitCredit,links.nonresident]);
+      "I.R.C. §§ 61, 901, 1411.","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(a)(1), (4), (7), 900A; I.R.C. § 1411(e)(1).",[links.niit,links.niitCode,links.niitCredit,links.nonresident,links.exclusions]);
   }
   if(income.has("foreign-rent")||assets.has("foreign-rental")) add("foreign-rental","check","Overseas rental property",
     "Foreign rental profits and gains generally fall within U.S. worldwide taxation. Expenses, depreciation, basis adjustments and limited foreign tax credits can affect the U.S. liability.",
     "Foreign-source rent generally follows the nonresident framework, but foreign real estate outside the main-home exception may remain subject to U.S.-person treatment as nonmarketable property, with annual reporting or an item-specific deemed-sale election. No automatic exemption for all rental assets.",
     "Confirm property use and source, basis, local tax, nonmarketable classification and continuing reporting.",
-    "I.R.C. §§ 61(a)(5), 167–168, 901, 1001.","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(e), 900A(d)(1)(F)–(G), (d)(5).",[links.current,links.nonresident]);
+    "I.R.C. §§ 61(a)(5), 167–168, 901, 1001.","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(e), 900A(d)(1)(F)–(G), (d)(5).",[links.current,links.sourcing,links.nonresident]);
   if(assets.has("home")) add("home","check","Overseas main home",
     "The U.S. generally taxes a realized gain on a home sale, including an overseas home. Existing principal-residence gain exclusions may apply if statutory conditions are satisfied. Remaining on CBT alone does not trigger a deemed sale of your home.",
     "The introduced bill excludes a foreign principal residence from the deemed sale if owned and used as the main home for at least three of the preceding five years, measured at the valuation date. A recently acquired or second home does not automatically qualify for that exception. Other property rules may apply.",
