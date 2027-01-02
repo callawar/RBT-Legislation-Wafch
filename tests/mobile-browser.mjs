@@ -7,6 +7,14 @@ import { resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+// Optional read-only link audit in the browser job, without repository credentials.
+if(process.env.GITHUB_EVENT_NAME==="push" && process.env.GITHUB_EVENT_PATH){
+ const event=JSON.parse(await fs.readFile(process.env.GITHUB_EVENT_PATH,"utf8"));
+ if(event.head_commit?.message?.includes("[source-links]")){
+   const {execFileSync}=await import('node:child_process');
+   execFileSync("python3",["tests/source-links.py"],{stdio:"inherit",env:{PATH:process.env.PATH}});
+ }
+}
 const root=fileURLToPath(new URL('..',import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml'};
 const server=createServer(async(req,res)=>{
