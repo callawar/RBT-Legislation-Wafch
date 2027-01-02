@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulCheck": "2027-01-02T00:36:07Z",
+  "lastSuccessfulCheck": "2027-01-02T02:38:45Z",
   "coverage": {
-    "from": "2027-01-01T21:34:53Z",
-    "through": "2027-01-02T00:36:07Z",
+    "from": "2027-01-01T22:36:07Z",
+    "through": "2027-01-02T02:38:45Z",
     "congresses": [
       118,
       119
@@ -11,12 +11,12 @@
     "statistics": {
       "billRecordsScreened": 395,
       "amendmentRecordsScreened": 1,
-      "textVersionsScreened": 1040,
-      "recordsWithUnavailableText": 44,
+      "textVersionsScreened": 1041,
+      "recordsWithUnavailableText": 43,
       "recordsMatched": 37,
       "govInfoPackages": 0
     },
-    "requestCount": 1881,
+    "requestCount": 1965,
     "initialLookbackDays": 7,
     "catchingUp": false
   },
@@ -9848,13 +9848,13 @@
     }
   ],
   "lastAttempt": {
-    "checkedAt": "2027-01-02T00:36:07Z",
+    "checkedAt": "2027-01-02T02:38:45Z",
     "status": "complete",
     "errorCount": 0,
     "errors": [],
     "attemptedWindow": {
-      "from": "2027-01-01T21:34:53Z",
-      "through": "2027-01-02T00:36:07Z",
+      "from": "2027-01-01T22:36:07Z",
+      "through": "2027-01-02T02:38:45Z",
       "congresses": [
         118,
         119
@@ -9862,500 +9862,759 @@
       "statistics": {
         "billRecordsScreened": 395,
         "amendmentRecordsScreened": 1,
-        "textVersionsScreened": 1040,
-        "recordsWithUnavailableText": 44,
+        "textVersionsScreened": 1041,
+        "recordsWithUnavailableText": 43,
         "recordsMatched": 37,
         "govInfoPackages": 0
       },
-      "requestCount": 1881,
+      "requestCount": 1965,
       "initialLookbackDays": 7,
       "catchingUp": false
     }
   },
   "pendingText": {
     "bill/119/s/1": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s1is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/10": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s10is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/10"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/10",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/3": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s3is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/4": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s4is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/6061": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s6061is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6061"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6061",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/6086": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s6086is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6086"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6086",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/6087": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s6087is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6087"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6087",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/s/7": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119s7is": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/7"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/7",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
-    },
-    "amendment/119/samdt/7114": {
-      "unavailableText": [
-        {
-          "type": "Official text has not been supplied",
-          "date": null,
-          "sourceUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/7114"
-        }
-      ],
-      "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11590": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11590ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11590"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11590",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11610": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11610ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11610"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11610",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/1520": {
+      "checks": {
+        "congress": "listed",
+        "PLAW-119publ163": "not-listed"
+      },
       "unavailableText": [
         {
           "type": "Public Law",
           "date": "2026-12-13",
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1520"
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ163/html/PLAW-119publ163.htm",
+          "reason": "retrieval-failed",
+          "formats": [],
+          "attempts": [
+            "fetch-failed",
+            "fetch-failed"
+          ]
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/185": {
+      "checks": {
+        "congress": "listed",
+        "PLAW-119publ164": "not-listed"
+      },
       "unavailableText": [
         {
           "type": "Public Law",
           "date": "2026-12-18",
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ164/html/PLAW-119publ164.htm",
+          "reason": "retrieval-failed",
+          "formats": [],
+          "attempts": [
+            "fetch-failed",
+            "fetch-failed"
+          ]
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/2347": {
+      "checks": {
+        "congress": "listed",
+        "PLAW-119publ155": "not-listed"
+      },
       "unavailableText": [
         {
           "type": "Public Law",
           "date": "2026-12-04",
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347"
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ155/html/PLAW-119publ155.htm",
+          "reason": "retrieval-failed",
+          "formats": [],
+          "attempts": [
+            "fetch-failed",
+            "fetch-failed"
+          ]
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/10768": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr10768ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10768"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10768",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11625": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11625ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11625"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11625",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11626": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11626ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11626"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11626",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11627": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11627ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11627"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11627",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11628": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11628ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11628"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11628",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11629": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11629ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11629"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11629",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11630": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11630ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11630"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11630",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11631": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11631ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11631"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11631",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11632": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11632ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11632"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11632",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11633": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11633ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11633"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11633",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11634": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11634ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11634"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11634",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11635": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11635ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11635"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11635",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11636": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11636ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11636"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11636",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11637": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11637ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11637"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11637",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11638": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11638ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11638"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11638",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11639": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11639ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11639"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11639",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11640": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11640ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11640"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11640",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11641": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11641ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11641"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11641",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11642": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11642ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11642"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11642",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11643": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11643ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11643"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11643",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11644": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11644ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11644"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11644",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11645": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11645ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11645"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11645",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11646": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11646ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11646"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11646",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11647": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11647ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11647"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11647",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11648": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11648ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11648"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11648",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11649": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11649ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11649"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11649",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11650": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11650ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11650"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11650",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hr/11651": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hr11651ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11651"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11651",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hres/1712": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hres1712ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1712"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1712",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     },
     "bill/119/hres/1713": {
+      "checks": {
+        "congress": "empty",
+        "govInfoRelated": "not-listed",
+        "BILLS-119hres1713ih": "not-listed"
+      },
       "unavailableText": [
         {
-          "type": "Official text has not been supplied",
+          "type": "No text version located",
           "date": null,
-          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1713"
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1713",
+          "reason": "no-version-listed"
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T00:36:07Z"
+      "lastAttemptAt": "2027-01-02T02:38:45Z"
     }
   },
   "retryInventoryPending": false,
@@ -10383,5 +10642,16 @@
       "additionalSourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4584enr/html/BILLS-119hr4584enr.htm",
       "description": "The White House confirmed enactment. Section 16 adds the citation to 25 U.S.C. § 5323(e)(2) in I.R.C. § 3121(b)(5)(B)(i)(V). It creates no general change to payroll taxes for Americans abroad."
     }
-  ]
+  ],
+  "recoveredTexts": {
+    "amendment/119/samdt/7114": {
+      "checkedAt": "2027-01-02T02:38:45Z",
+      "checks": {
+        "congress": "empty"
+      },
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/CREC-2026-12-16/html/CREC-2026-12-16-pt1-PgS6619.htm"
+      ]
+    }
+  }
 }
