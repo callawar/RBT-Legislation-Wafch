@@ -463,8 +463,8 @@ export const pensionTypes = {
         "https://agm.gov.bz/uploads/laws/63976e6032352_Cap_55_Income_and_Business_Tax_Act.pdf#page=20"
       ],
       [
-        "Income and Business Tax Act — gross income",
-        "https://bts.gov.bz/wp-content/uploads/2020/06/Cap-55-Income-and-Business-Tax-Act.pdf#page=15"
+        "Income and Business Tax Act, cap. 55, § 5(1)(c) — pensions and annuities",
+        "https://agm.gov.bz/uploads/laws/63976e6032352_Cap_55_Income_and_Business_Tax_Act.pdf#page=16"
       ]
     ]
   },

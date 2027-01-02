@@ -1,9 +1,9 @@
 """Read-only source audit. Run from the repository root with Python 3."""
-import concurrent.futures, hashlib, html, ipaddress, json, re, socket, ssl, subprocess, shutil, threading
+import concurrent.futures, gzip, hashlib, html, io, ipaddress, json, re, socket, subprocess, shutil, threading
 from pathlib import Path
 from urllib.parse import urlsplit, urldefrag, quote, urljoin
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from collections import defaultdict
 
 def inventory():
@@ -46,6 +46,8 @@ def get(url):
                 url=urldefrag(urljoin(url,e.headers['Location']))[0]
                 continue
             return str(e.code),''
+        if body.startswith(b'\x1f\x8b'):
+            body=gzip.GzipFile(fileobj=io.BytesIO(body)).read(1_000_000)
         if body.startswith(b'%PDF'):
             title='PDF'
             if shutil.which('pdftotext') and len(body)<1000000:
@@ -58,6 +60,8 @@ def get(url):
             if re.search(r'bot verification|request access|captcha|access denied|just a moment|security check|request rejected|robot check|attention required|forbidden',title[:100],re.I):return 'gate',title
             if re.search(r'not found|no longer available|404 error|page missing|page unavailable',title[:100],re.I):return 'soft404',title
             if not body:return 'empty',''
+            if re.search('maintenance|temporarily unavailable',title[:100],re.I):return 'maintenance',title
+            if urlsplit(initial).path.rstrip('/').lower().endswith('.pdf'):return 'check-format',title
         return ('redirect' if initial!=url else 'ok'),(url[:135]+' ' if initial!=url else '')+' '.join(title.split())[:95]
     return 'loop',''
 
@@ -68,7 +72,7 @@ def check(url):
             status=type(getattr(e,'reason',e)).__name__
             title=''
     key=hashlib.sha256(url.encode()).hexdigest()[:12]
-    print('SOURCE',key,status,' '.join(title.split())[:220].replace('::','-'),flush=True)
+    print('SOURCE',key,status, ' '.join(title.split())[:220].replace('::','-'),flush=True)
 if __name__=='__main__':
     urls=inventory()
     for u in urls:print('URLKEY',hashlib.sha256(u.encode()).hexdigest()[:12],u,flush=True)

@@ -1,5 +1,5 @@
 import {treatyDetail,crossBorderPensions,treatyPensionGuide} from "./jurisdiction-treaties.js?v=20270101";
-import {pensionTypes} from "./pension-types.js?v=20270102-audit";
+import {pensionTypes} from "./pension-types.js?v=20270102-belize";
 export const pensionKinds={private:"Private / personal",government:"Government / public",occupational:"Occupational / employer"};
 const pensionKeys=Object.keys(pensionKinds);
 const selectedKinds=type=>pensionKeys.includes(type)?[type]:pensionKeys;
