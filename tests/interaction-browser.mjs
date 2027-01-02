@@ -187,6 +187,25 @@ try {
     await visibleBelowMast(page,'#watch-topics');
 
     await ready(page,'monitor');
+    const trends=page.locator('#trendSignals .trend-signals a');
+    await visible(page,'#trendSignals .trend-signals a');
+    assert.equal(await trends.count(),8);
+    for(let i=0;i<8;i++){
+      const link=trends.nth(i);
+      const label=await link.locator('span').innerText();
+      const total=parseInt(await link.locator('small').first().innerText(),10)||0;
+      await link.click();
+      await focusIs(page,'#recordHeading');
+      assert.equal(await page.locator('#recordHeading').innerText(),label);
+      assert.equal(await page.locator('#monitorCount').innerText(),Math.min(15,total)+' of '+total+' tracked records');
+      assert.equal(await link.getAttribute('aria-current'),'true');
+      const topic=new URL(page.url()).searchParams.get('topic');
+      for(const content of await page.locator('#monitorRecords .monitor-record-topics').allTextContents())assert.ok(content.includes(topic));
+    }
+    await page.reload();
+    await focusIs(page,'#recordHeading');
+    await page.locator('#clearTopic').click();
+    assert.equal(await page.locator('#recordHeading').innerText(),'Legislative screening candidates');
     await page.locator('#monitorAll').check();
     const records=page.locator('#monitorRecords .monitor-record');
     await visible(page,'#monitorRecords .monitor-record');

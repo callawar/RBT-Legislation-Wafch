@@ -186,7 +186,13 @@ function loadMonitor(){
     const stale=lag===null||lag>=6;
     const pendingCount=m.pendingText&&!m.retryInventoryPending?Object.keys(m.pendingText).length:null;
     const coverageLabel=through?'<p><strong>Incremental screening through:</strong> '+esc(friendlyTime(through))+(lag!==null?' · '+lag+' hours behind current time':'')+'. This is the discovery window cutoff, not a guarantee that all texts were available. Later separately tracked records can appear below.</p>':'<p>Incremental screening coverage has not yet been established.</p>';
-    const gaps=pendingCount===null?(stats?.recordsWithUnavailableText?'<p><strong>Text gaps:</strong> '+esc(stats.recordsWithUnavailableText)+' records lacked text in the last completed screening pass; the full retry backlog has not yet been inventoried.</p>':''):(pendingCount?'<p><strong>Outstanding text retries:</strong> '+esc(pendingCount)+' records still lack one or more official texts. These are retried automatically; source publication and indexing delays remain possible.</p>':'<p>No pending text retries recorded. Delayed indexing and out-of-window records remain limitations.</p>');
+    const retryLabels={"no-version-listed":"No version listed","lookup-failed":"Source lookup incomplete","retrieval-failed":"Text retrieval failed","pdf-only":"PDF listed without readable text","no-supported-format":"No supported format","law-text-pending":"Public-law text pending","unknown":"Unclassified"};
+    const reasons=Object.values(m.pendingText||{}).map(gap=>{
+      const codes=gap.unavailableText.map(v=>v.reason||"unknown");
+      return ["retrieval-failed","lookup-failed","pdf-only","no-supported-format","law-text-pending","no-version-listed"].find(code=>codes.includes(code))||"unknown";
+    });
+    const retrySummary=Object.entries(retryLabels).map(([k,label])=>[label,reasons.filter(v=>v===k).length]).filter(([,n])=>n).map(([label,n])=>label+": "+n).join(" · ");
+    const gaps=pendingCount===null?(stats?.recordsWithUnavailableText?'<p><strong>Text gaps:</strong> '+esc(stats.recordsWithUnavailableText)+' records lacked text in the last completed screening pass; the full retry backlog has not yet been inventoried.</p>':''):(pendingCount?'<p><strong>Outstanding text retries:</strong> '+esc(pendingCount)+' records awaiting full screening. '+esc(retrySummary)+'. A missing listing can reflect publication or indexing delays. The monitor retries these records automatically.</p>':'<p>No pending text retries recorded. Delayed indexing and out-of-window records remain limitations.</p>');
     const attempt=m.lastAttempt;
     const summary=coverage?'<p>Last successful window check: '+esc(friendlyTime(m.lastSuccessfulCheck))+'</p><p>Last completed discovery window: '+esc(friendlyTime(coverage.from))+' – '+esc(friendlyTime(coverage.through))+'</p><p>Last completed screening pass, including date-window discoveries, tracked records and retries: '+esc(stats.billRecordsScreened)+' bill records and '+esc(stats.amendmentRecordsScreened)+' amendment records screened · '+esc(stats.textVersionsScreened)+' text versions checked · '+esc(stats.recordsWithUnavailableText)+' records lacked text in that pass.</p>':'';
     if($("#monitorState")) $("#monitorState").innerHTML=attempt?.status==="incomplete"?`<div class="monitor-state pending"><strong>Latest source check incomplete</strong><p>Attempted: ${esc(friendlyTime(attempt.checkedAt))} · ${esc(attempt.errorCount)} collection issue(s). Previously verified observations and any completed checkpoints are shown below. Coverage cursor unchanged for the failed window.</p>${coverageLabel}${gaps}${summary}<details class="compact-disclosure"><summary><span class="compact-disclosure-label">Source coverage limitations</span></summary><div class="compact-disclosure-body"><ul>${(attempt.errors||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div></details></div>`:coverage?`<div class="monitor-state ${stale||coverage.catchingUp||pendingCount||stats?.recordsWithUnavailableText?"pending":""}"><strong>${stale?"Screening incomplete — coverage behind":coverage.catchingUp?"Screening catching up":pendingCount||stats?.recordsWithUnavailableText?"Screening current — official text gaps remain":"Source window screening current"}</strong>${coverageLabel}${gaps}${summary}</div>`:
@@ -222,23 +228,25 @@ function loadMonitor(){
       if(r.textVersions.some(matches))return latestVersions(r).length && (latestVersions(r).some(v=>/enrolled bill|enr$/i.test(v.type||""))||r.textVersions.filter(matches).every(v=>v.date))?"Historical only":"Version unclear";
       return "Other screening";
     };
+    const topicNames={};
     if($("#trendSignals")) {
       // Count distinct official records, not keyword hits, text versions or duplicated actions.
       // A category count is a navigation aid, never proof of an increasing policy trend.
       const screened=items.filter(relevant);
       const labels={"RBT / CBT":"Worldwide income and RBT eligibility","FATCA / FBAR":"Banking and reporting","NIIT / investment income":"Investment surtaxes","Social Security / payroll":"Social Security and payroll","Foreign tax / pensions":"Pensions and double taxation","Capital gains / asset transfers":"Asset sales and currency","Foreign business / investments":"Foreign funds and businesses","Households / estate and gift":"Households and inheritance"};
-      $("#trendSignals").innerHTML=`<p class="panel-note">Totals include the full archive. Latest text means the enrolled version or the latest dated text on file. Historical matches occur only in earlier versions. Other screening includes metadata and tracked topics. Counts indicate review candidates, not confirmed trends or changes in law. ${m.screeningVersion>=3?"Expanded screening applies to records checked under the new rules; older records may retain earlier classifications.":"Expanded screening is configured; this snapshot predates it."} See the coverage status above.</p><div class="trend-signals">${monitorCategories.map(t=>{const candidates=screened.filter(r=>r.topics.includes(t));const n=candidates.length;const latest=candidates.map(r=>r.latestAction?.date).filter(Boolean).sort().at(-1);return `<a href="${esc(monitorTopicUrl(t))}"><span>${esc(labels[t]||t)}</span><small>${n?n+" screened "+(n===1?"record":"records"):"No stored matches yet"}</small>${n?`<small>${["Latest text","Historical only","Version unclear","Other screening"].map(k=>[k,candidates.filter(r=>matchClass(r,t)===k).length]).filter(([k,num])=>num||k==="Latest text").map(([k,num])=>k+": "+num).join(" · ")}</small>`:""}${latest?`<small>Latest recorded action: ${esc(latest)}</small>`:""}</a>`;}).join("")}</div>`;
+      Object.assign(topicNames,labels);
+      $("#trendSignals").innerHTML=`<p class="panel-note">Select a topic to see its screened records, including earlier versions. Latest text means the enrolled version or the latest dated text on file. Historical matches occur only in earlier versions. Other screening includes metadata and tracked topics. Counts indicate review candidates, not confirmed trends or changes in law. ${m.screeningVersion>=3?"Expanded screening applies to records checked under the new rules; older records may retain earlier classifications.":"Expanded screening is configured; this snapshot predates it."} See the coverage status above.</p><div class="trend-signals">${monitorCategories.map(t=>{const candidates=screened.filter(r=>r.topics.includes(t));const n=candidates.length;const latest=candidates.map(r=>r.latestAction?.date).filter(Boolean).sort().at(-1);return `<a href="${esc(monitorTopicUrl(t))}"><span>${esc(labels[t]||t)}</span><small>${n?n+" screened "+(n===1?"record":"records"):"No stored matches yet"}</small>${n?`<small>${["Latest text","Historical only","Version unclear","Other screening"].map(k=>[k,candidates.filter(r=>matchClass(r,t)===k).length]).filter(([k,num])=>num||k==="Latest text").map(([k,num])=>k+": "+num).join(" · ")}</small>`:""}${latest?`<small>Latest recorded action: ${esc(latest)}</small>`:""}</a>`;}).join("")}</div>`;
     }
     const events=m.events.filter(e=>m.records[e.recordId]&&relevant(m.records[e.recordId])).slice(0,20);
     const reviewed=(m.reviewedEvents||[]).filter(e=>e.kind==="verified-enactment"&&m.records[e.recordId]&&relevant(m.records[e.recordId])).map(e=>`<article class="monitor-event"><time>White House announcement · ${esc(e.sourceDate)}</time><h4>${esc(e.title)}</h4><p>${esc(e.description)}</p>${sourceLink(e.sourceUrl,"White House ↗")} · ${sourceLink(e.additionalSourceUrl,e.recordId==="bill/119/hr/4584"?"Enrolled § 16 ↗":"National Taxpayer Advocate ↗")}</article>`).join("");
     $("#monitorEvents").innerHTML=reviewed+(events.length?events.map(e=>`<article class="monitor-event"><time>Observed ${esc(friendlyTime(e.observedAt))} ${e.sourceDate?" · source date "+esc(e.sourceDate):""}</time><h4>${esc(e.title)}</h4><p>${esc(e.kind==="first-observed"?"First observation":e.kind==="official-action"?"Official action":"Text version")} · ${esc(e.description)}</p>${e.previous?.text?`<p>Previous recorded action: ${esc(e.previous.text)}</p>`:""}${sourceLink(e.sourceUrl)}</article>`).join(""):'<p>No source observations available yet.</p>');
     let shown=15;
-    const initialTopic=new URLSearchParams(globalThis.location?.search||"").get("topic");
-    if(monitorCategories.includes(initialTopic))$("#monitorSearch").value=initialTopic;
+    let topic="";
+    const readTopic=()=>new URLSearchParams(globalThis.location?.search||"").get("topic")||"";
     const renderMonitorRecords=(append=false)=>{
       const term=$("#monitorSearch").value.trim().toLowerCase();
       const category=monitorCategories.find(t=>t.toLowerCase()===term);
-      const found=items.filter(r=>($("#monitorAll")?.checked||relevant(r))&&(category?r.topics.includes(category):JSON.stringify(r).toLowerCase().includes(term)));
+      const found=items.filter(r=>(!topic||r.topics.includes(topic))&&($("#monitorAll")?.checked||relevant(r))&&(category?r.topics.includes(category):JSON.stringify(r).toLowerCase().includes(term)));
       $("#monitorCount").textContent=`${Math.min(shown,found.length)} of ${found.length} tracked records`;
       const records=$("#monitorRecords");
       const offset=append?records.querySelectorAll(".monitor-record").length:0;
@@ -253,7 +261,37 @@ function loadMonitor(){
     $("#monitorSearch").addEventListener("input",()=>{shown=15;renderMonitorRecords()});
     $("#monitorAll")?.addEventListener("change",()=>{shown=15;renderMonitorRecords()});
     $("#monitorMore").addEventListener("click",()=>{shown+=15;renderMonitorRecords(true)});
-    renderMonitorRecords();
+    const selectTopic=(value,move)=>{
+      topic=monitorCategories.includes(value)?value:"";
+      shown=15;
+      $("#monitorSearch").value="";
+      $("#monitorSearch").placeholder=topic?"Search within this topic":"Bill, topic, or text";
+      $("#monitorAll").checked=false;
+      $("#recordHeading").textContent=topic?topicNames[topic]:"Legislative screening candidates";
+      $("#clearTopic").hidden=!topic;
+      for(const a of document.querySelectorAll("#trendSignals .trend-signals a")){
+        if(topic&&a.getAttribute("href")===monitorTopicUrl(topic))a.setAttribute("aria-current","true");
+        else a.removeAttribute("aria-current");
+      }
+      renderMonitorRecords();
+      if(move)focusRenderedFragment($("#recordHeading"));
+    };
+    const navigateTopic=value=>{
+      const href=value?monitorTopicUrl(value):"monitor.html#tracked-records";
+      if(value!==readTopic()||location.hash!=="#tracked-records")history.pushState(null,"",href);
+      selectTopic(value,true);
+    };
+    $("#trendSignals")?.addEventListener("click",event=>{
+      const link=event.target.closest?.(".trend-signals a");
+      if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      const value=new URL(link.href).searchParams.get("topic");
+      if(!monitorCategories.includes(value))return;
+      event.preventDefault();
+      navigateTopic(value);
+    });
+    $("#clearTopic").addEventListener("click",()=>navigateTopic(""));
+    globalThis.addEventListener?.("popstate",()=>selectTopic(readTopic(),location.hash==="#tracked-records"));
+    selectTopic(readTopic(),globalThis.location?.hash==="#tracked-records");
   }).catch(()=>{if($("#trendSignals"))$("#trendSignals").textContent="Screening snapshot unavailable; review the trend explanations in Sources & scope.";if($("#monitorState"))$("#monitorState").textContent="Monitoring snapshot unavailable. Reviewed research remains available independently.";else if($("#candidateStatus"))$("#candidateStatus").textContent="Automated record unavailable. The independently verified GPO House text remains available above.";});
 }
 

@@ -86,10 +86,13 @@ monitor.records.fixture={identifier:"H.R. fixture",title:"NIIT fixture",topics:[
 monitor.records.fixture2={identifier:"H.R. fixture2",title:"Unrelated fixture",topics:["RBT / CBT"],latestAction:{date:"2026-12-26",text:"Fixture"},textVersions:[],unavailableText:[],sourceUrl:"https://www.congress.gov/"};
 await import(new URL("../assets/app.js?topic-test",import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
-assert.equal($("#monitorSearch").value,"NIIT / investment income");
+assert.equal($("#recordHeading").textContent,"Investment surtaxes");
 assert.match($("#monitorRecords").innerHTML,/NIIT fixture/);
 assert.doesNotMatch($("#monitorRecords").innerHTML,/Unrelated fixture/);
 $("#monitorSearch").value="";$("#monitorSearch").events.input();
+assert.doesNotMatch($("#monitorRecords").innerHTML,/Unrelated fixture/);
+globalThis.history={pushState(){}};
+$("#clearTopic").click();
 assert.match($("#monitorRecords").innerHTML,/Unrelated fixture/);
 delete globalThis.location;
 console.log("PASS: scope links preselect actual monitor category, clear filter restores all records");
@@ -134,7 +137,7 @@ globalThis.location={search:"?topic="+encodeURIComponent("Capital gains / asset 
 monitor.records.trendfixture={identifier:"H.R. trendfixture",title:"Capital gains fixture",topics:["Capital gains / asset transfers"],latestAction:{date:"2026-12-26",text:"Fixture"},textVersions:[],unavailableText:[],sourceUrl:"https://www.congress.gov/",screeningVersion:3};
 await import(new URL("../assets/app.js?expanded-trend-test",import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
-assert.equal($("#monitorSearch").value,"Capital gains / asset transfers");
+assert.equal($("#recordHeading").textContent,"Asset sales and currency");
 assert.match($("#monitorRecords").innerHTML,/Capital gains fixture/);
 assert.doesNotMatch($("#monitorRecords").innerHTML,/NIIT fixture/);
 assert.equal(capitalTrendCount(),capitalTrendBefore+1);
