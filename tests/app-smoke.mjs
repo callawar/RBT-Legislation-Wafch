@@ -590,6 +590,9 @@ assert.equal(compareEstimatedCosts({cbtTax:"",cbtFees:0,rbtTax:0,rbtFees:0,once:
 assert.equal(compareEstimatedCosts({cbtTax:-1,cbtFees:0,rbtTax:0,rbtFees:0,once:0}).complete,false);
 assert.equal(compareEstimatedCosts({cbtTax:0,cbtFees:0,rbtTax:0,rbtFees:0,once:0}).fivePreference,"Equal");
 // On-page estimator must recompute from inputs; edits invalidate estimates.
+assert.equal(ap("#impactCitizen").value,"");
+ap("#impactCitizen").value="yes";
+ap("#impactCitizen").events.change();
 form.elements.country.value="Germany";form.elements.residence.value="yes";form.elements.days.value="low";form.elements.employment.value="private";form.elements.history.value="three";form.elements.foreignTax.value="positive";form.elements.transitionTax.value="zero";
 incomeBoxes.find(x=>x.value==="foreign-work").checked=true;
 assetBoxes.find(x=>x.value==="bank").checked=true;
