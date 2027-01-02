@@ -4,12 +4,16 @@ const fmtDate = date => new Intl.DateTimeFormat("en-US", {year:"numeric",month:"
 let selected = "All";
 let data;
 
+function issueProvision(item) {
+  return item.section.replace(/; review item \d+$/i,"");
+}
+
 function render() {
   const term = $("#search").value.trim().toLowerCase();
-  const entries = data.issues.filter(item => (selected === "All" || item.category === selected) && Object.entries(item).filter(([key])=>key!=="recommendation").map(([,value])=>value).join(" ").toLowerCase().includes(term));
+  const entries = data.issues.filter(item => (selected === "All" || item.category === selected) && [item.id,item.title,item.category,item.summary,issueProvision(item),item.impact].join(" ").toLowerCase().includes(term));
   $("#dataStatus").textContent = `${entries.length} of ${data.issues.length} issues`;
   $("#issuesList").innerHTML = entries.length ? entries.map(item =>
-    `<details class="trend-card issue" id="${esc(item.id)}"><summary><h3>${esc(item.title)}</h3><span class="issue-top"><span class="pill ${item.priority === "high" ? "high" : "review"}">${item.priority === "high" ? "Priority" : "Review"}</span><span class="category">${esc(item.category)}</span></span></summary><div class="details"><p class="issue-overview">${esc(item.summary)}</p><dl><dt>Provision</dt><dd>${esc(item.section)}</dd><dt>Consequence</dt><dd>${esc(item.impact)}</dd><dt>Record</dt><dd>${esc(item.id)} · ${esc(item.status)}</dd></dl><p>${researchSourceLink("Official introduced bill text",data.sources.find(s=>s.id===item.sourceId)?.url)}</p></div></details>`
+    `<details class="trend-card issue" id="${esc(item.id)}"><summary><h3>${esc(item.title)}</h3><span class="issue-top"><span class="category">${esc(item.category)}</span></span></summary><div class="details"><p class="issue-overview">${esc(item.summary)}</p><dl><dt>Provision</dt><dd>${esc(issueProvision(item))}</dd><dt>Consequence</dt><dd>${esc(item.impact)}</dd></dl><p>${researchSourceLink("Official introduced bill text",data.sources.find(s=>s.id===item.sourceId)?.url)}</p></div></details>`
   ).join("") : '<div class="empty">No issues match your search. Try another term or select All issues.</div>';
 }
 function timeline(items) {

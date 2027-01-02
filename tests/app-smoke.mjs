@@ -26,6 +26,15 @@ assert.match(htmlFile("assets/jurisdiction-treaties.js"),/treaty-france-pr2-1132
 const issuePage=fs.readFileSync(new URL("../issues.html",import.meta.url),"utf8");
 assert.doesNotMatch(issuePage,/class="stats"|id="(?:issueCount|highCount|topicCount)"|View topics and sources|Open analytical questions|Priority issues/);
 assert.match(issuePage,/id="dataStatus" role="status"/);
+assert.doesNotMatch($("#issuesList").innerHTML,/class="pill |<dt>Record|review item \d+|Open analytical question|Confirmed introduced text/i);
+assert.match($("#issuesList").innerHTML,/Identity verification and privacy/);
+for(const term of ["review item","Open analytical question","Confirmed introduced text"]){
+  $("#search").value=term;
+  $("#search").events.input();
+  assert.match($("#issuesList").innerHTML,/No issues match/);
+}
+$("#search").value="";
+$("#search").events.input();
 assert.equal(($("#topics").innerHTML.match(/class="topic-links"/g)||[]).length,data.topics.length);
 for(const topic of ["RBT / CBT","FATCA / FBAR","NIIT / investment income","Social Security / payroll","Foreign tax / pensions"])assert.ok($("#topics").innerHTML.includes("monitor.html?topic="+encodeURIComponent(topic)+"#tracked-records"));
 assert.match($("#topics").innerHTML,/ustaxcourt.gov\/find-an-opinion/);
