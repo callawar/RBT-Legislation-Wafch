@@ -262,7 +262,8 @@ for(const country of countries){
     assert.ok(["taxable","relief","mixed","exempt","unknown"].includes(c.local.status));
     assert.ok(c.sources.length>0);
     assert.ok(c.sources.every(([label,url])=>label && url.startsWith("https://")));
-    assert.match(c.rbt,/valid election/);
+    assert.match(c.rbt,/elect RBT and qualify as a nonresident/);
+    assert.doesNotMatch(c.rbt,/\bvalid\b|only reason the United States can tax/i);
     assert.match(c.residual,/Trustor\/beneficiary/);
     if(c.local.status==="unknown")unresolved++;
     comparisons++;
@@ -341,7 +342,11 @@ for(const country of countries){
       assert.ok(overlap.includes(escapeHtml(comp.local.note)));
       assert.match(overlap,/Treaty position/);
       assert.doesNotMatch(overlap,/Foreign domestic law remains in force|losing that credit|offset some or all/);
-      assert.ok(overlap.includes(comp.local.status==="exempt"?"establish foreign tax residence":"after "));
+      assert.match(overlap,/establish foreign tax residence|after |§ 900\(a\)\(6\)/);
+      assert.doesNotMatch(compact,/\bvalid election\b|only reason the United States can tax/i);
+      if(country==="Belgium"&&k==="occupational")assert.match(overlap,/Article 1\(4\).*Article 17\(1\)\(a\)/);
+      if(country==="Canada")assert.match(overlap,/would not extend that rule/);
+      if(country==="Thailand"&&k==="government")assert.match(overlap,/20\(2\), 1\(3\)\(a\)/);
       if(country==="Belgium"&&k==="government")assert.match(overlap,/17\(2\), 1\(5\)\(a\)/);
       if(country==="France")assert.match(overlap,/French treaty resident/);
       if(country==="Malaysia")assert.match(overlap,/No comprehensive U.S. income tax treaty/);
