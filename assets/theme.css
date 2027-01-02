@@ -1417,3 +1417,10 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
   }
   .page-content :is(.home-grid,.leg-subject-grid,.trend-signals) { grid-template-columns:minmax(0,1fr); }
 }
+
+.page-retirees .retiree-view { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.page-retirees .retiree-view .filter { width:100%; white-space:normal; }
+.page-retirees #doubleTaxGuide h3,.page-retirees .tax-overlap h4 { margin:0; color:var(--civic-navy); }
+.page-retirees .tax-overlap { display:grid; gap:var(--heading-gap); min-width:0; overflow-wrap:anywhere; }
+.page-retirees .tax-overlap+.tax-overlap { border-top:1px solid var(--line); padding-top:var(--panel-padding); }
+@media(max-width:37.5em) { .page-retirees .page-content .retiree-view { grid-template-columns:minmax(0,1fr); } }

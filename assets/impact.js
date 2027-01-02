@@ -166,10 +166,10 @@ const pensionCBTBasis="Worldwide tax, subject to treaty and statutory relief.";
 const pensionRBTBasis="Ordinary U.S. tax generally removed if wholly foreign-source / non-ECI, after a valid election.";
 const pensionSavingClause="Proposed saving-clause waiver to the specified extent.";
 // Share only identical country-wide text; differing pension-specific risks stay in their own rows.
-function jurisdictionPensionBasis(j,type,localFilter){
+function jurisdictionPensionBasis(j,type,localFilter,directory=false){
   const pensions=pensionDirectoryKinds(j.country,type,localFilter).map(k=>foreignPensionComparison(j.country,k));
   const identical=key=>pensions.length>0&&pensions.every(p=>p[key]===pensions[0][key])?pensions[0][key]:"";
-  const treatyNote=identical("treatyNote"),rbtRisk=identical("rbtRisk");
+  const treatyNote=directory?"":identical("treatyNote"),rbtRisk=identical("rbtRisk");
   const sources=[...new Map(pensions.flatMap(p=>p.sources).map(source=>[source[0]+"|"+source[1],source])).values()];
   const html='<div class="jurisdiction-pension-basis"><div class="jurisdiction-basis-pair">'+
     '<div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(pensionCBTBasis)+'</p>'+(treatyNote?'<p>'+esc(treatyNote)+'</p>':'')+'</div>'+
@@ -186,7 +186,7 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
     const p=foreignPensionComparison(j.country,k), local=p.local, rowId="pension-row-"+encodeURIComponent(j.country)+"-"+k;
     const sourceList=shared?"":pensionSourceDisclosure(p.sources);
     const rowHeading=shared?'<span class="jurisdiction-sr-only">'+esc(j.country)+': </span>':esc(j.country)+'<small>'+status(treatyLabel(j))+'</small>';
-    const cbt=(shared?"":'<strong>'+esc(pensionCBTBasis)+'</strong>')+(!shared?.treatyNote?'<p>'+esc(p.treatyNote)+'</p>':'')+'<p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p>';
+    const cbt=shared?.directory?'<p>'+esc(p.treatyNote)+'</p>':(shared?"":'<strong>'+esc(pensionCBTBasis)+'</strong>')+(!shared?.treatyNote?'<p>'+esc(p.treatyNote)+'</p>':'')+'<p><b>Double taxation:</b> '+esc(p.cbtRisk)+'</p>';
     const rbt=(shared?"":'<strong>'+esc(pensionRBTBasis)+'</strong>')+(!shared?.rbtRisk?'<p>'+esc(p.rbtRisk)+'</p>':'')+(!shared&&j.treaty==="treaty"?'<p>'+esc(pensionSavingClause)+'</p>':'')+'<p><b>Residual exposure:</b> '+esc(shared?p.qualification:p.residual)+'</p>';
     return '<tr role="row" class="'+(i===0?"pension-group-start":"pension-group-cont")+'"><th id="'+esc(rowId)+'" scope="row" role="rowheader">'+rowHeading+'<span class="pension-kind">'+esc(pensionKinds[k])+'</span></th>'+
       '<td role="cell" headers="'+head("pension-local")+' '+esc(rowId)+'" data-label="Local pension tax">'+status(categories[local.status])+'<p>'+esc(local.note)+'</p>'+sourceList+'</td>'+
@@ -203,12 +203,26 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
     '<td role="cell" headers="'+head("social-agreement")+rowHeader+'" data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>';}).join("");
 }
 // One table renderer serves both the retiree directory and a personalized local pension assessment.
-function renderJurisdictionComparison(j,view="pension",type="all",localFilter="all"){
+function renderTaxOverlap(j,type,localFilter){
+  const kinds=pensionDirectoryKinds(j.country,type,localFilter);
+  const sources=new Map();
+  const cards=kinds.map(k=>{
+    const p=foreignPensionComparison(j.country,k);
+    for(const item of p.sources)sources.set(item[1],item);
+    return '<article class="tax-overlap"><h4>'+esc(pensionKinds[k])+'</h4><p>'+esc(p.local.note)+'</p>'+
+      '<div class="jurisdiction-basis-pair"><div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(p.cbtRisk)+'</p></div>'+
+      '<div class="jurisdiction-basis-rbt"><strong>Elect RBT (proposed)</strong><p>'+esc(p.rbtRisk)+'</p></div></div>'+
+      '<p><strong>Treaty and credit considerations</strong> '+esc(p.treatyNote)+'</p></article>';
+  });
+  return '<div class="jurisdiction-pension-basis double-tax-comparison">'+cards.join("")+pensionSourceDisclosure([...sources.values()])+'</div>';
+}
+function renderJurisdictionComparison(j,view="pension",type="all",localFilter="all",directory=false){
+  if(view==="double")return renderTaxOverlap(j,type,localFilter);
   const isPension=view==="pension";
   const pensionHeaders=[
     ["pension-country","Pension type",""],
     ["pension-local","Local pension tax","Domestic law baseline; actual tax can differ"],
-    ["pension-cbt","Remain on CBT","U.S. tax and double-tax risk"],
+    ["pension-cbt","Remain on CBT",directory?"U.S. tax and treaty treatment":"U.S. tax and double-tax risk"],
     ["pension-rbt","Elect RBT (proposed)","U.S. tax and residual risk"]
   ];
   const socialHeaders=[
@@ -218,7 +232,8 @@ function renderJurisdictionComparison(j,view="pension",type="all",localFilter="a
   const suffix="-"+encodeURIComponent(j.country);
     const headings=(isPension?pensionHeaders:socialHeaders).map(([id,label,note])=>'<th id="'+esc(id+suffix)+'" scope="col" role="columnheader">'+esc(label)+(note?'<br><span>'+esc(note)+'</span>':'')+'</th>').join("");
     const caption=j.country+(isPension?": local pension tax, CBT and proposed RBT by pension type":": U.S. Social Security and private pensions under CBT and proposed RBT");
-    const shared=isPension?jurisdictionPensionBasis(j,type,localFilter):{};
+    const shared=isPension?jurisdictionPensionBasis(j,type,localFilter,directory):{};
+  shared.directory=directory;
   return (shared.html||"")+
       '<div class="jurisdiction-table-wrap" role="region" tabindex="0" aria-label="'+esc(caption)+'"><table class="jurisdiction-table'+(isPension?' pension-view':' social-view')+'" role="table"><caption class="jurisdiction-sr-only">'+esc(caption)+'</caption><thead role="rowgroup"><tr role="row">'+headings+'</tr></thead><tbody role="rowgroup">'+renderJurisdictionRows([j],view,type,localFilter,suffix,shared)+'</tbody></table></div>';
 }
@@ -228,7 +243,7 @@ export function renderJurisdictionDisclosures(rows,view="pension",type="all",loc
     const treatyText=treaty[0]==="Listed"?"Income-tax treaty listed":treaty[0]==="Terminated"?"Income-tax treaty terminated":treaty[0];
     return '<details class="trend-card jurisdiction-country" data-country="'+esc(j.country)+'"'+(expanded.has(j.country)?' open':'')+'>'+
       '<summary><span class="jurisdiction-country-title">'+esc(j.country)+'</span><span class="jurisdiction-country-treaty"><span class="jurisdiction-status '+esc(treaty[1])+'">'+esc(treatyText)+'</span></span></summary>'+
-      renderJurisdictionComparison(j,view,type,localFilter)+'</details>';
+      renderJurisdictionComparison(j,view,type,localFilter,true)+'</details>';
   }).join("");
 }
 export function mountRetireeDirectory(doc){
@@ -240,12 +255,13 @@ export function mountRetireeDirectory(doc){
   let page=0,showAll=false,view="pension"; const local=dir.querySelector("#jurisdictionLocal"), type=dir.querySelector("#jurisdictionPensionType"); const all=dir.querySelector("#jurisdictionShowAll"), collapse=dir.querySelector("#jurisdictionCollapseAll");
   const syncCollapse=()=>{collapse.disabled=!(body.querySelector?.(".jurisdiction-country[open]"));};
   const draw=(reset=false)=>{
-    const isPension=view==="pension", size=15;
+    const isPension=view!=="social", size=15;
+    dir.querySelector("#doubleTaxGuide").hidden=view!=="double";
     const expanded=new Set(reset?[]:Array.from(body.querySelectorAll?.(".jurisdiction-country[open]")||[],el=>el.dataset.country));
     const rows=matchRetireeJurisdictions({country:country.value,treaty:treaty.value,ss:isPension?"all":ss.value,cbt:isPension?"all":cbt.value,local:isPension?local.value:"all",type:isPension?type.value:"all"});
     dir.querySelector("#pensionFilters").hidden=!isPension;
     dir.querySelector("#ssFilters").hidden=isPension;
-    dir.querySelector("#pensionNotes").hidden=!isPension;
+    dir.querySelector("#pensionNotes").hidden=view!=="pension";
     dir.querySelector("#ssNotes").hidden=isPension;
     dir.querySelectorAll("[data-retirement-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.retirementView===view)));
     const last=Math.max(0,Math.ceil(rows.length/size)-1);

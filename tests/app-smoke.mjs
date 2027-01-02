@@ -333,9 +333,12 @@ for(const country of countries){
     assert.equal((compact.match(/Worldwide tax, subject to treaty and statutory relief/g)||[]).length,1);
     for(const k of type==="all"?["private","government","occupational"]:[type]){
       const comp=foreignPensionComparison(country,k);
-      for(const statement of [comp.local.note,comp.cbtRisk,comp.rbtRisk,comp.treatyNote,comp.qualification]){
+      for(const statement of [comp.local.note,comp.rbtRisk,comp.treatyNote,comp.qualification]){
         assert.ok(compact.includes(escapeHtml(statement)),country+" "+k+" must preserve "+statement);
       }
+      const overlap=renderJurisdictionDisclosures([j],"double",type);
+      assert.ok(overlap.includes(escapeHtml(comp.cbtRisk))&&overlap.includes(escapeHtml(comp.rbtRisk)));
+      assert.doesNotMatch(compact,/Double taxation:/);
       for(const [label,url] of comp.sources){
         assert.ok(compact.includes(escapeHtml(label))&&compact.includes(escapeHtml(url)),country+" "+k+" must preserve source "+label);
       }
@@ -493,7 +496,7 @@ assert.ok(ap("#impactEligible").hidden);
 assert.deepEqual(panels.map(p=>p.hidden),[false,true,true,true]);
 assert.equal(form.elements.country.value,"unknown");
 assert.ok([...incomeBoxes,...assetBoxes].every(x=>!x.checked));
-const directoryNodes=new Map(),dir=el(),dirButtons=["pension","social"].map(value=>({...el(),dataset:{retirementView:value}}));
+const directoryNodes=new Map(),dir=el(),dirButtons=["pension","social","double"].map(value=>({...el(),dataset:{retirementView:value}}));
 dir.querySelector=selector=>{if(!directoryNodes.has(selector))directoryNodes.set(selector,el(selector.includes("jurisdiction")?"all":""));return directoryNodes.get(selector);};
 dir.querySelectorAll=()=>dirButtons;
 const directoryDoc={createElement:()=>el(),querySelector:()=>dir};
@@ -511,7 +514,12 @@ const pensionType=dir.querySelector("#jurisdictionPensionType");pensionType.valu
 assert.equal((dir.querySelector("#jurisdictionRows").innerHTML.match(/<tr role="row" class="pension-group/g)||[]).length,1);
 assert.match(dir.querySelector("#jurisdictionRows").innerHTML,/Government \/ public/);
 assert.doesNotMatch(dir.querySelector("#jurisdictionRows").innerHTML,/>Assess /);
+dirButtons[2].click();
+assert.equal(dir.querySelector("#doubleTaxGuide").hidden,false);
+assert.match(dir.querySelector("#jurisdictionRows").innerHTML,/double-tax-comparison/);
+assert.equal((dir.querySelector("#jurisdictionRows").innerHTML.match(/class="tax-overlap"/g)||[]).length,1);
 dirButtons[1].click();
+assert.equal(dir.querySelector("#doubleTaxGuide").hidden,true);
 assert.match(dir.querySelector("#jurisdictionRows").innerHTML,/25.5% ordinary rate/);
 dir.querySelector("#jurisdictionReset").click();
 assert.equal(picker.value,"all");

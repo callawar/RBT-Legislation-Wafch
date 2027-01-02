@@ -436,7 +436,15 @@ try {
      await labels(page,'#jurisdictionRows td','Elect RBT (proposed)');
    }
    if(width<=600) assert.equal(await page.locator('#jurisdictionRows tbody tr').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1);
+   const selectedCountry=await page.locator('#jurisdictionCountry').inputValue();
+   await page.locator('[data-retirement-view="double"]').click();
+   await visible(page,'#doubleTaxGuide');
+   await visible(page,'#jurisdictionRows .tax-overlap');
+   assert.equal(await page.locator('#jurisdictionCountry').inputValue(),selectedCountry);
+   assert.equal(await page.locator('#jurisdictionRows .pension-view').count(),0);
+   await noOverflow(page,width+'px double taxation');
    await page.locator('[data-retirement-view="social"]').click();
+   assert.equal(await page.locator('#doubleTaxGuide').isVisible(),false);
    await rowsReady(page);
    await noOverflow(page,`${width}px Social Security`);
    assert.equal(await page.locator('#jurisdictionRows .social-view tbody td').count(),4);
