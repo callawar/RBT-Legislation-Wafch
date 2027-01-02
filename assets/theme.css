@@ -1424,3 +1424,37 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 .page-retirees .tax-overlap { display:grid; gap:var(--heading-gap); min-width:0; overflow-wrap:anywhere; }
 .page-retirees .tax-overlap+.tax-overlap { border-top:1px solid var(--line); padding-top:var(--panel-padding); }
 @media(max-width:37.5em) { .page-retirees .page-content .retiree-view { grid-template-columns:minmax(0,1fr); } }
+
+/* Each local pension type has one heading, one domestic rule and two outcomes. */
+#retirees .jurisdiction-country .pension-view { display:block; min-width:0; width:100%; background:white; }
+#retirees .pension-view thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); display:table-header-group; }
+#retirees .pension-view tbody { display:grid; gap:14px; padding:14px; }
+#retirees .pension-view tbody tr { min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; gap:0; border:1px solid #cfdae5; border-radius:9px; overflow:hidden; background:#fff; }
+#retirees .pension-view tbody tr>* { display:block; width:auto; min-width:0; margin:0; border:0; padding:12px 16px; font-size:14px; line-height:1.55; text-align:left; overflow-wrap:anywhere; }
+#retirees .pension-view tbody tr>th { grid-column:1/-1; background:#183854; color:white; padding-block:9px; position:static; }
+#retirees .pension-view tbody .pension-kind { color:white; font-size:16px; }
+#retirees .pension-view tbody tr>td:nth-child(2) { grid-column:1/-1; background:white; border-bottom:1px solid #d9e2e9; }
+#retirees .pension-view tbody tr>td:nth-child(3) { grid-column:1; background:#f3f7fc; }
+#retirees .pension-view tbody tr>td:nth-child(4) { grid-column:2; background:#eef7f1; border-left:1px solid #d9e2e9; }
+#retirees .pension-view tbody td[data-label]::before { content:attr(data-label);display:block; margin:0 0 5px; font:750 14px/1.4 var(--sans); letter-spacing:normal; text-transform:none; color:#173958; }
+#retirees .pension-view tbody td:nth-child(2)::before { display:inline-block; margin-right:10px; }
+#retirees .pension-view tbody td:nth-child(4)::before { color:#15523a; }
+#retirees .pension-view tbody td p { font:inherit; margin:4px 0 0; color:#21374b; }
+#retirees .pension-view tbody td small { display:block; color:#506075; font-size:12px; margin-top:5px; }
+#retirees .pension-view tbody td .pension-condition { font-size:13px; margin-top:10px; padding-top:8px; border-top:1px solid #c5dace; }
+#retirees .pension-view .pension-condition b { color:#17543c; font-size:inherit; margin-right:4px; }
+.pension-end { display:grid; gap:10px; padding:0 14px 14px; }
+.pension-end .jurisdiction-transition-note { margin:0; color:#4d402b; font-size:14px; line-height:1.5; padding:12px 15px; }
+.pension-end .jurisdiction-transition-note strong { display:block; margin-bottom:3px; }
+.page-content .jurisdiction-country .pension-source-list { margin:0; padding:0 14px; border:1px solid #d2dce5; border-radius:7px; background:white; }
+.page-content .jurisdiction-country .pension-source-list summary { cursor:pointer; min-height:44px; padding:11px 0; font-size:14px; }
+.page-content .jurisdiction-country .pension-source-list ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:26px; padding:0 0 8px 18px; }
+.page-content .jurisdiction-country .pension-source-list li { overflow-wrap:anywhere; font-size:13px; line-height:1.5; }
+@media(max-width:680px){
+  #retirees .pension-view tbody { padding:8px; gap:10px; }
+  #retirees .pension-view tbody tr { grid-template-columns:minmax(0,1fr); }
+  #retirees .pension-view tbody tr>* { padding:10px 12px; }
+  #retirees .pension-view tbody tr>td:nth-child(4) { grid-column:1; border:0; border-top:1px solid #d9e2e9; }
+  .pension-end { padding:0 8px 8px; }
+  .page-content .jurisdiction-country .pension-source-list ul { grid-template-columns:minmax(0,1fr); }
+}

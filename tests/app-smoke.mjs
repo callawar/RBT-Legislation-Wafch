@@ -344,11 +344,11 @@ for(const country of countries){
       assert.doesNotMatch(overlap,/Foreign domestic law remains in force|losing that credit|offset some or all/);
       assert.match(overlap,/establish foreign tax residence|after |§ 900\(a\)\(6\)/);
       assert.doesNotMatch(compact,/\bvalid election\b|only reason the United States can tax/i);
-      if(country==="Belgium"&&k==="occupational")assert.match(overlap,/Article 1\(4\).*Article 17\(1\)\(a\)/);
-      if(country==="Canada")assert.match(overlap,/would not extend that rule/);
+      if(country==="Belgium"&&k==="occupational")assert.match(overlap,/Article 17\(1\)\(a\).*1\(4\)–\(5\)/);
+      if(country==="Canada")assert.match(overlap,/cross-border|Article XVIII/);
       if(country==="Thailand"&&k==="government")assert.match(overlap,/20\(2\), 1\(3\)\(a\)/);
       if(country==="Belgium"&&k==="government")assert.match(overlap,/17\(2\), 1\(5\)\(a\)/);
-      if(country==="France")assert.match(overlap,/French treaty resident/);
+      if(country==="France")assert.match(overlap,/Article 18\(1\)|Arts. 18\(1\)/);
       if(country==="Malaysia")assert.match(overlap,/No comprehensive U.S. income tax treaty/);
       if(country==="Russia")assert.match(overlap,/suspended the pension article/);
       assert.doesNotMatch(compact,/Double taxation:/);
@@ -371,6 +371,18 @@ for(const file of ["index","legislation","assessment","retirees","issues","monit
   assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
   assert.equal((html.match(/class="page-banner"/g)||[]).length,1);
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
+}
+for(const country of countries){
+  const j=getRetireeJurisdiction(country);
+  const us=renderJurisdictionDisclosures([j],"social");
+  for(const phrase of ["U.S. employment pension","Purchased annuity","U.S. government service","§ 900(a)(6)"])assert.ok(us.includes(phrase),country+" "+phrase);
+  for(const view of ["pension","double","social"]){
+    const out=renderJurisdictionDisclosures([j],view);
+    assert.doesNotMatch(out,/\b(?:generally|effectively|undefined)\b|has not been verified as exempting/i,country);
+  }
+  if(country==="Canada")assert.match(us,/XVIII\(2\)\(b\).*15%/);
+  if(country==="Pakistan")assert.match(us,/II\(1\)\(i\)/);
+  if(country==="United Kingdom")assert.match(us,/17\(2\).*lump sum/);
 }
 console.log("PASS: separate navigation pages, foreign pension comparisons and source-status filters");
 const homePage = fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -398,7 +410,7 @@ for (const pkg of ["119hr11496ih","119s5999is"]) assert.ok(legislationPage.inclu
 assert.match(legislationPage,/siblings, stepsiblings and their descendants/);
 assert.doesNotMatch(legislationPage,/sponsor-copy comparison|official filed Senate text requires/);
 assert.match(foreignPensionComparison("Belgium","private").treatyNote,/17\(3\)/);
-assert.match(foreignPensionComparison("Belgium","government").treatyNote,/18\(2\).*18\(3\)/);
+assert.match(foreignPensionComparison("Belgium","government").treatyNote,/18\(2\)/);
 const auditCards=renderComparison(evaluateProfile({country:"Belgium",assets:["bank"],income:["us-pension"]}));
 assert.match(auditCards,/December 31, 2030.*February 29, 2032.*Monday, March 1/);
 assert.match(auditCards,/opening date.*preceding December 31.*actually knows/);
@@ -554,7 +566,7 @@ assert.match(renderDoubleTax(worker),/Salary or business earnings abroad/);
 assert.doesNotMatch(renderDoubleTax(worker),/U.S. Social Security</);
 const investment=summarizeProfile(profiles.investor);
 assert.match(renderOverview(investment),/NIIT can remain/);
-assert.match(renderDoubleTax(investment),/foreign tax credits generally cannot offset/);
+assert.match(renderDoubleTax(investment),/foreign tax credits cannot offset/);
 assert.match(renderOverview(investment),/possible transitional relief/);
 assert.match(renderDoubleTax(summarizeProfile(profiles.contractor)),/Social insurance/);
 const blank=summarizeProfile({});
@@ -600,8 +612,6 @@ assert.equal(evaluateProfile({...basic,days:"low"}).blocked,false);
 assert.equal(evaluateProfile({...basic,days:"high"}).blocked,true);
 assert.equal(treatyStatus("Vietnam"),"none");
 assert.match(foreignPensionComparison("Vietnam","private").treatyNote,/Signed in 2015; not in force/);
-assert.match(foreignPensionComparison("Canada","private").treatyNote,/Art. XVIII\(2\)\(b\)/);
-assert.match(foreignPensionComparison("Canada","private").treatyNote,/15% of gross payment/);
 assert.match(assessment({...basic,family:"children"}).household.rbt,/termination test does not repeat that instruction/);
 const costs=compareEstimatedCosts({cbtTax:"2000",cbtFees:"800",rbtTax:"1000",rbtFees:"200",once:"3000"});
 assert.equal(costs.complete,true);

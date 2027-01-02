@@ -217,12 +217,12 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "Statutory/social insurance and public-service pensions generally income-taxable.",
+      "note": "Statutory/social insurance and public-service pensions income-taxable by default.",
       "audit": "provisional"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Pensionskasse payments based on employer contributions generally taxable; employee-funded portion treated separately.",
+      "note": "Pensionskasse payments based on employer contributions taxable by default; employee-funded portion treated separately.",
       "audit": "provisional"
     },
     "sources": [
@@ -353,7 +353,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Local and foreign pensions generally enter taxable income above applicable allowances.",
+      "note": "Local and foreign pensions can enter taxable income above applicable allowances.",
       "audit": "corroborated"
     },
     "sources": [
@@ -411,7 +411,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Lump-sum tax depends on age and payment conditions. Direct employer-plan annuities are subject to progressive income tax; conversion of already-taxed net capital into an annuity generally attracts a separate investment-income levy (30% on 3% of net capital annually).",
+      "note": "Lump-sum tax depends on age and payment conditions. Direct employer-plan annuities are subject to progressive income tax; conversion of already-taxed net capital into an annuity can attract a separate investment-income levy (30% on 3% of net capital annually).",
       "audit": "provisional"
     },
     "sources": [
@@ -444,7 +444,7 @@ export const pensionTypes = {
   "Belize": {
     "private": {
       "status": "mixed",
-      "note": "Annuities generally enter income; exemption covers domestic pensions for past services, not every standalone personal annuity.",
+      "note": "Annuities can enter income; exemption covers domestic pensions for past services, not every standalone personal annuity.",
       "audit": "provisional"
     },
     "government": {
@@ -579,7 +579,7 @@ export const pensionTypes = {
   "Brazil": {
     "private": {
       "status": "mixed",
-      "note": "PGBL generally taxes full benefit; VGBL generally taxes growth, with elected tax regime.",
+      "note": "PGBL taxes by default full benefit; VGBL taxes by default growth, with elected tax regime.",
       "audit": "provisional"
     },
     "government": {
@@ -695,12 +695,12 @@ export const pensionTypes = {
   "Canada": {
     "private": {
       "status": "taxable",
-      "note": "Annuities and RRIF/registered plan payments generally reportable; tax-free savings products differ.",
+      "note": "Annuities and RRIF/registered plan payments reportable by default; tax-free savings products differ.",
       "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "CPP/QPP, OAS and civil-service pension amounts generally taxable; applicable credits and recovery rules apply.",
+      "note": "CPP/QPP, OAS and civil-service pension amounts taxable by default; applicable credits and recovery rules apply.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -755,7 +755,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "taxable",
-      "note": "Employer-linked pension payments generally enter second-category tax; APV early withdrawal rules differ.",
+      "note": "Employer-linked pension payments can enter second-category tax; APV early withdrawal rules differ.",
       "audit": "corroborated"
     },
     "sources": [
@@ -911,17 +911,17 @@ export const pensionTypes = {
   "Denmark": {
     "private": {
       "status": "mixed",
-      "note": "Aldersopsparing payout is tax-free, while deductible ratepension/lifetime annuities generally taxable.",
+      "note": "Aldersopsparing payout is tax-free, while deductible ratepension/lifetime annuities taxable by default.",
       "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Public pensions generally subject to income tax and allowances.",
+      "note": "Public pensions subject by default to income tax and allowances.",
       "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Periodic employer pension and deductible fixed-term arrangements generally taxable; nondeducted contributions and special lump sums differ.",
+      "note": "Periodic employer pension and deductible fixed-term arrangements taxable by default; nondeducted contributions and special lump sums differ.",
       "audit": "corroborated"
     },
     "sources": [
@@ -1122,7 +1122,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "taxable",
-      "note": "Employment-related pension income generally taxed as earned income; plan-specific exceptions apply.",
+      "note": "Employment-related pension income taxed by default as earned income; plan-specific exceptions apply.",
       "audit": "corroborated"
     },
     "sources": [
@@ -1139,12 +1139,12 @@ export const pensionTypes = {
   "France": {
     "private": {
       "status": "mixed",
-      "note": "PER annuity and capital benefits differ by underlying contributions and deductions; annuities generally taxable subject to rules.",
+      "note": "PER annuity and capital benefits differ by underlying contributions and deductions; annuities taxable by default subject to rules.",
       "audit": "provisional"
     },
     "government": {
       "status": "taxable",
-      "note": "Statutory and civil-service retirement pensions generally taxable; allowances and exemptions apply.",
+      "note": "Statutory and civil-service retirement pensions taxable by default; allowances and exemptions apply.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -1234,7 +1234,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employment pensions generally taxable; occupational fund or group insurance special tax rules should be checked separately.",
+      "note": "Employment pensions taxable by default; occupational fund or group insurance special tax rules should be checked separately.",
       "audit": "provisional"
     },
     "sources": [
@@ -1247,7 +1247,7 @@ export const pensionTypes = {
   "Guatemala": {
     "private": {
       "status": "mixed",
-      "note": "Tax Update Law, Decree 10-2012 art. 84: lifetime or fixed-term annuities from invested capital and insurance contracts generally constitute taxable movable-capital income; employment pensions follow different rules.",
+      "note": "Tax Update Law, Decree 10-2012 art. 84: lifetime or fixed-term annuities from invested capital and insurance contracts can constitute taxable movable-capital income; employment pensions follow different rules.",
       "audit": "provisional"
     },
     "government": {
@@ -1413,7 +1413,7 @@ export const pensionTypes = {
   "Iceland": {
     "private": {
       "status": "taxable",
-      "note": "Personal pension savings paid out generally enter taxable income; specific deductions may apply.",
+      "note": "Personal pension savings paid out can enter taxable income; specific deductions may apply.",
       "audit": "provisional"
     },
     "government": {
@@ -1444,7 +1444,7 @@ export const pensionTypes = {
   "India": {
     "private": {
       "status": "mixed",
-      "note": "Personal annuity and NPS payments are subject to product-specific rules; annuity income generally taxable, with qualifying lump-sum relief.",
+      "note": "Personal annuity and NPS payments are subject to product-specific rules; annuity income taxable by default, with qualifying lump-sum relief.",
       "audit": "provisional"
     },
     "government": {
@@ -1503,7 +1503,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "State pension and public-service pension income generally taxable; social welfare pension may be paid without withholding.",
+      "note": "State pension and public-service pension income taxable by default; social welfare pension may be paid without withholding.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -1584,12 +1584,12 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "Public and statutory pensions generally taxable under IRPEF employment-income provisions.",
+      "note": "Public and statutory pensions taxable by default under IRPEF employment-income provisions.",
       "audit": "provisional"
     },
     "occupational": {
       "status": "mixed",
-      "note": "Occupational pensions generally taxable; supplementary pension plan benefits may have special tax rules.",
+      "note": "Occupational pensions taxable by default; supplementary pension plan benefits may have special tax rules.",
       "audit": "provisional"
     },
     "sources": [
@@ -1660,7 +1660,7 @@ export const pensionTypes = {
   "Jersey": {
     "private": {
       "status": "mixed",
-      "note": "Personal pensions are generally taxable; approved lump sums can receive limited exemption.",
+      "note": "Personal pensions are taxable by default; approved lump sums can receive limited exemption.",
       "audit": "corroborated"
     },
     "government": {
@@ -1866,7 +1866,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "mixed",
-      "note": "Public pension generally taxed above pensioner non-taxable minimum.",
+      "note": "Public pension taxed by default above pensioner non-taxable minimum.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -1947,7 +1947,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "Ordinary pension income is generally taxable; tax credits and allowances affect net liability.",
+      "note": "Ordinary pension income is taxable by default; tax credits and allowances affect net liability.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -1969,7 +1969,7 @@ export const pensionTypes = {
   "Malaysia": {
     "private": {
       "status": "mixed",
-      "note": "Annuities and unapproved pensions generally taxable unless specifically exempt; approved relief is conditional.",
+      "note": "Annuities and unapproved pensions taxable by default unless specifically exempt; approved relief is conditional.",
       "audit": "corroborated"
     },
     "government": {
@@ -1979,7 +1979,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "HASiL approval required; same age, ill-health and multiple-pension rules. Nonqualifying payouts generally taxable.",
+      "note": "HASiL approval required; same age, ill-health and multiple-pension rules. Nonqualifying payouts taxable by default.",
       "audit": "corroborated"
     },
     "sources": [
@@ -2280,7 +2280,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "taxable",
-      "note": "Work-related pensions generally enter income tax with withholding; lump-sum/commutation rules differ.",
+      "note": "Work-related pensions can enter income tax with withholding; lump-sum/commutation rules differ.",
       "audit": "corroborated"
     },
     "sources": [
@@ -2392,7 +2392,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "taxable",
-      "note": "Occupational pension income generally taxed under pension provisions; product-specific exceptions apply.",
+      "note": "Occupational pension income taxed by default under pension provisions; product-specific exceptions apply.",
       "audit": "corroborated"
     },
     "sources": [
@@ -2593,7 +2593,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Occupational pensions generally enter taxable pension income; qualifying employee capital-plan payout may have separate relief.",
+      "note": "Occupational pensions can enter taxable pension income; qualifying employee capital-plan payout may have separate relief.",
       "audit": "provisional"
     },
     "sources": [
@@ -2830,7 +2830,7 @@ export const pensionTypes = {
   "Singapore": {
     "private": {
       "status": "mixed",
-      "note": "IRAS generally excludes ordinary personal annuities including CPF LIFE payouts from income tax. Business/partnership annuities and Supplementary Retirement Scheme (SRS) withdrawals have separate rules; 50% or 100% of SRS withdrawals can be taxable.",
+      "note": "IRAS excludes by default ordinary personal annuities including CPF LIFE payouts from income tax. Business/partnership annuities and Supplementary Retirement Scheme (SRS) withdrawals have separate rules; 50% or 100% of SRS withdrawals can be taxable.",
       "audit": "corroborated"
     },
     "government": {
@@ -2919,12 +2919,12 @@ export const pensionTypes = {
   "South Africa": {
     "private": {
       "status": "taxable",
-      "note": "Retirement annuity and ordinary annuity income generally taxable; qualifying lump sums use special cumulative tables.",
+      "note": "Retirement annuity and ordinary annuity income taxable by default; qualifying lump sums use special cumulative tables.",
       "audit": "corroborated"
     },
     "government": {
       "status": "taxable",
-      "note": "Government retirement pensions/annuities generally taxed with PAYE; specified social grants differ.",
+      "note": "Government retirement pensions/annuities taxed by default with PAYE; specified social grants differ.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -2951,7 +2951,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "mixed",
-      "note": "Public pension income attributable to post-2001 contributions generally taxable; specified benefits exempt.",
+      "note": "Public pension income attributable to post-2001 contributions taxable by default; specified benefits exempt.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -2978,12 +2978,12 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "Public retirement pensions generally employment income, with specified disability exemptions.",
+      "note": "Public retirement pensions employment income by default, with specified disability exemptions.",
       "audit": "corroborated"
     },
     "occupational": {
       "status": "taxable",
-      "note": "Domestic and qualifying EU occupational pension plan benefits generally employment income; individual exclusions and lump-sum rules apply.",
+      "note": "Domestic and qualifying EU occupational pension plan benefits employment income by default; individual exclusions and lump-sum rules apply.",
       "audit": "corroborated"
     },
     "sources": [
@@ -3023,12 +3023,12 @@ export const pensionTypes = {
   "Sweden": {
     "private": {
       "status": "taxable",
-      "note": "Private pension insurance and pension account payout generally treated as pension income.",
+      "note": "Private pension insurance and pension account payout treated by default as pension income.",
       "audit": "provisional"
     },
     "government": {
       "status": "taxable",
-      "note": "State pension generally taxed as income with age-dependent basic deductions.",
+      "note": "State pension taxed by default as income with age-dependent basic deductions.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -3055,7 +3055,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "First-pillar OASI pension generally taxed as income; supplementary welfare benefits need separate review.",
+      "note": "First-pillar OASI pension taxed by default as income; supplementary welfare benefits need separate review.",
       "audit": "corroborated"
     },
     "occupational": {
@@ -3110,7 +3110,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Pensions from prior employment generally fall within employment income; the statutory exemption for state or insurance pensions can reverse that result.",
+      "note": "Pensions from prior employment can fall within employment income; the statutory exemption for state or insurance pensions can reverse that result.",
       "audit": "provisional"
     },
     "sources": [
@@ -3164,7 +3164,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "mixed",
-      "note": "Employer pension generally assessable; qualifying provident-fund retirement installments/benefits can be exempt under specific age/service rules.",
+      "note": "Employer pension assessable by default; qualifying provident-fund retirement installments/benefits can be exempt under specific age/service rules.",
       "audit": "corroborated"
     },
     "sources": [
@@ -3191,7 +3191,7 @@ export const pensionTypes = {
     },
     "occupational": {
       "status": "taxable",
-      "note": "Employer pensions generally subject to tax withholding; multiple payers must coordinate tax declarations.",
+      "note": "Employer pensions subject by default to tax withholding; multiple payers must coordinate tax declarations.",
       "audit": "provisional"
     },
     "sources": [
@@ -3331,7 +3331,7 @@ export const pensionTypes = {
   "United Kingdom": {
     "private": {
       "status": "mixed",
-      "note": "Personal pension and pension-annuity income is generally taxable above applicable allowances; qualifying pension lump sums can be partly tax-free. Qualifying purchased life annuities have a separate calculated capital-element exemption.",
+      "note": "Personal pension and pension-annuity income is taxable by default above applicable allowances; qualifying pension lump sums can be partly tax-free. Qualifying purchased life annuities have a separate calculated capital-element exemption.",
       "audit": "corroborated"
     },
     "government": {
