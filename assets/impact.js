@@ -164,7 +164,7 @@ export function retireeScenario(country){
 const pensionDirectoryKinds=(country,type,localFilter)=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[country]?.[k]?.status||"unknown")===localFilter);
 const pensionSourceDisclosure=sources=>sources.length?'<details class="pension-source-list"><summary>Sources for this comparison ('+sources.length+')</summary><ul>'+sources.map(([label,url])=>'<li>'+externalSourceLink(label,url,'pension-source')+'</li>').join("")+'</ul></details>':"";
 const pensionCBTBasis="Worldwide tax, subject to treaty and statutory relief.";
-const pensionRBTBasis="If you elect RBT and qualify as a nonresident, you owe no ordinary U.S. tax on foreign-source pensions outside I.R.C. § 864(c). If you already owe zero, you save nothing. Proposed § 900(a)(1)–(4), I.R.C. § 872.";
+const pensionRBTBasis="RBT would eliminate ordinary U.S. income tax on your qualifying foreign-source pension. Exceptions apply to U.S. business income and certain pension trusts. Proposed § 900(a)(1)–(4), (7)–(8), I.R.C. §§ 864(c), 872(a).";
 function pensionElectionEffect(country,type,status,treaty,d){
   if(status==="exempt")return (country==="Oman"?"Through 2027, ":"")+"RBT removes any U.S. tax left after credits if you establish foreign tax residence. No local income tax applies.";
   const saving="You save any U.S. tax left after credits. If none remains, you save nothing.";
@@ -384,7 +384,7 @@ export function evaluateProfile(p={}) {
       const comp=foreignPensionComparison(country,k), local=p.pensionOrigin==="local"||p.pensionOrigin==null;
       add(i===0?"foreign-pension":"foreign-pension-"+k,"check",pensionKinds[k]+" foreign pension — double taxation",
         (local?comp.cbt+" If the pension is from "+tName+": "+comp.local.note:"U.S. worldwide taxation can apply. The pension is paid from another jurisdiction or its source is unverified; do not apply the residence-country domestic-plan tax rule. Verify residence and source tax with eligible foreign tax credits."),
-        (local?comp.rbt:"If you elect RBT and qualify as a nonresident, ordinary U.S. tax excludes eligible foreign-source income outside I.R.C. § 864(c), but the residence and source jurisdictions may still tax the pension. "+comp.residual)+" A treaty is not required for qualified-plan status; all statutory tests still apply.",
+        (local?comp.rbt:pensionRBTBasis+" The source country and your country of residence can still tax the pension under applicable law and treaties. "+comp.residual)+" A treaty is not required for qualified-plan status; all statutory tests still apply.",
         "Identify pension source (not merely payer or residence), plan terms, public/social-insurance status, local tax, trust structure and U.S. basis. Compare actual liability after eligible credits, not gross withholding. A pension from a third country requires separate source/residence analysis.",
         "I.R.C. §§ 61(a)(11), 72, 402(b), 901, 904, 6048 (as applicable).","H.R. 11496 § 2(a), proposed I.R.C. §§ 900(a)(1), (6)–(8), 900A(d)(1)(A), (d)(2), (e)(4), 900C(1); I.R.C. § 872.",[links.pension,links.ftc,links.nraCode,links.treatyResearch,...td.sources,...comp.sources]);
     }
