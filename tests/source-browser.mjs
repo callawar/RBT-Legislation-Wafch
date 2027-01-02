@@ -34,6 +34,9 @@ async function run(queue,n){
  }));
 }
 try{
- await Promise.all([run(urls.filter(u=>u.includes('www.congress.gov/')),2),
+ if(import.meta.url.endsWith('?alternatives')){
+  const candidates=JSON.parse(await readFile('tests/source-alternatives.json','utf8'));
+  await run([...new Set([...candidates,...urls.filter(u=>!u.includes('www.congress.gov/'))])],6);
+ }else await Promise.all([run(urls.filter(u=>u.includes('www.congress.gov/')),2),
  run(urls.filter(u=>!u.includes('www.congress.gov/')),6),run(statusLinks,2)]);
 }finally{await browser.close()}

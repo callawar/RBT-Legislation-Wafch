@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 if(process.env.GITHUB_EVENT_NAME==="push" && process.env.GITHUB_EVENT_PATH){
  const event=JSON.parse(await fs.readFile(process.env.GITHUB_EVENT_PATH,"utf8"));
  if(event.head_commit?.message?.includes("[browser-sources]")) await import("./source-browser.mjs");
+ if(event.head_commit?.message?.includes("[browser-alternatives]")) await import("./source-browser.mjs?alternatives");
  if(event.head_commit?.message?.includes("[source-links]")){
    const {execFileSync}=await import('node:child_process');
    execFileSync("python3",["tests/source-links.py"],{stdio:"inherit",env:{PATH:process.env.PATH}});
