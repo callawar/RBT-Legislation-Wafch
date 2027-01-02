@@ -1,6 +1,7 @@
 """Incremental source monitor. API credentials are used only in HTTP headers."""
 from __future__ import annotations
 import argparse
+import subprocess
 import copy
 import hashlib
 import html
@@ -88,7 +89,7 @@ class Client:
             self.requests+=1
             if self.requests==1 or self.requests%25==0:
                 print(f"Collection progress: {self.requests} requests; {self.stage}; {self.last_operation}.",flush=True)
-            headers={"User-Agent":"RBT-Legislation-Watch/1.0 (public legislative research)","Accept":"application/json" if api else "text/html,application/xml,text/plain"}
+            headers={"User-Agent":"RBT-Legislation-Watch/1.0 (public legislative research)","Accept":"application/json" if api else "application/pdf" if base.endswith(".pdf") else "text/html,application/xml,text/plain"}
             if api: headers["X-Api-Key"]=self.key
             try:
                 with self.opener.open(Request(base,headers=headers),timeout=30 if api else 12) as resp:
@@ -102,10 +103,12 @@ class Client:
                 if code in TRANSIENT_HTTP and trial<attempts-1:
                     retry=e.headers.get("Retry-After","")
                     time.sleep(min(60,int(retry)) if retry.isdigit() else 2**(trial+1)); continue
-                if not api and (code in TRANSIENT_HTTP or code in (403,404,405,410,451)): raise SourceUnavailable("Official text unavailable in machine-readable format.") from None
+                if not api and (code in TRANSIENT_HTTP or code in (403,404,405,410,451)): raise SourceUnavailable(f"http-{code}") from None
                 if not api and code in (301,302,303,307,308):
                     # A redirected document is marked unavailable rather than allowing credential-bearing redirects.
-                    raise SourceUnavailable("Official text redirects; use the official source link for manual review.") from None
+                    target=urlsplit(e.headers.get("Location",""))
+                    missing=target.hostname in (None,"www.govinfo.gov","govinfo.gov") and target.path.lower().rstrip("/") in ("/error","/error/404","/app/error","/app/error/404","/notfound","/404")
+                    raise SourceUnavailable("missing-redirect" if missing else f"redirect-{code}") from None
                 raise MonitorError(f"Official source returned HTTP {code}; scan stopped without advancing cursor.") from None
             except (URLError,TimeoutError,ConnectionError,HTTPException):
                 if trial<attempts-1: time.sleep(2**(trial+1)); continue
@@ -286,6 +289,28 @@ def amendment_excerpt(content):
     part=content[start:end].rstrip("_ ") if 0<=start<end else ""
     return part if "bill S. 2440" in part and "Proceeds From Sale" in part and part.endswith("or report by the Secretary.") else ""
 
+def law_content(payload,law):
+    if payload.startswith(b"%PDF"):
+        try:
+            result=subprocess.run(["pdftotext","-enc","UTF-8","-","-"],input=payload,
+                stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=30,check=True,env={"PATH":os.defpath})
+        except (OSError,subprocess.SubprocessError):
+            raise SourceUnavailable("PDF extraction failed.") from None
+        payload=result.stdout
+    text=parse_document(payload)
+    congress,number=law[5:].split("publ")
+    header=r"Public\s+Law\s+"+congress+r"\s*[-–—−]\s*"+number+r"\b"
+    if not re.search(header,text[:1500],re.I) or not re.search(r"Be it enacted by the Senate and House",text,re.I):
+        return ""
+    return text
+
+def law_sources(law):
+    congress,number=law[5:].split("publ")
+    g="https://www.govinfo.gov/content/pkg/"+law
+    c=f"https://www.congress.gov/{congress}/plaws/publ{number}/{law}"
+    return [(3,f"{g}/html/{law}.htm"),(4,f"{g}/uslm/{law}.xml"),(5,f"{g}/xml/{law}.xml"),
+            (6,c+".htm"),(7,f"{g}/pdf/{law}.pdf"),(8,c+".pdf")]
+
 def scan_text(client,key,gpackages,detail=None,checks=None):
     checks={} if checks is None else checks
     detail=detail or {}
@@ -304,6 +329,12 @@ def scan_text(client,key,gpackages,detail=None,checks=None):
     # reference self-check; API XML and GPO HTML can differ in structure.
     if key=="bill/119/hr/11496":
         raw.append({"type":"GPO introduced House reference","date":"2026-12-16","formats":[{"type":"Formatted Text","url":"https://www.govinfo.gov/content/pkg/BILLS-119hr11496ih/xhtml/BILLS-119hr11496ih.html"}],"packageId":"BILLS-119hr11496ih"})
+    # An enrolled bill and a slip law are distinct publications. Screen both.
+    if any(norm(v.get("type")).lower()=="public law" for v in raw):
+        pkg=f"BILLS-{c}{key.split('/')[2]}{n}enr"
+        if not any("enrolled" in norm(v.get("type")).lower() for v in raw):
+            gpackages=set(gpackages)|{pkg}
+        checks["billTitle"]=norm(detail.get("title")) or display_id(key)
     # GovInfo's independent modified-date feed identifies text-only changes.
     for pkg in sorted(gpackages):
         base=f"https://www.govinfo.gov/content/pkg/{pkg}"
@@ -325,29 +356,38 @@ def scan_text(client,key,gpackages,detail=None,checks=None):
         if law and not options:
             listed=package_exists(client,law,checks)
         if law:
-            base=f"https://www.govinfo.gov/content/pkg/{law}"
-            options.extend([(3,f"{base}/html/{law}.htm"),(4,f"{base}/xml/{law}.xml")])
+            options.extend(law_sources(law))
+            options.extend((9,u) for u in pdf)
+            checks["lawPackage"]=law
         failures=[]
+        tried=set()
         for _,url in sorted(set(options)):
-            try: content=parse_document(client.read(url,allow_missing=True))
+            if url in tried:continue
+            tried.add(url)
+            try:
+                payload=client.read(url,allow_missing=True)
+                content=law_content(payload,law) if law else parse_document(payload)
             except Missing:
                 failures.append("not-found");continue
-            except SourceUnavailable:
-                failures.append("fetch-failed");continue
+            except SourceUnavailable as exc:
+                code=str(exc)
+                failures.append(code if re.fullmatch(r"(?:http|redirect)-\d{3}|missing-redirect|PDF extraction failed\.",code) else "fetch-failed");continue
             if url==CREC_7114:content=amendment_excerpt(content)
-            if law and "/content/pkg/PLAW-" in url:
-                number=law.split("publ")[1]
-                if not re.search(r"Public\s+Law\s+"+c+r"\s*[-–—]\s*"+number+r"\b",content,re.I):content=""
             if not content or re.match(r"^(?:access denied|just a moment|page not found|request rejected|robot check)\b",content,re.I):
                 failures.append("invalid-text");continue
+            if law:checks["lawSource"]=url
             versions.append({"type":label,"date":d,"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),"matches":matches(content),"packageId":v.get("packageId"),**({"houseBodyComparison":house_body_comparison(content)} if key in {"bill/119/hr/11496","bill/119/s/5999"} else {})})
             found=True;break
         if not found:
             reason="retrieval-failed"
             if not options:reason="pdf-only" if pdf else "no-supported-format"
-            elif law and not listed and not any(i<3 for i,_ in options) and set(failures)=={"not-found"}:
+            elif law and not listed and not any(i<3 for i,_ in options) and set(failures)<={"not-found","missing-redirect","http-410"}:
                 reason="pdf-only" if pdf else "law-text-pending"
             if "lookup-failed" in checks.values() and reason=="law-text-pending":reason="lookup-failed"
+            if law:
+                checks["lawAttempts"]=dict(zip(dict.fromkeys(u for _,u in sorted(options)),failures))
+                if checks.get(law)=="not-listed" and not formats and not any(x in failures for x in ("invalid-text","PDF extraction failed.")):
+                    reason="law-text-pending"
             unavailable.append({"type":label,"date":d,"sourceUrl":(pdf or [u for _,u in options] or [record_url(key)])[0],"reason":reason,"formats":[norm(f.get("type")) for f in formats],"attempts":failures})
     if not raw:
         reason="lookup-failed" if "lookup-failed" in checks.values() or checks["congress"]=="endpoint-not-found" else "no-version-listed"
@@ -386,7 +426,7 @@ def failed_attempt(old,config,now,exc,client=None):
         "initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}}
     return state
 
-def run(client,old,config,now,*,allow_partial=False):
+def run(client,old,config,now,*,allow_partial=False,laws_only=False):
     start,end,replay=window_bounds(old,config,now)
     state=copy.deepcopy(old); records=state["records"]; events={e["id"]:e for e in state["events"]}; cc=current_congress(now)
     request_start=client.requests
@@ -410,7 +450,7 @@ def run(client,old,config,now,*,allow_partial=False):
         print("Incomplete collection: "+msg,flush=True)
     # Query separately so an unavailable historical list does not discard
     # independently verified records from other collections.
-    for c in (cc,cc-1):
+    for c in (() if laws_only else (cc,cc-1)):
         for kind,field in (("bill","bills"),("amendment","amendments")):
             client.stage=f"discovering {kind} records in Congress {c}"
             try:
@@ -420,7 +460,7 @@ def run(client,old,config,now,*,allow_partial=False):
                 failed(exc)
     client.stage="discovering GovInfo bill packages"
     try:
-        for row in client.gov_packages(start,end):
+        for row in (() if laws_only else client.gov_packages(start,end)):
             pkg=row.get("packageId",""); m=re.fullmatch(r"BILLS-(\d+)(hr|s|hjres|sjres|hconres|sconres|hres|sres)(\d+)[a-z]+",pkg,re.I)
             if m and int(m[1]) in {cc,cc-1}:
                 key=f"bill/{m[1]}/{m[2].lower()}/{m[3]}"; packages.setdefault(key,set()).add(pkg); rows.setdefault(key,{})
@@ -437,6 +477,9 @@ def run(client,old,config,now,*,allow_partial=False):
     pin_configs=[config["candidate"],config["knownPriorBill"],config.get("senateCompanion"),*config.get("relatedBills",[])]
     for pin in pin_configs:
         if pin: rows.setdefault(pin["id"],{})
+    if laws_only:
+        if legacy or replay:raise MonitorError("Full inventory required before targeted checks.")
+        rows={k:{} for k,gap in pending.items() if any(v["type"].lower()=="public law" for v in gap["unavailableText"])}
     stats={"billRecordsScreened":0,"amendmentRecordsScreened":0,"textVersionsScreened":0,"recordsWithUnavailableText":0,"recordsMatched":0,"govInfoPackages":sum(map(len,packages.values()))}
     print(f"Discovery complete: {len(rows)} candidate records, {sum(map(len,packages.values()))} GovInfo packages.",flush=True)
     pins={p["id"] for p in pin_configs if p}
@@ -469,6 +512,8 @@ def run(client,old,config,now,*,allow_partial=False):
             failed(exc)
             versions=[dict(v,matches=retained_matches(v["matches"])) for v in previous["textVersions"]] if previous else []
             unavailable=[{"type":"Text-version check incomplete; manual review required","date":None,"sourceUrl":record_url(key)}]
+        if checks.get("lawPackage"):
+            checks["enrolledTexts"]=[{k:v[k] for k in ("type","date","url","sha256")} for v in versions if "enrolled" in v["type"].lower() or "enr." in v["url"]]
         stats["billRecordsScreened" if kind=="bill" else "amendmentRecordsScreened"]+=1
         stats["textVersionsScreened"]+=len(versions)
         stats["recordsWithUnavailableText"]+=bool(unavailable)
@@ -521,6 +566,9 @@ def run(client,old,config,now,*,allow_partial=False):
         records[key]=rec
     state["screeningVersion"]=SCREENING_VERSION
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)
+    if laws_only:
+        state["lastLawCheck"]={"checkedAt":utc(now),"records":sorted(rows),"statistics":stats,"requestCount":client.requests-request_start}
+        return state
     attempted={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests-request_start,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
     state["lastAttempt"]={"checkedAt":utc(now),"status":"incomplete" if failures else "complete","errorCount":len(failures),"errors":failures[:20],"attemptedWindow":attempted}
     if not failures:
@@ -558,6 +606,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--data",type=Path,default=ROOT/"data/monitor.json")
     parser.add_argument("--config",type=Path,default=ROOT/"data/monitor-config.json")
+    parser.add_argument("--laws-only",action="store_true",help="Retry pending public laws without advancing coverage")
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--max-minutes",type=int,default=50)
     args=parser.parse_args()
@@ -573,6 +622,14 @@ def main():
         except MonitorError as exc:
             checkpoint(failed_attempt(old,config,now,exc))
             raise
+        # A targeted retry never advances the full congressional screening window.
+        if os.environ.get("GITHUB_EVENT_NAME")=="push":
+            message=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["head_commit"]["message"]
+            args.laws_only=args.laws_only or "[laws-only]" in message
+        if args.laws_only:
+            updated=run(client,old,config,now,laws_only=True)
+            checkpoint(updated)
+            return 0
         updated=collect(client,old,config,now,checkpoint)
         attempt=updated["lastAttempt"]
         print(f"Snapshot: {attempt['status']}; {len(updated['records'])} monitored records; {len(updated['events'])} archived observations; {client.requests} cumulative requests.",flush=True)

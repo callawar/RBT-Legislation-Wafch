@@ -68,14 +68,31 @@ class Tests(unittest.TestCase):
         f=Fake()
         row={"type":"Public Law","formats":[{"type":"PDF","url":"https://www.congress.gov/119/plaws/publ10/PLAW-119publ10.pdf"}]}
         with patch.object(f,"list",return_value=[row]):
-            with patch.object(f,"read",return_value=b"Public Law 119-10 Test provision"):
+            with patch.object(f,"read",return_value=b"Public Law 119-10 Be it enacted by the Senate and House of Representatives"):
                 versions,gaps=m.scan_text(f,"bill/119/hr/88",set())
                 self.assertFalse(gaps)
-                self.assertIn("PLAW-119publ10/html",versions[0]["url"])
+                self.assertTrue(any("PLAW-119publ10/html" in v["url"] for v in versions))
             with patch.object(f,"read",return_value=b"Public Law 119-100 Wrong document"):
                 self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"retrieval-failed")
             with patch.object(f,"read",side_effect=m.Missing()):
                 self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"pdf-only")
+    def test_law_retry_keeps_coverage(self):
+        f=Fake()
+        f.bill["laws"]=[{"type":"Public Law","number":"10"}]
+        key="bill/119/hr/88"
+        row={"type":"Public Law","formats":[]}
+        old=dict(EMPTY,pendingText={key:{"unavailableText":[row]}})
+        def read(url,**kw):
+            if "BILLS-" in url:return b"Enrolled bill"
+            if url.endswith(".htm") and "congress.gov" in url:return b"Public Law 119-10 Be it enacted by the Senate and House of Representatives"
+            raise m.Missing()
+        with patch.object(f,"list",return_value=[row]),patch.object(f,"read",side_effect=read):
+            result=m.run(f,old,CONFIG,NOW,laws_only=True)
+            self.assertEqual(result["coverage"],old["coverage"])
+            self.assertFalse(result["pendingText"])
+            self.assertIn("congress.gov",result["recoveredTexts"][key]["checks"]["lawSource"])
+        with patch.object(f,"list",return_value=[row]),patch.object(f,"read",side_effect=m.Missing()):
+            self.assertEqual(m.scan_text(f,key,set(),f.bill)[1][0]["reason"],"law-text-pending")
     def test_congressional_record_boundaries(self):
         passage="SA 7114. amendment to bill S. 2440 Proceeds From Sale or report by the Secretary."
         self.assertEqual(m.amendment_excerpt("Other "+passage+" ______ SA 7115. unrelated"),passage)
