@@ -10070,7 +10070,7 @@
         {
           "type": "Public Law",
           "date": "2026-12-13",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ163/html/PLAW-119publ163.htm",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
           "reason": "law-text-pending",
           "formats": [],
           "attempts": [
@@ -10084,7 +10084,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:58:12Z"
+      "lastAttemptAt": "2027-01-02T03:00:52Z"
     },
     "bill/119/hr/185": {
       "checks": {
@@ -10113,7 +10113,7 @@
         {
           "type": "Public Law",
           "date": "2026-12-18",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ164/html/PLAW-119publ164.htm",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
           "reason": "law-text-pending",
           "formats": [],
           "attempts": [
@@ -10127,7 +10127,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:58:12Z"
+      "lastAttemptAt": "2027-01-02T03:00:52Z"
     },
     "bill/119/hr/2347": {
       "checks": {
@@ -10156,7 +10156,7 @@
         {
           "type": "Public Law",
           "date": "2026-12-04",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ155/html/PLAW-119publ155.htm",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
           "reason": "law-text-pending",
           "formats": [],
           "attempts": [
@@ -10170,7 +10170,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:58:12Z"
+      "lastAttemptAt": "2027-01-02T03:00:52Z"
     },
     "bill/119/hr/10768": {
       "checks": {
@@ -10721,7 +10721,7 @@
     }
   },
   "lastLawCheck": {
-    "checkedAt": "2027-01-02T02:58:12Z",
+    "checkedAt": "2027-01-02T03:00:52Z",
     "records": [
       "bill/119/hr/1520",
       "bill/119/hr/185",
