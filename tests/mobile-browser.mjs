@@ -61,17 +61,22 @@ try {
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
      if(slug==='legislation'){
-       assert.equal(await page.locator('.leg-subject > .subject-link:last-child').count(),6);
+       assert.equal(await page.locator('#legislation .leg-subject > .subject-link:last-child').count(),6);
        const incomeCard=page.locator('.leg-subject').filter({hasText:'Income, treaties and retirement'});
-       assert.equal(await incomeCard.locator('a[href="retirees.html"]').count(),1);
+       assert.equal(await incomeCard.locator('a').count(),1);
        assert.match(await incomeCard.innerText(),/Social Security/);
        const guide=page.locator('#income-guide');
        await page.locator('a[href="#income-guide"]').click();
        await visible(page,'#income-guide[open] .compact-disclosure-body');
+       assert.equal(await guide.locator('.leg-subject > .subject-link:last-child').count(),6);
+       assert.equal(await guide.locator('a[href="retirees.html"]').count(),1);
        assert.match(await guide.innerText(),/\$8,000/);
        assert.match(await guide.innerText(),/Pensions and annuities/);
        assert.match(await guide.innerText(),/Social Security/);
        await noOverflow(page,`${width}px income guide`);
+       await page.reload();
+       await visible(page,'#income-guide[open] .leg-subject');
+       assert.ok(page.url().endsWith('/legislation.html#income-guide'));
        await guide.locator('summary').click();
        const comparison=page.locator('.text-review-details');
        await compactDisclosure(comparison,width);

@@ -376,7 +376,8 @@ for(const [card] of legislationPage.matchAll(/<article class="leg-subject">[\s\S
   assert.match(card,/<a class="subject-link" [^>]+>[^<]+<span aria-hidden="true">→<\/span><\/a><\/article>$/);
 }
 assert.doesNotMatch(legislationPage,/id="(?:bill-id|senateStatus|candidateStatus|featured-legislation|legislativeEvents)"/);
-assert.equal((legislationPage.match(/class="leg-subject"/g)||[]).length,6);
+assert.equal((legislationPage.match(/class="leg-subject"/g)||[]).length,12);
+assert.doesNotMatch(legislationPage,/From proposal to law/);
 for (const pkg of ["119hr11496ih","119s5999is"]) assert.ok(legislationPage.includes("https://www.govinfo.gov/content/pkg/BILLS-"+pkg+"/html/BILLS-"+pkg+".htm"));
 assert.match(legislationPage,/siblings, stepsiblings and their descendants/);
 assert.doesNotMatch(legislationPage,/sponsor-copy comparison|official filed Senate text requires/);
