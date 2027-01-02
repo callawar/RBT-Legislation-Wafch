@@ -289,7 +289,7 @@ def amendment_excerpt(content):
     part=content[start:end].rstrip("_ ") if 0<=start<end else ""
     return part if "bill S. 2440" in part and "Proceeds From Sale" in part and part.endswith("or report by the Secretary.") else ""
 
-def law_content(payload,law):
+def read_text_payload(payload):
     if payload.startswith(b"%PDF"):
         try:
             result=subprocess.run(["pdftotext","-enc","UTF-8","-","-"],input=payload,
@@ -297,7 +297,10 @@ def law_content(payload,law):
         except (OSError,subprocess.SubprocessError):
             raise SourceUnavailable("PDF extraction failed.") from None
         payload=result.stdout
-    text=parse_document(payload)
+    return parse_document(payload)
+
+def law_content(payload,law):
+    text=read_text_payload(payload)
     congress,number=law[5:].split("publ")
     header=r"Public\s+Law\s+"+congress+r"\s*[-–—−]\s*"+number+r"\b"
     if not re.search(header,text[:1500],re.I) or not re.search(r"Be it enacted by the Senate and House",text,re.I):
@@ -311,6 +314,40 @@ def law_sources(law):
     return [(3,f"{g}/html/{law}.htm"),(4,f"{g}/uslm/{law}.xml"),(5,f"{g}/xml/{law}.xml"),
             (6,c+".htm"),(7,f"{g}/pdf/{law}.pdf"),(8,c+".pdf")]
 
+def probe_introduced(client,key,detail,checks):
+    """Check official files even when both version indexes are empty."""
+    _,c,t,n=key.split("/")
+    pkg=f"BILLS-{c}{t}{n}"+("ih" if t.startswith("h") else "is")
+    gov=f"https://www.govinfo.gov/content/pkg/{pkg}"
+    loc=f"https://www.congress.gov/{c}/bills/{t}{n}/{pkg}"
+    attempts=checks["directFiles"]={}
+    urls=[loc+".xml",f"{gov}/html/{pkg}.htm",f"{gov}/xml/{pkg}.xml",
+          f"{gov}/xhtml/{pkg}.html",loc+".htm",f"{gov}/pdf/{pkg}.pdf",loc+".pdf"]
+    ident=r"[\s.]*".join(t)+r"[\s.]*"+n+r"\b"
+    for url in urls:
+        try:
+            payload=client.read(url,allow_missing=True)
+            content=read_text_payload(payload)
+        except Missing:
+            attempts[url]="not-found"
+            continue
+        except SourceUnavailable as exc:
+            code=str(exc)
+            attempts[url]=code if re.fullmatch(r"(?:http|redirect)-\d{3}|missing-redirect|PDF extraction failed\.",code) else "fetch-failed"
+            continue
+        head=content[:2600]
+        # Reject generic success pages, summaries, different numbers and Congresses.
+        if not (re.search(r"\b"+ident,head,re.I) and
+                re.search(r"\b"+c+r"(?:st|nd|rd|th)?\s+Congress\b",head,re.I) and
+                re.search(r"\b(?:Be it enacted by the Senate and House|Resolved,?\s+(?:That|\())",content,re.I)):
+            attempts[url]="invalid-text"
+            continue
+        attempts[url]="screened"
+        return {"type":"Introduced in "+("House" if t.startswith("h") else "Senate"),
+                "date":detail.get("introducedDate"),"url":url,"sha256":hashlib.sha256(content.encode()).hexdigest(),
+                "matches":matches(content),"packageId":pkg}
+    return None
+
 def scan_text(client,key,gpackages,detail=None,checks=None):
     checks={} if checks is None else checks
     detail=detail or {}
@@ -321,6 +358,9 @@ def scan_text(client,key,gpackages,detail=None,checks=None):
         raw=[]
         checks["congress"]="endpoint-not-found"
     checks.setdefault("congress","listed" if raw else "empty")
+    if kind=="bill":
+        checks.update(billTitle=norm(detail.get("title")) or display_id(key),introducedDate=detail.get("introducedDate"),
+                      action=norm((detail.get("latestAction") or {}).get("text")))
     if not raw and kind=="bill" and not gpackages and key!="bill/119/hr/11496":
         gpackages=bill_packages(client,key,checks)
     if not raw and key=="amendment/119/samdt/7114":
@@ -389,6 +429,10 @@ def scan_text(client,key,gpackages,detail=None,checks=None):
             unavailable.append({"type":label,"date":d,"sourceUrl":record_url(key) if law else (pdf or [u for _,u in options] or [record_url(key)])[0],"reason":reason,"formats":[norm(f.get("type")) for f in formats],"attempts":failures})
     if not raw:
         reason="lookup-failed" if "lookup-failed" in checks.values() or checks["congress"]=="endpoint-not-found" else "no-version-listed"
+        if kind=="bill":
+            hit=probe_introduced(client,key,detail,checks)
+            if hit:return [hit],[]
+            if set(checks["directFiles"].values())-{"not-found","missing-redirect","http-410"}:reason="lookup-failed"
         unavailable.append({"type":"No text version located","date":None,"sourceUrl":record_url(key),"reason":reason})
     return sorted(versions,key=lambda v:(v["date"] or "",v["type"],v["url"])),unavailable
 def action_rows(client,key):
@@ -424,7 +468,8 @@ def failed_attempt(old,config,now,exc,client=None):
         "initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}}
     return state
 
-def run(client,old,config,now,*,allow_partial=False,laws_only=False):
+def run(client,old,config,now,*,allow_partial=False,laws_only=False,unlisted_only=False):
+    targeted=laws_only or unlisted_only
     start,end,replay=window_bounds(old,config,now)
     state=copy.deepcopy(old); records=state["records"]; events={e["id"]:e for e in state["events"]}; cc=current_congress(now)
     request_start=client.requests
@@ -448,7 +493,7 @@ def run(client,old,config,now,*,allow_partial=False,laws_only=False):
         print("Incomplete collection: "+msg,flush=True)
     # Query separately so an unavailable historical list does not discard
     # independently verified records from other collections.
-    for c in (() if laws_only else (cc,cc-1)):
+    for c in (() if targeted else (cc,cc-1)):
         for kind,field in (("bill","bills"),("amendment","amendments")):
             client.stage=f"discovering {kind} records in Congress {c}"
             try:
@@ -458,7 +503,7 @@ def run(client,old,config,now,*,allow_partial=False,laws_only=False):
                 failed(exc)
     client.stage="discovering GovInfo bill packages"
     try:
-        for row in (() if laws_only else client.gov_packages(start,end)):
+        for row in (() if targeted else client.gov_packages(start,end)):
             pkg=row.get("packageId",""); m=re.fullmatch(r"BILLS-(\d+)(hr|s|hjres|sjres|hconres|sconres|hres|sres)(\d+)[a-z]+",pkg,re.I)
             if m and int(m[1]) in {cc,cc-1}:
                 key=f"bill/{m[1]}/{m[2].lower()}/{m[3]}"; packages.setdefault(key,set()).add(pkg); rows.setdefault(key,{})
@@ -475,9 +520,11 @@ def run(client,old,config,now,*,allow_partial=False,laws_only=False):
     pin_configs=[config["candidate"],config["knownPriorBill"],config.get("senateCompanion"),*config.get("relatedBills",[])]
     for pin in pin_configs:
         if pin: rows.setdefault(pin["id"],{})
-    if laws_only:
+    if targeted:
         if legacy or replay:raise MonitorError("Full inventory required before targeted checks.")
-        rows={k:{} for k,gap in pending.items() if any(v["type"].lower()=="public law" for v in gap["unavailableText"])}
+        target="public law" if laws_only else "no text version located"
+        rows={k:{} for k,gap in pending.items() if any(v["type"].lower()==target for v in gap["unavailableText"])}
+        packages={k:v for k,v in packages.items() if k in rows}
     stats={"billRecordsScreened":0,"amendmentRecordsScreened":0,"textVersionsScreened":0,"recordsWithUnavailableText":0,"recordsMatched":0,"govInfoPackages":sum(map(len,packages.values()))}
     print(f"Discovery complete: {len(rows)} candidate records, {sum(map(len,packages.values()))} GovInfo packages.",flush=True)
     pins={p["id"] for p in pin_configs if p}
@@ -520,7 +567,7 @@ def run(client,old,config,now,*,allow_partial=False,laws_only=False):
             pending[key]={"checks":checks,"unavailableText":unavailable,"packageIds":sorted(packages.get(key,set())),"lastAttemptAt":utc(now)}
         else:
             if key in pending:
-                state.setdefault("recoveredTexts",{})[key]={"checkedAt":utc(now),"checks":checks,"sources":[v["url"] for v in versions]}
+                state.setdefault("recoveredTexts",{})[key]={"checkedAt":utc(now),"checks":checks,"sources":[v["url"] for v in versions],"screened":[{f:v[f] for f in ("type","date","url","sha256")} for v in versions]}
             pending.pop(key,None)
         topics=sorted(set(PINS_EXTRA.get(key,[]))|{m["topic"] for m in metadata_match}|{m["topic"] for v in versions for m in v["matches"]})
         parent=None
@@ -564,8 +611,8 @@ def run(client,old,config,now,*,allow_partial=False,laws_only=False):
         records[key]=rec
     state["screeningVersion"]=SCREENING_VERSION
     state["events"]=sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True)
-    if laws_only:
-        state["lastLawCheck"]={"checkedAt":utc(now),"records":sorted(rows),"statistics":stats,"requestCount":client.requests-request_start}
+    if targeted:
+        state["lastLawCheck" if laws_only else "lastUnlistedCheck"]={"checkedAt":utc(now),"records":sorted(rows),"statistics":stats,"requestCount":client.requests-request_start}
         return state
     attempted={"from":utc(start),"through":utc(end),"congresses":sorted({cc,cc-1}),"statistics":stats,"requestCount":client.requests-request_start,"initialLookbackDays":config["initialLookbackDays"],"catchingUp":end<now-timedelta(minutes=5)}
     state["lastAttempt"]={"checkedAt":utc(now),"status":"incomplete" if failures else "complete","errorCount":len(failures),"errors":failures[:20],"attemptedWindow":attempted}
@@ -604,7 +651,9 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--data",type=Path,default=ROOT/"data/monitor.json")
     parser.add_argument("--config",type=Path,default=ROOT/"data/monitor-config.json")
-    parser.add_argument("--laws-only",action="store_true",help="Retry pending public laws without advancing coverage")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--unlisted-only",action="store_true",help="Retry missing version listings without advancing coverage")
+    mode.add_argument("--laws-only",action="store_true",help="Retry pending public laws without advancing coverage")
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--max-minutes",type=int,default=50)
     args=parser.parse_args()
@@ -624,8 +673,9 @@ def main():
         if os.environ.get("GITHUB_EVENT_NAME")=="push":
             message=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["head_commit"]["message"]
             args.laws_only=args.laws_only or "[laws-only]" in message
-        if args.laws_only:
-            updated=run(client,old,config,now,laws_only=True)
+            args.unlisted_only=args.unlisted_only or "[unlisted-only]" in message
+        if args.laws_only or args.unlisted_only:
+            updated=run(client,old,config,now,laws_only=args.laws_only,unlisted_only=args.unlisted_only)
             checkpoint(updated)
             return 0
         updated=collect(client,old,config,now,checkpoint)

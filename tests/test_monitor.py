@@ -54,10 +54,25 @@ class Fake:
 
 class Tests(unittest.TestCase):
     def test_empty_list_and_failed_lookup_are_distinct(self):
-        f=Fake();f.no_text=True
+        f=Fake();f.no_text=True;f.read=MagicMock(side_effect=m.Missing())
         self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"no-version-listed")
         with patch.object(f,"json",side_effect=m.MonitorError("timeout")):
             self.assertEqual(m.scan_text(f,"bill/119/hr/88",set())[1][0]["reason"],"lookup-failed")
+    def test_unlisted_recovery(self):
+        key="bill/119/hr/88"
+        f=Fake();f.no_text=True
+        old=dict(EMPTY,pendingText={key:{"unavailableText":[{"type":"No text version located"}]}})
+        doc=b"119th Congress H.R. 88 Be it enacted by the Senate and House of Representatives"
+        with patch.object(f,"read",side_effect=[m.Missing(),doc]):
+            result=m.run(f,old,CONFIG,NOW,unlisted_only=True)
+        self.assertEqual(result["coverage"],old["coverage"])
+        self.assertFalse(result["pendingText"])
+        self.assertIn("govinfo.gov",result["recoveredTexts"][key]["sources"][0])
+        for bad in [doc.replace(b"88",b"889"),doc.replace(b"119",b"118"),b"119th Congress H.R. 88 summary"]:
+            with patch.object(f,"read",return_value=bad):
+                versions,gaps=m.scan_text(f,key,set())
+                self.assertFalse(versions)
+                self.assertEqual(gaps[0]["reason"],"lookup-failed")
     def test_prior_package_outside_discovery_window(self):
         f=Fake();f.no_text=True
         with patch.object(f,"json",return_value={"results":[{"packageId":"BILLS-119hr88ih"},{"packageId":"BILLS-119hr889ih"}]}):
