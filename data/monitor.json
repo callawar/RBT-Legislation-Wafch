@@ -10046,65 +10046,131 @@
     "bill/119/hr/1520": {
       "checks": {
         "congress": "listed",
-        "PLAW-119publ163": "not-listed"
+        "billTitle": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+        "PLAW-119publ163": "not-listed",
+        "lawPackage": "PLAW-119publ163",
+        "lawAttempts": {
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ163/html/PLAW-119publ163.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ163/uslm/PLAW-119publ163.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ163/xml/PLAW-119publ163.xml": "missing-redirect",
+          "https://www.congress.gov/119/plaws/publ163/PLAW-119publ163.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ163/pdf/PLAW-119publ163.pdf": "missing-redirect",
+          "https://www.congress.gov/119/plaws/publ163/PLAW-119publ163.pdf": "not-found"
+        },
+        "enrolledTexts": [
+          {
+            "type": "Enrolled Bill",
+            "date": null,
+            "url": "https://www.congress.gov/119/bills/hr1520/BILLS-119hr1520enr.xml",
+            "sha256": "829632ec002f2a70423d66389a7d573d2d168a438e6a25c785f4f12d55a2ea20"
+          }
+        ]
       },
       "unavailableText": [
         {
           "type": "Public Law",
           "date": "2026-12-13",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ163/html/PLAW-119publ163.htm",
-          "reason": "retrieval-failed",
+          "reason": "law-text-pending",
           "formats": [],
           "attempts": [
-            "fetch-failed",
-            "fetch-failed"
+            "missing-redirect",
+            "missing-redirect",
+            "missing-redirect",
+            "not-found",
+            "missing-redirect",
+            "not-found"
           ]
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T02:58:12Z"
     },
     "bill/119/hr/185": {
       "checks": {
         "congress": "listed",
-        "PLAW-119publ164": "not-listed"
+        "billTitle": "Epstein Files Transparency Act II",
+        "PLAW-119publ164": "not-listed",
+        "lawPackage": "PLAW-119publ164",
+        "lawAttempts": {
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ164/html/PLAW-119publ164.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ164/uslm/PLAW-119publ164.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ164/xml/PLAW-119publ164.xml": "missing-redirect",
+          "https://www.congress.gov/119/plaws/publ164/PLAW-119publ164.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ164/pdf/PLAW-119publ164.pdf": "missing-redirect",
+          "https://www.congress.gov/119/plaws/publ164/PLAW-119publ164.pdf": "not-found"
+        },
+        "enrolledTexts": [
+          {
+            "type": "Enrolled Bill",
+            "date": null,
+            "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185enr.xml",
+            "sha256": "8612ffa7aba2a94fffc2f74b086b1565f38ce83170762b461732cef0196aa02d"
+          }
+        ]
       },
       "unavailableText": [
         {
           "type": "Public Law",
           "date": "2026-12-18",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ164/html/PLAW-119publ164.htm",
-          "reason": "retrieval-failed",
+          "reason": "law-text-pending",
           "formats": [],
           "attempts": [
-            "fetch-failed",
-            "fetch-failed"
+            "missing-redirect",
+            "missing-redirect",
+            "missing-redirect",
+            "not-found",
+            "missing-redirect",
+            "not-found"
           ]
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T02:58:12Z"
     },
     "bill/119/hr/2347": {
       "checks": {
         "congress": "listed",
-        "PLAW-119publ155": "not-listed"
+        "billTitle": "Bipartisan American Affordability and Jobs Act of 2026",
+        "PLAW-119publ155": "not-listed",
+        "lawPackage": "PLAW-119publ155",
+        "lawAttempts": {
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ155/html/PLAW-119publ155.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ155/uslm/PLAW-119publ155.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ155/xml/PLAW-119publ155.xml": "missing-redirect",
+          "https://www.congress.gov/119/plaws/publ155/PLAW-119publ155.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/PLAW-119publ155/pdf/PLAW-119publ155.pdf": "missing-redirect",
+          "https://www.congress.gov/119/plaws/publ155/PLAW-119publ155.pdf": "not-found"
+        },
+        "enrolledTexts": [
+          {
+            "type": "Enrolled Bill",
+            "date": null,
+            "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347enr.xml",
+            "sha256": "98466aa4e82932a74c4d8b3a6193be3c4942a2f27e7c31518ef09d2afd9fed14"
+          }
+        ]
       },
       "unavailableText": [
         {
           "type": "Public Law",
           "date": "2026-12-04",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ155/html/PLAW-119publ155.htm",
-          "reason": "retrieval-failed",
+          "reason": "law-text-pending",
           "formats": [],
           "attempts": [
-            "fetch-failed",
-            "fetch-failed"
+            "missing-redirect",
+            "missing-redirect",
+            "missing-redirect",
+            "not-found",
+            "missing-redirect",
+            "not-found"
           ]
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T02:58:12Z"
     },
     "bill/119/hr/10768": {
       "checks": {
@@ -10653,5 +10719,22 @@
         "https://www.govinfo.gov/content/pkg/CREC-2026-12-16/html/CREC-2026-12-16-pt1-PgS6619.htm"
       ]
     }
+  },
+  "lastLawCheck": {
+    "checkedAt": "2027-01-02T02:58:12Z",
+    "records": [
+      "bill/119/hr/1520",
+      "bill/119/hr/185",
+      "bill/119/hr/2347"
+    ],
+    "statistics": {
+      "billRecordsScreened": 3,
+      "amendmentRecordsScreened": 0,
+      "textVersionsScreened": 17,
+      "recordsWithUnavailableText": 3,
+      "recordsMatched": 0,
+      "govInfoPackages": 0
+    },
+    "requestCount": 44
   }
 }
