@@ -1,4 +1,4 @@
-import {usPension,usPensionSummary,primaryPensionSources,localRule,limited} from "./pension-rules.js?v=1";
+import {usPension,usPensionSummary,primaryPensionSources,localRule,limited} from "./pension-rules.js?v=2";
 import {treatyDetail,crossBorderPensions,treatyPensionGuide} from "./jurisdiction-treaties.js?v=pensions-5";
 import {pensionTypes} from "./pension-types.js?v=pensions-5";
 export const pensionKinds={private:"Private / personal",government:"Government / public",occupational:"Occupational / employer"};
@@ -164,15 +164,11 @@ export function retireeScenario(country){
 const pensionDirectoryKinds=(country,type,localFilter)=>selectedKinds(type).filter(k=>localFilter==="all"||(pensionTypes[country]?.[k]?.status||"unknown")===localFilter);
 const pensionSourceDisclosure=sources=>sources.length?'<details class="pension-source-list"><summary>Sources for this comparison ('+sources.length+')</summary><ul>'+sources.map(([label,url])=>'<li>'+externalSourceLink(label,url,'pension-source')+'</li>').join("")+'</ul></details>':"";
 const pensionCBTBasis="Worldwide tax, subject to treaty and statutory relief.";
-const pensionRBTBasis="If you elect RBT and qualify as a nonresident, your foreign-source pension falls outside ordinary U.S. income tax unless it is U.S. business income under I.R.C. § 864(c) (proposed § 900(a)(1)–(4), I.R.C. § 872).";
+const pensionRBTBasis="If you elect RBT and qualify as a nonresident, you owe no ordinary U.S. tax on foreign-source pensions outside I.R.C. § 864(c). If you already owe zero, you save nothing. Proposed § 900(a)(1)–(4), I.R.C. § 872.";
 function pensionElectionEffect(country,type,status,treaty,d){
-  const noTax="If you already owe zero U.S. tax on this payment, RBT adds no savings.";
-  if(status==="exempt")return (country==="Oman"?"Through 2027, ":"In this case, ")+"RBT would eliminate the only income tax on this pension if you currently pay U.S. tax. You still need to qualify as a foreign tax resident."+ (treaty==="none"?" A treaty is not required.":"");
-  const saving=status==="unknown"?"Your local tax is unconfirmed. You can save only the U.S. tax you still owe after available relief.":"You would save only the U.S. tax left after exemptions and foreign tax credits. RBT does not cancel local tax.";
-  if(treaty==="none")return "A treaty is not required. "+saving+" "+noTax;
-  if(treaty==="partial")return "Electing RBT would not restore suspended treaty provisions. "+saving;
-  if(treaty!=="treaty"||d.label.includes("1973"))return "This comparison assumes no treaty exemption. "+saving;
-  return saving+" "+noTax;
+  if(status==="exempt")return (country==="Oman"?"Through 2027, ":"")+"RBT removes any U.S. tax left after credits if you establish foreign tax residence. No local income tax applies.";
+  const saving="You save any U.S. tax left after credits. If none remains, you save nothing.";
+  return saving+(status==="unknown"?" Local tax remains unresolved.":treaty==="partial"?" RBT does not restore suspended treaty rights.":treaty==="none"?" A treaty is not required.":"");
 }
 // Share only identical country-wide text; differing pension-specific risks stay in their own rows.
 function jurisdictionPensionBasis(j,type,localFilter,directory=false){
@@ -223,9 +219,7 @@ function renderTaxOverlap(j,type,localFilter){
     const exempt=p.local.status==="exempt",treaty=status==="treaty"&&!d.label.includes("1973");
     const current=localRule(j.country,k)?.existing?"The United States cannot tax that statutory benefit under the treaty, even if you remain on CBT.":j.country==="Oman"?"Through 2027, U.S. tax alone can remain. From 2028, any qualifying Omani income tax can reduce U.S. tax within credit limits.":exempt?"With no local income tax on this payment, any U.S. tax is a single tax. There is no local income tax on it to credit.":
       (p.local.status==="taxable"?"Eligible local income tax can reduce U.S. tax on this pension, subject to U.S. credit limits.":"If local law exempts the payment, only U.S. tax can remain. Otherwise, eligible local income tax can reduce U.S. tax within credit limits.");
-    const rule=localRule(j.country,k);
-    const benefit=rule?rule.effect:j.country==="Oman"?"If you qualify for RBT, it would remove U.S. tax on this eligible payment. You must still establish foreign tax residence. Any Omani tax due from 2028 remains.":exempt?"If you qualify for RBT, it would remove the only income tax on an eligible payment. You must still establish foreign tax residence under local law.":
-      "For an eligible pension, RBT would remove any ordinary U.S. tax remaining after "+(treaty?"applicable treaty relief and ":"")+"credits. "+(treaty?"If you already owe no U.S. tax on the payment, RBT adds no income tax savings.":"No treaty is required. If credits already eliminate U.S. tax, there is no further saving.");
+    const benefit=p.rbtRisk;
     return '<article class="tax-overlap"><h4>'+esc(pensionKinds[k])+'</h4><p>'+esc(p.local.note)+'</p><small>Local evidence · '+esc(p.local.audit)+'</small>'+
       '<p><strong>Treaty position</strong> '+esc(p.treatyNote)+'</p>'+
       '<div class="jurisdiction-basis-pair"><div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(current)+'</p></div>'+

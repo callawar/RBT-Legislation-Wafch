@@ -565,8 +565,7 @@ const conditions={
 };
 const remit=["Cyprus","Ireland","Israel","Jamaica","Japan","Malta","Morocco","Thailand","United Kingdom"];
 const special=c=>[conditions[c],remit.includes(c)?"If local tax depends on remittance, check the treaty limit on relief for income left abroad.":""].filter(Boolean).join(" ");
-const domestic="For a nonresident elector, I.R.C. §§ 864(c) and 872 exclude foreign-source payments outside the U.S. business-income rules, subject to the trust rules in proposed § 900(a)(7)–(8).";
-const noWaiver="Proposed § 900(a)(6) supplies no separate exemption for this payment.";
+const noWaiver="Proposed § 900(a)(6) adds no treaty exemption.";
 export function limited(c){
   if(c==="Hungary")return "The former treaty ceased to apply for tax years starting in 2024.";
   if(c==="Vietnam")return "Signed in 2015; not in force. The agreement supplies no current pension exemption.";
@@ -610,6 +609,8 @@ function privateRule(c,ann,us){
   if(ann&&c==="Chile")return "Article 18(1) requires pension or similar remuneration. A purchased annuity does not qualify merely because it funds retirement. No 15% cap is assumed for it.";
   if(c==="France")return "Article 18(1), as amended in 2009, "+(ann?"requires past employment for the pension rule. It does not establish an exemption for a separate purchased annuity.":us?"reserves taxation of covered U.S. past-employment pensions to the United States, including lump sums.":"requires a resident of the other country. It does not cover a French pension paid to a French treaty resident.");
   if(!us&&(!ann&&["Denmark","India","Indonesia","Chile","South Africa"].includes(c)||["Greece","India"].includes(c)))return cite+"The payment must cross the treaty border. A local payment to a resident of the same country falls outside this rule.";
+  if(us&&ann&&["Jamaica","South Africa"].includes(c))return cite+"The United States can tax an annuity purchased there while you were a U.S. resident. Otherwise only "+host+" taxes a qualifying annuity.";
+  if(us&&!ann&&c==="Jamaica")return cite+"Both countries can tax a pension for U.S. work performed while a U.S. resident. Otherwise only Jamaica taxes the covered pension.";
   if(!ann&&us){
     if(c==="Denmark")return cite+"The United States alone taxes covered U.S. pension distributions, subject to the pre-existing recipient exception.";
     if(["Chile","Indonesia","South Africa"].includes(c))return cite+"Both countries can tax a covered payment. The treaty caps U.S. tax at 15% of gross if its conditions are met.";
@@ -618,7 +619,6 @@ function privateRule(c,ann,us){
   let result=cite+"Only "+host+" can tax "+(ann?"an annuity meeting the treaty definition":usesPeriodic.includes(c)?"a covered periodic pension for past work":"a covered pension for past work")+" under this rule.";
   if(!ann&&!us&&usesPeriodic.includes(c))result+=" Do not apply this rule to lump sums.";
   if(!ann&&lumpIncluded.includes(c))result+=" It covers periodic and qualifying single payments.";
-  if(ann&&us&&["Jamaica","South Africa"].includes(c))result+=" The United States can also tax an annuity bought there while you were a U.S. resident.";
   if(ann&&us&&c==="Netherlands")result+=" Article 19(2)–(3) separately addresses certain buyouts and rollovers.";
   return result;
 }
@@ -641,12 +641,14 @@ export function localRule(c,k){
   const existing=gov&&statutoryExempt.includes(c);
   const localOnly=!gov&&(!ann&&["France","Denmark","Indonesia","South Africa","Chile","Philippines"].includes(c)||ann&&["France","China","Sri Lanka","Venezuela","Chile"].includes(c)||["Canada","India","Greece"].includes(c));
   const no=successors.includes(c)||c==="Pakistan"||c==="Poland"&&!gov;
-  if(c==="France"&&gov)return {current:base,effect:"Article 29(3)(a) already protects Article 18(1). Proposed § 900(a)(6) adds no exemption for covered statutory benefits. A local service pension instead depends on the nonresident source rules.",existing:true};
-  if(c==="Canada"&&gov)return {current:base,effect:noWaiver+" "+domestic};
-  if(c==="Tunisia"&&gov)return {current:base,effect:noWaiver+" "+domestic};
-  const current=base+(no?"":existing?" That existing exemption applies to the statutory benefit. Check the separate citizenship reservation for government service under "+saving(r)+".":localOnly?"":" Under "+saving(r)+", the United States can still tax its citizens except for protected benefits.");
-  const effect=c==="Pakistan"?"No treaty saving is counted. Proposed § 900(a)(6) does not resolve that definition. The election can still change U.S. tax through the nonresident source rules.":no||localOnly?noWaiver+" "+domestic:existing?"RBT adds no U.S. tax saving on that statutory benefit. For a qualifying civil-service pension, § 900(a)(6) would remove a citizenship override of exclusive local taxing rights under Article "+r[2]+".":(gov?"For a payment reserved to the residence country, ":"")+ "proposed § 900(a)(6) would prevent the United States from using "+saving(r)+" to override an exclusive foreign taxing right. It creates no exemption where the article permits both countries to tax.";
-  return {current,effect:effect[0].toUpperCase()+effect.slice(1),existing};
+  const current=base+(no||existing||localOnly?"":" "+saving(r)+" preserves U.S. citizenship tax, subject to its exceptions.");
+  const net="You save only the U.S. tax left after credits.";
+  const effect=existing?"No additional saving on covered statutory benefits. The treaty already bars U.S. tax. On a separate foreign-source service pension, you save any U.S. tax left after credits."
+    :c==="Pakistan"?net+" Section 900(a)(6) does not address Article II(1)(i)."
+    :no||localOnly||gov&&["Canada","Tunisia"].includes(c)?net+" "+noWaiver
+    :gov?"You save any U.S. tax left after credits on the qualifying foreign-source pension. No saving if credits already cover it."
+    :net+" Only "+place(c)+" retains the right to tax a covered "+(ann?"annuity":"employment pension")+" under Article "+(ann?r[1]:r[0])+" and proposed § 900(a)(6).";
+  return {current,effect,existing};
 }
 
 export function usPension(c){
@@ -656,7 +658,13 @@ export function usPension(c){
   const governmentPay=government(c,true);
   const noChange=none||["Pakistan","Poland"].includes(c);
   const current=noChange?(none?limited(c):c==="Pakistan"?"Treaty residence is the threshold issue under Article II(1)(i).":"Article 5(3) preserves citizenship taxation. No private pension article applies.")+" U.S. tax applies to taxable distributions, excluding basis and qualifying tax-free payments.":"Under "+saving(r)+", the United States can tax its citizens despite a treaty allocation, except where the treaty protects a specific benefit. "+(c==="France"?"Article 29(3)(a) protects Article 18(1) already.":c==="Canada"?"Article XXIX(3)(a) protects Article XVIII(1), but omits the paragraph 2 source-tax caps.":"Treaty residence alone does not establish a current U.S. exemption.");
-  const change=c==="Pakistan"?"The bill does not specify whether § 900(a)(6) reaches the citizenship exclusion in Article II(1)(i). Do not assume exemption.":noChange?"Electing RBT does not erase U.S. source tax. "+noWaiver:"Under proposed § 900(a)(6), the United States would waive "+saving(r)+" where it blocks treaty relief from double taxation. An article permitting U.S. source tax still applies.";
+  const change=c==="Pakistan"?"No assured reduction. Proposed § 900(a)(6) leaves Article II(1)(i) unresolved."
+    :noChange?"No treaty reduction for a U.S. employment pension. "+noWaiver
+    :c==="Canada"||["Chile","Indonesia","South Africa"].includes(c)?"Proposed § 900(a)(6) would allow the 15% cap below. It saves tax only above that cap."
+    :c==="Jamaica"?"No exemption for U.S. work performed while resident there. Otherwise proposed § 900(a)(6) would remove U.S. tax under Article 19(1)(a)."
+    :c==="Denmark"?"No exemption for a U.S. pension under Article 18(1)(a). Proposed § 900(a)(6) would protect prior recipients who qualify under Article 18(1)(b)."
+    :["France","Philippines"].includes(c)?"No new exemption for the U.S. employment pension described below. Proposed § 900(a)(6) leaves U.S. source taxation intact."
+    :"No U.S. tax on a qualifying periodic employment pension under Article "+r[0]+" and proposed § 900(a)(6). You save any U.S. tax still due after credits.";
   const caveat=special(c)+(usesPeriodic.includes(c)?" Lump sums require a separate analysis.":"");
   return {current,change,pension,annuity,governmentPay,caveat};
 }

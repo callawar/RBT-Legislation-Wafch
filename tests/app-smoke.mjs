@@ -378,7 +378,7 @@ for(const country of countries){
   for(const phrase of ["U.S. employment pension","Purchased annuity","U.S. government service","§ 900(a)(6)"])assert.ok(us.includes(phrase),country+" "+phrase);
   for(const view of ["pension","double","social"]){
     const out=renderJurisdictionDisclosures([j],view);
-    assert.doesNotMatch(out,/\b(?:generally|effectively|undefined)\b|has not been verified as exempting/i,country);
+    assert.doesNotMatch(out,/\b(?:generally|effectively|wholly|undefined)\b|has not been verified as exempting/i,country);
   }
   if(country==="Canada")assert.match(us,/XVIII\(2\)\(b\).*15%/);
   if(country==="Pakistan")assert.match(us,/II\(1\)\(i\)/);
