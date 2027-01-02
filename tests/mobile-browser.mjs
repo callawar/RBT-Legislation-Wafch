@@ -61,6 +61,7 @@ try {
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
      if(slug==='legislation'){
+       assert.equal(await page.locator('.leg-subject > .subject-link:last-child').count(),6);
        const incomeCard=page.locator('.leg-subject').filter({hasText:'Income, treaties and retirement'});
        assert.equal(await incomeCard.locator('a[href="retirees.html"]').count(),1);
        assert.match(await incomeCard.innerText(),/Social Security/);
@@ -179,6 +180,10 @@ try {
        assert.equal(await selected.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(19, 42, 71)',`${width}px ${slug}: inconsistent selected state`);
      }
 
+     if(slug==='index'){
+       assert.equal(await page.locator('.page-content > .home-directory:only-child .home-tile').count(),6);
+       assert.equal(await page.locator('.home-directory > .home-grid:last-child').count(),1);
+     }
      const expectedSpacing=width<=780?12:16;
      const contentSpacing=await page.locator('.page-content').evaluate(el=>{const s=getComputedStyle(el);return {gap:parseFloat(s.rowGap),top:parseFloat(s.paddingTop),minHeight:s.minHeight};});
      assert.equal(contentSpacing.gap,expectedSpacing,`${width}px ${slug}: inconsistent section gap`);

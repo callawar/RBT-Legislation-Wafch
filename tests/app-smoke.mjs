@@ -16,7 +16,7 @@ await import(new URL('../assets/app.js',import.meta.url).href);
 await new Promise(resolve=>setTimeout(resolve,50));
 const $=selector=>document.querySelector(selector);
 const htmlFile=name=>fs.readFileSync(new URL("../"+name,import.meta.url),"utf8");
-for(const name of ["index.html","monitor.html"]){assert.match(htmlFile(name),/within ten days of presentment, excluding Sundays/);assert.match(htmlFile(name),/If adjournment prevents return/);assert.doesNotMatch(htmlFile(name),/Pending bills lapse/);}
+for(const name of ["monitor.html"]){assert.match(htmlFile(name),/within ten days of presentment, excluding Sundays/);assert.match(htmlFile(name),/If adjournment prevents return/);assert.doesNotMatch(htmlFile(name),/Pending bills lapse/);}
 assert.match(htmlFile("assessment.html"),/Expected counted days in the United States and its possessions in the calendar year for which you are comparing CBT and RBT/);
 assert.match(htmlFile("assessment.html"),/medical-condition, exempt-individual and Canada\/Mexico commuter exclusions do not apply/);
 assert.match(htmlFile("retirees.html"),/actual local tax liability can differ/);
@@ -369,6 +369,12 @@ assert.match(legislationPage,/house-bill\/11496/);
 assert.match(legislationPage,/senate-bill\/5999/);
 assert.doesNotMatch(legislationPage,/index\.html#featured-legislation/);
 assert.equal((homePage.match(/class="home-tile"/g)||[]).length,6);
+assert.doesNotMatch(homePage,/notice-stack|session-notice|home-notice|presentment|adjournment|From proposal to law/i);
+assert.match(homePage,/remains a proposal/);
+for(const [card] of legislationPage.matchAll(/<article class="leg-subject">[\s\S]*?<\/article>/g)){
+  assert.equal((card.match(/class="subject-link"/g)||[]).length,1);
+  assert.match(card,/<a class="subject-link" [^>]+>[^<]+<span aria-hidden="true">→<\/span><\/a><\/article>$/);
+}
 assert.doesNotMatch(legislationPage,/id="(?:bill-id|senateStatus|candidateStatus|featured-legislation|legislativeEvents)"/);
 assert.equal((legislationPage.match(/class="leg-subject"/g)||[]).length,6);
 for (const pkg of ["119hr11496ih","119s5999is"]) assert.ok(legislationPage.includes("https://www.govinfo.gov/content/pkg/BILLS-"+pkg+"/html/BILLS-"+pkg+".htm"));
