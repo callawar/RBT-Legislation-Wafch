@@ -61,6 +61,12 @@ try {
      if(slug==='retirees') await rowsReady(page);
      if(slug==='issues') await visible(page,'#issuesList .issue');
      if(slug==='legislation'){
+       const guide=page.locator('#income-guide');
+       await page.locator('a[href="#income-guide"]').click();
+       await visible(page,'#income-guide[open] .compact-disclosure-body');
+       assert.match(await guide.innerText(),/\$8,000/);
+       await noOverflow(page,`${width}px income guide`);
+       await guide.locator('summary').click();
        const comparison=page.locator('.text-review-details');
        await compactDisclosure(comparison,width);
        const body=comparison.locator('.compact-disclosure-body');
