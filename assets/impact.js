@@ -206,6 +206,15 @@ export function renderJurisdictionRows(rows,view="social",type="all",localFilter
     '<td role="cell" headers="'+head("social-agreement")+rowHeader+'" data-label="Social Security agreement">'+(j.totalization?'In force':'None listed')+'</td></tr>';}).join("");
 }
 // One table renderer serves both the retiree directory and a personalized local pension assessment.
+function pensionOverlapOutcome(status){
+  const benefit=status==="exempt"
+    ?"If your country exempts the pension, RBT could also eliminate ordinary U.S. income tax on the eligible foreign-source payment."
+    :"RBT would generally remove ordinary U.S. income tax on eligible foreign-source pension payments. If you now pay tax to both countries on the same payment, you would pay only the local tax.";
+  const limit=status==="exempt"
+    ?"If you already owe no U.S. income tax on the payment, the election would bring no further income tax savings on it."
+    :"If your country gives you credit for U.S. tax paid, losing that credit could raise your local tax bill and offset some or all of the U.S. savings.";
+  return '<p><b>Benefit</b> '+benefit+'</p><p><b>Limit</b> '+limit+'</p>';
+}
 function renderTaxOverlap(j,type,localFilter){
   const kinds=pensionDirectoryKinds(j.country,type,localFilter);
   const sources=new Map();
@@ -214,7 +223,7 @@ function renderTaxOverlap(j,type,localFilter){
     for(const item of p.sources)sources.set(item[1],item);
     return '<article class="tax-overlap"><h4>'+esc(pensionKinds[k])+'</h4><p>'+esc(p.local.note)+'</p>'+
       '<div class="jurisdiction-basis-pair"><div class="jurisdiction-basis-cbt"><strong>Remain on CBT</strong><p>'+esc(p.cbtRisk)+'</p></div>'+
-      '<div class="jurisdiction-basis-rbt"><strong>Elect RBT (proposed)</strong><p>'+esc(p.rbtRisk)+'</p></div></div>'+
+      '<div class="jurisdiction-basis-rbt"><strong>Elect RBT (proposed)</strong>'+pensionOverlapOutcome(p.local.status)+'</div></div>'+
       '<p><strong>Treaty and credit considerations</strong> '+esc(p.treatyNote)+'</p></article>';
   });
   return '<div class="jurisdiction-pension-basis double-tax-comparison">'+cards.join("")+pensionSourceDisclosure([...sources.values()])+'</div>';
