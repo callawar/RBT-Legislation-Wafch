@@ -22,7 +22,8 @@ def inventory():
         if p.name=='impact.js':s=s.replace('IRS+"','"https://www.irs.gov/')
         for u in re.findall(r'''https://[^\s<>"']+''',s):
             if u.endswith('BILLS-') or u=='https://':continue
-            urls.add(urldefrag(html.unescape(u))[0])
+            if p.suffix=='.html':u=html.unescape(u)
+            if urlsplit(u).hostname!='callawar.github.io':urls.add(urldefrag(u)[0])
     return sorted(urls)
 
 class Direct(HTTPRedirectHandler):
@@ -37,7 +38,7 @@ def get(url):
         req=Request(quote(url,safe=':/?=,;&%~_+!$()*@-'),headers={'User-Agent':'RBT-Legislation-Watch/1.0 source link check','Accept':'*/*'})
         try:
             with build_opener(Direct()).open(req,timeout=12) as f:
-                body=f.read(1000000)
+                body=f.read(1_000_000)
                 kind=f.headers.get_content_type()
                 charset=f.headers.get_content_charset() or 'utf-8'
         except HTTPError as e:
@@ -54,7 +55,7 @@ def get(url):
             s=body.decode(charset,errors='replace')
             t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
             title=html.unescape(t[1]) if t else re.sub('<[^>]+>',' ',s[:4000]).strip()
-            if re.search(r'captcha|access denied|just a moment|security check|request rejected|robot check|attention required|forbidden',title[:100],re.I):return 'gate',title
+            if re.search(r'bot verification|request access|captcha|access denied|just a moment|security check|request rejected|robot check|attention required|forbidden',title[:100],re.I):return 'gate',title
             if re.search(r'not found|no longer available|404 error|page missing|page unavailable',title[:100],re.I):return 'soft404',title
             if not body:return 'empty',''
         return ('redirect' if initial!=url else 'ok'),(url[:135]+' ' if initial!=url else '')+' '.join(title.split())[:95]
@@ -70,5 +71,6 @@ def check(url):
     print('SOURCE',key,status,' '.join(title.split())[:220].replace('::','-'),flush=True)
 if __name__=='__main__':
     urls=inventory()
+    for u in urls:print('URLKEY',hashlib.sha256(u.encode()).hexdigest()[:12],u,flush=True)
     print('Checking',len(urls),'distinct external resources')
     with concurrent.futures.ThreadPoolExecutor(18) as pool:list(pool.map(check,urls))

@@ -297,6 +297,7 @@ assert.match(pensionTypes.Ecuador.occupational.note,/Labor Code.*complementary-f
 assert.equal(pensionTypes.Ecuador.private.audit,"unresolved");
 assert.equal(unresolved,5);
 for(const jurisdiction of audit.countries){
+  assert.deepEqual(pensionTypes[jurisdiction.country].sources,jurisdiction.sources.map(s=>[s.label,s.url]),jurisdiction.country+" source mismatch");
   for(const kind of ["private","government","occupational"]){
     const record=pensionTypes[jurisdiction.country][kind], audited=jurisdiction.classes[kind];
     assert.equal(audited.status,record.status);

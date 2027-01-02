@@ -227,8 +227,8 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "Finance Ministry — 2026 tax book, pension funds",
-        "https://www.bmf.gv.at/public/top-themen/steuerbuch-2026.html#page=68"
+        "Finance Ministry — Das Steuerbuch 2026, pension funds",
+        "https://www.bmf.gv.at/dam/jcr%3A436f8c01-38e0-41bf-b904-c0e62a862bf1/251117_Steuerbuch2026_DE_BF.pdf#page=68"
       ],
       [
         "Government — pension taxation",
@@ -876,8 +876,8 @@ export const pensionTypes = {
         "https://www.mof.gov.cy/mof/TAX/taxdep.nsf/All/C8DD43DCCF567503C2258DCE0045BFBD/%24file/TD_2023%20Income%20Tax%20Return%20for%20Individuals.pdf?OpenElement=#page=7"
       ],
       [
-        "Government — approved retirement capital payment exemptions",
-        "https://www.mfa.gov.cy/mfa/consulate/consulate_thessaloniki.nsf/All/EF2A0ACB8F0BB3CFC22577340021DAE9/%24file/Handbook%20of%20Overseas%20Cypriots%20%281%29.pdf#page=26"
+        "CyLaw — Income Tax Law 118(I)/2002, § 8, exemptions",
+        "https://cylaw.org/nomoi/enop/ind/2002_1_118/section-sc83db2317-eab7-158b-ebde-c33b848e8709-ai7d280d62-8ce6-33fa-235a-819ed81e87ab.html"
       ]
     ]
   },
@@ -1347,8 +1347,8 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "SAR — 2026 individual income tax instructions",
-        "https://www.sar.gob.hn/wp-content/uploads/2026/02/Ayuda-Impuesto-Sobre-la-Renta-Persona-Natural-Codigo-102.pdf#page=6"
+        "SAR — individual income tax instructions, Form 102",
+        "https://www.sar.gob.hn/download/ayuda-declaracion-jurada-impuesto-sobre-la-renta-102/"
       ]
     ]
   },
@@ -1802,8 +1802,8 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "National Investment Agency — 2022 Tax Code, arts. 189 and 191 (official-hosted unofficial English translation)",
-        "https://invest.gov.kg/wp-content/uploads/2022/12/11-Tax-Code-of-the-Kyrgyz-Republic-unofficial-translation.pdf#page=122"
+        "Tax Code art. 189 — annual income, reproduced legislative text",
+        "https://prg.kz/m/amp/document/31756556/13/1830000/"
       ],
       [
         "Ministry of Justice — Tax Code, official publication",
@@ -1980,8 +1980,8 @@ export const pensionTypes = {
         "https://www.hasil.gov.my/en/individu/soalan-lazim-individu/"
       ],
       [
-        "HASiL — approved/unapproved pension treatment",
-        "https://phl.hasil.gov.my/pdf/pdfam/009a.pdf#page=1"
+        "HASiL — pension exemptions and retirement conditions",
+        "https://www.hasil.gov.my/en/syarikat/pengecualian-cukai/"
       ],
       [
         "HASiL — 2026 guidance, Schedule 6 para. 30",
@@ -2250,12 +2250,12 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "Inland Revenue — Income Tax Act, retirement payment computation",
-        "https://ird.gov.np/public/pdf/2043238011.pdf#page=120"
+        "Inland Revenue Department — Income Tax Act § 65, retirement payments (English translation)",
+        "https://ird.gov.np/public/pdf/255574382.pdf#page=62"
       ],
       [
-        "Inland Revenue — withholding on retirement payment",
-        "https://ird.gov.np/public/pdf/2043238011.pdf#page=152"
+        "Inland Revenue Department — Income Tax Act § 88, withholding (English translation)",
+        "https://ird.gov.np/public/pdf/255574382.pdf#page=79"
       ]
     ]
   },
@@ -2590,8 +2590,8 @@ export const pensionTypes = {
         "https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-emerytury-lub-renty"
       ],
       [
-        "Ministry of Finance — IKE exemption",
-        "https://www.podatki.gov.pl/media/1223/za%C5%82%C4%85cznik-a-preferencje-podatkowe-w-polsce-nr-6.pdf#page=25"
+        "Ministry of Family, Labour and Social Policy — IKE withdrawals and tax relief",
+        "https://www.gov.pl/web/rodzina/ike-najczesciej-zadawane-pytania"
       ]
     ]
   },
@@ -2644,8 +2644,8 @@ export const pensionTypes = {
         "https://gta.gov.qa/en/investors.page?componentID=1755503020812&submit=true"
       ],
       [
-        "GTA — Income Tax Law 24/2018",
-        "https://gta.gov.qa/en/laws"
+        "General Tax Authority — Income Tax Law No. 24 of 2018",
+        "https://gta.gov.qa/assets/pdf/Law%20No.%20%2824%29%20of%202018%20Promulgating%20the%20Income%20Tax%20Law%20%283%29.pdf#page=3"
       ]
     ]
   },
@@ -2744,12 +2744,12 @@ export const pensionTypes = {
     },
     "sources": [
       [
-        "DGID — General Tax Code (income categories)",
-        "https://dgid-digitale.dgid.sn/storage/docs/CGI-2019.pdf#page=33"
+        "Vie publique Sénégal — General Tax Code, Law 2012-31",
+        "https://www.vie-publique.sn/docs/1d058251-97a1-4900-bade-27fe3af62dab/loi-2012-31-31-decembre-2012-portant-code-general-impots-republique-senegal.pdf"
       ],
       [
-        "DGID — pension and annuity taxation (foreign-source provision)",
-        "https://dgid-digitale.dgid.sn/storage/docs/CGI-2019.pdf#page=83"
+        "General Tax Code, pension and annuity provisions (2025 reproduction)",
+        "https://avip.africa/sites/default/files/2026-07/Code%20g%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%20CGI%202025.pdf#page=85"
       ],
       [
         "General Tax Code art. 164 — reproduced legislative text",
