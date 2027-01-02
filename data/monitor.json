@@ -9876,8 +9876,20 @@
     "bill/119/s/1": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to amend the Toxic Substances Control Act to extend the fee authority, and for other purposes.",
+        "introducedDate": "2026-12-20",
+        "action": "Read twice and referred to the Committee on Environment and Public Works.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s1is": "not-listed"
+        "BILLS-119s1is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s1/BILLS-119s1is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s1is/html/BILLS-119s1is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s1is/xml/BILLS-119s1is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s1is/xhtml/BILLS-119s1is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s1/BILLS-119s1is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s1is/pdf/BILLS-119s1is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s1/BILLS-119s1is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9888,13 +9900,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/10": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to combat illegal, unreported, and unregulated fishing at its sources globally, and for other purposes.",
+        "introducedDate": "2026-12-20",
+        "action": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s10is": "not-listed"
+        "BILLS-119s10is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s10/BILLS-119s10is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s10is/html/BILLS-119s10is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s10is/xml/BILLS-119s10is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s10is/xhtml/BILLS-119s10is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s10/BILLS-119s10is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s10is/pdf/BILLS-119s10is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s10/BILLS-119s10is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9905,13 +9929,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/3": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to designate Tiananmen Square Memorial Boulevard in Washington, District of Columbia, and for other purposes.",
+        "introducedDate": "2026-12-20",
+        "action": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s3is": "not-listed"
+        "BILLS-119s3is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s3/BILLS-119s3is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s3is/html/BILLS-119s3is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s3is/xml/BILLS-119s3is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s3is/xhtml/BILLS-119s3is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s3/BILLS-119s3is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s3is/pdf/BILLS-119s3is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s3/BILLS-119s3is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9922,13 +9958,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/4": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to provide for the long-term improvement of Historically Black Colleges and Universities, and for other purposes.",
+        "introducedDate": "2026-12-20",
+        "action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s4is": "not-listed"
+        "BILLS-119s4is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s4/BILLS-119s4is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s4is/html/BILLS-119s4is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s4is/xml/BILLS-119s4is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s4is/xhtml/BILLS-119s4is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s4/BILLS-119s4is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s4is/pdf/BILLS-119s4is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s4/BILLS-119s4is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9939,13 +9987,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/6061": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to amend the Export Control Reform Act of 2018 to require that entities majority-owned by entities on the Entity List or the Military End-User List be subject to the same export restrictions, and for other purposes.",
+        "introducedDate": "2026-12-17",
+        "action": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s6061is": "not-listed"
+        "BILLS-119s6061is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s6061/BILLS-119s6061is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6061is/html/BILLS-119s6061is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6061is/xml/BILLS-119s6061is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6061is/xhtml/BILLS-119s6061is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s6061/BILLS-119s6061is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6061is/pdf/BILLS-119s6061is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s6061/BILLS-119s6061is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9956,13 +10016,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/6086": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to amend the Internal Revenue Code of 1986 to create a refundable tax credit for infertility care expenses.",
+        "introducedDate": "2026-12-19",
+        "action": "Read twice and referred to the Committee on Finance.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s6086is": "not-listed"
+        "BILLS-119s6086is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s6086/BILLS-119s6086is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6086is/html/BILLS-119s6086is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6086is/xml/BILLS-119s6086is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6086is/xhtml/BILLS-119s6086is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s6086/BILLS-119s6086is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6086is/pdf/BILLS-119s6086is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s6086/BILLS-119s6086is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9973,13 +10045,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/6087": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to amend the Rebuilding Economic Prosperity and Opportunity for Ukrainians Act to require the prompt seizure of Russian sovereign assets for the benefit of Ukraine, and for other purposes.",
+        "introducedDate": "2026-12-19",
+        "action": "Read twice and referred to the Committee on Foreign Relations.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s6087is": "not-listed"
+        "BILLS-119s6087is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s6087/BILLS-119s6087is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6087is/html/BILLS-119s6087is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6087is/xml/BILLS-119s6087is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6087is/xhtml/BILLS-119s6087is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s6087/BILLS-119s6087is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6087is/pdf/BILLS-119s6087is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s6087/BILLS-119s6087is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -9990,13 +10074,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/s/7": {
       "checks": {
         "congress": "empty",
+        "billTitle": "A bill to direct the Administrator of General Services to provide to the Board of Regents of the Smithsonian Institution the right of first refusal for the transfer of the Orville Wright Federal Building site in Washington, District of Columbia, to the Smithsonian Institution for the Smithsonian American Women's History Museum.",
+        "introducedDate": "2026-12-20",
+        "action": "Read twice and referred to the Committee on Environment and Public Works.",
         "govInfoRelated": "not-listed",
-        "BILLS-119s7is": "not-listed"
+        "BILLS-119s7is": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/s7/BILLS-119s7is.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s7is/html/BILLS-119s7is.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s7is/xml/BILLS-119s7is.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s7is/xhtml/BILLS-119s7is.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/s7/BILLS-119s7is.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s7is/pdf/BILLS-119s7is.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/s7/BILLS-119s7is.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10007,13 +10103,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11590": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend the Internal Revenue Code of 1986 to provide an additional allocation under the low-income housing tax credit for certain populations who face unique barriers to affordable housing.",
+        "introducedDate": "2026-12-21",
+        "action": "Referred to the House Committee on Ways and Means.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11590ih": "not-listed"
+        "BILLS-119hr11590ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11590/BILLS-119hr11590ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11590ih/html/BILLS-119hr11590ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11590ih/xml/BILLS-119hr11590ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11590ih/xhtml/BILLS-119hr11590ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11590/BILLS-119hr11590ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11590ih/pdf/BILLS-119hr11590ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11590/BILLS-119hr11590ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10024,13 +10132,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11610": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To direct the United States Postal Service to designate single, unique ZIP Code for Green, Ohio, and for other purposes.",
+        "introducedDate": "2026-12-21",
+        "action": "Referred to the House Committee on Oversight and Government Reform.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11610ih": "not-listed"
+        "BILLS-119hr11610ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11610/BILLS-119hr11610ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11610ih/html/BILLS-119hr11610ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11610ih/xml/BILLS-119hr11610ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11610ih/xhtml/BILLS-119hr11610ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11610/BILLS-119hr11610ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11610ih/pdf/BILLS-119hr11610ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11610/BILLS-119hr11610ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10041,7 +10161,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/1520": {
       "checks": {
@@ -10175,8 +10295,20 @@
     "bill/119/hr/10768": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish the Office of Artificial Intelligence and Emerging Technology Threats within the Executive Office of the President, and for other purposes.",
+        "introducedDate": "2026-10-09",
+        "action": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Science, Space, and Technology, Foreign Affairs, and Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr10768ih": "not-listed"
+        "BILLS-119hr10768ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr10768/BILLS-119hr10768ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr10768ih/html/BILLS-119hr10768ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr10768ih/xml/BILLS-119hr10768ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr10768ih/xhtml/BILLS-119hr10768ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr10768/BILLS-119hr10768ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr10768ih/pdf/BILLS-119hr10768ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr10768/BILLS-119hr10768ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10187,13 +10319,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11625": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To direct the Secretary of Agriculture to establish at least 1 research innovation hub for the purpose of carrying out research, extension, or education activities for certain areas of focus, and for other purposes,.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Agriculture.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11625ih": "not-listed"
+        "BILLS-119hr11625ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11625/BILLS-119hr11625ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11625ih/html/BILLS-119hr11625ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11625ih/xml/BILLS-119hr11625ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11625ih/xhtml/BILLS-119hr11625ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11625/BILLS-119hr11625ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11625ih/pdf/BILLS-119hr11625ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11625/BILLS-119hr11625ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10204,13 +10348,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11626": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To require the Secretary of Agriculture to enter into a memoranda of understanding with CFIUS with respect to reports under AFIDA and to update the AFIDA handbook.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Agriculture.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11626ih": "not-listed"
+        "BILLS-119hr11626ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11626/BILLS-119hr11626ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11626ih/html/BILLS-119hr11626ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11626ih/xml/BILLS-119hr11626ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11626ih/xhtml/BILLS-119hr11626ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11626/BILLS-119hr11626ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11626ih/pdf/BILLS-119hr11626ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11626/BILLS-119hr11626ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10221,13 +10377,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11627": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To prohibit use of remote biometric surveillance technology on any data acquired by body-worn or mobile cameras of law enforcement officers, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11627ih": "not-listed"
+        "BILLS-119hr11627ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11627/BILLS-119hr11627ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11627ih/html/BILLS-119hr11627ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11627ih/xml/BILLS-119hr11627ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11627ih/xhtml/BILLS-119hr11627ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11627/BILLS-119hr11627ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11627ih/pdf/BILLS-119hr11627ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11627/BILLS-119hr11627ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10238,13 +10406,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11628": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend title 36, United States Code, to clarify the limitations on transfer or sale of buildings owned by the United States Government for use by the American National Red Cross, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Foreign Affairs.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11628ih": "not-listed"
+        "BILLS-119hr11628ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11628/BILLS-119hr11628ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11628ih/html/BILLS-119hr11628ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11628ih/xml/BILLS-119hr11628ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11628ih/xhtml/BILLS-119hr11628ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11628/BILLS-119hr11628ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11628ih/pdf/BILLS-119hr11628ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11628/BILLS-119hr11628ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10255,13 +10435,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11629": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend title XXVII of the Public Health Service Act and titles XVIII and XIX of the Social Security Act to require coverage of certain colorectal cancer screening tests, pelvic ultrasounds, and gynecological reproductive health assessments under private health insurance, the Medicare program, and the Medicaid program.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11629ih": "not-listed"
+        "BILLS-119hr11629ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11629/BILLS-119hr11629ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11629ih/html/BILLS-119hr11629ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11629ih/xml/BILLS-119hr11629ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11629ih/xhtml/BILLS-119hr11629ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11629/BILLS-119hr11629ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11629ih/pdf/BILLS-119hr11629ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11629/BILLS-119hr11629ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10272,13 +10464,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11630": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To improve access to federally assisted housing for individuals affected by arrest, detention, or incarceration, revise the exclusion period for drug-related evictions, establish housing stabilization grants, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Financial Services.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11630ih": "not-listed"
+        "BILLS-119hr11630ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11630/BILLS-119hr11630ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11630ih/html/BILLS-119hr11630ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11630ih/xml/BILLS-119hr11630ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11630ih/xhtml/BILLS-119hr11630ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11630/BILLS-119hr11630ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11630ih/pdf/BILLS-119hr11630ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11630/BILLS-119hr11630ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10289,13 +10493,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11631": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish fair-chance employment protections, provide employment support grants and a reentry transition benefit for individuals returning from detention or incarceration, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Education and Workforce.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11631ih": "not-listed"
+        "BILLS-119hr11631ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11631/BILLS-119hr11631ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11631ih/html/BILLS-119hr11631ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11631ih/xml/BILLS-119hr11631ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11631ih/xhtml/BILLS-119hr11631ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11631/BILLS-119hr11631ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11631ih/pdf/BILLS-119hr11631ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11631/BILLS-119hr11631ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10306,13 +10522,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11632": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To promote equitable access to correctional education and postsecondary education for individuals affected by arrest, detention, or incarceration, establish education access grants, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Education and Workforce.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11632ih": "not-listed"
+        "BILLS-119hr11632ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11632/BILLS-119hr11632ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11632ih/html/BILLS-119hr11632ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11632ih/xml/BILLS-119hr11632ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11632ih/xhtml/BILLS-119hr11632ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11632/BILLS-119hr11632ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11632ih/pdf/BILLS-119hr11632ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11632/BILLS-119hr11632ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10323,13 +10551,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11633": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To improve continuity of Medicaid coverage and access to medically necessary services before and after release from incarceration, support reentry health transitions, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11633ih": "not-listed"
+        "BILLS-119hr11633ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11633/BILLS-119hr11633ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11633ih/html/BILLS-119hr11633ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11633ih/xml/BILLS-119hr11633ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11633ih/xhtml/BILLS-119hr11633ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11633/BILLS-119hr11633ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11633ih/pdf/BILLS-119hr11633ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11633/BILLS-119hr11633ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10340,13 +10580,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11634": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To protect the rights of parents affected by detention or incarceration under federally supported child welfare programs, support safe family reunification and legal representation, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the Committee on Ways and Means, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11634ih": "not-listed"
+        "BILLS-119hr11634ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11634/BILLS-119hr11634ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11634ih/html/BILLS-119hr11634ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11634ih/xml/BILLS-119hr11634ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11634ih/xhtml/BILLS-119hr11634ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11634/BILLS-119hr11634ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11634ih/pdf/BILLS-119hr11634ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11634/BILLS-119hr11634ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10357,13 +10609,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11635": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish grant programs for coordinated treatment of co-occurring mental health and substance use disorders for individuals affected by arrest, detention, or incarceration, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11635ih": "not-listed"
+        "BILLS-119hr11635ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11635/BILLS-119hr11635ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11635ih/html/BILLS-119hr11635ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11635ih/xml/BILLS-119hr11635ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11635ih/xhtml/BILLS-119hr11635ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11635/BILLS-119hr11635ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11635ih/pdf/BILLS-119hr11635ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11635/BILLS-119hr11635ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10374,13 +10638,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11636": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish grants to improve safe release procedures, access to identification, and transportation for individuals affected by arrest, detention, or incarceration, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11636ih": "not-listed"
+        "BILLS-119hr11636ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11636/BILLS-119hr11636ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11636ih/html/BILLS-119hr11636ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11636ih/xml/BILLS-119hr11636ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11636ih/xhtml/BILLS-119hr11636ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11636/BILLS-119hr11636ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11636ih/pdf/BILLS-119hr11636ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11636/BILLS-119hr11636ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10391,13 +10667,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11637": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish grants for child care assistance and related services for individuals affected by arrest, detention, or incarceration, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Education and Workforce.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11637ih": "not-listed"
+        "BILLS-119hr11637ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11637/BILLS-119hr11637ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11637ih/html/BILLS-119hr11637ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11637ih/xml/BILLS-119hr11637ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11637ih/xhtml/BILLS-119hr11637ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11637/BILLS-119hr11637ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11637ih/pdf/BILLS-119hr11637ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11637/BILLS-119hr11637ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10408,13 +10696,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11638": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish grants for peer-led community reentry networks, establish a National Advisory Committee on Reentry, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11638ih": "not-listed"
+        "BILLS-119hr11638ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11638/BILLS-119hr11638ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11638ih/html/BILLS-119hr11638ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11638ih/xml/BILLS-119hr11638ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11638ih/xhtml/BILLS-119hr11638ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11638/BILLS-119hr11638ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11638ih/pdf/BILLS-119hr11638ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11638/BILLS-119hr11638ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10425,13 +10725,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11639": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To improve access to technology, artificial intelligence literacy, and workforce training for individuals affected by arrest, detention, or incarceration, ensure nondigital access to reentry assistance, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the Committee on Education and Workforce, and in addition to the Committee on the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11639ih": "not-listed"
+        "BILLS-119hr11639ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11639/BILLS-119hr11639ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11639ih/html/BILLS-119hr11639ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11639ih/xml/BILLS-119hr11639ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11639ih/xhtml/BILLS-119hr11639ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11639/BILLS-119hr11639ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11639ih/pdf/BILLS-119hr11639ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11639/BILLS-119hr11639ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10442,13 +10754,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11640": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish procedures for sealing eligible Federal criminal records, limit the collateral use of sealed or expunged records, repeal certain restrictions on nutrition and cash assistance, establish legal assistance grants, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the Committee on the Judiciary, and in addition to the Committees on Ways and Means, and Agriculture, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11640ih": "not-listed"
+        "BILLS-119hr11640ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11640/BILLS-119hr11640ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11640ih/html/BILLS-119hr11640ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11640ih/xml/BILLS-119hr11640ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11640ih/xhtml/BILLS-119hr11640ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11640/BILLS-119hr11640ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11640ih/pdf/BILLS-119hr11640ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11640/BILLS-119hr11640ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10459,13 +10783,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11641": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To require consideration of caregiving responsibilities in Federal pretrial release decisions, establish grants to improve equitable pretrial practices and caregiver diversion, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11641ih": "not-listed"
+        "BILLS-119hr11641ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11641/BILLS-119hr11641ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11641ih/html/BILLS-119hr11641ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11641ih/xml/BILLS-119hr11641ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11641ih/xhtml/BILLS-119hr11641ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11641/BILLS-119hr11641ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11641ih/pdf/BILLS-119hr11641ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11641/BILLS-119hr11641ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10476,13 +10812,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11642": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To promote fair consideration of qualified individuals with criminal histories in occupational licensing and employment across occupations, while preserving public safety and applicable legal qualifications, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Education and Workforce.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11642ih": "not-listed"
+        "BILLS-119hr11642ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11642/BILLS-119hr11642ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11642ih/html/BILLS-119hr11642ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11642ih/xml/BILLS-119hr11642ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11642ih/xhtml/BILLS-119hr11642ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11642/BILLS-119hr11642ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11642ih/pdf/BILLS-119hr11642ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11642/BILLS-119hr11642ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10493,13 +10841,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11643": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend the Federal Food, Drug, and Cosmetic Act to require a recall of electronic nicotine delivery systems that have not been subject to premarket review, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Energy and Commerce.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11643ih": "not-listed"
+        "BILLS-119hr11643ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11643/BILLS-119hr11643ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11643ih/html/BILLS-119hr11643ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11643ih/xml/BILLS-119hr11643ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11643ih/xhtml/BILLS-119hr11643ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11643/BILLS-119hr11643ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11643ih/pdf/BILLS-119hr11643ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11643/BILLS-119hr11643ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10510,13 +10870,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11644": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend the Internal Revenue Code of 1986 to include publication of written news articles as a tax-exempt purpose for organizations, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Ways and Means.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11644ih": "not-listed"
+        "BILLS-119hr11644ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11644/BILLS-119hr11644ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11644ih/html/BILLS-119hr11644ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11644ih/xml/BILLS-119hr11644ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11644ih/xhtml/BILLS-119hr11644ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11644/BILLS-119hr11644ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11644ih/pdf/BILLS-119hr11644ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11644/BILLS-119hr11644ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10527,13 +10899,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11645": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend title 18, United States Code, to prohibit certain types of fraud in the provision of immigration services, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11645ih": "not-listed"
+        "BILLS-119hr11645ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11645/BILLS-119hr11645ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11645ih/html/BILLS-119hr11645ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11645ih/xml/BILLS-119hr11645ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11645ih/xhtml/BILLS-119hr11645ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11645/BILLS-119hr11645ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11645ih/pdf/BILLS-119hr11645ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11645/BILLS-119hr11645ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10544,13 +10928,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11646": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To prohibit the President, Vice President, and each officer and employee of the executive branch of the Federal Government from using taxpayer funds to hire political consulting, advertising, and marketing firms, from expediting competitive open bidding processes to contract for official advertisements, and from using official advertisements for self-promotion, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Oversight and Government Reform.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11646ih": "not-listed"
+        "BILLS-119hr11646ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11646/BILLS-119hr11646ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11646ih/html/BILLS-119hr11646ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11646ih/xml/BILLS-119hr11646ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11646ih/xhtml/BILLS-119hr11646ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11646/BILLS-119hr11646ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11646ih/pdf/BILLS-119hr11646ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11646/BILLS-119hr11646ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10561,13 +10957,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11647": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend the Bipartisan American Affordability and Jobs Act of 2026 with respect to State-assumed program authority under section 404 of the Federal Water Pollution Control Act, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Transportation and Infrastructure.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11647ih": "not-listed"
+        "BILLS-119hr11647ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11647/BILLS-119hr11647ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11647ih/html/BILLS-119hr11647ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11647ih/xml/BILLS-119hr11647ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11647ih/xhtml/BILLS-119hr11647ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11647/BILLS-119hr11647ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11647ih/pdf/BILLS-119hr11647ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11647/BILLS-119hr11647ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10578,13 +10986,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11648": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To establish a special immigrant status program for certain allies of the United States, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the Committee on the Judiciary, and in addition to the Committee on Armed Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11648ih": "not-listed"
+        "BILLS-119hr11648ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11648/BILLS-119hr11648ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11648ih/html/BILLS-119hr11648ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11648ih/xml/BILLS-119hr11648ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11648ih/xhtml/BILLS-119hr11648ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11648/BILLS-119hr11648ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11648ih/pdf/BILLS-119hr11648ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11648/BILLS-119hr11648ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10595,13 +11015,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11649": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To require the Government Accountability Office to conduct performance assessments for major Federal programs proposed for reauthorization, to require congressional committee reports to include information on such assessments, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Rules.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11649ih": "not-listed"
+        "BILLS-119hr11649ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11649/BILLS-119hr11649ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11649ih/html/BILLS-119hr11649ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11649ih/xml/BILLS-119hr11649ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11649ih/xhtml/BILLS-119hr11649ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11649/BILLS-119hr11649ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11649ih/pdf/BILLS-119hr11649ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11649/BILLS-119hr11649ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10612,13 +11044,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11650": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend the Help America Vote Act of 2002 to direct the Election Assistance Commission to make grants to States to conduct risk-limiting audits and compliance audits with respect to elections for Federal office, and for other purposes.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on House Administration.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11650ih": "not-listed"
+        "BILLS-119hr11650ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11650/BILLS-119hr11650ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11650ih/html/BILLS-119hr11650ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11650ih/xml/BILLS-119hr11650ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11650ih/xhtml/BILLS-119hr11650ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11650/BILLS-119hr11650ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11650ih/pdf/BILLS-119hr11650ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11650/BILLS-119hr11650ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10629,13 +11073,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hr/11651": {
       "checks": {
         "congress": "empty",
+        "billTitle": "To amend the Internal Revenue Code of 1986 to exclude from gross income gain from the sale or exchange of land by seniors, to allow starter home construction projects as an eligible project for private activity bonds, and to allow distributions from individual retirement accounts for first time homebuyer expenses and student loan repayments.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Ways and Means.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hr11651ih": "not-listed"
+        "BILLS-119hr11651ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hr11651/BILLS-119hr11651ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11651ih/html/BILLS-119hr11651ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11651ih/xml/BILLS-119hr11651ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11651ih/xhtml/BILLS-119hr11651ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11651/BILLS-119hr11651ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hr11651ih/pdf/BILLS-119hr11651ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hr11651/BILLS-119hr11651ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10646,13 +11102,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hres/1712": {
       "checks": {
         "congress": "empty",
+        "billTitle": "Impeaching Donald J. Trump, President of the United States, for high crimes and misdemeanors.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on the Judiciary.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hres1712ih": "not-listed"
+        "BILLS-119hres1712ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hres1712/BILLS-119hres1712ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1712ih/html/BILLS-119hres1712ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1712ih/xml/BILLS-119hres1712ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1712ih/xhtml/BILLS-119hres1712ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hres1712/BILLS-119hres1712ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1712ih/pdf/BILLS-119hres1712ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hres1712/BILLS-119hres1712ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10663,13 +11131,25 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     },
     "bill/119/hres/1713": {
       "checks": {
         "congress": "empty",
+        "billTitle": "Expressing the sense of the House of Representatives regarding the importance of local print and digital journalism to the continued welfare, transparency, and prosperity of government at every level and the continuation and freedom of the United States as it is known today.",
+        "introducedDate": "2026-12-31",
+        "action": "Referred to the House Committee on Oversight and Government Reform.",
         "govInfoRelated": "not-listed",
-        "BILLS-119hres1713ih": "not-listed"
+        "BILLS-119hres1713ih": "not-listed",
+        "directFiles": {
+          "https://www.congress.gov/119/bills/hres1713/BILLS-119hres1713ih.xml": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1713ih/html/BILLS-119hres1713ih.htm": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1713ih/xml/BILLS-119hres1713ih.xml": "missing-redirect",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1713ih/xhtml/BILLS-119hres1713ih.html": "missing-redirect",
+          "https://www.congress.gov/119/bills/hres1713/BILLS-119hres1713ih.htm": "not-found",
+          "https://www.govinfo.gov/content/pkg/BILLS-119hres1713ih/pdf/BILLS-119hres1713ih.pdf": "missing-redirect",
+          "https://www.congress.gov/119/bills/hres1713/BILLS-119hres1713ih.pdf": "not-found"
+        }
       },
       "unavailableText": [
         {
@@ -10680,7 +11160,7 @@
         }
       ],
       "packageIds": [],
-      "lastAttemptAt": "2027-01-02T02:38:45Z"
+      "lastAttemptAt": "2027-01-02T03:06:34Z"
     }
   },
   "retryInventoryPending": false,
@@ -10736,5 +11216,59 @@
       "govInfoPackages": 0
     },
     "requestCount": 44
+  },
+  "lastUnlistedCheck": {
+    "checkedAt": "2027-01-02T03:06:34Z",
+    "records": [
+      "bill/119/hr/10768",
+      "bill/119/hr/11590",
+      "bill/119/hr/11610",
+      "bill/119/hr/11625",
+      "bill/119/hr/11626",
+      "bill/119/hr/11627",
+      "bill/119/hr/11628",
+      "bill/119/hr/11629",
+      "bill/119/hr/11630",
+      "bill/119/hr/11631",
+      "bill/119/hr/11632",
+      "bill/119/hr/11633",
+      "bill/119/hr/11634",
+      "bill/119/hr/11635",
+      "bill/119/hr/11636",
+      "bill/119/hr/11637",
+      "bill/119/hr/11638",
+      "bill/119/hr/11639",
+      "bill/119/hr/11640",
+      "bill/119/hr/11641",
+      "bill/119/hr/11642",
+      "bill/119/hr/11643",
+      "bill/119/hr/11644",
+      "bill/119/hr/11645",
+      "bill/119/hr/11646",
+      "bill/119/hr/11647",
+      "bill/119/hr/11648",
+      "bill/119/hr/11649",
+      "bill/119/hr/11650",
+      "bill/119/hr/11651",
+      "bill/119/hres/1712",
+      "bill/119/hres/1713",
+      "bill/119/s/1",
+      "bill/119/s/10",
+      "bill/119/s/3",
+      "bill/119/s/4",
+      "bill/119/s/6061",
+      "bill/119/s/6086",
+      "bill/119/s/6087",
+      "bill/119/s/7"
+    ],
+    "statistics": {
+      "billRecordsScreened": 40,
+      "amendmentRecordsScreened": 0,
+      "textVersionsScreened": 0,
+      "recordsWithUnavailableText": 40,
+      "recordsMatched": 0,
+      "govInfoPackages": 0
+    },
+    "requestCount": 440
   }
 }
