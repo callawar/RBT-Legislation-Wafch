@@ -154,7 +154,7 @@
       "summary": "An exemption from the deemed sale does not necessarily settle subsequent trust taxation.",
       "section": "Proposed §§ 900(a)(7), 900A(d)(1)(A), (d)(2); review item 18",
       "impact": "The introduced bill excludes qualified foreign retirement plans from the deemed sale but separately preserves U.S.-person status for trustors and beneficiaries, with a narrower express exception. Subsequent tax and reporting consequences require separate analysis.",
-      "recommendation": "Expressly address qualified foreign retirement plans in the trust exception and clarify reporting duties.",
+      "recommendation": "Address qualified foreign retirement plans in the trust exception and clarify reporting duties.",
       "id": "RBT-003",
       "status": "Open analytical question",
       "sourceId": "hr11496-ih"
@@ -201,7 +201,7 @@
       "title": "Loss of elective status",
       "summary": "Late payment of tax attributable to § 900A triggers termination under the draft.",
       "section": "Proposed § 900(c)(4)(A)(i)(II); review item 13",
-      "impact": "The text triggers termination upon failure to pay tax attributable to § 900A when due. It does not expressly supply a general cure period for that payment failure.",
+      "impact": "The text triggers termination upon failure to pay tax attributable to § 900A when due. The bill specifies no general grace period for a missed payment.",
       "recommendation": "Require notice, a meaningful opportunity to cure, reasonable-cause protection, and reinstatement procedures.",
       "id": "RBT-007",
       "status": "Open analytical question",
@@ -213,7 +213,7 @@
       "title": "Emergency stays in the United States",
       "summary": "Extended medical treatment can conflict with residence-related day limits.",
       "section": "Proposed § 900(a)(2), (c)(4)(A)(i)(I), (d)(3); review item 14",
-      "impact": "The 120-day test can terminate status. The introduced bill recognizes severe medical issues as reasonable cause for the short-term-nonresidence tax recapture exception, but does not expressly exclude medical-treatment days from the residence test.",
+      "impact": "The 120-day test can terminate status. The introduced bill recognizes severe medical issues as reasonable cause for the short-term-nonresidence tax recapture exception, but lists no exclusion for medical-treatment days from the residence test.",
       "recommendation": "Exclude qualifying emergency-treatment days from the applicable count.",
       "id": "RBT-008",
       "status": "Open analytical question",
@@ -271,7 +271,7 @@
       "category": "Investment income",
       "priority": "high",
       "title": "Net investment income tax and foreign tax credits",
-      "summary": "The introduced bill does not expressly amend I.R.C. § 1411.",
+      "summary": "The introduced bill does not amend I.R.C. § 1411.",
       "section": "H.R. 11496, §§ 1–5; I.R.C. § 1411",
       "impact": "The tax consequences for electors depend on the proposed residence classification and applicable law; the introduced bill contains no express general NIIT foreign-tax-credit remedy for citizens who remain subject to citizenship-based taxation.",
       "recommendation": "Evaluate the NIIT interaction independently, including relief from double taxation and equitable treatment of high-wealth taxpayers.",
@@ -283,7 +283,7 @@
       "category": "Compliance",
       "priority": "high",
       "title": "Household dependent-status and filing consequences",
-      "summary": "The election creates an express exclusion of electors from dependent and qualifying-child status. The bill leaves a specified child’s continued deemed election unclear: the initial eligibility test disregards proposed § 152(b)(4), but the termination test does not expressly disregard it (§§ 900(b)(2)(A)(i), (c)(4)(A)(i)(V)(aa)).",
+      "summary": "The election creates an express exclusion of electors from dependent and qualifying-child status. The bill leaves a specified child’s continued deemed election unclear: the initial eligibility test disregards proposed § 152(b)(4), but the termination test does not repeat that instruction (§§ 900(b)(2)(A)(i), (c)(4)(A)(i)(V)(aa)).",
       "section": "H.R. 11496 § 2(c), proposed I.R.C. § 152(b)(4); proposed §§ 900(b)(2)(A)(i), (c)(4)(A)(i)(V)(aa).",
       "impact": "An electing individual, including an automatically electing specified child, cannot be treated as another taxpayer's dependent or qualifying child during the applicable election period. Depending on existing eligibility this can affect household credits and filing status. Nonresident deduction and joint-return rules require separate comparison.",
       "recommendation": "Remove the categorical § 152(b)(4) restriction; preserve otherwise applicable dependent status and qualifying-child treatment. Clarify §§ 63 and 6013 for mixed-election spouses, and coordinate credit rules without duplicating benefits. Explicitly reconcile the specified-child initial eligibility and termination tests.",
@@ -545,7 +545,7 @@
       "problem": [
         "A pension exempt in the country where it was earned is not automatically exempt from U.S. tax under CBT. Treaty relief varies with residence, plan classification, saving-clause exceptions, distributions and basis. RBT can remove ordinary U.S. tax on eligible foreign-source benefits, but entry and retained-status rules must be examined first.",
         "The qualified foreign retirement-plan definition includes government employee plans, employer plans and substantially IRA-like personal plans. It also requires detailed plan conditions: regulation, local tax preferences, contribution restrictions and, generally for employer or government plans, a participant concentration limit. Statutory social-insurance schemes and arrangements outside these criteria need separate analysis. No treaty is required for qualification. Nonqualified deferred compensation subject to § 900A(a) is treated as distributed at valuation, even if the worker cannot withdraw it; grandfathering and other exceptions can change that result.",
-        "A foreign pension can qualify for the departure-tax exception yet still be held through a trust. Proposed § 900(a)(7) retains U.S.-person status for trustors and beneficiaries, except for the specified plan types; it does not expressly except every qualified foreign retirement plan. § 900A(e)(4)(B)(ii) also refers to § 900A(f)(1), a transitional rule rather than a deferred-pay exception. These mismatches leave actual tax/reporting consequences uncertain."
+        "A foreign pension can qualify for the departure-tax exception yet still be held through a trust. Proposed § 900(a)(7) retains U.S.-person status for trustors and beneficiaries, except for the specified plan types; the listed exceptions do not name qualified foreign retirement plans as a class. § 900A(e)(4)(B)(ii) also refers to § 900A(f)(1), a transitional rule rather than a deferred-pay exception. These mismatches leave actual tax/reporting consequences uncertain."
       ],
       "example": "A non-grandfathered worker has a $200,000 nonqualified foreign deferred-compensation interest that is subject to § 900A(a). The introduced bill treats the interest as distributed at valuation despite no payment. The amount actually included depends on basis, the gain exclusion and other rules; the local country might tax an actual payout years later.",
       "watch": [
@@ -696,7 +696,7 @@
       "current": "I.R.C. §§ 1401–1402, 3101, 3111, 911, 1411; Social Security Act § 233, 42 U.S.C. § 433; H.R. 11496 § 2(a), proposed § 900(a), at 2–5 (subtitle A).",
       "problem": [
         "The foreign earned income exclusion does not eliminate the self-employment tax base. Workers can owe U.S. Social Security and Medicare contributions despite little regular U.S. income tax. Totalization agreements generally assign covered work to one system; an income-tax treaty and a Social Security agreement are separate instruments.",
-        "H.R. 11496 § 900(a) applies to subtitle A, which includes self-employment tax in chapter 2. Section 1402(b) excludes nonresident aliens from the self-employment income definition, subject to totalization agreements. The proposed nonresident treatment therefore provides a basis for self-employment tax relief, but the introduced bill does not expressly amend § 1402 or explain its application to electing citizens and ongoing coverage. It does not generally reclassify citizens for subtitle C employment taxes. Confirm the enacted text and implementation rather than assuming either tax ends.",
+        "H.R. 11496 § 900(a) applies to subtitle A, which includes self-employment tax in chapter 2. Section 1402(b) excludes nonresident aliens from the self-employment income definition, subject to totalization agreements. The proposed nonresident treatment therefore provides a basis for self-employment tax relief, but the introduced bill does not amend § 1402 or explain its application to electing citizens and ongoing coverage. It does not generally reclassify citizens for subtitle C employment taxes. Confirm the enacted text and implementation rather than assuming either tax ends.",
         "Broader Social Security financing legislation can raise taxable earnings, tax rates or investment-related levies. Any new provision must be assessed for citizenship, residence, existing benefit eligibility and agreement coverage."
       ],
       "example": "A consultant in a country without a totalization agreement whose income tax is entirely offset under CBT can still owe U.S. self-employment tax and local social contributions if both systems cover the work. Even if RBT eliminates the remaining ordinary U.S. tax, a contribution liability that remains produces no additional savings.",
@@ -732,7 +732,7 @@
       "problem": [
         "The ordinary election requires five preceding years of Title 26 compliance certification and evidence under penalty of perjury. Qualifying transitional electors follow different tests; the voluntary compliance program in § 3 is permissive, with eligibility conditions, not guaranteed amnesty. There is also a certification concerning financial institutions reasonably expected to make payments subject to withholding after election. Inadvertent missing notification has a specified 30-day cure.",
         "The statute directs issuance of forms within 180 days of enactment, availability of elections within 270 days and action on completed elections within 60 days; the election normally starts with the first tax year beginning at least two calendar months after it is made. Each certificate issuance carries a $250 tax (specified children excepted; indexed after 2027). Termination notices, asset lists and annual retained-asset reports are separate duties.",
-        "Proposed § 6678 imposes an initial $1,000 penalty for covered late notices, lists or reports plus $100 per additional 30-day period or fraction after the initial 30 days (up to another $1,000; indexed after 2027), unless reasonable cause applies. Ordinary deficiency procedures are expressly excluded for this penalty; further review and taxpayer assistance deserve attention."
+        "Proposed § 6678 imposes an initial $1,000 penalty for covered late notices, lists or reports plus $100 per additional 30-day period or fraction after the initial 30 days (up to another $1,000; indexed after 2027), unless reasonable cause applies. Ordinary deficiency procedures are excluded for this penalty; further review and taxpayer assistance deserve attention."
       ],
       "example": "Two adults need initial certificates: $500 in issuance taxes before professional or valuation fees. If one later misses a covered annual report and the failure continues long enough to reach the statutory cap, the unindexed penalty can reach $2,000 for that failure absent reasonable cause.",
       "watch": [
@@ -816,7 +816,7 @@
       "affected": "Owners of foreign corporations, local investment funds, closely held companies, employee equity and foreign trusts.",
       "current": "H.R. 11496 § 2(a), proposed §§ 900(a)(4), (7)–(9), (e), 900A(e)(2)–(5), 900C(5)–(7); I.R.C. §§ 951, 951A, 956, 1291–1298.",
       "problem": [
-        "Under CBT, investments and companies can trigger controlled foreign corporation (CFC) or passive foreign investment company (PFIC) taxation and complex information returns. RBT may change those outcomes when U.S.-person status ends, but the introduced bill retains U.S.-person status for certain trusts and illiquid property, and not every reporting rule is expressly removed.",
+        "Under CBT, investments and companies can trigger controlled foreign corporation (CFC) or passive foreign investment company (PFIC) taxation and complex information returns. RBT may change those outcomes when U.S.-person status ends, but the introduced bill retains U.S.-person status for certain trusts and illiquid property, and some reporting duties can remain.",
         "If the election ends, U.S. taxation can resume on local business interests and local mutual funds acquired or held while abroad. Proposed § 900C(6) directs Treasury to coordinate CFC status, accumulated profits, attribution, PFIC holding periods, basis and duplicate reporting; the precise rules are not in the introduced bill itself. The statutory basis rule on termination covers property treated as sold under § 900A(a), subject to an irrevocable election out, rather than all foreign assets.",
         "A local business or investment vehicle can trigger complicated taxes and records at either boundary. Previously taxed profit, local tax basis, exchange rates and deferred compensation all require coordination."
       ],
@@ -1043,7 +1043,7 @@
       "title": "Reporting, account access and enforcement",
       "watch": "FATCA and FBAR thresholds, foreign financial institution duties, civil penalties, assessment authority, appeal periods, foreign trust or gift reporting and digital-asset reporting where it affects foreign accounts.",
       "cbt": "CBT taxpayers generally retain applicable account, asset and information-reporting duties; penalties or compliance costs can arise despite little or no U.S. income tax. A change in enforcement procedure can affect access to independent review.",
-      "rbt": "Draft relief covers specified reports and participating financial institutions, subject to certification; retained trust and other requirements need separate review. Broader reform might help both groups if it expressly extends to non-electors.",
+      "rbt": "Draft relief covers specified reports and participating financial institutions, subject to certification; retained trust and other requirements need separate review. Broader reform might help both groups if it extends to non-electors.",
       "financial": "Increased annual preparation costs, penalties and loss of affordable banking can erode household wealth; procedural protection is different from repeal of the underlying penalty.",
       "example": "Enacted H.R. 11373 §§ 2115(d), 2201–2205 mandates document-management reports and overseas compliance studies and changes notice and appeal procedures. Section 2201 requires Treasury’s combined reporting and duplicate-request study; § 2202 requires GAO to study access to overseas financial products and disproportionate burdens. Treasury’s § 2201 and GAO’s § 2202 reports are due within one year of enactment; Treasury’s separate § 2202 response is due within one year after GAO submits its report. Existing FBAR and tax filing requirements remain. Section 2204 expands assessment authority subject to exceptions; new I.R.C. § 6752 provides pre-assessment appeal protections. The new review protections generally apply to covered penalties assessed after enactment, except where Treasury or its delegate sent the taxpayer written notice of intent to impose that penalty on or before enactment, even if it fails the new notice requirements. A separate jeopardy exception applies. The White House confirmed enactment December 30; exact signing date and authenticated public-law number remain unverified.",
       "references": [

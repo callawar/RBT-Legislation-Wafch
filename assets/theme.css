@@ -1374,3 +1374,46 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 .page-legislation .page-content .text-review-details .compact-disclosure-body>ul>li+li {
   margin-top:var(--paragraph-gap);
 }
+
+/* Shared edges and spacing for cards, action rows and compact sections. */
+.page-content :is(.home-tile,.leg-subject,.panel,.topic,.stat,.impact-form.assessment-form,
+  .jurisdiction-filters,.watch-impact,.monitor-state,.trend-signals a,.brief,.impact-disclaimer) {
+  border-radius:var(--panel-radius);
+  min-width:0;
+}
+.page-content > :is(.page-toolbar,.page-actions,.brief,.panel,.content-section,.watch),
+.page-content .monitor-layout > :is(.panel,.monitor-grid,.brief,.page-actions) {
+  margin-block:0;
+}
+.page-content :is(.panel,.leg-subject,.privacy-panel,.compact-disclosure-body)>p:last-child {
+  margin-bottom:0;
+}
+.page-content :is(.home-tile-top,.leg-subject .subject-link,.watch-jump a) {
+  display:flex; align-items:center; justify-content:space-between; gap:var(--card-gap);
+}
+.page-content :is(.home-tile-top,.subject-link,.watch-jump a)>span[aria-hidden] {
+  flex:none; text-decoration:none;
+}
+.page-content .leg-subject .subject-link {
+  min-height:var(--control-height); line-height:1.4; overflow-wrap:anywhere;
+}
+.page-content :is(.page-actions,.page-toolbar,.watch-impact-links) {
+  align-items:stretch; gap:var(--card-gap);
+}
+.page-content #income-guide>.compact-disclosure-body { gap:var(--card-gap); }
+.page-content #income-guide .page-actions { margin:0; }
+.page-content :is(.home-tile,.leg-subject,.monitor-record,.watch-impact,.privacy-panel) a {
+  overflow-wrap:anywhere;
+}
+.page-content :is(.subject-link,.trend-links a,.privacy-panel a,.compact-disclosure-body a):focus-visible {
+  outline:3px solid var(--focus-ring); outline-offset:2px;
+}
+@media(max-width:37.5em) {
+  .page-content :is(.page-actions,.watch-impact-links) {
+    display:grid; grid-template-columns:minmax(0,1fr);
+  }
+  .page-content :is(.page-actions,.watch-impact-links,.page-toolbar) a {
+    width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere;
+  }
+  .page-content :is(.home-grid,.leg-subject-grid,.trend-signals) { grid-template-columns:minmax(0,1fr); }
+}

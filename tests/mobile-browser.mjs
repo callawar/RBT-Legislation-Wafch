@@ -55,6 +55,7 @@ try {
    const context=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1});
    const page=await context.newPage();
    let firstFooterHeight, firstHeaderHeight;
+   const targets=new Map(), internal=[];
    for(const slug of pages) {
      await page.goto(base+'/'+slug+'.html');
      await visible(page,'.page-banner h1');
@@ -189,6 +190,25 @@ try {
        assert.equal(await page.locator('.page-content > .home-directory:only-child .home-tile').count(),6);
        assert.equal(await page.locator('.home-directory > .home-grid:last-child').count(),1);
      }
+     const audit=await page.evaluate(()=>{
+       const links=[...document.querySelectorAll('a[href]')].map(a=>new URL(a.href,location.href));
+       const issues=[];
+       for(const el of document.querySelectorAll('.home-tile,.leg-subject,.panel,.impact-form.assessment-form,.jurisdiction-filters,.issue-list .issue,.trend-signals a,.watch-impact')){
+         if(!el.getClientRects().length)continue;
+         const style=getComputedStyle(el);
+         if(style.borderTopLeftRadius!=='8px')issues.push(el.className+' radius '+style.borderTopLeftRadius);
+       }
+       for(const el of document.querySelectorAll('.subject-link,.page-actions a,.watch-impact-links a,.page-toolbar a,.trend-signals a')){
+         const box=el.getBoundingClientRect();
+         if(!box.height)continue;
+         if(box.height<44||el.scrollWidth>el.clientWidth+1)issues.push(el.textContent+' size');
+       }
+       return {issues,ids:[...document.querySelectorAll('[id]')].map(el=>el.id),
+         links:links.filter(u=>u.origin===location.origin&&u.pathname.endsWith('.html')).map(u=>[u.pathname.slice(1,-5),decodeURIComponent(u.hash.slice(1))])};
+     });
+     assert.deepEqual(audit.issues,[],width+'px '+slug+' card and link sizing');
+     targets.set(slug,new Set(audit.ids));
+     for(const [dest,id] of audit.links)internal.push({slug,dest,id});
      const expectedSpacing=width<=780?12:16;
      const contentSpacing=await page.locator('.page-content').evaluate(el=>{const s=getComputedStyle(el);return {gap:parseFloat(s.rowGap),top:parseFloat(s.paddingTop),minHeight:s.minHeight};});
      assert.equal(contentSpacing.gap,expectedSpacing,`${width}px ${slug}: inconsistent section gap`);
@@ -280,6 +300,9 @@ try {
      }
    }
    await page.goto(base+'/index.html');
+   const broken=internal.filter(({dest,id})=>!targets.has(dest)||(id&&!targets.get(dest).has(id)));
+   assert.deepEqual(broken,[],width+'px internal destinations');
+   console.log('PASS: '+width+'px '+internal.length+' internal links and fragments');
    // Follow every primary destination and verify the current-page indicator.
    for (const slug of pages.filter(x=>!['index','privacy'].includes(x))) {
      if(width<=1000) await page.locator('.mobile-menu-toggle').click();

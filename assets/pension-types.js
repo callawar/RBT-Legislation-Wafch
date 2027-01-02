@@ -1283,7 +1283,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "taxable",
-      "note": "The Policy & Resources Committee expressly includes States pensions in taxable income (2026 parliamentary answer); liability depends on personal allowances.",
+      "note": "The Policy & Resources Committee includes States pensions in taxable income (2026 parliamentary answer); liability depends on personal allowances.",
       "audit": "provisional"
     },
     "occupational": {
@@ -1822,12 +1822,12 @@ export const pensionTypes = {
   "Laos": {
     "private": {
       "status": "mixed",
-      "note": "Income Tax Law 88/NA art. 34(3) expressly exempts pensions; art. 34(13) addresses insurance compensation. Confirm that a personal annuity qualifies as a pension or exempt insurance payment rather than another taxable return.",
+      "note": "Income Tax Law 88/NA art. 34(3) exempts pensions; art. 34(13) addresses insurance compensation. Confirm that a personal annuity qualifies as a pension or exempt insurance payment rather than another taxable return.",
       "audit": "provisional"
     },
     "government": {
       "status": "relief",
-      "note": "Income Tax Law 88/NA, effective 2026, art. 34(3) expressly includes pension payments among exempt income; verify classification of separate supplements.",
+      "note": "Income Tax Law 88/NA, effective 2026, art. 34(3) includes pension payments among exempt income; verify classification of separate supplements.",
       "audit": "provisional"
     },
     "occupational": {
@@ -2985,7 +2985,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "relief",
-      "note": "Government or departmental pension is expressly exempt under the Inland Revenue Act schedule.",
+      "note": "Government or departmental pension is exempt under the Inland Revenue Act schedule.",
       "audit": "provisional"
     },
     "occupational": {
@@ -3085,7 +3085,7 @@ export const pensionTypes = {
     },
     "government": {
       "status": "relief",
-      "note": "The 2025 Tax Code expressly exempts state and insurance pensions; confirm classification of separate public-service supplements.",
+      "note": "The 2025 Tax Code exempts state and insurance pensions; confirm classification of separate public-service supplements.",
       "audit": "provisional"
     },
     "occupational": {
