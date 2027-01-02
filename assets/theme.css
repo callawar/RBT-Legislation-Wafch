@@ -1463,3 +1463,15 @@ html:not(.mast-tall) { scroll-padding-top:max(72px,calc(var(--mast-actual-height
 .pension-end .jurisdiction-transition-note summary {cursor:pointer;font-weight:700;min-height:44px;padding:11px 0}
 .pension-end details.jurisdiction-transition-note {padding:0 14px}
 .pension-end .jurisdiction-transition-note p {margin:0 0 10px}
+
+@media screen and (min-width: 60em) {
+  #retirees .pension-view tbody tr>th {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:4px 16px;
+  }
+  #retirees .pension-view tbody tr>th>.pension-kind,
+  #retirees .pension-view tbody tr>th>small { margin-top:0; }
+  #retirees .pension-view tbody tr>td { padding-block:8px; }
+}
